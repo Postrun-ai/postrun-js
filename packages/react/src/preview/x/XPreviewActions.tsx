@@ -1,46 +1,56 @@
 import type { CSSProperties } from 'react';
 import type { IconType } from 'react-icons';
 import {
-  FiBarChart2,
-  FiHeart,
-  FiMessageCircle,
-  FiRepeat,
-  FiShare,
-} from 'react-icons/fi';
+  LuBookmark,
+  LuChartNoAxesColumn,
+  LuHeart,
+  LuMessageCircle,
+  LuRepeat2,
+  LuUpload,
+} from 'react-icons/lu';
 
 /**
- * A static, honest action row for the X preview: reply, repost, like, views, and
- * share — real Feather icons (via react-icons), NO fabricated counts and no
- * outbound links (a draft hasn't been engaged with). We render our own row rather
- * than react-tweet's `TweetActions` because that one prints a `0` like-count,
- * which would be a lie on an unpublished post.
- *
- * Color inherits react-tweet's CSS variable, so it matches the card in light and
- * dark and restyles with the same variable the rest of the card uses.
+ * X's feed action row as icons only: reply, repost, like and views spread
+ * across, bookmark and share together on the right. No counts and no links: a
+ * draft has neither. Colored by react-tweet's variable, so it follows the theme.
  */
 
-const ROW: CSSProperties = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  maxWidth: 425,
-  marginTop: 12,
-  color: 'var(--tweet-font-color-secondary, #536471)',
-};
+interface Action {
+  label: string;
+  Icon: IconType;
+}
 
-const ACTIONS: { label: string; Icon: IconType }[] = [
-  { label: 'Reply', Icon: FiMessageCircle },
-  { label: 'Repost', Icon: FiRepeat },
-  { label: 'Like', Icon: FiHeart },
-  { label: 'Views', Icon: FiBarChart2 },
-  { label: 'Share', Icon: FiShare },
+const SPREAD: Action[] = [
+  { label: 'Reply', Icon: LuMessageCircle },
+  { label: 'Repost', Icon: LuRepeat2 },
+  { label: 'Like', Icon: LuHeart },
+  { label: 'Views', Icon: LuChartNoAxesColumn },
+];
+
+const GROUPED: Action[] = [
+  { label: 'Bookmark', Icon: LuBookmark },
+  { label: 'Share', Icon: LuUpload },
 ];
 
 export function XPreviewActions() {
   return (
-    <div style={ROW}>
-      {ACTIONS.map(({ label, Icon }) => (
-        <Icon key={label} size={18} aria-label={label} role="img" />
-      ))}
+    <div role="group" aria-label="Post actions" style={ROW}>
+      {SPREAD.map(actionIcon)}
+      <div style={GROUP}>{GROUPED.map(actionIcon)}</div>
     </div>
   );
 }
+
+function actionIcon({ label, Icon }: Action) {
+  return <Icon key={label} size={18} strokeWidth={1.75} role="img" aria-label={label} />;
+}
+
+const ROW: CSSProperties = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  marginTop: 12,
+  color: 'var(--tweet-font-color-secondary, #536471)',
+};
+
+const GROUP: CSSProperties = { display: 'flex', gap: 12 };

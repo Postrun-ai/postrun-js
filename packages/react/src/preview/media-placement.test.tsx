@@ -38,7 +38,6 @@ const TALL_IN = {
   '8:9': [0, -16.667, 100, 133.333],
   '9:16': [-9.259, 0, 118.519, 100],
   'mosaic half tile': [0, -26.103, 100, 152.206],
-  'mosaic tile': [0, -102.206, 100, 304.412],
 } as const;
 
 type Frame = keyof typeof TALL_IN;
@@ -97,9 +96,9 @@ describe('overlay placement of a 2:3 photo', () => {
   it.each([
     [1, ['ownShape']],
     [2, ['mosaic half tile', 'mosaic half tile']],
-    [3, ['mosaic half tile', 'mosaic tile', 'mosaic tile']],
-    [4, ['mosaic tile', 'mosaic tile', 'mosaic tile', 'mosaic tile']],
-    [6, ['mosaic tile', 'mosaic tile', 'mosaic tile', 'mosaic tile']],
+    [3, ['1:1', '1:1', '1:1']],
+    [4, ['ownShape', '1:1', '1:1', '1:1']],
+    [6, ['ownShape', '1:1', '1:1', '1:1']],
   ] as const)('LinkedIn, %i photos', (count, frames) => {
     const media = tallPhotos('linkedin', count);
     expectPlacement(

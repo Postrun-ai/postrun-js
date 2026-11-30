@@ -5,58 +5,91 @@ import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 
 /**
- * LinkedIn's image layout: a single full-bleed image, or the 2/3/4 mosaic with a
- * "+N" overlay on the fourth tile when there are more than four. Edge-to-edge,
- * 2px gutters — matching the in-feed look.
+ * LinkedIn's photo layouts (help article 100983), edge to edge with 2px gutters:
+ * one photo uncropped; two side by side; from three on the first photo leads. A
+ * landscape first photo spans the top with the rest in a row below it; a
+ * portrait or square one takes the left column with the rest stacked beside it.
+ * Four tiles at most, the last dimmed with "+N" for the photos it hides.
  */
 
 const MAX_TILES = 4;
 
-/** The feed's 552 × 272 mosaic, kept as a shape so it scales with the card. */
-const MOSAIC_ASPECT = 552 / 272;
+/** The feed's 552 × 272 box for two photos, kept as a shape so it scales. */
+const PAIR_ASPECT = 552 / 272;
 
-const GRID_BASE: CSSProperties = {
-  display: 'grid',
-  gap: 2,
-  aspectRatio: MOSAIC_ASPECT,
-  overflow: 'hidden',
-};
+/** A first photo at least this wide goes on top; a narrower one on the left. */
+const TOP_FROM_ASPECT = 4 / 3;
+const WIDEST_TOP = 3;
+const SIZELESS_TOP = 3 / 2;
 
-/** Grid template for a given visible-tile count (2, 3 or 4). */
-function gridStyle(tiles: number): CSSProperties {
-  if (tiles === 2) {
-    return { ...GRID_BASE, gridTemplateColumns: '1fr 1fr' };
-  }
-  if (tiles === 3) {
-    // One tall image on the left, two stacked on the right.
-    return {
-      ...GRID_BASE,
-      gridTemplateColumns: '1fr 1fr',
-      gridTemplateRows: '1fr 1fr',
-      gridTemplateAreas: '"a b" "a c"',
-    };
-  }
+interface Tile {
+  /** The tile's width / height, so the overlay follows the crop. */
+  aspect: number;
+  style?: CSSProperties;
+}
+
+interface Layout {
+  grid: CSSProperties;
+  tiles: Tile[];
+}
+
+const GRID: CSSProperties = { display: 'grid', gap: 2, overflow: 'hidden' };
+
+const SQUARE: Tile = { aspect: 1, style: { aspectRatio: 1 } };
+
+function sideBySide(): Layout {
+  const half: Tile = { aspect: PAIR_ASPECT / 2 };
   return {
-    ...GRID_BASE,
-    gridTemplateColumns: '1fr 1fr',
-    gridTemplateRows: '1fr 1fr',
+    grid: { ...GRID, gridTemplateColumns: '1fr 1fr', aspectRatio: PAIR_ASPECT },
+    tiles: [half, half],
   };
 }
 
-/** A tile's width / height: full-height tiles are half the mosaic's width. */
-function tileAspect(tiles: number, index: number): number {
-  const fullHeight = tiles === 2 || (tiles === 3 && index === 0);
-  return fullHeight ? MOSAIC_ASPECT / 2 : MOSAIC_ASPECT;
+function firstOnTop(firstAspect: number, rest: number): Layout {
+  const aspect = Math.min(Math.max(firstAspect, TOP_FROM_ASPECT), WIDEST_TOP);
+  return {
+    grid: { ...GRID, gridTemplateColumns: `repeat(${rest}, 1fr)` },
+    tiles: [
+      { aspect, style: { gridColumn: '1 / -1', aspectRatio: aspect } },
+      ...Array<Tile>(rest).fill(SQUARE),
+    ],
+  };
+}
+
+/** Two thirds of the width on the left; square tiles stacked in the last third. */
+function firstOnLeft(rest: number): Layout {
+  return {
+    grid: {
+      ...GRID,
+      gridTemplateColumns: '2fr 1fr',
+      gridTemplateRows: `repeat(${rest}, 1fr)`,
+      aspectRatio: 3 / rest,
+    },
+    tiles: [
+      { aspect: 2 / rest, style: { gridRow: '1 / -1' } },
+      ...Array<Tile>(rest).fill({ aspect: 1 }),
+    ],
+  };
+}
+
+function layoutOf(tiles: readonly ReadyMedia[]): Layout {
+  const [first] = tiles;
+  if (!first || tiles.length === 2) {
+    return sideBySide();
+  }
+  const firstAspect = naturalAspect(first) ?? SIZELESS_TOP;
+  const rest = tiles.length - 1;
+  return firstAspect >= TOP_FROM_ASPECT ? firstOnTop(firstAspect, rest) : firstOnLeft(rest);
 }
 
 const IMG_STYLE: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
   width: '100%',
   height: '100%',
   objectFit: 'cover',
   display: 'block',
 };
-
-const AREAS = ['a', 'b', 'c'];
 
 export interface ImageMosaicProps {
   media: readonly ReadyMedia[];
@@ -85,20 +118,21 @@ export function ImageMosaic({ media, overlay, onClick }: ImageMosaicProps) {
     );
   }
 
-  const tiles = media.slice(0, MAX_TILES);
+  const shown = media.slice(0, MAX_TILES);
   const hidden = media.slice(MAX_TILES);
+  const layout = layoutOf(shown);
 
   return (
-    <div style={gridStyle(tiles.length)}>
-      {tiles.map((item, index) => (
+    <div style={layout.grid}>
+      {shown.map((item, index) => (
         <MediaFrame
           key={`${item.id}-${index}`}
           media={item}
-          frameAspect={tileAspect(tiles.length, index)}
+          frameAspect={layout.tiles[index]?.aspect ?? 1}
           overlay={overlay}
           onClick={onClick}
           hidden={index === MAX_TILES - 1 ? hidden : undefined}
-          style={{ gridArea: tiles.length === 3 ? AREAS[index] : undefined }}
+          style={layout.tiles[index]?.style}
         >
           <img src={item.src} alt={item.alt ?? ''} style={IMG_STYLE} />
         </MediaFrame>

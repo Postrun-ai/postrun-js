@@ -1,102 +1,91 @@
 import type { CSSProperties } from 'react';
-import { FaXTwitter } from 'react-icons/fa6';
+import { LuEllipsis } from 'react-icons/lu';
 import { type EnrichedTweet, type TwitterComponents, Verified } from 'react-tweet';
 
-/**
- * react-tweet's header, minus its links: they point at the post's x.com page,
- * which a draft doesn't have yet. Same layout and `--tweet-*` theme variables.
- */
-export function XHeader({
+const AVATAR_SIZE = 40;
+
+/** The feed's avatar column: a 40px round photo the post sits beside. */
+export function XAvatar({
   tweet,
   components,
 }: {
   tweet: EnrichedTweet;
   components: TwitterComponents;
 }) {
-  const { user } = tweet;
   const Avatar = components.AvatarImg ?? 'img';
   return (
-    <div style={HEADER}>
-      <div style={AVATAR}>
-        <Avatar src={user.profile_image_url_https} alt={user.name} width={48} height={48} />
-      </div>
-      <div style={AUTHOR}>
-        <div style={NAME_ROW}>
-          <span style={NAME} title={user.name}>
-            {user.name}
-          </span>
-          {user.is_blue_verified ? (
-            <span style={VERIFIED}>
-              <Verified />
-            </span>
-          ) : null}
-        </div>
-        <div style={META}>
-          <span style={HANDLE}>@{user.screen_name}</span>
-          <span style={SEPARATOR}>·</span>
-          <span style={FOLLOW}>Follow</span>
-        </div>
-      </div>
-      <FaXTwitter size={24} aria-hidden style={BRAND} />
+    <div style={AVATAR}>
+      <Avatar
+        src={tweet.user.profile_image_url_https}
+        alt={tweet.user.name}
+        width={AVATAR_SIZE}
+        height={AVATAR_SIZE}
+      />
     </div>
   );
 }
 
-const HEADER: CSSProperties = {
-  display: 'flex',
-  paddingBottom: '0.75rem',
-  lineHeight: 'var(--tweet-header-line-height)',
-  fontSize: 'var(--tweet-header-font-size)',
-  whiteSpace: 'nowrap',
-  overflow: 'hidden',
-};
+/**
+ * The feed post's one header line: name, badge, @handle and "· now", with "⋯"
+ * on the right. No links: a draft has no x.com page yet.
+ */
+export function XHeader({ tweet }: { tweet: EnrichedTweet }) {
+  const { user } = tweet;
+  return (
+    <div style={HEADER}>
+      <span style={NAME} title={user.name}>
+        {user.name}
+      </span>
+      {user.is_blue_verified ? (
+        <span style={VERIFIED}>
+          <Verified />
+        </span>
+      ) : null}
+      {user.screen_name ? <span style={HANDLE}>@{user.screen_name}</span> : null}
+      <span style={MUTED}>·</span>
+      <span style={MUTED}>now</span>
+      <LuEllipsis size={18} role="img" aria-label="More" style={MORE} />
+    </div>
+  );
+}
+
+const SECONDARY = 'var(--tweet-font-color-secondary)';
 
 const AVATAR: CSSProperties = {
   flex: '0 0 auto',
-  width: 48,
-  height: 48,
+  width: AVATAR_SIZE,
+  height: AVATAR_SIZE,
   borderRadius: 9999,
   overflow: 'hidden',
 };
 
-const AUTHOR: CSSProperties = {
-  maxWidth: 'calc(100% - 84px)',
+const HEADER: CSSProperties = {
   display: 'flex',
-  flexDirection: 'column',
-  justifyContent: 'center',
-  margin: '0 0.5rem',
+  alignItems: 'center',
+  gap: 4,
+  fontSize: 15,
+  lineHeight: '20px',
+  whiteSpace: 'nowrap',
 };
 
-const NAME_ROW: CSSProperties = { display: 'flex', alignItems: 'center' };
+const ELLIPSIS: CSSProperties = { overflow: 'hidden', textOverflow: 'ellipsis' };
 
-const NAME: CSSProperties = {
-  fontWeight: 700,
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-};
+const NAME: CSSProperties = { ...ELLIPSIS, flex: '0 1 auto', fontWeight: 700 };
 
 const VERIFIED: CSSProperties = {
   display: 'inline-flex',
+  flex: '0 0 auto',
   color: 'var(--tweet-verified-blue-color)',
 };
 
-const META: CSSProperties = { display: 'flex' };
+/** X cuts the handle before the name when the line runs out of room. */
+const HANDLE: CSSProperties = { ...ELLIPSIS, flex: '0 1000 auto', color: SECONDARY };
 
-const HANDLE: CSSProperties = {
-  color: 'var(--tweet-font-color-secondary)',
-  overflow: 'hidden',
-  textOverflow: 'ellipsis',
-};
+const MUTED: CSSProperties = { flex: '0 0 auto', color: SECONDARY };
 
-const SEPARATOR: CSSProperties = { padding: '0 0.25rem' };
-
-const FOLLOW: CSSProperties = {
-  color: 'var(--tweet-color-blue-secondary)',
-  fontWeight: 700,
-};
-
-const BRAND: CSSProperties = {
-  flex: '0 0 auto',
+const MORE: CSSProperties = {
+  ...MUTED,
+  boxSizing: 'content-box',
   marginInlineStart: 'auto',
-  color: 'var(--tweet-twitter-icon-color)',
+  paddingInlineStart: 8,
 };

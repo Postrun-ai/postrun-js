@@ -18,7 +18,7 @@ import { authorName } from '../author';
 import { createPreviewContext } from '../context';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
-import type { PreviewTheme } from '../theme';
+import { type PreviewTheme, colorSchemeFor } from '../theme';
 import {
   isReadyMedia,
   type PreviewConnection,
@@ -26,7 +26,7 @@ import {
   type XPreviewQuotedTweet,
   type XPreviewVariant,
 } from '../types';
-import { XHeader } from './XHeader';
+import { XAvatar, XHeader } from './XHeader';
 import { XMedia } from './XMedia';
 import { XPoll } from './XPoll';
 import { XPreviewActions } from './XPreviewActions';
@@ -35,9 +35,9 @@ import { makeRawMediaImg, rawSrcLookup } from './raw-media';
 import { toTweet } from './to-tweet';
 
 /**
- * A faithful, pixel-accurate preview of how an X post will look once published,
- * rendered straight from a Postrun X variant + the posting `Connection`. Built on
- * `react-tweet` (the same card X ships): pass the schema, render the preview.
+ * A faithful, pixel-accurate preview of how an X post will look in the feed once
+ * published, rendered straight from a Postrun X variant + the posting
+ * `Connection`. Built on `react-tweet`: pass the schema, render the preview.
  * Media pixels come from the resolved per-platform renditions — a still-processing
  * asset shows the shared "Processing media…" tile instead of a fake image.
  *
@@ -114,7 +114,8 @@ const [XPreviewProvider, useXPreview] =
   createPreviewContext<XPreviewData>('XPreviewRoot');
 export { useXPreview };
 
-/** The react-tweet frame (theme) and the data every part reads. */
+/** The card (theme, and the 40px avatar column the parts sit beside) and the
+ * data every part reads. */
 export function XPreviewRoot({
   variant,
   connection,
@@ -203,39 +204,55 @@ export function XPreviewRoot({
   return (
     <XPreviewProvider value={data}>
       <div
+        data-pr-x=""
         data-theme={theme === 'light' || theme === 'dark' ? theme : undefined}
-        data-pr-x-theme={theme === 'inherit' ? theme : undefined}
         className={className}
-        style={style}
+        style={{ colorScheme: colorSchemeFor(theme), ...style }}
       >
-        {theme === 'inherit' ? <style>{INHERIT_SCHEME_CSS}</style> : null}
-        <TweetContainer>{children}</TweetContainer>
+        <style>{FEED_CARD_CSS}</style>
+        <TweetContainer>
+          <div style={beside}>
+            <XAvatar tweet={data.tweet} components={data.components} />
+            <div style={column}>{children}</div>
+          </div>
+        </TweetContainer>
       </div>
     </XPreviewProvider>
   );
 }
 
-/** react-tweet picks its palette from `data-theme`, a `.dark` ancestor or the
- * OS. For `inherit` its colors become `light-dark()` pairs (values from its
- * theme.css), so the card follows the host's `color-scheme`. */
-const INHERIT_SCHEME_CSS = `[data-pr-x-theme='inherit'] .react-tweet-theme {
-  --tweet-border: 1px solid light-dark(rgb(207, 217, 222), rgb(66, 83, 100));
-  --tweet-font-color: light-dark(rgb(15, 20, 25), rgb(247, 249, 249));
-  --tweet-font-color-secondary: light-dark(rgb(83, 100, 113), rgb(139, 152, 165));
-  --tweet-bg-color: light-dark(#fff, rgb(21, 32, 43));
-  --tweet-bg-color-hover: light-dark(rgb(247, 249, 249), rgb(30, 39, 50));
+const beside: CSSProperties = { display: 'flex', gap: 12 };
+
+const column: CSSProperties = { flex: '1 1 0', minWidth: 0 };
+
+const BODY_FONT_PX = 15;
+const BODY_LINE_PX = 20;
+
+/** X's palette today, as `light-dark()` pairs over react-tweet's: dark is X's
+ * black, not the old navy. It resolves against the card's `color-scheme`, so
+ * `auto` follows the OS and `inherit` the host. The body size is the feed's. */
+const FEED_CARD_CSS = `[data-pr-x] .react-tweet-theme {
+  --tweet-body-font-size: ${BODY_FONT_PX}px;
+  --tweet-body-line-height: ${BODY_LINE_PX}px;
+  --tweet-border: 1px solid light-dark(rgb(207, 217, 222), rgb(47, 51, 54));
+  --tweet-font-color: light-dark(rgb(15, 20, 25), rgb(231, 233, 234));
+  --tweet-font-color-secondary: light-dark(rgb(83, 100, 113), rgb(113, 118, 123));
+  --tweet-bg-color: light-dark(#fff, #000);
+  --tweet-bg-color-hover: light-dark(rgb(247, 249, 249), rgb(8, 8, 8));
   --tweet-quoted-bg-color-hover: light-dark(rgba(0, 0, 0, 0.03), rgba(255, 255, 255, 0.03));
-  --tweet-color-blue-secondary: light-dark(rgb(0, 111, 214), rgb(107, 201, 251));
-  --tweet-color-blue-secondary-hover: light-dark(rgba(0, 111, 214, 0.1), rgba(107, 201, 251, 0.1));
-  --tweet-verified-blue-color: light-dark(rgb(29, 155, 240), #fff);
+  --tweet-color-blue-secondary: light-dark(rgb(0, 111, 214), rgb(29, 155, 240));
+  --tweet-color-blue-secondary-hover: light-dark(rgba(0, 111, 214, 0.1), rgba(29, 155, 240, 0.1));
+  --tweet-verified-blue-color: rgb(29, 155, 240);
+  border-color: light-dark(rgb(239, 243, 244), rgb(47, 51, 54));
+  border-radius: 16px;
 }`;
 
-/** Avatar, name, @handle, and the "Replying to" line on a reply. */
+/** The name, @handle and "· now" line, and "Replying to" on a reply. */
 export function XPreviewHeader() {
-  const { tweet, components } = useXPreview();
+  const { tweet } = useXPreview();
   return (
     <>
-      <XHeader tweet={tweet} components={components} />
+      <XHeader tweet={tweet} />
       {tweet.in_reply_to_screen_name ? <TweetInReplyTo tweet={tweet} /> : null}
     </>
   );
@@ -260,9 +277,9 @@ export function XPreviewBody() {
 
 const bodyStyle: CSSProperties = {
   margin: 'var(--tweet-body-margin)',
-  fontSize: 'var(--tweet-body-font-size)',
+  fontSize: BODY_FONT_PX,
   fontWeight: 'var(--tweet-body-font-weight)',
-  lineHeight: 'var(--tweet-body-line-height)',
+  lineHeight: `${BODY_LINE_PX}px`,
   whiteSpace: 'pre-wrap',
   overflowWrap: 'break-word',
 };
@@ -272,7 +289,7 @@ const emptyBodyStyle: CSSProperties = {
   color: 'var(--tweet-font-color-secondary)',
 };
 
-const HIGHLIGHT = 'var(--tweet-color-blue-secondary)';
+const HIGHLIGHT = 'var(--tweet-color-blue-primary)';
 
 /** Media (or its processing tile), the poll, and the quoted post. */
 export function XPreviewContent() {

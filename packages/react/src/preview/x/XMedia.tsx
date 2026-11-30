@@ -82,7 +82,7 @@ function MediaElement({ item }: { item: ReadyMedia }) {
 const ROUNDED: CSSProperties = {
   marginTop: '0.75rem',
   border: 'var(--tweet-border)',
-  borderRadius: 12,
+  borderRadius: 16,
   overflow: 'hidden',
 };
 

@@ -1,7 +1,13 @@
 import type { LinkedInPostVariant, MediaResource } from '@postrun/js';
 import type { PreviewConnection } from '@preview/types';
 
-import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
+import {
+  conn,
+  processingAsset,
+  readyImage,
+  readyImageSized,
+  readyVideoAsset,
+} from './samples-media';
 
 /** LinkedIn preview fixtures, shaped exactly like our Post object
  * (LinkedInPostVariant). The content shape is server-derived from the media + the
@@ -32,6 +38,9 @@ export interface LiSample {
   variant: LinkedInPostVariant;
   media: MediaResource[];
 }
+
+/** Landscape, so LinkedIn puts the first photo on top of the others. */
+const LANDSCAPE = { width: 1600, height: 1067 };
 
 const MORE_PHOTOS = [
   ['med_i1', 'photo-1469474968028-56623f02e42e'],
@@ -103,7 +112,7 @@ export const LI_SAMPLES: LiSample[] = [
       body: 'The whole offsite, see https://acme.com/offsite. #team',
       media: MORE_PHOTOS.map(([media_id]) => ({ media_id })),
     }),
-    media: MORE_PHOTOS.map(([id, photo]) => readyImage(id, photo)),
+    media: MORE_PHOTOS.map(([id, photo]) => readyImageSized(id, photo, LANDSCAPE)),
   },
   {
     id: 'single_image',

@@ -1,5 +1,5 @@
 import type { PostVariant, XPostVariant } from '@postrun/js';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { TweetBody } from 'react-tweet';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -243,15 +243,20 @@ describe('<XPostPreview>', () => {
 
     it('hands parts a tweet that react-tweet renders as text', () => {
       function ReactTweetBody() {
-        return <TweetBody tweet={useXPreview().tweet} />;
+        return (
+          <div data-testid="react-tweet-body">
+            <TweetBody tweet={useXPreview().tweet} />
+          </div>
+        );
       }
-      const { container } = render(
+      render(
         <XPreviewRoot variant={xVariant({ body: HOSTILE })} connection={conn}>
           <ReactTweetBody />
         </XPreviewRoot>,
       );
-      expect(container.textContent).toBe(HOSTILE);
-      expect(container.querySelector('img')).toBeNull();
+      const body = screen.getByTestId('react-tweet-body');
+      expect(body.textContent).toBe(HOSTILE);
+      expect(body.querySelector('img')).toBeNull();
     });
 
     it('shows markup in the quoted post literally', () => {
@@ -391,9 +396,86 @@ describe('<XPostPreview>', () => {
       );
     });
 
-    it('leaves the scheme to react-tweet for the other themes', () => {
-      const { container } = render(<XPostPreview variant={xVariant()} connection={conn} />);
-      expect(container.querySelector('style')).toBeNull();
+    it('is X’s black in dark mode, not navy', () => {
+      const { container } = render(
+        <XPostPreview variant={xVariant()} connection={conn} theme="dark" />,
+      );
+      const card = cardOf(container);
+      expect(card.style.colorScheme).toBe('dark');
+      expect(card.querySelector('style')?.textContent).toContain(
+        '--tweet-bg-color: light-dark(#fff, #000)',
+      );
+    });
+  });
+
+  describe('looks like a post in the X feed today', () => {
+    function renderFeedPost() {
+      return render(
+        <XPostPreview
+          variant={withImage({ body: 'shipping day' })}
+          connection={conn}
+          media={image}
+          verified
+        />,
+      );
+    }
+
+    function parentOf(element: HTMLElement): HTMLElement {
+      const parent = element.parentElement;
+      if (!parent) {
+        throw new Error('no parent');
+      }
+      return parent;
+    }
+
+    it('puts the name, @handle and "· now" on one line, with More on the right', () => {
+      renderFeedPost();
+      const header = parentOf(screen.getByText('Acme Studio'));
+      expect(header.textContent).toBe('Acme Studio@acmestudio·now');
+      expect(header.lastElementChild?.getAttribute('aria-label')).toBe('More');
+    });
+
+    it.each([null, ''])('drops only the "@handle" when the handle is %j: "Name · now"', (username) => {
+      render(<XPostPreview variant={xVariant({ body: 'hi' })} connection={{ ...conn, username }} />);
+      const header = parentOf(screen.getByText('Acme Studio'));
+      expect(header.textContent).toBe('Acme Studio·now');
+    });
+
+    it('has no X logo and no Follow button in the header', () => {
+      renderFeedPost();
+      const header = parentOf(screen.getByText('Acme Studio'));
+      const icons = Array.from(header.querySelectorAll('svg'), (svg) =>
+        svg.getAttribute('aria-label'),
+      );
+      expect(icons).toEqual(['Verified account', 'More']);
+      expect(screen.queryByText('Follow')).toBeNull();
+    });
+
+    it('draws a 40px avatar with the text, media and actions beside it', () => {
+      renderFeedPost();
+      const avatar = screen.getByAltText('Acme Studio');
+      expect(avatar.getAttribute('width')).toBe('40');
+      const column = parentOf(avatar).nextElementSibling;
+      expect(column?.contains(screen.getByText('shipping day'))).toBe(true);
+      expect(column?.contains(screen.getByAltText('a cat'))).toBe(true);
+      expect(column?.contains(screen.getByRole('group', { name: 'Post actions' }))).toBe(true);
+    });
+
+    it('sets the text at 15px on 20px', () => {
+      renderFeedPost();
+      const body = screen.getByText('shipping day');
+      expect(body.style.fontSize).toBe('15px');
+      expect(body.style.lineHeight).toBe('20px');
+    });
+
+    it('shows six icon-only actions: reply, repost, like, views, bookmark, share', () => {
+      renderFeedPost();
+      const actions = screen.getByRole('group', { name: 'Post actions' });
+      const names = within(actions)
+        .getAllByRole('img')
+        .map((icon) => icon.getAttribute('aria-label'));
+      expect(names).toEqual(['Reply', 'Repost', 'Like', 'Views', 'Bookmark', 'Share']);
+      expect(actions.textContent).toBe('');
     });
   });
 

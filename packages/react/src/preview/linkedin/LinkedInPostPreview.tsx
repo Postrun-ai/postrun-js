@@ -8,7 +8,9 @@ import type { MediaResource } from '@postrun/js';
 import { MediaPlaceholder } from '../MediaPlaceholder';
 import { authorName } from '../author';
 import { createPreviewContext } from '../context';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
+import { colorSchemeFor } from '../theme';
 import {
   isReadyMedia,
   type LinkedInPreviewVariant,
@@ -25,7 +27,6 @@ import { PostBody } from './PostBody';
 import {
   LI_VAR,
   type LinkedInTheme,
-  colorSchemeFor,
   paletteVars,
   varRef,
 } from './theme';
@@ -56,7 +57,8 @@ export interface LinkedInPreviewRootProps {
   headline?: string;
   /** Show the verified badge — our API doesn't store it, so you supply it. */
   verified?: boolean;
-  /** Color scheme. `auto` (default) follows the OS preference. */
+  /** Color scheme. `auto` (default) follows the OS preference; `inherit`
+   * follows the host page's `color-scheme`. */
   theme?: LinkedInTheme;
   /** Relative time label shown in the header. Default "Now". */
   time?: string;
@@ -64,6 +66,14 @@ export interface LinkedInPreviewRootProps {
   className?: string;
   /** Inline styles on the card — including `--pr-li-*` variable overrides. */
   style?: CSSProperties;
+  /** Drawn over each photo, video, document page and article thumbnail, placed
+   * over the whole photo (pins, badges). */
+  mediaOverlay?: MediaOverlay;
+  /** A click or Enter on one of them; the "+N" tile reports the first hidden
+   * photo. */
+  onMediaClick?: MediaClick;
+  /** Hide engagement numbers ("0 votes" on a poll). */
+  hideCounts?: boolean;
   /** The parts to render, in order: ours, yours, or a mix. */
   children: ReactNode;
 }
@@ -88,6 +98,9 @@ export interface LinkedInPreviewData {
   mediaPending: boolean;
   /** The post has commentary, media, or a rich unit (article, poll, document). */
   hasContent: boolean;
+  mediaOverlay?: MediaOverlay;
+  onMediaClick?: MediaClick;
+  hideCounts: boolean;
 }
 
 const [LinkedInPreviewProvider, useLinkedInPreview] =
@@ -113,6 +126,9 @@ export function LinkedInPreviewRoot({
   time,
   className,
   style,
+  mediaOverlay,
+  onMediaClick,
+  hideCounts = false,
   children,
 }: LinkedInPreviewRootProps) {
   const resolved = useMemo(
@@ -140,8 +156,21 @@ export function LinkedInPreviewRoot({
         Boolean(variant.body) ||
         resolved.length > 0 ||
         Boolean(settings?.article || settings?.poll || settings?.document),
+      mediaOverlay,
+      onMediaClick,
+      hideCounts,
     };
-  }, [variant, resolved, connection, headline, verified, time]);
+  }, [
+    variant,
+    resolved,
+    connection,
+    headline,
+    verified,
+    time,
+    mediaOverlay,
+    onMediaClick,
+    hideCounts,
+  ]);
 
   return (
     <LinkedInPreviewProvider value={data}>
@@ -210,35 +239,37 @@ const emptyBodyStyle: CSSProperties = {
  * attached but not yet resolved holds the slot with a processing tile.
  */
 export function LinkedInPreviewContent() {
-  const { variant, media, mediaPending } = useLinkedInPreview();
+  const { variant, media, mediaPending, mediaOverlay, onMediaClick, hideCounts } =
+    useLinkedInPreview();
   const settings = variant.settings;
   const [firstMedia] = media;
+  const slots = { mediaOverlay, onMediaClick };
 
   if (settings?.article) {
     return (
       <div style={INSET}>
-        <ArticleCard article={settings.article} thumbnail={firstMedia} />
+        <ArticleCard article={settings.article} thumbnail={firstMedia} {...slots} />
       </div>
     );
   }
   if (settings?.poll) {
     return (
       <div style={INSET}>
-        <Poll poll={settings.poll} />
+        <Poll poll={settings.poll} hideCounts={hideCounts} />
       </div>
     );
   }
   if (settings?.document) {
     return (
       <div style={INSET}>
-        <DocumentCard document={settings.document} cover={firstMedia} />
+        <DocumentCard document={settings.document} cover={firstMedia} {...slots} />
       </div>
     );
   }
   if (media.length > 0) {
     return (
       <div style={{ marginTop: 12 }}>
-        <Media media={media} />
+        <Media media={media} overlay={mediaOverlay} onClick={onMediaClick} />
       </div>
     );
   }

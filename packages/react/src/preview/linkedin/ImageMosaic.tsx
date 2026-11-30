@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 
+import { MediaFrame, naturalAspect } from '../MediaFrame';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 
 /**
@@ -9,12 +11,14 @@ import type { ReadyMedia } from '../types';
  */
 
 const MAX_TILES = 4;
-const MOSAIC_HEIGHT = 272;
+
+/** The feed's 552 × 272 mosaic, kept as a shape so it scales with the card. */
+const MOSAIC_ASPECT = 552 / 272;
 
 const GRID_BASE: CSSProperties = {
   display: 'grid',
   gap: 2,
-  height: MOSAIC_HEIGHT,
+  aspectRatio: MOSAIC_ASPECT,
   overflow: 'hidden',
 };
 
@@ -39,6 +43,12 @@ function gridStyle(tiles: number): CSSProperties {
   };
 }
 
+/** A tile's width / height: full-height tiles are half the mosaic's width. */
+function tileAspect(tiles: number, index: number): number {
+  const fullHeight = tiles === 2 || (tiles === 3 && index === 0);
+  return fullHeight ? MOSAIC_ASPECT / 2 : MOSAIC_ASPECT;
+}
+
 const IMG_STYLE: CSSProperties = {
   width: '100%',
   height: '100%',
@@ -48,79 +58,50 @@ const IMG_STYLE: CSSProperties = {
 
 const AREAS = ['a', 'b', 'c'];
 
-function Tile({
-  item,
-  area,
-  overlay,
-}: {
-  item: ReadyMedia;
-  area?: string;
-  overlay?: number;
-}) {
-  return (
-    <div style={{ position: 'relative', gridArea: area, overflow: 'hidden' }}>
-      <img src={item.src} alt={item.alt ?? ''} style={IMG_STYLE} />
-      {overlay ? (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: 'rgba(0,0,0,0.5)',
-            color: '#fff',
-            fontSize: 28,
-            fontWeight: 600,
-          }}
-        >
-          {`+${overlay}`}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 export interface ImageMosaicProps {
   media: readonly ReadyMedia[];
+  overlay?: MediaOverlay;
+  onClick?: MediaClick;
 }
 
-export function ImageMosaic({ media }: ImageMosaicProps) {
+export function ImageMosaic({ media, overlay, onClick }: ImageMosaicProps) {
   const [only] = media;
   if (!only) {
     return null;
   }
 
   if (media.length === 1) {
-    // Reserve the natural aspect ratio when known, so the row's height is set
-    // before the pixels load (zero layout shift) — and since the ratio matches
-    // the source, the image is shown uncropped. Unknown dims fall back to the
-    // natural `height: auto` (a one-time shift, as before).
-    const ratio =
-      only.width && only.height ? `${only.width} / ${only.height}` : undefined;
+    // The natural aspect ratio, when known, sets the row's height before the
+    // pixels load (zero layout shift), and the image is shown uncropped.
+    const aspect = naturalAspect(only);
     return (
-      <img
-        src={only.src}
-        alt={only.alt ?? ''}
-        style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: ratio }}
-      />
+      <MediaFrame media={only} frameAspect={aspect ?? 1} overlay={overlay} onClick={onClick}>
+        <img
+          src={only.src}
+          alt={only.alt ?? ''}
+          style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: aspect }}
+        />
+      </MediaFrame>
     );
   }
 
   const tiles = media.slice(0, MAX_TILES);
-  const hidden = media.length - MAX_TILES;
+  const hidden = media.slice(MAX_TILES);
 
   return (
     <div style={gridStyle(tiles.length)}>
       {tiles.map((item, index) => (
-        <Tile
-          key={item.src + index}
-          item={item}
-          area={tiles.length === 3 ? AREAS[index] : undefined}
-          overlay={
-            hidden > 0 && index === MAX_TILES - 1 ? hidden : undefined
-          }
-        />
+        <MediaFrame
+          key={`${item.id}-${index}`}
+          media={item}
+          frameAspect={tileAspect(tiles.length, index)}
+          overlay={overlay}
+          onClick={onClick}
+          hidden={index === MAX_TILES - 1 ? hidden : undefined}
+          style={{ gridArea: tiles.length === 3 ? AREAS[index] : undefined }}
+        >
+          <img src={item.src} alt={item.alt ?? ''} style={IMG_STYLE} />
+        </MediaFrame>
       ))}
     </div>
   );

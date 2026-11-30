@@ -4,6 +4,7 @@ import { Fragment } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import { ExpandableText } from '../ExpandableText';
+import { type CaptionToken, tokenizeCaption } from '../tokenize-caption';
 
 /**
  * The LinkedIn post body: entity-highlighted text folded at LinkedIn's three
@@ -28,25 +29,6 @@ const BODY_STYLE: CSSProperties = {
   lineHeight: 1.43,
 };
 
-/** Escape a string for safe use inside a RegExp. */
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-/** Build the tokenizer: hashtags, URLs, then any supplied mention names. */
-function buildPattern(mentionNames: readonly string[]): RegExp {
-  const mentionAlt = mentionNames
-    .filter((name) => name.trim().length > 0)
-    .map(escapeRegExp)
-    .join('|');
-  const parts = [
-    'https?:\\/\\/[^\\s]+', // urls
-    '#[\\p{L}\\p{N}_]+', // hashtags (unicode-aware)
-    ...(mentionAlt ? [mentionAlt] : []),
-  ];
-  return new RegExp(`(${parts.join('|')})`, 'gu');
-}
-
 function linkStyle(color: string): CSSProperties {
   return { color, textDecoration: 'none', fontWeight: 500 };
 }
@@ -57,58 +39,36 @@ function linkify(
   colors: PostBodyColors,
   mentionNames: readonly string[],
 ): ReactNode[] {
-  const pattern = buildPattern(mentionNames);
-  const nodes: ReactNode[] = [];
-  let lastIndex = 0;
-  let key = 0;
+  return tokenizeCaption('linkedin', text, { mentionNames }).map((token, key) =>
+    renderToken(token, key, colors.accent),
+  );
+}
 
-  for (const match of text.matchAll(pattern)) {
-    const token = match[0];
-    const start = match.index;
-    if (start > lastIndex) {
-      nodes.push(
-        <Fragment key={key++}>{text.slice(lastIndex, start)}</Fragment>,
-      );
-    }
-    if (token.startsWith('http')) {
-      nodes.push(
-        <a
-          key={key++}
-          href={token}
-          style={linkStyle(colors.accent)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          {token}
-        </a>,
-      );
-    } else if (token.startsWith('#')) {
-      nodes.push(
-        // Preview-only hashtag: no real destination, so prevent the host SPA from
-        // navigating / scrolling to top on click.
-        <a
-          key={key++}
-          href="#"
-          style={linkStyle(colors.accent)}
-          onClick={(e) => e.preventDefault()}
-        >
-          {token}
-        </a>,
-      );
-    } else {
-      nodes.push(
-        <span key={key++} style={linkStyle(colors.accent)}>
-          {token}
-        </span>,
-      );
-    }
-    lastIndex = start + token.length;
+function renderToken({ kind, value }: CaptionToken, key: number, accent: string): ReactNode {
+  if (kind === 'link') {
+    return (
+      <a key={key} href={value} style={linkStyle(accent)} target="_blank" rel="noreferrer">
+        {value}
+      </a>
+    );
   }
-
-  if (lastIndex < text.length) {
-    nodes.push(<Fragment key={key++}>{text.slice(lastIndex)}</Fragment>);
+  if (kind === 'hashtag') {
+    // Preview-only hashtag: no real destination, so prevent the host SPA from
+    // navigating / scrolling to top on click.
+    return (
+      <a key={key} href="#" style={linkStyle(accent)} onClick={(e) => e.preventDefault()}>
+        {value}
+      </a>
+    );
   }
-  return nodes;
+  if (kind === 'mention') {
+    return (
+      <span key={key} style={linkStyle(accent)}>
+        {value}
+      </span>
+    );
+  }
+  return <Fragment key={key}>{value}</Fragment>;
 }
 
 export function PostBody({ text, mentionNames = [], colors }: PostBodyProps) {

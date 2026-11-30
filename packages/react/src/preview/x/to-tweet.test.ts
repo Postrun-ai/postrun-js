@@ -25,6 +25,7 @@ function xVariant(overrides: Partial<XPostVariant> = {}): XPostVariant {
 }
 
 const photo = (src: string, alt?: string): ReadyMedia => ({
+  id: src,
   kind: 'image',
   state: 'ready',
   src,
@@ -141,6 +142,7 @@ describe('toTweet — media', () => {
       author,
       media: [
         {
+          id: 'med_video',
           kind: 'video',
           state: 'ready',
           src: 'https://cdn.test/clip.mp4',
@@ -173,12 +175,29 @@ describe('toTweet — quote tweet', () => {
     expect(tweet.quoted_tweet?.user.name).toBe('Quoted Co');
   });
 
+  it('gives the quoted card the quoted post’s id, so it opens that post', () => {
+    const tweet = toTweet({
+      variant: xVariant({ settings: { quote_tweet_id: '123' } }),
+      author,
+    });
+    expect(tweet.quoted_tweet?.id_str).toBe('123');
+  });
+
   it('renders a placeholder quoted card when only the id is known', () => {
     const tweet = toTweet({
       variant: xVariant({ settings: { quote_tweet_id: '123' } }),
       author,
     });
     expect(tweet.quoted_tweet).toBeDefined();
+  });
+
+  it('has no quoted card without a quote_tweet_id, even with quoted content', () => {
+    const tweet = toTweet({
+      variant: xVariant(),
+      author,
+      quotedTweet: { author: { name: 'Quoted Co', username: 'quotedco', avatar_url: null } },
+    });
+    expect(tweet.quoted_tweet).toBeUndefined();
   });
 
   it('has no quoted card when there is no quote', () => {

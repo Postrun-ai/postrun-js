@@ -4,7 +4,9 @@ import useEmblaCarousel from 'embla-carousel-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 
+import { MediaFrame } from '../MediaFrame';
 import { MediaPlaceholder } from '../MediaPlaceholder';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 
 /**
@@ -14,14 +16,18 @@ import type { ReadyMedia } from '../types';
  * The pixels are shown UNMODIFIED — no watermark, nothing composited on the media
  * (TikTok audit §5b).
  */
-export function Media({
-  media,
-  pending = false,
-}: {
+export interface MediaProps {
   media: readonly ReadyMedia[];
   /** Media is referenced but its pixels aren't resolved yet (still processing). */
   pending?: boolean;
-}) {
+  overlay?: MediaOverlay;
+  onClick?: MediaClick;
+}
+
+/** TikTok crops every photo and video to the 9:16 screen. */
+const FRAME_ASPECT = 9 / 16;
+
+export function Media({ media, pending = false, overlay, onClick }: MediaProps) {
   const [first] = media;
   if (!first) {
     return (
@@ -36,21 +42,22 @@ export function Media({
 
   if (first.kind === 'video') {
     return (
-      <video
-        src={first.src}
-        autoPlay
-        muted
-        loop
-        playsInline
+      <MediaFrame
+        media={first}
+        frameAspect={FRAME_ASPECT}
+        overlay={overlay}
+        onClick={onClick}
         style={coverStyle}
-      />
+      >
+        <video src={first.src} autoPlay muted loop playsInline style={coverStyle} />
+      </MediaFrame>
     );
   }
 
-  return <PhotoCarousel media={media} />;
+  return <PhotoCarousel media={media} overlay={overlay} onClick={onClick} />;
 }
 
-function PhotoCarousel({ media }: { media: readonly ReadyMedia[] }) {
+function PhotoCarousel({ media, overlay, onClick }: Omit<MediaProps, 'pending'>) {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: false,
     align: 'start',
@@ -78,9 +85,16 @@ function PhotoCarousel({ media }: { media: readonly ReadyMedia[] }) {
       <div ref={emblaRef} style={viewportStyle}>
         <div style={containerStyle}>
           {media.map((m, i) => (
-            <div key={`${m.src}-${i}`} style={slideStyle}>
+            <MediaFrame
+              key={`${m.id}-${i}`}
+              media={m}
+              frameAspect={FRAME_ASPECT}
+              overlay={overlay}
+              onClick={onClick}
+              style={slideStyle}
+            >
               <img src={m.src} alt={m.alt ?? ''} style={coverStyle} />
-            </div>
+            </MediaFrame>
           ))}
         </div>
       </div>
@@ -89,7 +103,7 @@ function PhotoCarousel({ media }: { media: readonly ReadyMedia[] }) {
         <div style={dotsStyle}>
           {media.map((m, i) => (
             <span
-              key={`dot-${m.src}-${i}`}
+              key={`dot-${m.id}-${i}`}
               style={{ ...dotStyle, opacity: i === selected ? 1 : 0.4 }}
             />
           ))}

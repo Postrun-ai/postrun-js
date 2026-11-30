@@ -1,20 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { ArticleCard, domainOf } from './ArticleCard';
-
-describe('domainOf', () => {
-  it('strips protocol, www and path', () => {
-    expect(domainOf('https://www.example.com/a/b?c=1')).toBe('example.com');
-    expect(domainOf('http://news.ycombinator.com/item?id=1')).toBe(
-      'news.ycombinator.com',
-    );
-  });
-
-  it('falls back to the raw string for an unparseable source', () => {
-    expect(domainOf('not a url')).toBe('not a url');
-  });
-});
+import { ArticleCard } from './ArticleCard';
 
 describe('<ArticleCard>', () => {
   it('renders the title, description and domain', () => {
@@ -36,9 +23,14 @@ describe('<ArticleCard>', () => {
     const { container } = render(
       <ArticleCard
         article={{ source: 'https://acme.com', title: 'T' }}
-        thumbnail={{ kind: 'image', state: 'ready', src: 'https://cdn/x.jpg' }}
+        thumbnail={{ id: 'med_1', kind: 'image', state: 'ready', src: 'https://cdn/x.jpg' }}
       />,
     );
     expect(container.querySelector('img')).not.toBeNull();
+  });
+
+  it('prints the source as given when it is not a URL', () => {
+    render(<ArticleCard article={{ source: 'not a url', title: 'T' }} />);
+    expect(screen.getByText('not a url')).toBeDefined();
   });
 });

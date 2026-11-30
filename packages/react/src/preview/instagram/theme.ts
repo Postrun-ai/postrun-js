@@ -9,7 +9,9 @@
  * JS-after-mount flash — so all previews agree on what `auto` means.
  */
 
-export type InstagramTheme = 'light' | 'dark' | 'auto';
+import type { PreviewTheme } from '../theme';
+
+export type InstagramTheme = PreviewTheme;
 
 export const IG_VAR = {
   bg: '--pr-ig-bg',
@@ -36,10 +38,4 @@ const PALETTE_VARS: Record<string, string> = {
 
 export function paletteVars(): Record<string, string> {
   return PALETTE_VARS;
-}
-
-/** The `color-scheme` for a theme: the explicit scheme, or `light dark` for
- * `auto` (which makes `light-dark()` follow the OS preference). */
-export function colorSchemeFor(theme: InstagramTheme): 'light' | 'dark' | 'light dark' {
-  return theme === 'auto' ? 'light dark' : theme;
 }

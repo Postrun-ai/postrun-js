@@ -5,6 +5,7 @@ import type { ReadyMedia } from '../types';
 import { ImageMosaic } from './ImageMosaic';
 
 const img = (n: number): ReadyMedia => ({
+  id: `med_${n}`,
   kind: 'image',
   state: 'ready',
   src: `https://cdn.test/${n}.jpg`,

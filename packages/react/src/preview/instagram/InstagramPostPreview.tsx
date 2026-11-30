@@ -6,7 +6,9 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { MediaResource } from '@postrun/js';
 
 import { createPreviewContext } from '../context';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
+import { colorSchemeFor } from '../theme';
 import {
   isReadyMedia,
   type InstagramPreviewVariant,
@@ -21,7 +23,6 @@ import { ReelPreview } from './ReelPreview';
 import {
   type InstagramTheme,
   IG_VAR,
-  colorSchemeFor,
   paletteVars,
   varRef,
 } from './theme';
@@ -52,10 +53,19 @@ export interface InstagramPreviewRootProps {
   media?: readonly MediaResource[];
   /** Show the verified seal — our API doesn't store it, so you supply it. */
   verified?: boolean;
-  /** Color scheme for the feed card. `auto` (default) follows the OS. */
+  /** Color scheme for the feed card. `auto` (default) follows the OS; `inherit`
+   * follows the host page's `color-scheme`. A reel is always dark. */
   theme?: InstagramTheme;
+  /** Instagram's preview shows no counts, so there is nothing to hide; taken so
+   * every card accepts the same props. */
+  hideCounts?: boolean;
   className?: string;
   style?: CSSProperties;
+  /** Drawn over each photo, carousel slide or reel video, placed over the whole
+   * photo (pins, badges). */
+  mediaOverlay?: MediaOverlay;
+  /** A click or Enter on one photo or video. */
+  onMediaClick?: MediaClick;
   /** The parts to render, in order: ours, yours, or a mix. */
   children: ReactNode;
 }
@@ -75,6 +85,8 @@ export interface InstagramPreviewData {
   /** A single video: Instagram shows it as a reel (`<ReelPreview>`), not a feed
    * card. */
   isReel: boolean;
+  mediaOverlay?: MediaOverlay;
+  onMediaClick?: MediaClick;
 }
 
 const [InstagramPreviewProvider, useInstagramPreview] =
@@ -83,7 +95,7 @@ export { useInstagramPreview };
 
 type PreviewInput = Pick<
   InstagramPreviewRootProps,
-  'variant' | 'connection' | 'media' | 'verified'
+  'variant' | 'connection' | 'media' | 'verified' | 'mediaOverlay' | 'onMediaClick'
 >;
 
 function usePreviewData({
@@ -91,6 +103,8 @@ function usePreviewData({
   connection,
   media,
   verified,
+  mediaOverlay,
+  onMediaClick,
 }: PreviewInput): InstagramPreviewData {
   const resolved = useMemo(
     () => resolveVariantMedia(variant.media, 'instagram', media),
@@ -109,8 +123,10 @@ function usePreviewData({
       media: ready,
       mediaPending: resolved.length > 0 && ready.length === 0,
       isReel: resolved.length === 1 && resolved[0]?.kind === 'video',
+      mediaOverlay,
+      onMediaClick,
     };
-  }, [variant, resolved, connection, verified]);
+  }, [variant, resolved, connection, verified, mediaOverlay, onMediaClick]);
 }
 
 interface FeedFrameProps
@@ -151,9 +167,11 @@ export function InstagramPreviewRoot({
   connection,
   media,
   verified,
+  mediaOverlay,
+  onMediaClick,
   ...frame
 }: InstagramPreviewRootProps) {
-  const data = usePreviewData({ variant, connection, media, verified });
+  const data = usePreviewData({ variant, connection, media, verified, mediaOverlay, onMediaClick });
   return <FeedFrame data={data} {...frame} />;
 }
 
@@ -163,10 +181,18 @@ export function InstagramPreviewHeader() {
   return <Header author={author} collaborators={collaborators} />;
 }
 
-/** The 1:1 image, video, or swipeable carousel (or its processing tile). */
+/** The image, video, or swipeable carousel, cropped as it will publish (or its
+ * processing tile). */
 export function InstagramPreviewContent() {
-  const { media, mediaPending } = useInstagramPreview();
-  return <FeedMedia media={media} pending={mediaPending} />;
+  const { media, mediaPending, mediaOverlay, onMediaClick } = useInstagramPreview();
+  return (
+    <FeedMedia
+      media={media}
+      pending={mediaPending}
+      overlay={mediaOverlay}
+      onClick={onMediaClick}
+    />
+  );
 }
 
 /** The static like / comment / share / save row. */
@@ -190,9 +216,11 @@ function InstagramPostPreviewImpl({
   connection,
   media,
   verified,
+  mediaOverlay,
+  onMediaClick,
   ...frame
 }: InstagramPostPreviewProps) {
-  const data = usePreviewData({ variant, connection, media, verified });
+  const data = usePreviewData({ variant, connection, media, verified, mediaOverlay, onMediaClick });
 
   if (data.isReel) {
     return (
@@ -202,6 +230,8 @@ function InstagramPostPreviewImpl({
         media={data.media}
         pending={data.mediaPending}
         audioName={variant.settings?.audio_name}
+        mediaOverlay={mediaOverlay}
+        onMediaClick={onMediaClick}
         className={frame.className}
         style={frame.style}
       />

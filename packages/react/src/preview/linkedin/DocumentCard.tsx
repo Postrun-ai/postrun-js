@@ -2,6 +2,8 @@ import type { LinkedInPostVariant } from '@postrun/js';
 import type { CSSProperties } from 'react';
 import { FiFileText } from 'react-icons/fi';
 
+import { MediaFrame } from '../MediaFrame';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 import { LI_VAR, varRef } from './theme';
 
@@ -22,18 +24,30 @@ export interface DocumentCardProps {
   document: LinkedInDocument;
   /** Resolved first-page pixels (from the document asset on media[]), if any. */
   cover?: ReadyMedia;
+  /** Drawn over the first page. */
+  mediaOverlay?: MediaOverlay;
+  /** A click or Enter on the first page. */
+  onMediaClick?: MediaClick;
 }
 
-export function DocumentCard({ document, cover }: DocumentCardProps) {
+export function DocumentCard({ document, cover, mediaOverlay, onMediaClick }: DocumentCardProps) {
   return (
     <div style={cardStyle}>
-      <div style={pageStyle}>
-        {cover ? (
+      {cover ? (
+        <MediaFrame
+          media={cover}
+          frameAspect={PAGE_ASPECT}
+          overlay={mediaOverlay}
+          onClick={onMediaClick}
+          style={pageStyle}
+        >
           <img src={cover.src} alt={cover.alt ?? ''} style={coverStyle} />
-        ) : (
+        </MediaFrame>
+      ) : (
+        <div style={pageStyle}>
           <FiFileText size={56} aria-hidden style={{ opacity: 0.5 }} />
-        )}
-      </div>
+        </div>
+      )}
       <div style={barStyle}>
         <div style={titleStyle}>{document.title}</div>
         <div style={kindStyle}>Document</div>
@@ -48,9 +62,11 @@ const cardStyle: CSSProperties = {
   overflow: 'hidden',
 };
 
+const PAGE_ASPECT = 4 / 3;
+
 const pageStyle: CSSProperties = {
   position: 'relative',
-  aspectRatio: '4 / 3',
+  aspectRatio: PAGE_ASPECT,
   background: 'rgba(127,127,127,0.12)',
   display: 'grid',
   placeItems: 'center',

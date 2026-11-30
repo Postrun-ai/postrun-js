@@ -1,6 +1,7 @@
 import type { MediaResource, TikTokCreatorInfo } from '@postrun/js';
 import type { CSSProperties, ReactNode } from 'react';
 
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { TikTokPreviewVariant } from '../types';
 
 /**
@@ -22,6 +23,13 @@ export interface TikTokPostPreviewProps {
   /** Uploaded assets to resolve a compose variant's media ids against (e.g.
    * `useMediaUpload().ready`); a read variant carries its own inline. */
   media?: readonly MediaResource[];
+  /** Drawn over the video or each photo, placed over the whole photo (pins,
+   * badges). */
+  mediaOverlay?: MediaOverlay;
+  /** A click or Enter on the video or a photo (not on the caption or the rail). */
+  onMediaClick?: MediaClick;
+  /** Show the rail's icons without TikTok's "‑‑‑" count placeholders. */
+  hideCounts?: boolean;
   /** Class applied to the phone frame — your hook for sizing. */
   className?: string;
   /** Inline styles on the frame. */

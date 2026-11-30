@@ -6,6 +6,8 @@
  * passes the uploaded assets via `media` and is matched by id.
  */
 export { resolveVariantMedia } from './media-resolver';
+export { MediaOverlayBox, coverBox } from './media-overlay';
+export type { MediaOverlay, MediaClick, FrameBox } from './media-overlay';
 export {
   XPostPreview,
   XPreviewRoot,
@@ -99,4 +101,29 @@ export type {
   LinkedInPreviewVariant,
   TikTokPreviewVariant,
   InstagramPreviewVariant,
+  FacebookPreviewVariant,
 } from './types';
+export {
+  FacebookPostPreview,
+  FacebookPreviewRoot,
+  FacebookPreviewHeader,
+  FacebookPreviewBody,
+  FacebookPreviewContent,
+  FacebookPreviewActions,
+  useFacebookPreview,
+} from './facebook';
+export type {
+  FacebookPostPreviewProps,
+  FacebookPreviewRootProps,
+  FacebookPreviewData,
+  FacebookLinkPreview,
+  FacebookTheme,
+} from './facebook';
+export { XLinkCard } from './x/XLinkCard';
+export type { XLinkCardProps } from './x/XLinkCard';
+export { tokenizeCaption } from './tokenize-caption';
+export type {
+  CaptionNetwork,
+  CaptionToken,
+  TokenizeCaptionOptions,
+} from './tokenize-caption';

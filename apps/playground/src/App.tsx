@@ -1,48 +1,45 @@
 import { useState } from 'react';
 
+import { FacebookDemo, XLinkCardDemo } from './FacebookDemo';
 import { InstagramDemo } from './InstagramDemo';
 import { LinkedInDemo } from './LinkedInDemo';
 import { TikTokDemo } from './TikTokDemo';
 import { XDemo } from './XDemo';
 
-type Network = 'tiktok' | 'linkedin' | 'x' | 'instagram';
+const NETWORKS = [
+  { key: 'tiktok', label: 'TikTok', Demo: TikTokDemo },
+  { key: 'linkedin', label: 'LinkedIn', Demo: LinkedInDemo },
+  { key: 'x', label: 'X', Demo: XDemo },
+  { key: 'instagram', label: 'Instagram', Demo: InstagramDemo },
+  { key: 'facebook', label: 'Facebook', Demo: FacebookDemo },
+  { key: 'xlink', label: 'X link card', Demo: XLinkCardDemo },
+] as const;
+
+type Network = (typeof NETWORKS)[number]['key'];
 
 export function App() {
   const [network, setNetwork] = useState<Network>('tiktok');
+  const { Demo } = NETWORKS.find((n) => n.key === network) ?? NETWORKS[0];
 
   return (
     <div className="page">
       <header className="topbar">
         <h1 className="title">Postrun · Preview Playground</h1>
         <div className="seg">
-          {(['tiktok', 'linkedin', 'x', 'instagram'] as const).map((n) => (
+          {NETWORKS.map(({ key, label }) => (
             <button
-              key={n}
-              className={n === network ? 'seg-btn active' : 'seg-btn'}
-              onClick={() => setNetwork(n)}
+              key={key}
+              className={key === network ? 'seg-btn active' : 'seg-btn'}
+              onClick={() => setNetwork(key)}
             >
-              {n === 'tiktok'
-                ? 'TikTok'
-                : n === 'linkedin'
-                  ? 'LinkedIn'
-                  : n === 'x'
-                    ? 'X'
-                    : 'Instagram'}
+              {label}
             </button>
           ))}
         </div>
       </header>
 
       <main className="content">
-        {network === 'tiktok' ? (
-          <TikTokDemo />
-        ) : network === 'linkedin' ? (
-          <LinkedInDemo />
-        ) : network === 'x' ? (
-          <XDemo />
-        ) : (
-          <InstagramDemo />
-        )}
+        <Demo />
       </main>
     </div>
   );

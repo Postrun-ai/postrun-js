@@ -1,8 +1,13 @@
 import type { LinkedInPostVariant, PostVariant } from '@postrun/js';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
-import { connection, readyMedia } from '../test-helpers';
+import {
+  cardOf,
+  connection,
+  readyMedia,
+  readyVideo,
+} from '../test-helpers';
 import { LinkedInPostPreview } from './LinkedInPostPreview';
 
 const conn = connection({
@@ -78,7 +83,7 @@ describe('<LinkedInPostPreview>', () => {
     const { container } = render(
       <LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified theme="dark" />,
     );
-    const card = container.firstElementChild as HTMLElement;
+    const card = cardOf(container);
     expect(card.style.colorScheme).toBe('dark');
     expect(card.style.getPropertyValue('--pr-li-bg')).toContain('light-dark');
   });
@@ -87,7 +92,7 @@ describe('<LinkedInPostPreview>', () => {
     const { container } = render(
       <LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified />,
     );
-    const card = container.firstElementChild as HTMLElement;
+    const card = cardOf(container);
     expect(card.style.colorScheme).toBe('light dark');
   });
 
@@ -163,7 +168,7 @@ describe('<LinkedInPostPreview>', () => {
     const { container } = render(
       <LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified />,
     );
-    const card = container.firstElementChild as HTMLElement;
+    const card = cardOf(container);
     expect(card.style.width).toBe('100%');
     expect(card.style.maxWidth).toBe('552px');
   });
@@ -199,5 +204,138 @@ describe('<LinkedInPostPreview>', () => {
       />,
     );
     expect(screen.getByText('Q3 Deck.pdf')).toBeDefined();
+  });
+
+  describe('media overlay and click', () => {
+    const ids = (count: number) => Array.from({ length: count }, (_, i) => `m${i + 1}`);
+    const overlay = (item: { id: string }) => <span data-testid="overlay">{item.id}</span>;
+    const overlaid = () => screen.getAllByTestId('overlay').map((el) => el.textContent);
+
+    function renderPhotos(count: number, onMediaClick = vi.fn()) {
+      render(
+        <LinkedInPostPreview
+          variant={liVariant({ media: ids(count).map((media_id) => ({ media_id })) })}
+          connection={conn}
+          media={ids(count).map((id) => readyMedia(id, 'linkedin'))}
+          mediaOverlay={overlay}
+          onMediaClick={onMediaClick}
+        />,
+      );
+      return onMediaClick;
+    }
+
+    it.each([1, 2, 3, 4])('draws the overlay once per photo with %i photos', (count) => {
+      renderPhotos(count);
+      expect(overlaid()).toEqual(ids(count));
+    });
+
+    it('draws the overlay on the four visible tiles only when photos are hidden', () => {
+      renderPhotos(6);
+      expect(overlaid()).toEqual(ids(4));
+    });
+
+    it('reports the clicked tile, and the first hidden photo from the "+N" tile', () => {
+      const onMediaClick = renderPhotos(6);
+
+      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+      expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm2' }));
+
+      expect(screen.getByText('+2')).toBeDefined();
+      fireEvent.click(screen.getByRole('button', { name: '2 more photos' }));
+      expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm5' }));
+    });
+
+    it('draws the overlay over a video', () => {
+      render(
+        <LinkedInPostPreview
+          variant={liVariant({ media: [{ media_id: 'v1' }] })}
+          connection={conn}
+          media={[readyVideo('v1', 'linkedin')]}
+          mediaOverlay={overlay}
+        />,
+      );
+      expect(overlaid()).toEqual(['v1']);
+    });
+
+    it.each([
+      ['document page', { document: { title: 'Q3 Deck.pdf' } }],
+      ['article thumbnail', { article: { source: 'https://acme.com/x', title: 'We launched' } }],
+    ])('draws the overlay on the %s', (_, unit) => {
+      renderUnit(unit);
+      expect(overlaid()).toEqual(['m1']);
+    });
+
+    function renderUnit(unit: Omit<NonNullable<LinkedInPostVariant['settings']>, 'visibility'>) {
+      render(
+        <LinkedInPostPreview
+          variant={liVariant({
+            media: [{ media_id: 'm1' }],
+            settings: { ...unit, visibility: 'PUBLIC' },
+          })}
+          connection={conn}
+          media={image}
+          mediaOverlay={overlay}
+        />,
+      );
+    }
+  });
+
+  describe('hideCounts and theme', () => {
+    it('drops the poll’s vote count with hideCounts', () => {
+      render(
+        <LinkedInPostPreview
+          variant={liVariant({
+            settings: {
+              visibility: 'PUBLIC',
+              poll: { question: 'Best day?', options: ['Mon', 'Fri'], duration: 'ONE_DAY' },
+            },
+          })}
+          connection={conn}
+          hideCounts
+        />,
+      );
+      expect(screen.queryByText(/votes/)).toBeNull();
+      expect(screen.getByText('1 day left')).toBeDefined();
+    });
+
+    it('follows the host’s color-scheme with theme="inherit"', () => {
+      const { container } = render(
+        <LinkedInPostPreview variant={liVariant()} connection={conn} theme="inherit" />,
+      );
+      const card = cardOf(container);
+      expect(card.style.colorScheme).toBe('');
+      expect(card.style.getPropertyValue('--pr-li-bg')).toContain('light-dark');
+    });
+  });
+
+  it('highlights the caption from tokenizeCaption: a link stops before the full stop', () => {
+    render(
+      <LinkedInPostPreview
+        variant={liVariant({ body: 'Read https://acme.com/launch. #team' })}
+        connection={conn}
+      />,
+    );
+    const link = screen.getByRole('link', { name: 'https://acme.com/launch' });
+    expect(link.getAttribute('href')).toBe('https://acme.com/launch');
+    expect(screen.getByText('#team')).toBeDefined();
+  });
+
+  it('leaves a click on a video to its own controls', () => {
+    const onMediaClick = vi.fn();
+    const { container } = render(
+      <LinkedInPostPreview
+        variant={liVariant({ media: [{ media_id: 'v1' }] })}
+        connection={conn}
+        media={[readyVideo('v1', 'linkedin')]}
+        onMediaClick={onMediaClick}
+      />,
+    );
+    const video = container.querySelector('video');
+    if (!video) {
+      throw new Error('no video');
+    }
+    fireEvent.click(video);
+    expect(onMediaClick).not.toHaveBeenCalled();
+    expect(container.querySelector('[role="button"]')).toBeNull();
   });
 });

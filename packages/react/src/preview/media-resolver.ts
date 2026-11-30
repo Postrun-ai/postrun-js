@@ -92,6 +92,7 @@ export function resolveVariantMedia(
     ) {
       return [
         {
+          id: asset.id,
           kind,
           state: 'ready',
           src: rendition.url,
@@ -102,6 +103,6 @@ export function resolveVariantMedia(
       ];
     }
 
-    return [{ kind, state: 'processing', width, height, alt }];
+    return [{ id: asset.id, kind, state: 'processing', width, height, alt }];
   });
 }

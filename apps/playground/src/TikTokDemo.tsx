@@ -8,6 +8,7 @@ import {
   type TikTokTheme,
 } from '@preview/tiktok';
 
+import { useDemoSlots } from './demo-slots';
 import { SAMPLES, creatorInfo } from './samples';
 
 export function TikTokDemo() {
@@ -16,6 +17,7 @@ export function TikTokDemo() {
   const [options, setOptions] = useState<TikTokOptionsValue>(defaultTikTokOptions);
   const [theme, setTheme] = useState<TikTokTheme>('dark');
   const [posted, setPosted] = useState<string | null>(null);
+  const slots = useDemoSlots();
 
   const sample = SAMPLES.find((s) => s.id === sampleId) ?? SAMPLES[0]!;
   const isVideo = sample.postType === 'video';
@@ -73,10 +75,13 @@ export function TikTokDemo() {
 
       {posted ? <div className="posted">Posted ✓ ({posted})</div> : null}
 
+      {slots.controls}
+
       <pre className="json">{JSON.stringify(variant, null, 2)}</pre>
 
-      <div className="stage">
+      <div {...slots.stageProps}>
         <TikTokPostPreview
+          {...slots.cardProps}
           variant={variant}
           creatorInfo={creatorInfo}
           media={sample.media}

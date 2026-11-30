@@ -1,7 +1,7 @@
 import type { InstagramPostVariant, MediaResource } from '@postrun/js';
 import type { PreviewConnection } from '@preview/types';
 
-import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
+import { conn, processingAsset, readyImage, readyImageSized, readyVideoAsset } from './samples-media';
 
 /** Instagram preview fixtures — shaped exactly like our Post object. The post
  * shape (feed image / carousel / reel) is server-derived from the media, so the
@@ -51,6 +51,27 @@ export const IG_SAMPLES: IgSample[] = [
       readyImage('med_i1', 'photo-1469474968028-56623f02e42e'),
       readyImage('med_i2', 'photo-1501785888041-af3ef285b470'),
       readyImage('med_i3', 'photo-1470071459604-3b5ec3a7fe05'),
+    ],
+  },
+  {
+    id: 'portrait',
+    label: 'Portrait carousel (2:3 first)',
+    variant: v({
+      body: 'Cropped as it will publish: the first photo sets a 4:5 frame for every slide.',
+      media: [{ media_id: 'med_p1' }, { media_id: 'med_p2' }, { media_id: 'med_p3' }],
+    }),
+    media: [
+      readyImageSized('med_p1', 'photo-1469474968028-56623f02e42e', { width: 1000, height: 1500 }),
+      readyImageSized('med_p2', 'photo-1501785888041-af3ef285b470', { width: 1600, height: 900 }),
+      readyImageSized('med_p3', 'photo-1470071459604-3b5ec3a7fe05', { width: 1080, height: 1080 }),
+    ],
+  },
+  {
+    id: 'landscape',
+    label: 'Landscape (16:9)',
+    variant: v({ body: 'A wide one.', media: [{ media_id: 'med_w1' }] }),
+    media: [
+      readyImageSized('med_w1', 'photo-1501785888041-af3ef285b470', { width: 1600, height: 900 }),
     ],
   },
   {

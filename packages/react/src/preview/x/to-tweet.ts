@@ -167,9 +167,9 @@ function tweetScaffold(): Pick<
 
 function buildQuoted(
   quote: ResolvedQuotedTweet | undefined,
-  hasQuoteId: boolean,
+  quoteTweetId: string | undefined,
 ): QuotedTweet | undefined {
-  if (!quote && !hasQuoteId) {
+  if (quoteTweetId === undefined) {
     return undefined;
   }
 
@@ -186,7 +186,7 @@ function buildQuoted(
     created_at: '',
     display_text_range: [0, codepointLength(body)],
     entities: extractEntities(body),
-    id_str: '',
+    id_str: quoteTweetId,
     text: body,
     user: buildUser(author),
     edit_control: {
@@ -209,10 +209,7 @@ export function toTweet(input: ToTweetInput): Tweet {
   const { variant, author, media = [], quotedTweet, replyToHandle } = input;
   const text = variant.body ?? '';
   const mediaDetails = buildMediaDetails(media);
-  const quoted = buildQuoted(
-    quotedTweet,
-    variant.settings?.quote_tweet_id !== undefined,
-  );
+  const quoted = buildQuoted(quotedTweet, variant.settings?.quote_tweet_id);
   const reply = variant.settings?.reply;
 
   return {

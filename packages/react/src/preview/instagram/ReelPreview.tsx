@@ -11,7 +11,9 @@ import {
 import { MdMusicNote, MdVerified } from 'react-icons/md';
 
 import { ExpandableText } from '../ExpandableText';
+import { MediaFrame } from '../MediaFrame';
 import { MediaPlaceholder } from '../MediaPlaceholder';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 import type { InstagramAuthor } from './Header';
 
@@ -23,6 +25,10 @@ export interface ReelPreviewProps {
   pending?: boolean;
   /** The reel's audio label (`settings.audio_name`); defaults to "Original audio". */
   audioName?: string;
+  /** Drawn over the reel's video. */
+  mediaOverlay?: MediaOverlay;
+  /** A click or Enter on the video (not on the caption or the rail). */
+  onMediaClick?: MediaClick;
   className?: string;
   style?: CSSProperties;
 }
@@ -40,6 +46,8 @@ export function ReelPreview({
   media,
   pending = false,
   audioName,
+  mediaOverlay,
+  onMediaClick,
   className,
   style,
 }: ReelPreviewProps) {
@@ -49,18 +57,19 @@ export function ReelPreview({
   return (
     <div className={className} style={{ ...cardStyle, ...style }}>
       {first ? (
-        first.kind === 'video' ? (
-          <video
-            src={first.src}
-            autoPlay
-            muted
-            loop
-            playsInline
-            style={coverStyle}
-          />
-        ) : (
-          <img src={first.src} alt={first.alt ?? ''} style={coverStyle} />
-        )
+        <MediaFrame
+          media={first}
+          frameAspect={REEL_ASPECT}
+          overlay={mediaOverlay}
+          onClick={onMediaClick}
+          style={coverStyle}
+        >
+          {first.kind === 'video' ? (
+            <video src={first.src} autoPlay muted loop playsInline style={coverStyle} />
+          ) : (
+            <img src={first.src} alt={first.alt ?? ''} style={coverStyle} />
+          )}
+        </MediaFrame>
       ) : (
         <MediaPlaceholder
           label={pending ? 'Processing media…' : 'No media yet'}
@@ -105,15 +114,18 @@ export function ReelPreview({
   );
 }
 
+const REEL_ASPECT = 9 / 16;
+
 const cardStyle: CSSProperties = {
   position: 'relative',
   width: '100%',
   maxWidth: 320,
-  aspectRatio: '9 / 16',
+  aspectRatio: REEL_ASPECT,
   borderRadius: 12,
   overflow: 'hidden',
   background: '#000',
   color: '#fff',
+  colorScheme: 'dark',
   fontFamily:
     '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
 };

@@ -134,3 +134,108 @@ export function mediaAsset(
     ...over,
   };
 }
+
+/** A ready image asset whose `target` rendition is `width` × `height`. */
+export function photoSized(
+  id: string,
+  target: MediaTarget,
+  { width, height }: { width: number; height: number },
+): MediaResource {
+  return mediaAsset(id, {
+    per_platform: {
+      [target]: {
+        status: 'ready',
+        url: `https://cdn.test/${id}.jpg`,
+        width,
+        height,
+        bytes: 1,
+        warnings: [],
+        errors: [],
+      },
+    },
+  });
+}
+
+/** A ready video asset whose `target` rendition is `width` × `height`. */
+export function videoSized(
+  id: string,
+  target: MediaTarget,
+  { width, height }: { width: number; height: number },
+): MediaResource {
+  return mediaAsset(id, {
+    kind: 'video',
+    content_type: 'video/mp4',
+    per_platform: {
+      [target]: {
+        status: 'ready',
+        url: `https://cdn.test/${id}.mp4`,
+        width,
+        height,
+        bytes: 1,
+        warnings: [],
+        errors: [],
+      },
+    },
+  });
+}
+
+/** The card element a render produced (its root), checked rather than cast. */
+export function cardOf(container: HTMLElement): HTMLElement {
+  const card = container.firstElementChild;
+  if (!(card instanceof HTMLElement)) {
+    throw new Error('the card did not render an element');
+  }
+  return card;
+}
+
+/** Every rendered overlay box, as numbers in percent of its frame. */
+export function overlayBoxes(): { left: number; top: number; width: number; height: number }[] {
+  return Array.from(document.querySelectorAll('[data-pr-media-overlay]'), (box) => {
+    if (!(box instanceof HTMLElement)) {
+      throw new Error('an overlay box that is not an element');
+    }
+    return {
+      left: parseFloat(box.style.left),
+      top: parseFloat(box.style.top),
+      width: parseFloat(box.style.width),
+      height: parseFloat(box.style.height),
+    };
+  });
+}
+
+/**
+ * Embla reads `matchMedia`, `IntersectionObserver` and `ResizeObserver` off the
+ * element's window, and jsdom has none of them. Returns the undo.
+ */
+export function stubEmblaGlobals(): () => void {
+  class Observer {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return [];
+    }
+  }
+  const stubs = {
+    matchMedia: (media: string) => ({
+      matches: false,
+      media,
+      onchange: null,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      addListener: () => {},
+      removeListener: () => {},
+      dispatchEvent: () => false,
+    }),
+    IntersectionObserver: Observer,
+    ResizeObserver: Observer,
+  };
+  for (const [name, value] of Object.entries(stubs)) {
+    Object.defineProperty(window, name, { writable: true, configurable: true, value });
+  }
+  return () => {
+    for (const name of Object.keys(stubs)) {
+      Reflect.deleteProperty(window, name);
+    }
+  };
+}

@@ -42,6 +42,7 @@ export type XPreviewVariant = PreviewVariant<'x'>;
 export type LinkedInPreviewVariant = PreviewVariant<'linkedin'>;
 export type TikTokPreviewVariant = PreviewVariant<'tiktok'>;
 export type InstagramPreviewVariant = PreviewVariant<'instagram'>;
+export type FacebookPreviewVariant = PreviewVariant<'facebook_page'>;
 
 /**
  * The author a preview header renders. It is DERIVED from the SDK `Connection`
@@ -75,6 +76,8 @@ export type PreviewMediaKind = Extract<MediaKind, 'image' | 'video' | 'gif'>;
  */
 export type ResolvedMedia =
   | {
+      /** The media asset's id: what a host keys overlays and clicks by. */
+      id: string;
       kind: PreviewMediaKind;
       state: 'ready';
       src: string;
@@ -83,6 +86,7 @@ export type ResolvedMedia =
       alt?: string;
     }
   | {
+      id: string;
       kind: PreviewMediaKind;
       state: 'processing';
       src?: undefined;

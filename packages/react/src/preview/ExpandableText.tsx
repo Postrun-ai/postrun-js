@@ -19,6 +19,7 @@ export function ExpandableText({
   render = (shown) => shown,
   lines = 2,
   toggleColor,
+  moreLabel = 'more',
   lessLabel = 'less',
   style,
 }: {
@@ -27,6 +28,7 @@ export function ExpandableText({
   lines?: number;
   /** Color of the "more"/"less" toggle. Defaults to inheriting the text color. */
   toggleColor?: string;
+  moreLabel?: string;
   lessLabel?: string;
   style?: CSSProperties;
 }) {
@@ -51,7 +53,7 @@ export function ExpandableText({
     }
     const { copy } = markup.current;
     const measure = () => {
-      const next = findFold(text, fitsIn(el, copy, text.length, lines));
+      const next = findFold(text, fitsIn(el, copy, { length: text.length, lines, moreLabel }));
       setFold((prev) => (prev?.text === text && prev.end === next ? prev : { text, end: next }));
     };
     measure();
@@ -63,7 +65,7 @@ export function ExpandableText({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [text, lines, expanded]);
+  }, [text, lines, moreLabel, expanded]);
 
   const toggle = (label: string) => (
     <button
@@ -83,7 +85,7 @@ export function ExpandableText({
         {end < text.length ? (
           <>
             {ELLIPSIS}
-            {toggle(MORE)}
+            {toggle(moreLabel)}
           </>
         ) : null}
         {expanded ? (
@@ -142,7 +144,11 @@ export function findFold(text: string, fits: (end: number) => boolean): number {
  * inherits the font and wrapping, and checks it stays within `lines`. The probe
  * is gone before the predicate returns, so React never sees it.
  */
-function fitsIn(el: HTMLElement, copy: DocumentFragment, length: number, lines: number) {
+function fitsIn(
+  el: HTMLElement,
+  copy: DocumentFragment,
+  { length, lines, moreLabel }: { length: number; lines: number; moreLabel: string },
+) {
   return (end: number) => {
     const probe = document.createElement('div');
     probe.style.cssText = `position:absolute;visibility:hidden;width:${el.getBoundingClientRect().width}px`;
@@ -152,7 +158,9 @@ function fitsIn(el: HTMLElement, copy: DocumentFragment, length: number, lines: 
       // Half a line of slack absorbs rounding without ever admitting another line.
       const maxHeight = (lines + 0.5) * probe.offsetHeight;
       probe.replaceChildren(
-        ...(end < length ? [firstChars(copy, end), ELLIPSIS, moreReplica()] : [copy.cloneNode(true)]),
+        ...(end < length
+          ? [firstChars(copy, end), ELLIPSIS, moreReplica(moreLabel)]
+          : [copy.cloneNode(true)]),
       );
       return probe.offsetHeight <= maxHeight;
     } finally {
@@ -181,15 +189,14 @@ function firstChars(markup: DocumentFragment, count: number): Node {
 }
 
 /** Same width as the real "more" button: same text, same weight, inherited font. */
-function moreReplica(): HTMLElement {
+function moreReplica(label: string): HTMLElement {
   const replica = document.createElement('span');
   replica.style.fontWeight = String(TOGGLE_WEIGHT);
-  replica.textContent = MORE;
+  replica.textContent = label;
   return replica;
 }
 
 const ELLIPSIS = '… ';
-const MORE = 'more';
 const TOGGLE_WEIGHT = 600;
 
 const TEXT: CSSProperties = {

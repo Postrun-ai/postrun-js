@@ -3,10 +3,15 @@ import type {
   TikTokCreatorInfo,
   TikTokPostVariant,
 } from '@postrun/js';
-import { render, screen } from '@testing-library/react';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { processingMedia, readyMedia, readyVideo } from '../test-helpers';
+import {
+  cardOf,
+  processingMedia,
+  readyMedia,
+  readyVideo,
+} from '../test-helpers';
 import { TikTokPostPreview } from './TikTokPostPreview';
 
 // Embla reads `ownerWindow.matchMedia` (the jsdom window), which jsdom omits —
@@ -199,5 +204,76 @@ describe('<TikTokPostPreview>', () => {
     // No `media` prop — the read variant carries its asset inline.
     render(<TikTokPostPreview variant={fetched} creatorInfo={creatorInfo} />);
     expect(screen.getByText(/fetched tiktok post/)).toBeDefined();
+  });
+
+  describe('media overlay and click', () => {
+    const overlay = (item: { id: string }) => <span data-testid="overlay">{item.id}</span>;
+    const overlaid = () => screen.getAllByTestId('overlay').map((el) => el.textContent);
+
+    function renderPost(ids: string[], media: typeof photoMedia) {
+      const onMediaClick = vi.fn();
+      render(
+        <TikTokPostPreview
+          variant={ttVariant({ media: ids.map((media_id) => ({ media_id })) })}
+          creatorInfo={creatorInfo}
+          media={media}
+          mediaOverlay={overlay}
+          onMediaClick={onMediaClick}
+        />,
+      );
+      return onMediaClick;
+    }
+
+    it('draws the overlay over the video; a click on the caption is not a media click', () => {
+      const onMediaClick = renderPost(['med_1'], videoMedia);
+      expect(overlaid()).toEqual(['med_1']);
+
+      fireEvent.click(screen.getByText(/spring shoot/));
+      expect(onMediaClick).not.toHaveBeenCalled();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+      expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'med_1' }));
+    });
+
+    it('draws the overlay on every photo and reports the clicked one', () => {
+      const onMediaClick = renderPost(['a', 'b'], photoMedia);
+      expect(overlaid()).toEqual(['a', 'b']);
+      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+      expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'b' }));
+    });
+  });
+
+  describe('hideCounts and theme', () => {
+    it('shows the rail’s icons without counts or dashes with hideCounts', () => {
+      const { container } = render(
+        <TikTokPostPreview
+          variant={ttVariant()}
+          creatorInfo={creatorInfo}
+          media={videoMedia}
+          hideCounts
+        />,
+      );
+      expect(screen.queryAllByText('‑‑‑')).toHaveLength(0);
+      expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(4);
+    });
+
+    it('stays dark whatever the host’s scheme', () => {
+      const { container } = render(
+        <TikTokPostPreview variant={ttVariant()} creatorInfo={creatorInfo} media={videoMedia} />,
+      );
+      expect(cardOf(container).style.colorScheme).toBe('dark');
+    });
+  });
+
+  it('highlights the caption from tokenizeCaption: no trailing dot on a tag', () => {
+    render(
+      <TikTokPostPreview
+        variant={ttVariant({ body: 'Fresh #oatlatte. Shot with @acme.studio.' })}
+        creatorInfo={creatorInfo}
+        media={videoMedia}
+      />,
+    );
+    expect(screen.getByText('#oatlatte')).toBeDefined();
+    expect(screen.getByText('@acme.studio')).toBeDefined();
   });
 });

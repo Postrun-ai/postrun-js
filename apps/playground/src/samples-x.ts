@@ -1,7 +1,7 @@
 import type { MediaResource, XPostVariant } from '@postrun/js';
 import type { PreviewConnection, XPreviewQuotedTweet } from '@preview/types';
 
-import { conn, processingAsset, readyImage } from './samples-media';
+import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
 
 /** X preview fixtures — shaped exactly like our Post object (XPostVariant). */
 
@@ -30,6 +30,13 @@ export interface XSample {
   replyToHandle?: string;
 }
 
+const GRID_PHOTOS = [
+  ['med_x1', 'photo-1469474968028-56623f02e42e'],
+  ['med_x2', 'photo-1501785888041-af3ef285b470'],
+  ['med_x3', 'photo-1470071459604-3b5ec3a7fe05'],
+  ['med_x4', 'photo-1444703686981-a3abbc4d4fe3'],
+] as const;
+
 export const X_SAMPLES: XSample[] = [
   {
     id: 'text',
@@ -49,6 +56,21 @@ export const X_SAMPLES: XSample[] = [
     media: [
       readyImage('med_x1', 'photo-1469474968028-56623f02e42e', 'Mountain vista'),
     ],
+  },
+  ...[2, 3, 4].map((count) => ({
+    id: `grid_${count}`,
+    label: `${count} photos`,
+    variant: v({
+      body: `${count} frames from the offsite. Fresh #oatlatte. & <b>no HTML</b>`,
+      media: GRID_PHOTOS.slice(0, count).map(([media_id]) => ({ media_id })),
+    }),
+    media: GRID_PHOTOS.slice(0, count).map(([id, photo]) => readyImage(id, photo)),
+  })),
+  {
+    id: 'video',
+    label: 'Video',
+    variant: v({ body: 'Behind the scenes 🎬', media: [{ media_id: 'med_xv' }] }),
+    media: [readyVideoAsset('med_xv')],
   },
   {
     id: 'processing',

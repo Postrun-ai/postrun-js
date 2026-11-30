@@ -1,3 +1,5 @@
+import { MediaFrame, naturalAspect } from '../MediaFrame';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 import { ImageMosaic } from './ImageMosaic';
 
@@ -7,21 +9,27 @@ import { ImageMosaic } from './ImageMosaic';
  * otherwise the image mosaic. Edge-to-edge, like the feed.
  */
 
-function VideoTile({ item }: { item: ReadyMedia }) {
+export interface MediaProps {
+  media: readonly ReadyMedia[];
+  overlay?: MediaOverlay;
+  onClick?: MediaClick;
+}
+
+/** The video keeps its own controls, so its clicks are not media clicks. */
+function VideoTile({ item, overlay }: { item: ReadyMedia; overlay?: MediaOverlay }) {
+  const aspect = naturalAspect(item);
   return (
-    <video
-      src={item.src}
-      controls
-      style={{ width: '100%', display: 'block', background: '#000' }}
-    />
+    <MediaFrame media={item} frameAspect={aspect ?? 1} overlay={overlay}>
+      <video
+        src={item.src}
+        controls
+        style={{ width: '100%', display: 'block', background: '#000', aspectRatio: aspect }}
+      />
+    </MediaFrame>
   );
 }
 
-export interface MediaProps {
-  media: readonly ReadyMedia[];
-}
-
-export function Media({ media }: MediaProps) {
+export function Media({ media, overlay, onClick }: MediaProps) {
   if (media.length === 0) {
     return null;
   }
@@ -30,9 +38,9 @@ export function Media({ media }: MediaProps) {
     (item) => item.kind === 'video' || item.kind === 'gif',
   );
   if (video) {
-    return <VideoTile item={video} />;
+    return <VideoTile item={video} overlay={overlay} />;
   }
 
   const images = media.filter((item) => item.kind === 'image');
-  return <ImageMosaic media={images} />;
+  return <ImageMosaic media={images} overlay={overlay} onClick={onClick} />;
 }

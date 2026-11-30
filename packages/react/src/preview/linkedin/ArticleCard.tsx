@@ -1,6 +1,9 @@
 import type { LinkedInPostVariant } from '@postrun/js';
 import type { CSSProperties } from 'react';
 
+import { MediaFrame } from '../MediaFrame';
+import { linkDomain } from '../link-domain';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 import { LI_VAR, varRef } from './theme';
 
@@ -17,30 +20,31 @@ type LinkedInArticle = NonNullable<
   NonNullable<LinkedInPostVariant['settings']>['article']
 >;
 
-/** The display domain for a source URL — protocol/`www.`/path stripped. Falls
- * back to the raw string if it isn't a parseable URL. */
-export function domainOf(source: string): string {
-  try {
-    return new URL(source).hostname.replace(/^www\./, '');
-  } catch {
-    return source;
-  }
-}
-
 export interface ArticleCardProps {
   article: LinkedInArticle;
   /** Resolved thumbnail pixels (from `article.thumbnail_media_id`), if any. */
   thumbnail?: ReadyMedia;
+  /** Drawn over the thumbnail. */
+  mediaOverlay?: MediaOverlay;
+  /** A click or Enter on the thumbnail. */
+  onMediaClick?: MediaClick;
 }
 
-export function ArticleCard({ article, thumbnail }: ArticleCardProps) {
+export function ArticleCard({ article, thumbnail, mediaOverlay, onMediaClick }: ArticleCardProps) {
   return (
     <div style={cardStyle}>
       {thumbnail ? (
-        <img src={thumbnail.src} alt={thumbnail.alt ?? ''} style={thumbStyle} />
+        <MediaFrame
+          media={thumbnail}
+          frameAspect={THUMB_ASPECT}
+          overlay={mediaOverlay}
+          onClick={onMediaClick}
+        >
+          <img src={thumbnail.src} alt={thumbnail.alt ?? ''} style={thumbStyle} />
+        </MediaFrame>
       ) : null}
       <div style={metaStyle}>
-        <div style={domainStyle}>{domainOf(article.source)}</div>
+        <div style={domainStyle}>{linkDomain(article.source) ?? article.source}</div>
         {article.title ? <div style={titleStyle}>{article.title}</div> : null}
         {article.description ? (
           <div style={descStyle}>{article.description}</div>
@@ -56,10 +60,12 @@ const cardStyle: CSSProperties = {
   overflow: 'hidden',
 };
 
+const THUMB_ASPECT = 1.91;
+
 const thumbStyle: CSSProperties = {
   width: '100%',
   display: 'block',
-  aspectRatio: '1.91 / 1',
+  aspectRatio: THUMB_ASPECT,
   objectFit: 'cover',
 };
 

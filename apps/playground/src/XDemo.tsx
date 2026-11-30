@@ -2,16 +2,17 @@ import { useState } from 'react';
 
 import { XPostPreview } from '@preview/x';
 
+import { useDemoSlots } from './demo-slots';
 import { X_SAMPLES, connection } from './samples-x';
 
-type XTheme = 'light' | 'dark' | 'auto';
+type XTheme = 'light' | 'dark' | 'auto' | 'inherit';
 
 export function XDemo() {
   const [sampleId, setSampleId] = useState(X_SAMPLES[0]!.id);
-  const [theme, setTheme] = useState<XTheme>('light');
+  const [theme, setTheme] = useState<XTheme>('inherit');
+  const slots = useDemoSlots();
 
   const sample = X_SAMPLES.find((s) => s.id === sampleId) ?? X_SAMPLES[0]!;
-  const stageLight = theme !== 'dark';
 
   return (
     <>
@@ -33,7 +34,7 @@ export function XDemo() {
       <div className="group">
         <div className="group-label">Theme</div>
         <div className="seg">
-          {(['light', 'dark', 'auto'] as const).map((t) => (
+          {(['light', 'dark', 'auto', 'inherit'] as const).map((t) => (
             <button
               key={t}
               className={t === theme ? 'seg-btn active' : 'seg-btn'}
@@ -45,10 +46,13 @@ export function XDemo() {
         </div>
       </div>
 
+      {slots.controls}
+
       <pre className="json">{JSON.stringify(sample.variant, null, 2)}</pre>
 
-      <div className={stageLight ? 'stage stage-light' : 'stage'}>
+      <div {...slots.stageProps}>
         <XPostPreview
+          {...slots.cardProps}
           variant={sample.variant}
           connection={connection}
           media={sample.media}

@@ -3,6 +3,7 @@
 import type { CSSProperties } from 'react';
 
 import { ExpandableText } from '../ExpandableText';
+import { CaptionTokens } from '../CaptionTokens';
 
 /**
  * The post description as TikTok renders it over the media: plain white body with
@@ -16,32 +17,15 @@ import { ExpandableText } from '../ExpandableText';
 /** TikTok's description link color for hashtags/mentions. */
 const LINK_COLOR = '#8ab4ff';
 
-/** Split on hashtags/mentions, keeping the delimiters so they can be tinted. */
-const TOKEN = /([#@][\p{L}\p{N}_.]+)/gu;
-/** Non-global twin for per-part testing (avoids `lastIndex` statefulness). */
-const IS_TOKEN = /^[#@][\p{L}\p{N}_.]+$/u;
-
 export function Caption({ body }: { body: string }) {
   return (
     <ExpandableText
       text={body}
-      render={highlight}
+      render={(shown) => <CaptionTokens network="tiktok" text={shown} color={LINK_COLOR} />}
       lines={2}
       toggleColor="rgba(255,255,255,0.82)"
       style={wrapStyle}
     />
-  );
-}
-
-function highlight(text: string) {
-  return text.split(TOKEN).map((part, i) =>
-    IS_TOKEN.test(part) ? (
-      <span key={i} style={{ color: LINK_COLOR }}>
-        {part}
-      </span>
-    ) : (
-      <span key={i}>{part}</span>
-    ),
   );
 }
 

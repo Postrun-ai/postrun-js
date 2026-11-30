@@ -36,9 +36,3 @@ const PALETTE_VARS: Record<string, string> = {
 export function paletteVars(): Record<string, string> {
   return PALETTE_VARS;
 }
-
-/** The `color-scheme` for a theme: explicit, or `light dark` for `auto` (which
- * makes `light-dark()` follow the OS preference). */
-export function colorSchemeFor(theme: TikTokTheme): 'light' | 'dark' | 'light dark' {
-  return theme === 'auto' ? 'light dark' : theme;
-}

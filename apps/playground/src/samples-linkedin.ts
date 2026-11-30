@@ -1,7 +1,7 @@
 import type { LinkedInPostVariant, MediaResource } from '@postrun/js';
 import type { PreviewConnection } from '@preview/types';
 
-import { conn, processingAsset, readyImage } from './samples-media';
+import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
 
 /** LinkedIn preview fixtures, shaped exactly like our Post object
  * (LinkedInPostVariant). The content shape is server-derived from the media + the
@@ -32,6 +32,15 @@ export interface LiSample {
   variant: LinkedInPostVariant;
   media: MediaResource[];
 }
+
+const MORE_PHOTOS = [
+  ['med_i1', 'photo-1469474968028-56623f02e42e'],
+  ['med_i2', 'photo-1501785888041-af3ef285b470'],
+  ['med_i3', 'photo-1470071459604-3b5ec3a7fe05'],
+  ['med_i4', 'photo-1444703686981-a3abbc4d4fe3'],
+  ['med_i5', 'photo-1506744038136-46273834b3fb'],
+  ['med_i6', 'photo-1472214103451-9374bd1c798e'],
+] as const;
 
 export const LI_SAMPLES: LiSample[] = [
   {
@@ -86,6 +95,37 @@ export const LI_SAMPLES: LiSample[] = [
       readyImage('med_i3', 'photo-1470071459604-3b5ec3a7fe05'),
       readyImage('med_i4', 'photo-1444703686981-a3abbc4d4fe3'),
     ],
+  },
+  {
+    id: 'more_images',
+    label: '6 images (+N)',
+    variant: v({
+      body: 'The whole offsite, see https://acme.com/offsite. #team',
+      media: MORE_PHOTOS.map(([media_id]) => ({ media_id })),
+    }),
+    media: MORE_PHOTOS.map(([id, photo]) => readyImage(id, photo)),
+  },
+  {
+    id: 'single_image',
+    label: 'Single image',
+    variant: v({ body: 'One frame.', media: [{ media_id: 'med_i1' }] }),
+    media: [readyImage('med_i1', 'photo-1469474968028-56623f02e42e')],
+  },
+  {
+    id: 'document',
+    label: 'Document',
+    variant: v({
+      body: 'Our Q3 deck.',
+      media: [{ media_id: 'med_i2' }],
+      settings: { visibility: 'PUBLIC', document: { title: 'Q3 Deck.pdf' } },
+    }),
+    media: [readyImage('med_i2', 'photo-1501785888041-af3ef285b470')],
+  },
+  {
+    id: 'video',
+    label: 'Video',
+    variant: v({ body: 'Behind the scenes.', media: [{ media_id: 'med_lv' }] }),
+    media: [readyVideoAsset('med_lv')],
   },
   {
     id: 'processing',

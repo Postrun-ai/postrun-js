@@ -81,6 +81,14 @@ describe('<ExpandableText>', () => {
     expect(container.textContent).toBe(`${LEAD}… more`);
   });
 
+  it('folds with a custom "more" label and leaves room for its width', () => {
+    fakeTextLayout(40);
+    const { container } = render(<ExpandableText text={LONG} moreLabel="See more" />);
+
+    expect(screen.getByRole('button', { name: 'See more' })).toBeDefined();
+    expect(container.textContent).toBe(`${'word '.repeat(13)}the… See more`);
+  });
+
   it('renders the visible slice through `render`, keeping its markup', () => {
     fakeTextLayout(40);
     render(

@@ -9,7 +9,9 @@
  * JS-after-mount flash — so all previews agree on what `auto` means.
  */
 
-export type LinkedInTheme = 'light' | 'dark' | 'auto';
+import type { PreviewTheme } from '../theme';
+
+export type LinkedInTheme = PreviewTheme;
 
 export const LI_VAR = {
   bg: '--pr-li-bg',
@@ -36,9 +38,4 @@ const PALETTE_VARS: Record<string, string> = {
 
 export function paletteVars(): Record<string, string> {
   return PALETTE_VARS;
-}
-
-/** The `color-scheme` for a theme: explicit, or `light dark` for `auto`. */
-export function colorSchemeFor(theme: LinkedInTheme): 'light' | 'dark' | 'light dark' {
-  return theme === 'auto' ? 'light dark' : theme;
 }

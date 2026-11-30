@@ -11,9 +11,12 @@ import type { CSSProperties } from 'react';
 
 export interface XPollProps {
   poll: XPollSettings;
+  /** Show only the time left, not "0 votes". */
+  hideCounts?: boolean;
 }
 
-export function XPoll({ poll }: XPollProps) {
+export function XPoll({ poll, hideCounts = false }: XPollProps) {
+  const timeLeft = xPollDurationLabel(poll.duration_minutes);
   return (
     <div style={wrapStyle}>
       {poll.options.map((option, i) => (
@@ -21,15 +24,13 @@ export function XPoll({ poll }: XPollProps) {
           {option}
         </div>
       ))}
-      <div style={footerStyle}>
-        0 votes · {xPollDurationLabel(poll.duration_minutes)}
-      </div>
+      <div style={footerStyle}>{hideCounts ? timeLeft : `0 votes · ${timeLeft}`}</div>
     </div>
   );
 }
 
 const BLUE = 'var(--tweet-color-blue-primary, #1d9bf0)';
-const MUTED = 'var(--tweet-color-gray-secondary, #536471)';
+const MUTED = 'var(--tweet-font-color-secondary, #536471)';
 
 const wrapStyle: CSSProperties = {
   display: 'flex',

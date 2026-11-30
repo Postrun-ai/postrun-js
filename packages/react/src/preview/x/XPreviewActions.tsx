@@ -24,7 +24,7 @@ const ROW: CSSProperties = {
   justifyContent: 'space-between',
   maxWidth: 425,
   marginTop: 12,
-  color: 'var(--tweet-color-gray-secondary, #536471)',
+  color: 'var(--tweet-font-color-secondary, #536471)',
 };
 
 const ACTIONS: { label: string; Icon: IconType }[] = [

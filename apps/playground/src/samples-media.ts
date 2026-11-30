@@ -79,6 +79,24 @@ export function readyImage(
   return ready(id, PHOTO(photoId), ALL_TARGETS, { alt_text: alt ?? null });
 }
 
+/** A ready IMAGE asset cropped to `width` × `height` for every social target. */
+export function readyImageSized(
+  id: string,
+  photoId: string,
+  { width, height }: { width: number; height: number },
+): MediaResource {
+  const asset = ready(id, PHOTO(photoId, width, height), ALL_TARGETS);
+  return {
+    ...asset,
+    per_platform: Object.fromEntries(
+      ALL_TARGETS.map((t) => [
+        t,
+        { status: 'ready' as const, url: PHOTO(photoId, width, height), width, height, bytes: 1, warnings: [], errors: [] },
+      ]),
+    ),
+  };
+}
+
 /** A ready VIDEO asset rendered for every social target. */
 export function readyVideoAsset(id: string): MediaResource {
   return ready(id, VIDEO, ALL_TARGETS, {

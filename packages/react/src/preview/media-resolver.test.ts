@@ -47,6 +47,7 @@ describe('resolveVariantMedia', () => {
     const out = resolveVariantMedia([{ media_id: 'med_1' }], 'x', [asset()]);
     expect(out).toEqual([
       {
+        id: 'med_1',
         kind: 'image',
         state: 'ready',
         src: 'https://cdn/x.jpg',
@@ -84,7 +85,7 @@ describe('resolveVariantMedia', () => {
       asset({ status: 'processing', progress: { stage: 'transcoding', percent: 50 } }),
     ]);
     expect(out).toEqual([
-      { kind: 'image', state: 'processing', src: undefined, width: 1200, height: 800, alt: undefined },
+      { id: 'med_1', kind: 'image', state: 'processing', src: undefined, width: 1200, height: 800, alt: undefined },
     ]);
   });
 

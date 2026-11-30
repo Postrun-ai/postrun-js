@@ -6,6 +6,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { TikTokCreatorInfo } from '@postrun/js';
 
 import { createPreviewContext } from '../context';
+import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
 import { isReadyMedia, type ReadyMedia, type TikTokPreviewVariant } from '../types';
 import { Caption } from './Caption';
@@ -55,6 +56,9 @@ export interface TikTokPreviewData {
   media: readonly ReadyMedia[];
   /** Media is attached, but none of it has a TikTok rendition yet. */
   mediaPending: boolean;
+  mediaOverlay?: MediaOverlay;
+  onMediaClick?: MediaClick;
+  hideCounts: boolean;
 }
 
 const [TikTokPreviewProvider, useTikTokPreview] =
@@ -80,6 +84,9 @@ export function TikTokPreviewRoot({
   variant,
   creatorInfo,
   media,
+  mediaOverlay,
+  onMediaClick,
+  hideCounts = false,
   className,
   style,
   children,
@@ -100,8 +107,11 @@ export function TikTokPreviewRoot({
       isAigc: Boolean(variant.settings?.is_ai_generated),
       media: ready,
       mediaPending: resolved.length > 0 && ready.length === 0,
+      mediaOverlay,
+      onMediaClick,
+      hideCounts,
     };
-  }, [variant, resolved, creatorInfo]);
+  }, [variant, resolved, creatorInfo, mediaOverlay, onMediaClick, hideCounts]);
 
   return (
     <TikTokPreviewProvider value={data}>
@@ -116,10 +126,10 @@ export function TikTokPreviewRoot({
 /** The full-bleed video or photo carousel (or its processing tile), with the
  * bottom scrim that keeps the overlaid text readable. */
 export function TikTokPreviewContent() {
-  const { media, mediaPending } = useTikTokPreview();
+  const { media, mediaPending, mediaOverlay, onMediaClick } = useTikTokPreview();
   return (
     <>
-      <Media media={media} pending={mediaPending} />
+      <Media media={media} pending={mediaPending} overlay={mediaOverlay} onClick={onMediaClick} />
       <div style={scrimStyle} />
     </>
   );
@@ -152,7 +162,8 @@ export function TikTokPreviewBody() {
 /** The right-hand rail: avatar + follow badge, the count-less actions, and the
  * spinning sound disc. Overlaid on the media, as on mobile. */
 export function TikTokPreviewActions() {
-  const { creator } = useTikTokPreview();
+  const { creator, hideCounts } = useTikTokPreview();
+  const count = hideCounts ? undefined : DASH;
   return (
     <div style={railStyle}>
       <div style={avatarWrapStyle}>
@@ -161,10 +172,10 @@ export function TikTokPreviewActions() {
           <PlusIcon size={14} />
         </span>
       </div>
-      <RailAction icon={<HeartIcon size={30} />} count={DASH} />
-      <RailAction icon={<CommentIcon size={30} />} count={DASH} />
-      <RailAction icon={<BookmarkIcon size={28} />} count={DASH} />
-      <RailAction icon={<ShareIcon size={28} />} count={DASH} />
+      <RailAction icon={<HeartIcon size={30} />} count={count} />
+      <RailAction icon={<CommentIcon size={30} />} count={count} />
+      <RailAction icon={<BookmarkIcon size={28} />} count={count} />
+      <RailAction icon={<ShareIcon size={28} />} count={count} />
       <Disc url={creator.avatar_url} />
     </div>
   );
@@ -180,11 +191,11 @@ function TikTokPostPreviewImpl(props: TikTokPostPreviewProps) {
   );
 }
 
-function RailAction({ icon, count }: { icon: ReactNode; count: string }) {
+function RailAction({ icon, count }: { icon: ReactNode; count?: string }) {
   return (
     <div style={railActionStyle}>
       <span style={railIconStyle}>{icon}</span>
-      <span style={railCountStyle}>{count}</span>
+      {count ? <span style={railCountStyle}>{count}</span> : null}
     </div>
   );
 }
@@ -218,6 +229,7 @@ const cardStyle: CSSProperties = {
   overflow: 'hidden',
   background: '#000',
   color: '#fff',
+  colorScheme: 'dark',
   fontFamily:
     '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif',
 };

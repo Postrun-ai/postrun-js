@@ -18,9 +18,12 @@ type LinkedInPoll = NonNullable<
 
 export interface PollProps {
   poll: LinkedInPoll;
+  /** Show only the time left, not "0 votes". */
+  hideCounts?: boolean;
 }
 
-export function Poll({ poll }: PollProps) {
+export function Poll({ poll, hideCounts = false }: PollProps) {
+  const timeLeft = linkedinPollDurationLabel(poll.duration);
   return (
     <div style={wrapStyle}>
       <div style={questionStyle}>{poll.question}</div>
@@ -31,9 +34,7 @@ export function Poll({ poll }: PollProps) {
           </div>
         ))}
       </div>
-      <div style={footerStyle}>
-        0 votes • {linkedinPollDurationLabel(poll.duration)}
-      </div>
+      <div style={footerStyle}>{hideCounts ? timeLeft : `0 votes • ${timeLeft}`}</div>
     </div>
   );
 }

@@ -18,7 +18,8 @@ import { captionMaxFor, TikTokCaptionField } from './CaptionField';
 import { CommercialDisclosure } from './CommercialDisclosure';
 import { Declaration } from './Declaration';
 import { InteractionToggles } from './InteractionToggles';
-import { type TikTokTheme, TT_VAR, colorSchemeFor, paletteVars, varRef } from './theme';
+import { colorSchemeFor } from '../theme';
+import { type TikTokTheme, TT_VAR, paletteVars, varRef } from './theme';
 import { Notice, Row, Switch, TOKENS } from './ui';
 
 /**

@@ -1,14 +1,19 @@
 import type { PostVariant, XPostVariant } from '@postrun/js';
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { TweetBody } from 'react-tweet';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
+  cardOf,
   connection,
   mediaAsset,
   processingMedia,
   readyMedia,
+  readyVideo,
 } from '../test-helpers';
-import { XPostPreview } from './XPostPreview';
+import { XPostPreview, XPreviewRoot, useXPreview } from './XPostPreview';
+
+const HOSTILE = 'a & b <img src=x onerror=alert(1)>';
 
 const conn = connection({
   platform: 'x',
@@ -225,5 +230,198 @@ describe('<XPostPreview>', () => {
     expect(screen.getByText('Yes')).toBeDefined();
     expect(screen.getByText('No')).toBeDefined();
     expect(screen.getByText(/0 votes · 1 day left/)).toBeDefined();
+  });
+
+  describe('the caption is text, never HTML', () => {
+    it('shows markup in the body literally', () => {
+      const { container } = render(
+        <XPostPreview variant={xVariant({ body: HOSTILE })} connection={conn} />,
+      );
+      expect(container.textContent).toContain(HOSTILE);
+      expect(container.querySelector('img[src="x"]')).toBeNull();
+    });
+
+    it('hands parts a tweet that react-tweet renders as text', () => {
+      function ReactTweetBody() {
+        return <TweetBody tweet={useXPreview().tweet} />;
+      }
+      const { container } = render(
+        <XPreviewRoot variant={xVariant({ body: HOSTILE })} connection={conn}>
+          <ReactTweetBody />
+        </XPreviewRoot>,
+      );
+      expect(container.textContent).toBe(HOSTILE);
+      expect(container.querySelector('img')).toBeNull();
+    });
+
+    it('shows markup in the quoted post literally', () => {
+      const { container } = render(
+        <XPostPreview
+          variant={xVariant({ settings: { quote_tweet_id: '123' } })}
+          connection={conn}
+          quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: `#launch ${HOSTILE}` }}
+        />,
+      );
+      expect(container.textContent).toContain(`#launch ${HOSTILE}`);
+      expect(container.querySelector('img[src="x"]')).toBeNull();
+    });
+  });
+
+  describe('an unpublished post links nowhere', () => {
+    it('has no link to an x.com status that does not exist yet', () => {
+      const { container } = render(
+        <XPostPreview
+          variant={withImage({ body: 'hi', media: [{ media_id: 'm1' }, { media_id: 'm2' }] })}
+          connection={conn}
+          media={[...image, readyMedia('m2', 'x')]}
+          verified
+        />,
+      );
+      const hrefs = Array.from(container.querySelectorAll('a'), (a) => a.getAttribute('href'));
+      expect(hrefs.filter((href) => href?.includes('/status/'))).toEqual([]);
+      expect(screen.getByText('Acme Studio')).toBeDefined();
+      expect(screen.getByText('@acmestudio')).toBeDefined();
+      expect(screen.getByRole('img', { name: 'Verified account' })).toBeDefined();
+    });
+
+    it('draws no quoted card without a real quoted post to link to', () => {
+      const { container } = render(
+        <XPostPreview
+          variant={xVariant({ body: 'agreed' })}
+          connection={conn}
+          quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: 'original take' }}
+        />,
+      );
+      expect(screen.queryByText(/original take/)).toBeNull();
+      expect(container.querySelectorAll('a')).toHaveLength(0);
+    });
+
+    it('links a quoted card only to the quoted post', () => {
+      const { container } = render(
+        <XPostPreview
+          variant={xVariant({ body: 'agreed', settings: { quote_tweet_id: '123' } })}
+          connection={conn}
+          quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: 'original take' }}
+        />,
+      );
+      const hrefs = Array.from(container.querySelectorAll('a'), (a) => a.getAttribute('href'));
+      expect(hrefs.length).toBeGreaterThan(0);
+      expect(hrefs.every((href) => href === 'https://x.com/quotedco/status/123')).toBe(true);
+    });
+
+    it('shows the video’s first frame instead of a broken poster', () => {
+      const { container } = render(
+        <XPostPreview
+          variant={xVariant({ media: [{ media_id: 'v1' }] })}
+          connection={conn}
+          media={[readyVideo('v1', 'x')]}
+        />,
+      );
+      const video = container.querySelector('video');
+      expect(video?.getAttribute('src')).toBe('https://cdn.test/v1.mp4');
+      expect(video?.getAttribute('poster')).toBeNull();
+      expect(video?.getAttribute('preload')).toBe('metadata');
+      expect(screen.queryByText('Watch on X')).toBeNull();
+    });
+  });
+
+  describe('media overlay and click', () => {
+    const ids = (count: number) => Array.from({ length: count }, (_, i) => `m${i + 1}`);
+
+    function renderGrid(count: number, onMediaClick = vi.fn()) {
+      render(
+        <XPostPreview
+          variant={xVariant({ media: ids(count).map((media_id) => ({ media_id })) })}
+          connection={conn}
+          media={ids(count).map((id) => readyMedia(id, 'x'))}
+          mediaOverlay={(item) => <span data-testid="overlay">{item.id}</span>}
+          onMediaClick={onMediaClick}
+        />,
+      );
+      return onMediaClick;
+    }
+
+    it.each([1, 2, 3, 4])('draws the overlay once per photo in a %i-photo grid', (count) => {
+      renderGrid(count);
+      expect(screen.getAllByTestId('overlay').map((el) => el.textContent)).toEqual(ids(count));
+    });
+
+    it('reports the clicked photo', () => {
+      const onMediaClick = renderGrid(3);
+
+      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+      expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm2' }));
+
+      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[2]!);
+      expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm3' }));
+      expect(onMediaClick).toHaveBeenCalledTimes(2);
+    });
+
+    it('places the overlay over a video too', () => {
+      render(
+        <XPostPreview
+          variant={xVariant({ media: [{ media_id: 'v1' }] })}
+          connection={conn}
+          media={[readyVideo('v1', 'x')]}
+          mediaOverlay={(item) => <span data-testid="overlay">{item.id}</span>}
+        />,
+      );
+      expect(screen.getByTestId('overlay').textContent).toBe('v1');
+    });
+  });
+
+  describe('hideCounts and theme', () => {
+    const pollVariant = () =>
+      xVariant({ settings: { poll: { options: ['Yes', 'No'], duration_minutes: 1440 } } });
+
+    it('drops the poll’s vote count with hideCounts', () => {
+      render(<XPostPreview variant={pollVariant()} connection={conn} hideCounts />);
+      expect(screen.queryByText(/votes/)).toBeNull();
+      expect(screen.getByText('1 day left')).toBeDefined();
+    });
+
+    it('follows the host’s color-scheme with theme="inherit"', () => {
+      const { container } = render(
+        <XPostPreview variant={xVariant()} connection={conn} theme="inherit" />,
+      );
+      const card = cardOf(container);
+      expect(card.getAttribute('data-theme')).toBeNull();
+      expect(card.querySelector('style')?.textContent).toMatch(
+        /--tweet-bg-color: light-dark\(/,
+      );
+    });
+
+    it('leaves the scheme to react-tweet for the other themes', () => {
+      const { container } = render(<XPostPreview variant={xVariant()} connection={conn} />);
+      expect(container.querySelector('style')).toBeNull();
+    });
+  });
+
+  it('highlights the caption from tokenizeCaption, as text that links nowhere', () => {
+    const { container } = render(
+      <XPostPreview variant={xVariant({ body: 'Fresh #oatlatte. at acme.com' })} connection={conn} />,
+    );
+    expect(screen.getByText('#oatlatte').tagName).toBe('SPAN');
+    expect(screen.getByText('acme.com').tagName).toBe('SPAN');
+    expect(container.querySelectorAll('a')).toHaveLength(0);
+  });
+
+  it('leaves a click on a video to its own controls', () => {
+    const onMediaClick = vi.fn();
+    const { container } = render(
+      <XPostPreview
+        variant={xVariant({ media: [{ media_id: 'v1' }] })}
+        connection={conn}
+        media={[readyVideo('v1', 'x')]}
+        onMediaClick={onMediaClick}
+      />,
+    );
+    const video = container.querySelector('video');
+    if (!video) {
+      throw new Error('no video');
+    }
+    fireEvent.click(video);
+    expect(onMediaClick).not.toHaveBeenCalled();
+    expect(container.querySelector('[role="button"], button')).toBeNull();
   });
 });

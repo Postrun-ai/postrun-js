@@ -1,5 +1,16 @@
 # @postrun/react
 
+## 4.6.0
+
+### Minor Changes
+
+- TikTok: send the AI-generated label (`is_ai_generated`) on photo posts too, and show its toggle in the publish panel for every TikTok post. TikTok added the field to photo posts on 2026-11-27.
+
+### Patch Changes
+
+- Updated dependencies
+  - @postrun/js@4.6.0
+
 ## 4.5.1
 
 ### Patch Changes

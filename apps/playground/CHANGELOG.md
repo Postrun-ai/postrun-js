@@ -1,5 +1,13 @@
 # @postrun/playground
 
+## 0.0.35
+
+### Patch Changes
+
+- Updated dependencies [de26745]
+  - @postrun/js@5.0.0
+  - @postrun/react@5.0.0
+
 ## 0.0.34
 
 ### Patch Changes

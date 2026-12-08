@@ -25,7 +25,7 @@ const SESSION = {
   connect_token: 'eyJ.scoped.token',
   connect_session_token: 'cst_1',
   provider_config_key: 'twitter-v2',
-  nango_host: 'https://auth.postrun.ai',
+  connect_host: 'https://auth.postrun.ai',
   expires_at: '2026-01-01T00:00:00Z',
 };
 
@@ -33,7 +33,6 @@ const ACTIVE = {
   id: 'conn_1',
   profile_id: 'prof_1',
   platform: 'x',
-  kind: 'posting',
   status: 'active',
   external_account_id: 'acc_1',
   external_account_name: 'Acme',
@@ -41,7 +40,6 @@ const ACTIVE = {
   avatar_url: null,
   profile_url: null,
   reauth_at: null,
-  currency: null,
   created_at: null,
   updated_at: null,
 };
@@ -136,7 +134,7 @@ test('<Connect> exposes the account picker, and select() activates', async () =>
       if (request.method === 'GET' && pathname.endsWith('/accounts'))
         return json({
           object: 'list',
-          data: [{ external_account_id: 'acc_1', name: 'Acme', currency: 'USD' }],
+          data: [{ external_account_id: 'acc_1', name: 'Acme' }],
         });
       if (request.method === 'PATCH' && pathname.endsWith('/connections/conn_1'))
         return json(ACTIVE);

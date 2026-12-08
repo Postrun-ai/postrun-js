@@ -14,7 +14,6 @@ const PENDING_CONN: Connection = {
   id: 'conn_1',
   profile_id: 'prof_1',
   platform: 'x',
-  kind: 'posting',
   status: 'pending',
   external_account_id: null,
   external_account_name: null,
@@ -22,7 +21,6 @@ const PENDING_CONN: Connection = {
   avatar_url: null,
   profile_url: null,
   reauth_at: null,
-  currency: null,
   created_at: null,
   updated_at: null,
   capabilities: null,
@@ -38,7 +36,6 @@ const ACTIVE_CONN: Connection = {
 const ACCOUNT: DiscoverableAccount = {
   external_account_id: 'acc_1',
   name: 'Acme',
-  currency: 'USD',
 };
 
 /** Default deps = the happy single-account path; override per test. */
@@ -46,7 +43,7 @@ function makeDeps(over: Partial<ConnectMachineDeps> = {}): ConnectMachineDeps {
   return {
     authorize: async () => 'nango_conn_1',
     chooseAccount: async () => 'acc_1',
-    listByNangoConnectionId: async () => [ACTIVE_CONN],
+    listByGrantId: async () => [ACTIVE_CONN],
     discoverAccounts: async () => [ACCOUNT],
     selectAccount: async () => ACTIVE_CONN,
     pollIntervalMs: 1,
@@ -68,7 +65,7 @@ test('multi-account: discover → pick → select activates the connection', asy
   const selectAccount = vi.fn(async () => ACTIVE_CONN);
   const outcome = await runEmbeddedConnect(
     makeDeps({
-      listByNangoConnectionId: async () => [PENDING_CONN],
+      listByGrantId: async () => [PENDING_CONN],
       discoverAccounts: async () => [ACCOUNT],
       chooseAccount,
       selectAccount,
@@ -126,7 +123,7 @@ test('a non-AuthError grant rejection is still a typed auth_failed (never thrown
 
 test('a slow webhook (row never appears) resolves to connected_pending', async () => {
   const outcome = await runEmbeddedConnect(
-    makeDeps({ listByNangoConnectionId: async () => [] }),
+    makeDeps({ listByGrantId: async () => [] }),
   );
   expect(outcome).toEqual({ status: 'connected_pending' });
 });
@@ -134,7 +131,7 @@ test('a slow webhook (row never appears) resolves to connected_pending', async (
 test('discovery not_implemented (out-of-band binding) is connected_pending', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({
-      listByNangoConnectionId: async () => [PENDING_CONN],
+      listByGrantId: async () => [PENDING_CONN],
       discoverAccounts: async () => {
         throw postrunError(501, 'not_implemented');
       },
@@ -147,7 +144,7 @@ test('no reachable accounts leaves the connection pending', async () => {
   const chooseAccount = vi.fn(async () => 'acc_1');
   const outcome = await runEmbeddedConnect(
     makeDeps({
-      listByNangoConnectionId: async () => [PENDING_CONN],
+      listByGrantId: async () => [PENDING_CONN],
       discoverAccounts: async () => [],
       chooseAccount,
     }),
@@ -159,7 +156,7 @@ test('no reachable accounts leaves the connection pending', async () => {
 test('a reauth-required select surfaces reauth_required', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({
-      listByNangoConnectionId: async () => [PENDING_CONN],
+      listByGrantId: async () => [PENDING_CONN],
       selectAccount: async () => {
         throw postrunError(409, 'connection_reauth_required');
       },
@@ -171,7 +168,7 @@ test('a reauth-required select surfaces reauth_required', async () => {
 test('any other select failure is select_failed', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({
-      listByNangoConnectionId: async () => [PENDING_CONN],
+      listByGrantId: async () => [PENDING_CONN],
       selectAccount: async () => {
         throw postrunError(422, 'account_not_available');
       },
@@ -183,7 +180,7 @@ test('any other select failure is select_failed', async () => {
 test('a polling READ error (not a timeout) is connection_not_found', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({
-      listByNangoConnectionId: async () => {
+      listByGrantId: async () => {
         throw new Error('500 from gateway');
       },
     }),

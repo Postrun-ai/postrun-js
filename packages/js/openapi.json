@@ -2,7 +2,7 @@
   "info": {
     "title": "Postrun API",
     "version": "1.0.0",
-    "description": "The social posting API for apps and AI agents.\n\n## Authentication\n\nEvery request carries `Authorization: Bearer <credential>`. There are two kinds:\n\n- **Secret API key** (`pr_…`) — full account access. Use it only from your\n  **backend**; never expose it to a browser.\n- **Frontend token** — a short-lived, profile-scoped JWT your backend mints with\n  `POST /v1/tokens` (from a secret key) and hands to the browser. The browser then\n  calls this API **directly**, with no proxy backend of your own. A token grants\n  only the `scopes` and profiles you mint into it.\n\nEndpoints that accept a frontend token list **both** credentials under\n*Authorizations* and say so in their description; the rest are secret-key only.\nAccount-structural writes are intentionally secret-key only — they can never be\nreached with a browser token.\n\n## Rate limits\n\nLimits are **per account** (shared across all API keys and frontend tokens),\non a sliding 1-minute window, split by method:\n\n- **Reads** (GET): 1000 per minute\n- **Writes** (mutating POST/PUT/PATCH/DELETE): 100 per minute\n- **Post validation** (`POST /posts/validate`, a side-effect-free preflight): 5000 per minute, on its own bucket (does not draw down the read limit)\n\nEvery response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and\n`X-RateLimit-Reset` (unix seconds). Exceeding a bucket returns\n`429 TOO_MANY_REQUESTS` with a `Retry-After` header (seconds)."
+    "description": "The social posting API for apps and AI agents.\n\n## Authentication\n\nEvery request carries `Authorization: Bearer <credential>`. There are two kinds:\n\n- **Secret API key** (`pr_…`) — full account access. Use it only from your\n  **backend**; never expose it to a browser.\n- **Frontend token** — a short-lived, profile-scoped JWT your backend mints with\n  `POST /v1/tokens` (from a secret key) and hands to the browser. The browser then\n  calls this API **directly**, with no proxy backend of your own. A token grants\n  only the `scopes` and profiles you mint into it.\n\nEndpoints that accept a frontend token list **both** credentials under\n*Authorizations* and say so in their description; the rest are secret-key only.\nAccount-structural writes are intentionally secret-key only — they can never be\nreached with a browser token.\n\n## Rate limits\n\nLimits are **per account** (shared across all API keys and frontend tokens),\nper rolling minute, split by method:\n\n- **Reads** (GET): 1000 per minute\n- **Writes** (mutating POST/PUT/PATCH/DELETE): 100 per minute\n- **Post validation** (`POST /posts/validate`, a side-effect-free preflight): 5000 per minute, with its own limit (does not count toward the read limit)\n\nEvery response carries `X-RateLimit-Limit`, `X-RateLimit-Remaining`, and\n`X-RateLimit-Reset` (unix seconds). Exceeding a limit returns\n`429 TOO_MANY_REQUESTS` with a `Retry-After` header (seconds)."
   },
   "servers": [
     {
@@ -223,7 +223,7 @@
                 "type": "null"
               }
             ],
-            "description": "The detected asset family (image/video/gif/document). We sniff it from the uploaded bytes. null only in the brief pre-detection window while status is `uploading`; non-null once probed."
+            "description": "The asset family (image/video/gif/document), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized."
           },
           "content_type": {
             "anyOf": [
@@ -234,7 +234,7 @@
                 "type": "null"
               }
             ],
-            "description": "The detected MIME of the uploaded original (e.g. video/mp4), sniffed from the bytes. null only in the brief pre-detection window while status is `uploading`."
+            "description": "The MIME type of the uploaded original (e.g. video/mp4), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized."
           },
           "status": {
             "$ref": "#/components/schemas/MediaStatus"
@@ -386,7 +386,7 @@
                   "height",
                   "duration_ms"
                 ],
-                "description": "Probe of the uploaded original."
+                "description": "Details detected from the uploaded original."
               },
               {
                 "type": "null"
@@ -682,9 +682,6 @@
           },
           "platform": {
             "enum": [
-              "meta_ads",
-              "google_ads",
-              "tiktok_ads",
               "x",
               "linkedin",
               "facebook_page",
@@ -693,10 +690,7 @@
               "youtube"
             ],
             "type": "string",
-            "description": "Social platform a connection targets. `meta_ads`, `google_ads`, and `tiktok_ads` are legacy values from removed ads support; they can no longer be connected."
-          },
-          "kind": {
-            "$ref": "#/components/schemas/ConnectionKind"
+            "description": "Social platform a connection targets."
           },
           "status": {
             "$ref": "#/components/schemas/ConnectionStatus"
@@ -721,7 +715,7 @@
                 "type": "null"
               }
             ],
-            "description": "Display cache of the platform account's name, or null if unknown."
+            "description": "The platform account's display name, or null if the platform doesn't share it. Read from the platform; it can lag behind changes made there."
           },
           "username": {
             "anyOf": [
@@ -732,7 +726,7 @@
                 "type": "null"
               }
             ],
-            "description": "Display cache of the social account @handle, or null if unknown."
+            "description": "The account’s @handle, or null if the platform doesn’t share it. Read from the platform; it can lag behind changes made there."
           },
           "avatar_url": {
             "anyOf": [
@@ -743,7 +737,7 @@
                 "type": "null"
               }
             ],
-            "description": "Display cache of the social account avatar image url, or null if unknown."
+            "description": "URL of the account’s avatar image, or null if the platform doesn’t share it. Read from the platform; it can lag behind changes made there."
           },
           "profile_url": {
             "anyOf": [
@@ -754,7 +748,7 @@
                 "type": "null"
               }
             ],
-            "description": "Display cache of the social account canonical profile url, or null if unknown."
+            "description": "URL of the account’s public profile, or null if the platform doesn’t share it. Read from the platform; it can lag behind changes made there."
           },
           "reauth_at": {
             "anyOf": [
@@ -765,18 +759,7 @@
                 "type": "null"
               }
             ],
-            "description": "ISO-8601 time the OAuth grant was detected dead (reconnect needed), or null when healthy. Drives the computed `needs_reauth` status."
-          },
-          "currency": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "ISO-4217 account currency, or null if unknown."
+            "description": "ISO-8601 time the platform authorization stopped working, or null while it works. While set, `status` is `needs_reauth`."
           },
           "created_at": {
             "anyOf": [
@@ -816,7 +799,6 @@
           "id",
           "profile_id",
           "platform",
-          "kind",
           "status",
           "external_account_id",
           "external_account_name",
@@ -824,7 +806,6 @@
           "avatar_url",
           "profile_url",
           "reauth_at",
-          "currency",
           "created_at",
           "updated_at",
           "capabilities"
@@ -1266,7 +1247,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
+                "description": "The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
               },
               "connection_id": {
                 "anyOf": [
@@ -1380,7 +1361,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
+                "description": "The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
               },
               "connection_id": {
                 "anyOf": [
@@ -1515,7 +1496,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
+                "description": "The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
               },
               "connection_id": {
                 "anyOf": [
@@ -1629,7 +1610,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
+                "description": "The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
               },
               "connection_id": {
                 "anyOf": [
@@ -1756,7 +1737,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
+                "description": "The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
               },
               "connection_id": {
                 "anyOf": [
@@ -1870,7 +1851,7 @@
                     "type": "null"
                   }
                 ],
-                "description": "The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
+                "description": "The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)"
               },
               "connection_id": {
                 "anyOf": [
@@ -2137,7 +2118,7 @@
           },
           "retryable": {
             "type": "boolean",
-            "description": "`true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers (an outage, rate limit, quota or timeout) or something outside the post is fixed (reconnect the account, select it, verify the channel, billing). `POST /v1/posts/{id}/retry` re-sends only these failures. `false`: the post must change first (the platform refused its content, media or settings), or a re-send could post it twice or harm the account (it may already be live, or the account is flagged). Fixed per `code`."
+            "description": "`true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers (an outage, rate limit, quota or timeout) or something outside the post is fixed (reconnect the account, select it, verify the channel, billing). `POST /v1/posts/{id}/retry` re-sends only these failures. `false`: the post must change first (the platform refused its content, media or settings), or a re-send could post it twice or harm the account (it may already be live, or the account is flagged)."
           }
         },
         "required": ["code", "message", "display_error", "retryable"]
@@ -2759,7 +2740,7 @@
           "max_video_duration_sec"
         ],
         "additionalProperties": false,
-        "description": "A TikTok account's publish options, fetched live from TikTok. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account."
+        "description": "A TikTok account's current publish options, as TikTok reports them. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account."
       },
       "PostAnalytics": {
         "type": "object",
@@ -2773,7 +2754,7 @@
           "fetched_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When Postrun read these metrics from the platform."
+            "description": "The time these metrics are current as of."
           },
           "variants": {
             "type": "array",
@@ -2784,7 +2765,7 @@
         },
         "required": ["object", "post_id", "fetched_at", "variants"],
         "additionalProperties": false,
-        "description": "Metrics for each of a post’s variants, read live from each platform."
+        "description": "Metrics for each of a post’s variants."
       },
       "PostVariantAnalytics": {
         "type": "object",
@@ -2868,7 +2849,7 @@
           "fetched_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When Postrun read these metrics from the platform."
+            "description": "The time these metrics are current as of."
           },
           "metrics": {
             "$ref": "#/components/schemas/AccountMetrics"
@@ -2876,7 +2857,7 @@
         },
         "required": ["object", "connection_id", "fetched_at", "metrics"],
         "additionalProperties": false,
-        "description": "A connected account’s metrics, read live from the platform."
+        "description": "A connected account’s metrics."
       },
       "TikTokPostMetrics": {
         "type": "object",
@@ -3078,7 +3059,7 @@
             "items": {
               "$ref": "#/components/schemas/TikTokAccountDay"
             },
-            "description": "Up to one row per UTC day for the 60 days ending yesterday, oldest first; accounts younger than 60 days have fewer. TikTok finalizes a day 24–48 hours after it ends, so the newest rows can still change."
+            "description": "Up to one entry per UTC day for the 60 days ending yesterday, oldest first; accounts younger than 60 days have fewer. TikTok finalizes a day 24–48 hours after it ends, so the newest entries can still change."
           }
         },
         "required": [
@@ -3586,7 +3567,7 @@
             "items": {
               "$ref": "#/components/schemas/InstagramAccountDay"
             },
-            "description": "Up to one row per day for the last 30 days, oldest first. Reach is the only account metric Meta reports per day."
+            "description": "Up to one entry per day for the last 30 days, oldest first. Reach is the only account metric Meta reports per day."
           }
         },
         "required": [
@@ -3605,7 +3586,7 @@
         "properties": {
           "date": {
             "type": "string",
-            "description": "The day the row covers, YYYY-MM-DD. Meta reports days on Pacific time."
+            "description": "The day this entry covers, YYYY-MM-DD. Meta reports days on Pacific time."
           },
           "reach": {
             "anyOf": [
@@ -3844,7 +3825,7 @@
             "items": {
               "$ref": "#/components/schemas/FacebookPageDay"
             },
-            "description": "Up to one row per day for the last 90 days, oldest first. Meta updates Page insights about once a day."
+            "description": "Up to one entry per day for the last 90 days, oldest first. Meta updates Page insights about once a day."
           }
         },
         "required": ["platform", "followers_count", "daily"],
@@ -3856,7 +3837,7 @@
         "properties": {
           "date": {
             "type": "string",
-            "description": "The day the row covers, YYYY-MM-DD. Meta reports days on Pacific time."
+            "description": "The day this entry covers, YYYY-MM-DD. Meta reports days on Pacific time."
           },
           "page_media_view": {
             "anyOf": [
@@ -4019,17 +4000,6 @@
             ],
             "description": "Human-readable account name, or null if the platform omits it."
           },
-          "currency": {
-            "anyOf": [
-              {
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "ISO-4217 account currency, or null if the platform omits it."
-          },
           "username": {
             "anyOf": [
               {
@@ -4126,7 +4096,7 @@
             "description": "The Instagram professional account linked to this Facebook Page, if any. Present (Facebook Pages) or absent (every other platform); null when a Page has no linked Instagram account."
           }
         },
-        "required": ["external_account_id", "name", "currency"],
+        "required": ["external_account_id", "name"],
         "description": "An external account reachable through a connection’s OAuth grant, offered for selection."
       },
       "ConnectSession": {
@@ -4142,15 +4112,15 @@
           },
           "connect_session_token": {
             "type": "string",
-            "description": "The raw Nango connect-session token to pass to `nango.auth()` for the embedded (no-redirect) flow. ~30-min short-lived scoped bearer — keep in client memory, never log."
+            "description": "Session token for the embedded (no-redirect) connect flow that `@postrun/react` runs in your page. Expires at `expires_at`, about 30 minutes after creation; keep it in memory and never log it."
           },
           "provider_config_key": {
             "type": "string",
-            "description": "The Nango integration id for the platform, the first argument to `nango.auth()` (e.g. `facebook` for Meta, `twitter-v2` for X)."
+            "description": "Identifies the platform for the embedded connect flow (e.g. `twitter-v2` for X)."
           },
-          "nango_host": {
+          "connect_host": {
             "type": "string",
-            "description": "The Nango host the embedded SDK constructs its client with (`new Nango({ host, connectSessionToken })`)."
+            "description": "Host that serves the embedded connect flow."
           },
           "expires_at": {
             "type": "string",
@@ -4162,7 +4132,7 @@
           "connect_token",
           "connect_session_token",
           "provider_config_key",
-          "nango_host",
+          "connect_host",
           "expires_at"
         ]
       },
@@ -4216,15 +4186,10 @@
         "enum": ["draft", "scheduled", "publishing", "published", "failed"],
         "type": "string"
       },
-      "ConnectionKind": {
-        "enum": ["posting", "ads"],
-        "type": "string",
-        "description": "Whether the connection targets a posting social network (`posting`) or a legacy, no-longer-supported ads platform (`ads`). Computed from the platform."
-      },
       "ConnectionStatus": {
         "enum": ["pending", "active", "needs_reauth"],
         "type": "string",
-        "description": "Lifecycle status: `pending` (no account chosen), `active` (account selected, grant healthy), or `needs_reauth` (the OAuth grant died — reconnect needed). Computed from reauth_at and external_account_id."
+        "description": "Lifecycle status: `pending` (authorized, but no account chosen yet), `active` (an account is selected and its authorization works), or `needs_reauth` (the platform authorization stopped working; the user must reconnect)."
       },
       "TikTokPrivacyLevel": {
         "enum": [
@@ -8538,7 +8503,7 @@
       "put": {
         "operationId": "profiles.setRequiresApproval",
         "summary": "Set whether a profile requires approval",
-        "description": "**Authentication.** Secret `pr_` API key only — this endpoint cannot be called with a browser token.\n\nTurns approval on or off for the profile. Requires a secret key. While it is on, a post created in the profile, or one whose content is edited, starts with `approval_status: \"pending\"` and publishes only once approved (`POST /v1/posts/{id}/approve`). The setting applies to posts created or edited after the change: turning it off does not release posts already pending, so approve them, and turning it on does not hold posts already scheduled.",
+        "description": "**Authentication.** Secret `pr_` API key only — this endpoint cannot be called with a browser token.\n\nTurns approval on or off for the profile. While it is on, a post created in the profile, or one whose content is edited, starts with `approval_status: \"pending\"` and publishes only once approved (`POST /v1/posts/{id}/approve`). The setting applies to posts created or edited after the change: turning it off does not release posts already pending, so approve them, and turning it on does not hold posts already scheduled.",
         "tags": ["Profiles"],
         "parameters": [
           {
@@ -9340,25 +9305,13 @@
             "allowReserved": true
           },
           {
-            "name": "nango_connection_id",
+            "name": "grant_id",
             "in": "query",
             "schema": {
               "type": "string",
               "minLength": 1,
-              "description": "Return only the connection backed by this Nango grant id (exact match). Used by the hosted connect page to resolve the row a grant produced."
+              "description": "Return only the connection a connect flow created: the `connectionId` the connect popup returns once the user authorizes (exact match)."
             },
-            "allowEmptyValue": true,
-            "allowReserved": true
-          },
-          {
-            "name": "kind",
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/ConnectionKind",
-              "description": "Return only connections of this kind (`posting` or `ads`). Translated server-side to a filter on the underlying `platform` column."
-            },
-            "style": "deepObject",
-            "explode": true,
             "allowEmptyValue": true,
             "allowReserved": true
           },
@@ -9367,7 +9320,7 @@
             "in": "query",
             "schema": {
               "$ref": "#/components/schemas/ConnectionStatus",
-              "description": "Return only connections in this lifecycle status (`pending`, `active`, or `needs_reauth`). Translated server-side to predicates on `external_account_id`/`reauth_at`."
+              "description": "Return only connections in this lifecycle status: `pending`, `active`, or `needs_reauth`."
             },
             "style": "deepObject",
             "explode": true,
@@ -9435,7 +9388,6 @@
                           "id": "obj_01h455vb4pex5vsknk084sn02q",
                           "profile_id": "prof_01h455vb4pex5vsknk084sn02q",
                           "platform": "x",
-                          "kind": "posting",
                           "status": "active",
                           "external_account_id": "104123456789012",
                           "external_account_name": "Acme",
@@ -9443,7 +9395,6 @@
                           "avatar_url": "https://pbs.twimg.com/profile_images/1/avatar.jpg",
                           "profile_url": "https://x.com/acme",
                           "reauth_at": null,
-                          "currency": "USD",
                           "created_at": "2026-06-16T14:32:08Z",
                           "updated_at": "2026-06-16T14:32:08Z",
                           "capabilities": null
@@ -10192,7 +10143,6 @@
                       "id": "obj_01h455vb4pex5vsknk084sn02q",
                       "profile_id": "prof_01h455vb4pex5vsknk084sn02q",
                       "platform": "x",
-                      "kind": "posting",
                       "status": "active",
                       "external_account_id": "104123456789012",
                       "external_account_name": "Acme",
@@ -10200,7 +10150,6 @@
                       "avatar_url": "https://pbs.twimg.com/profile_images/1/avatar.jpg",
                       "profile_url": "https://x.com/acme",
                       "reauth_at": null,
-                      "currency": "USD",
                       "created_at": "2026-06-16T14:32:08Z",
                       "updated_at": "2026-06-16T14:32:08Z",
                       "capabilities": null
@@ -10914,7 +10863,7 @@
       "patch": {
         "operationId": "connections.select",
         "summary": "Select a connection account",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:write` scoped to the profile that owns the connection.\n\nActivates a pending connection by choosing which external account (e.g. which Facebook Page) it uses. The account must be one reachable through the connection’s OAuth grant; its canonical name + currency are resolved server-side from discovery, so the stored display values can’t be spoofed by the caller.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:write` scoped to the profile that owns the connection.\n\nActivates a pending connection by choosing which external account (e.g. which Facebook Page) it uses. The account must be one the user authorized for this connection (one `GET /v1/connections/{id}/accounts` lists). Its name and other display details come from the platform, not from your request.",
         "tags": ["Connections"],
         "parameters": [
           {
@@ -10962,7 +10911,6 @@
                       "id": "obj_01h455vb4pex5vsknk084sn02q",
                       "profile_id": "prof_01h455vb4pex5vsknk084sn02q",
                       "platform": "x",
-                      "kind": "posting",
                       "status": "active",
                       "external_account_id": "104123456789012",
                       "external_account_name": "Acme",
@@ -10970,7 +10918,6 @@
                       "avatar_url": "https://pbs.twimg.com/profile_images/1/avatar.jpg",
                       "profile_url": "https://x.com/acme",
                       "reauth_at": null,
-                      "currency": "USD",
                       "created_at": "2026-06-16T14:32:08Z",
                       "updated_at": "2026-06-16T14:32:08Z",
                       "capabilities": null
@@ -12720,7 +12667,6 @@
                         {
                           "external_account_id": "104123456789012",
                           "name": "Acme Co.",
-                          "currency": "USD",
                           "username": "acme",
                           "avatar_url": "https://pbs.twimg.com/profile_images/1/avatar.jpg",
                           "profile_url": "https://x.com/acme",
@@ -13693,7 +13639,7 @@
                       "connect_token": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwcm9mXzEyMyJ9.sig",
                       "connect_session_token": "Example connect session token",
                       "provider_config_key": "Example provider config key",
-                      "nango_host": "Example nango host",
+                      "connect_host": "https://auth.postrun.ai",
                       "expires_at": "2026-06-16T14:32:08Z"
                     }
                   }
@@ -14407,7 +14353,7 @@
       "get": {
         "operationId": "connections.getAnalytics",
         "summary": "Retrieve account analytics",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:read` scoped to the profile that owns the connection.\n\nReads a connected account’s totals and its daily activity live from the platform: the last 60 days for TikTok, 30 for Instagram and 90 for Facebook Pages. TikTok, Instagram and Facebook Page connections are supported. TikTok finalizes a day 24–48 hours after it ends, and Meta updates Page insights about once a day. Returns 404 if the connection does not exist in your account, 501 if its platform has no analytics yet, 409 if the account must be reconnected, and 502 if the platform’s call fails.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:read` scoped to the profile that owns the connection.\n\nReturns a connected account’s totals and its daily activity: the last 60 days for TikTok, 30 for Instagram and 90 for Facebook Pages. TikTok finalizes a day 24–48 hours after it ends, and Meta updates Page insights about once a day. Returns 404 if the connection doesn’t exist in your account, 501 if the connection’s platform has no account analytics, 409 if the account must be reconnected, and 502 if the platform fails or throttles the request.",
         "tags": ["Analytics"],
         "parameters": [
           {
@@ -15402,7 +15348,7 @@
       "post": {
         "operationId": "media.create",
         "summary": "Upload media",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:write` scoped to the target profile.\n\nCreates a media asset. Two ways to supply the bytes: (1) omit `source_url` and upload the bytes with the returned multipart `upload` session — chunk the file at `part_size`, sign each part via `POST /media/{id}/multipart/sign`, PUT the bytes, then `POST /media/{id}/multipart/complete` (the direct-upload path; `upload` is non-null and resumable), or (2) supply a public `https` `source_url` and we fetch the bytes server-side, validate, transform, and store them (the import path; `upload` is null). Either way the asset settles through the same probe/transform flow.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:write` scoped to the target profile.\n\nCreates a media asset. Two ways to supply the bytes: (1) omit `source_url` and upload the bytes with the returned multipart `upload` session — chunk the file at `part_size`, sign each part via `POST /media/{id}/multipart/sign`, PUT the bytes, then `POST /media/{id}/multipart/complete` (the direct-upload path; `upload` is non-null and resumable), or (2) supply a public `https` `source_url` and Postrun fetches, validates and processes the file for you (the import path; `upload` is null). Either way, poll `GET /v1/media/{id}` until `status` is `ready` or `failed`.",
         "tags": ["Media"],
         "requestBody": {
           "required": true,
@@ -15418,7 +15364,7 @@
                   "source_url": {
                     "type": "string",
                     "format": "uri",
-                    "description": "A public https URL to import the bytes from. When supplied, we fetch (SSRF-guarded), validate, transform, and store the media server-side — no signed upload target is returned (`upload` is null). Omit it to PUT the bytes to the signed upload target instead. Size limits match a direct upload: a video may be up to 4 GB, every other kind up to 1 GB (a larger source is rejected with `media_too_large`)."
+                    "description": "A public https URL to import the bytes from. When supplied, Postrun fetches, validates and processes the file for you — no upload session is returned (`upload` is null). Omit it to upload the bytes in parts with the returned `upload` session instead. Size limits match a direct upload: a video may be up to 4 GB, every other kind up to 1 GB (a larger source is rejected with `media_too_large`)."
                   },
                   "targets": {
                     "type": "array",
@@ -15497,7 +15443,7 @@
                           "type": "null"
                         }
                       ],
-                      "description": "The detected asset family (image/video/gif/document). We sniff it from the uploaded bytes. null only in the brief pre-detection window while status is `uploading`; non-null once probed."
+                      "description": "The asset family (image/video/gif/document), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized."
                     },
                     "content_type": {
                       "anyOf": [
@@ -15508,7 +15454,7 @@
                           "type": "null"
                         }
                       ],
-                      "description": "The detected MIME of the uploaded original (e.g. video/mp4), sniffed from the bytes. null only in the brief pre-detection window while status is `uploading`."
+                      "description": "The MIME type of the uploaded original (e.g. video/mp4), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized."
                     },
                     "status": {
                       "$ref": "#/components/schemas/MediaStatus"
@@ -15660,7 +15606,7 @@
                             "height",
                             "duration_ms"
                           ],
-                          "description": "Probe of the uploaded original."
+                          "description": "Details detected from the uploaded original."
                         },
                         {
                           "type": "null"
@@ -15930,18 +15876,18 @@
                           "properties": {
                             "upload_id": {
                               "type": "string",
-                              "description": "The R2 multipart upload id. Echoed for your reference; the sub-endpoints read it from the asset, so you never pass it back."
+                              "description": "The multipart upload id. Echoed for your reference; the other upload endpoints read it from the asset, so you never pass it back."
                             },
                             "key": {
                               "type": "string",
-                              "description": "The R2 object key the parts assemble into (for your logs)."
+                              "description": "An identifier for the assembled file, for your logs."
                             },
                             "part_size": {
                               "type": "integer",
                               "minimum": -9007199254740991,
                               "maximum": 9007199254740991,
                               "exclusiveMinimum": 0,
-                              "description": "Chunk the file at exactly this many bytes. Every part except the last MUST be this size (an R2 requirement); the last part is whatever remains."
+                              "description": "Chunk the file at exactly this many bytes. Every part except the last must be this size; the last part is whatever remains."
                             },
                             "expires_at": {
                               "type": "string",
@@ -18654,7 +18600,7 @@
                     "items": {
                       "$ref": "#/components/schemas/PostPlatform"
                     },
-                    "description": "Extend the targeted set with these post platforms. A ready asset resolves them immediately from its stored source; an un-probed one resolves them on the next read. Already-targeted targets are unaffected."
+                    "description": "Extend the targeted set with these post platforms. A ready image or GIF gains them right away. A ready video or document returns to `uploading`, and an `uploading` asset renders the new targets as you poll `GET /v1/media/{id}`. An asset still `processing` returns 409 `media_processing`; retry once it is `ready`. A `failed` asset keeps its targets unchanged. Already-targeted targets are unaffected."
                   }
                 }
               }
@@ -21017,7 +20963,7 @@
                     }
                   },
                   "required": ["parts"],
-                  "description": "The parts R2 already holds for this upload (ascending). Skip re-uploading these to resume after a dropped connection."
+                  "description": "The parts already received for this upload (ascending). Skip re-uploading these to resume after a dropped connection."
                 },
                 "examples": {
                   "example": {
@@ -21779,7 +21725,7 @@
                       },
                       "required": ["part_number", "etag"]
                     },
-                    "description": "Every part you uploaded, as `{ part_number, etag }`. The ETag is what R2 returned on each part PUT."
+                    "description": "Every part you uploaded, as `{ part_number, etag }`. The ETag is the `ETag` header each part upload returned."
                   }
                 },
                 "required": ["parts"]
@@ -23387,7 +23333,7 @@
       "post": {
         "operationId": "posts.create",
         "summary": "Create a post",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:write` scoped to the target profile.\n\nComposes a post + its per-channel variants. `publish` decides the outcome: `now` publishes immediately, `schedule` publishes at `schedule_at`, `draft` just stores it. A post with a YouTube variant publishes in the background, so the response shows it `publishing` — use the `post.*` webhooks or poll `GET /v1/posts/{id}`. A YouTube variant turns `published` once YouTube accepts the upload; its `platform_status` then follows YouTube’s processing (`post.platform_status_changed`), and a video YouTube rejects later turns the variant `failed`.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:write` scoped to the target profile.\n\nComposes a post + its per-channel variants. `publish` decides the outcome: `now` publishes immediately, `schedule` publishes at `schedule_at`, `draft` just stores it. A post with a YouTube variant returns while that variant is still `publishing`: follow the `post.*` webhooks or `GET /v1/posts/{id}`. A YouTube variant turns `published` once YouTube accepts the upload; its `platform_status` then follows YouTube’s processing (`post.platform_status_changed`), and a video YouTube rejects later turns the variant `failed`.",
         "tags": ["Posts"],
         "requestBody": {
           "required": true,
@@ -26255,7 +26201,7 @@
       "patch": {
         "operationId": "posts.update",
         "summary": "Update a post",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:write` scoped to the profile that owns the post.\n\nEdits a post and/or transitions its publish state (`draft` / `schedule` / `now`). Allowed while every variant is `draft`, `scheduled` or `failed`; a post with any `publishing` or `published` variant (including a partial publish) is locked and returns 409, as does an edit that another write to the post (another edit, an approval decision, its publish run) overtook after it read the post, or whose account or media was removed meanwhile: nothing is saved (fetch the post and send your change again). Send only the fields to change; providing `variants` replaces the whole set, so a `failed` post is fixed by sending corrected `variants`. `publish: \"now\"` without new `variants` re-sends only failed variants whose `error.retryable` is `true`. A post with a YouTube variant publishes in the background, so the response shows it `publishing` — use the `post.*` webhooks or poll `GET /v1/posts/{id}`. A YouTube variant turns `published` once YouTube accepts the upload; its `platform_status` then follows YouTube’s processing (`post.platform_status_changed`), and a video YouTube rejects later turns the variant `failed`.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:write` scoped to the profile that owns the post.\n\nEdits a post and/or transitions its publish state (`draft` / `schedule` / `now`). Allowed while every variant is `draft`, `scheduled` or `failed`; a post with any `publishing` or `published` variant (including a partial publish) is locked and returns 409, as does an edit that another change to the post (another edit, an approval decision, or publishing starting) overtook while your request was being applied, or whose account or media was removed meanwhile: nothing is saved (fetch the post and send your change again). Send only the fields to change; providing `variants` replaces the whole set, so a `failed` post is fixed by sending corrected `variants`. `publish: \"now\"` without new `variants` re-sends only failed variants whose `error.retryable` is `true`. A post with a YouTube variant returns while that variant is still `publishing`: follow the `post.*` webhooks or `GET /v1/posts/{id}`. A YouTube variant turns `published` once YouTube accepts the upload; its `platform_status` then follows YouTube’s processing (`post.platform_status_changed`), and a video YouTube rejects later turns the variant `failed`.",
         "tags": ["Posts"],
         "parameters": [
           {
@@ -28051,7 +27997,7 @@
       "post": {
         "operationId": "posts.retry",
         "summary": "Retry a post",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:write` scoped to the profile that owns the post.\n\nRe-publishes the post’s failed variants now, through the same path as `publish: \"now\"` — only those whose `error.retryable` is `true` and whose connection still exists, so each variant’s error tells you in advance whether a retry re-sends it. A published variant, or a failure that may already be live on the platform (e.g. `x_publish_failed`), is never re-sent, so a retry can’t post twice. When no failed variant can be re-sent unchanged — say only `youtube_invalid_metadata` is left, which you fix with `PATCH /v1/posts/{id}` — it refuses with 409 `post_not_retryable`. Before a variant settles `failed`, the publish run has already re-attempted a transient failure by itself (a rate limit on X, Instagram, Facebook or TikTok, a failed X or LinkedIn media upload, LinkedIn or Instagram media still processing, or an internal error) up to 3 more times, 1 s, 2 s and 4 s apart; `post.failed` fires once per variant per publish run, after those attempts. Failed attempts are never billed. A post with a YouTube variant publishes in the background, so the response shows it `publishing` — use the `post.*` webhooks or poll `GET /v1/posts/{id}`. A YouTube variant turns `published` once YouTube accepts the upload; its `platform_status` then follows YouTube’s processing (`post.platform_status_changed`), and a video YouTube rejects later turns the variant `failed`.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:write` scoped to the profile that owns the post.\n\nRe-sends the post’s failed variants now: only those whose `error.retryable` is `true` and whose connection still exists, so each variant’s error tells you in advance whether a retry re-sends it. A published variant, or a failure that may already be live on the platform (for example `x_publish_failed`), is never re-sent, so a retry can’t post twice. When no failed variant can be re-sent unchanged, it returns 409 `post_not_retryable`: fix the post with `PATCH /v1/posts/{id}`. While the post is publishing, it returns 409 `conflict`. Before a variant is marked `failed`, short-lived failures such as a platform rate limit have already been retried automatically, and `post.failed` fires once per variant per publish attempt. Failed attempts are never billed. A post with a YouTube variant returns while that variant is still `publishing`: follow the `post.*` webhooks or `GET /v1/posts/{id}`. A YouTube variant turns `published` once YouTube accepts the upload; its `platform_status` then follows YouTube’s processing (`post.platform_status_changed`), and a video YouTube rejects later turns the variant `failed`.",
         "tags": ["Posts"],
         "parameters": [
           {
@@ -28959,7 +28905,7 @@
       "post": {
         "operationId": "posts.approve",
         "summary": "Approve a post",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:approve` scoped to the profile that owns the post.\n\nApproves the post, from `pending` or `rejected`. On time, it publishes at its `schedule_at`, or right away when it has none (a `publish: \"now\"` waiting for approval) or when `schedule_at` is under 5 s away, in case its run already fired. An approval after `schedule_at` publishes nothing, since content approved late may be stale: the post stays `scheduled` and approved, and `post.approved_late` fires. Give it a new slot with `PATCH /v1/posts/{id}`, either `publish: \"schedule\"` with a new `schedule_at` or `publish: \"now\"`, and it publishes without another approval. The release runs in the background, so the response may still show the post `scheduled`: use the `post.*` webhooks or poll `GET /v1/posts/{id}`. If approve fails with a 5xx, approve again: approving an approved post re-attempts the release. Postrun keeps only the post’s `approval_status`; who approves, and in what order, is your workflow. Requires the `posts:approve` scope, which `posts:write` does not grant. Every change of `approval_status` sends one webhook: `post.approved`, `post.rejected`, or `post.approval_requested` when a content edit (PATCH with `variants`) sets it back to `pending`. Changing the schedule, `tags`, `notes`, `metadata` or `external_id` keeps the status. Deciding the status a post already has changes nothing and sends no webhook. A post whose profile does not require approval returns 409 `approval_not_required`, and one already publishing or published returns 409 `conflict`. Example: `POST /v1/posts/{id}/approve` with `{}`.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:approve` scoped to the profile that owns the post.\n\nApproves the post, from `pending` or `rejected`. Approved before its `schedule_at`, it publishes at `schedule_at`; a `publish: \"now\"` post waiting for approval publishes right away; a draft publishes when you schedule or publish it. Approved after `schedule_at`, it doesn’t publish, since content approved late may be stale: it stays `scheduled` and approved, and `post.approved_late` fires. Give it a new slot with `PATCH /v1/posts/{id}`, either `publish: \"schedule\"` with a new `schedule_at` or `publish: \"now\"`, and it publishes without another approval. The response may still show the post `scheduled` while it starts publishing: follow the `post.*` webhooks or `GET /v1/posts/{id}`. If approve returns a 5xx, approve again: approving an approved post is safe. Postrun keeps only the post’s `approval_status`; who approves, and in what order, is your workflow. Requires the `posts:approve` scope, which `posts:write` does not grant. Every change of `approval_status` sends one webhook: `post.approval_requested` when a post becomes `pending` (created in a profile that requires approval, or its content edited with a PATCH that sends `variants`), `post.approved`, or `post.rejected`. `post.approval_overdue` fires when a post’s `schedule_at` arrives while it is still pending. Changing the schedule, `tags`, `notes`, `metadata` or `external_id` keeps the status. Deciding the status a post already has changes nothing and sends no webhook. A post whose `approval_status` is `null` (its profile didn’t require approval when it was created or its content last edited) returns 409 `approval_not_required`, and one already publishing or published returns 409 `conflict`. Example: `POST /v1/posts/{id}/approve` with `{}`.",
         "tags": ["Posts"],
         "parameters": [
           {
@@ -29867,7 +29813,7 @@
       "post": {
         "operationId": "posts.reject",
         "summary": "Reject a post",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:approve` scoped to the profile that owns the post.\n\nRejects the post, from `pending` or `approved`: nothing publishes while it is rejected. Approve it later, or edit its content to send it back to `pending`. A rejection that lands before the post's run claims its send stops it; once a variant is sending, the post is publishing and the call returns 409 `conflict`. Postrun keeps only the post’s `approval_status`; who approves, and in what order, is your workflow. Requires the `posts:approve` scope, which `posts:write` does not grant. Every change of `approval_status` sends one webhook: `post.approved`, `post.rejected`, or `post.approval_requested` when a content edit (PATCH with `variants`) sets it back to `pending`. Changing the schedule, `tags`, `notes`, `metadata` or `external_id` keeps the status. Deciding the status a post already has changes nothing and sends no webhook. A post whose profile does not require approval returns 409 `approval_not_required`, and one already publishing or published returns 409 `conflict`. Example: `POST /v1/posts/{id}/reject` with `{}`.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:approve` scoped to the profile that owns the post.\n\nRejects the post, from `pending` or `approved`: nothing publishes while it is rejected. Approve it later, or edit its content to send it back to `pending`. A rejection stops the post only if it arrives before the post starts sending; once a variant is sending, it returns 409 `conflict`. Postrun keeps only the post’s `approval_status`; who approves, and in what order, is your workflow. Requires the `posts:approve` scope, which `posts:write` does not grant. Every change of `approval_status` sends one webhook: `post.approval_requested` when a post becomes `pending` (created in a profile that requires approval, or its content edited with a PATCH that sends `variants`), `post.approved`, or `post.rejected`. `post.approval_overdue` fires when a post’s `schedule_at` arrives while it is still pending. Changing the schedule, `tags`, `notes`, `metadata` or `external_id` keeps the status. Deciding the status a post already has changes nothing and sends no webhook. A post whose `approval_status` is `null` (its profile didn’t require approval when it was created or its content last edited) returns 409 `approval_not_required`, and one already publishing or published returns 409 `conflict`. Example: `POST /v1/posts/{id}/reject` with `{}`.",
         "tags": ["Posts"],
         "parameters": [
           {
@@ -31058,7 +31004,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "The post shape this variant publishes as, derived from its media exactly as publishing derives it (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, not yet probed, or doesn’t fit the platform (an issue says why)."
+                            "description": "The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why)."
                           }
                         },
                         "required": ["index", "platform", "post_type"]
@@ -31867,7 +31813,7 @@
       "get": {
         "operationId": "posts.getAnalytics",
         "summary": "Retrieve post analytics",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:read` scoped to the profile that owns the post.\n\nReads each variant’s metrics live from its platform. TikTok, Instagram and Facebook Page variants return metrics; X and LinkedIn variants return `analytics_not_supported`. A variant with nothing to read (not published, connection removed, not public, deleted, or not yet reported by the platform) returns `analytics_no_data`. TikTok updates metrics 24–48 hours after the activity, and Meta can take up to 48 hours to report a new post. Returns 404 if the post does not exist in your account, 409 if an account must be reconnected, and 502 if the platform’s call fails.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:read` scoped to the profile that owns the post.\n\nReturns each variant’s lifetime metrics. TikTok, Instagram and Facebook Page variants return metrics. Variants on other platforms, and ordinary (non-Reel) Facebook Page videos, return `analytics_not_supported`. A variant with nothing to report returns `analytics_no_data`: it isn’t published, its connection was removed, the post was deleted or made private on the platform, the TikTok account hasn’t turned on analytics in the TikTok app, or the platform hasn’t reported it yet. TikTok updates metrics 24–48 hours after the activity, and Meta can take up to 48 hours to report a new post. Returns 404 if the post doesn’t exist in your account, 409 if an account must be reconnected, and 502 if the platform fails or throttles the request.",
         "tags": ["Analytics"],
         "parameters": [
           {
@@ -32791,7 +32737,7 @@
       "get": {
         "operationId": "tiktok.creatorInfo",
         "summary": "Retrieve TikTok creator info",
-        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:read` scoped to the profile that owns the connection.\n\nRetrieves a TikTok account’s publish options live from TikTok: the creator nickname + avatar, the audiences (`privacy_options`) available for photo posts, the Comment/Duet/Stitch availability, and the maximum video length. Returns 404 if the connection does not exist in your account or is not a TikTok connection, 409 if the TikTok account must be reconnected, and 502 if TikTok’s call fails.",
+        "description": "**Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:read` scoped to the profile that owns the connection.\n\nRetrieves a TikTok account’s current publish options, as TikTok reports them: the creator nickname + avatar, the audiences (`privacy_options`) available for photo posts, the Comment/Duet/Stitch availability, and the maximum video length. Returns 404 if the connection does not exist in your account or is not a TikTok connection, 409 if the TikTok account must be reconnected, and 502 if TikTok fails or throttles the request.",
         "tags": ["TikTok"],
         "parameters": [
           {
@@ -33709,9 +33655,6 @@
             "in": "query",
             "schema": {
               "enum": [
-                "meta_ads",
-                "google_ads",
-                "tiktok_ads",
                 "x",
                 "linkedin",
                 "facebook_page",
@@ -33833,9 +33776,6 @@
                             "anyOf": [
                               {
                                 "enum": [
-                                  "meta_ads",
-                                  "google_ads",
-                                  "tiktok_ads",
                                   "x",
                                   "linkedin",
                                   "facebook_page",
@@ -33844,7 +33784,7 @@
                                   "youtube"
                                 ],
                                 "type": "string",
-                                "description": "Social platform a connection targets. `meta_ads`, `google_ads`, and `tiktok_ads` are legacy values from removed ads support; they can no longer be connected."
+                                "description": "Social platform a connection targets."
                               },
                               {
                                 "type": "null"
@@ -34063,7 +34003,7 @@
                                 "type": "null"
                               }
                             ],
-                            "description": "Typed error `{ code, message }` for a failed action, or null on success. INVARIANT: `status: \"error\"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`. Stored as jsonb."
+                            "description": "Typed error `{ code, message }` for a failed action, or null on success. `status: \"error\"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`."
                           },
                           "outcome": {
                             "anyOf": [
@@ -35182,9 +35122,6 @@
                       "anyOf": [
                         {
                           "enum": [
-                            "meta_ads",
-                            "google_ads",
-                            "tiktok_ads",
                             "x",
                             "linkedin",
                             "facebook_page",
@@ -35193,7 +35130,7 @@
                             "youtube"
                           ],
                           "type": "string",
-                          "description": "Social platform a connection targets. `meta_ads`, `google_ads`, and `tiktok_ads` are legacy values from removed ads support; they can no longer be connected."
+                          "description": "Social platform a connection targets."
                         },
                         {
                           "type": "null"
@@ -35412,7 +35349,7 @@
                           "type": "null"
                         }
                       ],
-                      "description": "Typed error `{ code, message }` for a failed action, or null on success. INVARIANT: `status: \"error\"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`. Stored as jsonb."
+                      "description": "Typed error `{ code, message }` for a failed action, or null on success. `status: \"error\"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`."
                     },
                     "outcome": {
                       "anyOf": [
@@ -42762,7 +42699,7 @@
                       ],
                       "type": "string"
                     },
-                    "description": "What the token grants — coarse `resource:read` / `resource:write` / `resource:delete` per business area, plus `posts:approve` (lets the token approve or reject posts). At least one is required (a token with no scopes can do nothing). Money/structural writes are not a scope: those endpoints are server-side only and a browser token simply cannot reach them."
+                    "description": "What the token grants — coarse `resource:read` / `resource:write` / `resource:delete` per business area, plus `posts:approve` (lets the token approve or reject posts). At least one is required (a token with no scopes can do nothing). Money/structural writes are not a scope: those endpoints accept only a secret `pr_` key, so a browser token cannot reach them."
                   },
                   "ttl_seconds": {
                     "type": "integer",

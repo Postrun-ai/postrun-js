@@ -13,9 +13,9 @@ import type { Connection, DiscoverableAccountList } from '@postrun/js';
  *   1. It NEVER throws: every path resolves to one typed `ConnectOutcome`, so the
  *      hook can map it straight to a UI state and a seam can't crash a host app.
  *   2. Correlation is EXACT: `nango.auth()` resolves with the Nango `connectionId`,
- *      the SAME value the auth webhook stores as `nango_connection_id`. We poll the
- *      connections list filtered by that id, so the row this grant produced is found
- *      unambiguously — a concurrent connect on the same profile can't be mis-picked.
+ *      which we pass as the connections list's `grant_id` filter. Polling that
+ *      list finds the row this grant produced unambiguously — a concurrent connect
+ *      on the same profile can't be mis-picked.
  *
  * All seams (the Nango grant, the host's account picker, the four API calls) are
  * INJECTED, so the whole machine unit-tests without a DOM, a network, or a real
@@ -54,8 +54,8 @@ export interface ConnectMachineDeps {
   /** Resolve the user's chosen external account id — the host app's picker. */
   readonly chooseAccount: (accounts: DiscoverableAccount[]) => Promise<string>;
   /** List this profile's connections filtered by the Nango `connectionId`. */
-  readonly listByNangoConnectionId: (
-    nangoConnectionId: string,
+  readonly listByGrantId: (
+    grantId: string,
   ) => Promise<Connection[]>;
   /** Discover the accounts reachable through a pending connection's grant. */
   readonly discoverAccounts: (
@@ -127,12 +127,12 @@ async function grant(
  * slow webhook, not an error). */
 async function awaitGrantedConnection(
   deps: ConnectMachineDeps,
-  nangoConnectionId: string,
+  grantId: string,
 ): Promise<Connection | null> {
   try {
     return await pWaitFor<Connection>(
       async () => {
-        const rows = await deps.listByNangoConnectionId(nangoConnectionId);
+        const rows = await deps.listByGrantId(grantId);
         const match = rows[0];
 
         return match ? pWaitFor.resolveWith(match) : false;

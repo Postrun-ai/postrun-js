@@ -1,14 +1,12 @@
 import type {
-  ConnectionKind,
   ConnectionStatus,
   ListMediaQuery,
   ListPostsQuery,
   ListProfilesQuery,
 } from '@postrun/js';
 
-/** The connection-list filter that keys the cache (social/ads + lifecycle). */
+/** The connection-list filter that keys the cache (lifecycle status). */
 export interface ConnectionsFilter {
-  kind?: ConnectionKind;
   status?: ConnectionStatus;
 }
 

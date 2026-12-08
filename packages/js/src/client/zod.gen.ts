@@ -641,7 +641,7 @@ export const zAccountMetrics = z.union([
 ]);
 
 /**
- * A connected account’s metrics, read live from the platform.
+ * A connected account’s metrics.
  */
 export const zConnectionAnalytics = z.object({
     object: z.literal('connection_analytics'),
@@ -656,7 +656,6 @@ export const zConnectionAnalytics = z.object({
 export const zDiscoverableAccount = z.object({
     external_account_id: z.string(),
     name: z.string().nullable(),
-    currency: z.string().nullable(),
     username: z.string().nullish(),
     avatar_url: z.string().nullish(),
     profile_url: z.string().nullish(),
@@ -674,7 +673,7 @@ export const zConnectSession = z.object({
     connect_token: z.string(),
     connect_session_token: z.string(),
     provider_config_key: z.string(),
-    nango_host: z.string(),
+    connect_host: z.string(),
     expires_at: z.string()
 });
 
@@ -887,7 +886,7 @@ export const zPostVariantAnalytics = z.object({
 });
 
 /**
- * Metrics for each of a post’s variants, read live from each platform.
+ * Metrics for each of a post’s variants.
  */
 export const zPostAnalytics = z.object({
     object: z.literal('post_analytics'),
@@ -924,12 +923,7 @@ export const zPostVariantStatus = z.enum([
 ]);
 
 /**
- * Whether the connection targets a posting social network (`posting`) or a legacy, no-longer-supported ads platform (`ads`). Computed from the platform.
- */
-export const zConnectionKind = z.enum(['posting', 'ads']);
-
-/**
- * Lifecycle status: `pending` (no account chosen), `active` (account selected, grant healthy), or `needs_reauth` (the OAuth grant died — reconnect needed). Computed from reauth_at and external_account_id.
+ * Lifecycle status: `pending` (authorized, but no account chosen yet), `active` (an account is selected and its authorization works), or `needs_reauth` (the platform authorization stopped working; the user must reconnect).
  */
 export const zConnectionStatus = z.enum([
     'pending',
@@ -941,9 +935,6 @@ export const zConnection = z.object({
     id: z.string(),
     profile_id: z.string(),
     platform: z.enum([
-        'meta_ads',
-        'google_ads',
-        'tiktok_ads',
         'x',
         'linkedin',
         'facebook_page',
@@ -951,7 +942,6 @@ export const zConnection = z.object({
         'tiktok',
         'youtube'
     ]),
-    kind: zConnectionKind,
     status: zConnectionStatus,
     external_account_id: z.string().nullable(),
     external_account_name: z.string().nullable(),
@@ -959,7 +949,6 @@ export const zConnection = z.object({
     avatar_url: z.string().nullable(),
     profile_url: z.string().nullable(),
     reauth_at: z.string().nullable(),
-    currency: z.string().nullable(),
     created_at: z.string().nullable(),
     updated_at: z.string().nullable(),
     capabilities: zConnectionCapabilities.nullable()
@@ -990,7 +979,7 @@ export const zTikTokPostSettings = z.object({
 });
 
 /**
- * A TikTok account's publish options, fetched live from TikTok. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account.
+ * A TikTok account's current publish options, as TikTok reports them. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account.
  */
 export const zTikTokCreatorInfo = z.object({
     creator: z.object({
@@ -1398,8 +1387,7 @@ export const zConnectionsListByProfilePath = z.object({
 export const zConnectionsListByProfileQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
     offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
-    nango_connection_id: z.string().min(1).optional(),
-    kind: zConnectionKind.optional(),
+    grant_id: z.string().min(1).optional(),
     status: zConnectionStatus.optional()
 });
 
@@ -1784,7 +1772,7 @@ export const zMediaListPartsPath = z.object({
 });
 
 /**
- * The parts R2 already holds for this upload (ascending). Skip re-uploading these to resume after a dropped connection.
+ * The parts already received for this upload (ascending). Skip re-uploading these to resume after a dropped connection.
  */
 export const zMediaListPartsResponse = z.object({
     parts: z.array(z.object({
@@ -2168,9 +2156,6 @@ export const zLogsListQuery = z.object({
     profile_id: z.string().optional(),
     connection_id: z.string().optional(),
     platform: z.enum([
-        'meta_ads',
-        'google_ads',
-        'tiktok_ads',
         'x',
         'linkedin',
         'facebook_page',
@@ -2215,9 +2200,6 @@ export const zLogsListResponse = z.object({
         ]),
         status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
         platform: z.enum([
-            'meta_ads',
-            'google_ads',
-            'tiktok_ads',
             'x',
             'linkedin',
             'facebook_page',
@@ -2457,9 +2439,6 @@ export const zLogsGetResponse = z.object({
     ]),
     status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
     platform: z.enum([
-        'meta_ads',
-        'google_ads',
-        'tiktok_ads',
         'x',
         'linkedin',
         'facebook_page',

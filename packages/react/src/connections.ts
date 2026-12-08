@@ -207,7 +207,7 @@ export function useConnect({
         sessionRef.current = {
           token: data.connect_session_token,
           providerConfigKey: data.provider_config_key,
-          host: data.nango_host,
+          host: data.connect_host,
         };
         setState({ phase: 'idle' });
       })
@@ -284,11 +284,11 @@ export function useConnect({
           pickRef.current = { resolve, reject };
           setState({ phase: 'picking', accounts });
         }),
-      listByNangoConnectionId: async (nangoConnectionId) => {
+      listByGrantId: async (grantId) => {
         const { data } = await connectionsListByProfile({
           client,
           path: { id: profileId },
-          query: { nango_connection_id: nangoConnectionId },
+          query: { grant_id: grantId },
         });
         return data?.data ?? [];
       },
@@ -368,9 +368,8 @@ export function useConnect({
 }
 
 /**
- * List a profile's connected accounts. Pass a `filter` to narrow by `kind`
- * (`posting` = social, `ads`) or `status` — e.g. a composer fetches
- * `{ kind: 'posting' }` to show only the social accounts it can publish to.
+ * List a profile's connected accounts. Pass a `filter` to narrow by `status` —
+ * e.g. `{ status: 'active' }` to show only the accounts ready to publish to.
  */
 export function useConnections(profileId: string, filter?: ConnectionsFilter) {
   const { client, queryClient } = usePostrun();

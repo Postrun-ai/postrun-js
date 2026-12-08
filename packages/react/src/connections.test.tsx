@@ -34,7 +34,7 @@ const SESSION = {
   connect_token: 'eyJ.scoped.token',
   connect_session_token: 'cst_1',
   provider_config_key: 'twitter-v2',
-  nango_host: 'https://auth.postrun.ai',
+  connect_host: 'https://auth.postrun.ai',
   expires_at: '2026-01-01T00:00:00Z',
 };
 
@@ -69,7 +69,6 @@ const CONNECTION = {
   platform: 'x',
   external_account_id: null,
   external_account_name: null,
-  currency: null,
   created_at: null,
   updated_at: null,
 };
@@ -91,7 +90,7 @@ const CONN_LIST = {
 
 const ACCOUNTS = {
   object: 'list',
-  data: [{ external_account_id: 'acc_1', name: 'Acme', currency: 'USD' }],
+  data: [{ external_account_id: 'acc_1', name: 'Acme' }],
 };
 
 /** A connections list filtered to the grant's row (the poll's response). */
@@ -123,17 +122,16 @@ test('useConnections lists a profile’s connections', async () => {
   );
 });
 
-test('useConnections forwards a kind/status filter (e.g. social-only for the composer)', async () => {
+test('useConnections forwards a status filter', async () => {
   const calls = recordFetch(CONN_LIST);
   renderHook(
-    () => useConnections('prof_1', { kind: 'posting', status: 'active' }),
+    () => useConnections('prof_1', { status: 'active' }),
     { wrapper: testWrapper() },
   );
 
   await waitFor(() => expect(calls).toHaveLength(1));
   const url = new URL(calls[0]!.url);
   expect(url.pathname).toMatch(/\/profiles\/prof_1\/connections$/);
-  expect(url.searchParams.get('kind')).toBe('posting');
   expect(url.searchParams.get('status')).toBe('active');
 });
 
@@ -214,7 +212,7 @@ test('useConnect: start() opens nango.auth() in-page (no redirect) → single-ac
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(ACTIVE) };
     return undefined;
@@ -255,7 +253,7 @@ test('useConnect: multi-account grant exposes the picker, then select() activate
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(CONNECTION) }; // PENDING (no account yet)
     if (method === 'GET' && pathname.endsWith('/accounts'))
@@ -314,7 +312,7 @@ test('useConnect: a re-entrant start() while a flow is running is a no-op (one p
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(CONNECTION) }; // PENDING → parks in `picking`
     if (method === 'GET' && pathname.endsWith('/accounts'))
@@ -347,7 +345,7 @@ test('useConnect: reset() during picking unwinds the flow and re-mints to idle',
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(CONNECTION) };
     if (method === 'GET' && pathname.endsWith('/accounts'))
@@ -385,7 +383,7 @@ test('useConnect: unmounting mid-flow fires no onConnected (no setState after un
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(ACTIVE) };
     return undefined;
@@ -568,7 +566,7 @@ test('useConnect: a successful connect auto-refetches useConnections', async () 
         return json(SESSION, 201);
       if (request.method === 'GET' && pathname.endsWith('/connections')) {
         // The flow's correlation poll (filtered) vs the `useConnections` query.
-        if (url.searchParams.get('nango_connection_id') === 'nango_1')
+        if (url.searchParams.get('grant_id') === 'nango_1')
           return json(listOf(ACTIVE));
         listCalls.push(pathname);
         return json(CONN_LIST);
@@ -748,7 +746,7 @@ test('useConnect: onSuccess fires on a single-account active connect', async () 
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(ACTIVE) };
     return undefined;
@@ -778,7 +776,7 @@ test('useConnect: onSuccess ALSO fires on connected_pending (grant landed, binds
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
-      url.searchParams.get('nango_connection_id') === 'nango_1'
+      url.searchParams.get('grant_id') === 'nango_1'
     )
       return { body: listOf(CONNECTION) }; // PENDING (no account)
     // Discovery not supported → connected_pending (fast — no poll timeout).

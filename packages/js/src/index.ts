@@ -37,7 +37,6 @@ export type {
   Connection,
   ConnectionList,
   ListConnectionsQuery,
-  ConnectionKind,
   ConnectionStatus,
   ConnectSession,
   ConnectablePlatform,

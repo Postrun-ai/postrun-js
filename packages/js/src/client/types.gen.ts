@@ -27,11 +27,11 @@ export type Media = {
     object: 'media';
     profile_id: string;
     /**
-     * The detected asset family (image/video/gif/document). We sniff it from the uploaded bytes. null only in the brief pre-detection window while status is `uploading`; non-null once probed.
+     * The asset family (image/video/gif/document), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized.
      */
     kind: MediaKind | null;
     /**
-     * The detected MIME of the uploaded original (e.g. video/mp4), sniffed from the bytes. null only in the brief pre-detection window while status is `uploading`.
+     * The MIME type of the uploaded original (e.g. video/mp4), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized.
      */
     content_type: string | null;
     status: MediaStatus;
@@ -135,39 +135,34 @@ export type Connection = {
      */
     profile_id: string;
     /**
-     * Social platform a connection targets. `meta_ads`, `google_ads`, and `tiktok_ads` are legacy values from removed ads support; they can no longer be connected.
+     * Social platform a connection targets.
      */
-    platform: 'meta_ads' | 'google_ads' | 'tiktok_ads' | 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
-    kind: ConnectionKind;
+    platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
     status: ConnectionStatus;
     /**
      * Platform account id selected from the grant (e.g. a Facebook Page id), or null while the connection is pending account selection.
      */
     external_account_id: string | null;
     /**
-     * Display cache of the platform account's name, or null if unknown.
+     * The platform account's display name, or null if the platform doesn't share it. Read from the platform; it can lag behind changes made there.
      */
     external_account_name: string | null;
     /**
-     * Display cache of the social account @handle, or null if unknown.
+     * The account’s @handle, or null if the platform doesn’t share it. Read from the platform; it can lag behind changes made there.
      */
     username: string | null;
     /**
-     * Display cache of the social account avatar image url, or null if unknown.
+     * URL of the account’s avatar image, or null if the platform doesn’t share it. Read from the platform; it can lag behind changes made there.
      */
     avatar_url: string | null;
     /**
-     * Display cache of the social account canonical profile url, or null if unknown.
+     * URL of the account’s public profile, or null if the platform doesn’t share it. Read from the platform; it can lag behind changes made there.
      */
     profile_url: string | null;
     /**
-     * ISO-8601 time the OAuth grant was detected dead (reconnect needed), or null when healthy. Drives the computed `needs_reauth` status.
+     * ISO-8601 time the platform authorization stopped working, or null while it works. While set, `status` is `needs_reauth`.
      */
     reauth_at: string | null;
-    /**
-     * ISO-4217 account currency, or null if unknown.
-     */
-    currency: string | null;
     /**
      * ISO-8601 creation time.
      */
@@ -329,7 +324,7 @@ export type PostVariant = {
     id: string;
     object: 'post_variant';
     /**
-     * The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
+     * The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
      */
     post_type: PostType | null;
     /**
@@ -352,7 +347,7 @@ export type PostVariant = {
     id: string;
     object: 'post_variant';
     /**
-     * The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
+     * The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
      */
     post_type: PostType | null;
     /**
@@ -379,7 +374,7 @@ export type PostVariant = {
     id: string;
     object: 'post_variant';
     /**
-     * The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
+     * The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
      */
     post_type: PostType | null;
     /**
@@ -402,7 +397,7 @@ export type PostVariant = {
     id: string;
     object: 'post_variant';
     /**
-     * The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
+     * The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
      */
     post_type: PostType | null;
     /**
@@ -429,7 +424,7 @@ export type PostVariant = {
     id: string;
     object: 'post_variant';
     /**
-     * The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
+     * The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
      */
     post_type: PostType | null;
     /**
@@ -452,7 +447,7 @@ export type PostVariant = {
     id: string;
     object: 'post_variant';
     /**
-     * The post shape, DERIVED from the media (the customer never sends it). null only while the shape is undetermined — referenced media is still being probed (kind not yet known), or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
+     * The post shape, derived from the media (you never send it). null only while the shape is undetermined — referenced media is still processing, or the current media/settings combination has no valid shape for this platform. (A text-capable platform with zero media derives `text`, not null.)
      */
     post_type: PostType | null;
     /**
@@ -487,7 +482,7 @@ export type PostVariantError = {
      */
     display_error: string;
     /**
-     * `true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers (an outage, rate limit, quota or timeout) or something outside the post is fixed (reconnect the account, select it, verify the channel, billing). `POST /v1/posts/{id}/retry` re-sends only these failures. `false`: the post must change first (the platform refused its content, media or settings), or a re-send could post it twice or harm the account (it may already be live, or the account is flagged). Fixed per `code`.
+     * `true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers (an outage, rate limit, quota or timeout) or something outside the post is fixed (reconnect the account, select it, verify the channel, billing). `POST /v1/posts/{id}/retry` re-sends only these failures. `false`: the post must change first (the platform refused its content, media or settings), or a re-send could post it twice or harm the account (it may already be live, or the account is flagged).
      */
     retryable: boolean;
 };
@@ -872,7 +867,7 @@ export type YouTubePostSettings = {
 };
 
 /**
- * A TikTok account's publish options, fetched live from TikTok. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account.
+ * A TikTok account's current publish options, as TikTok reports them. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account.
  */
 export type TikTokCreatorInfo = {
     creator: {
@@ -890,13 +885,13 @@ export type TikTokCreatorInfo = {
 };
 
 /**
- * Metrics for each of a post’s variants, read live from each platform.
+ * Metrics for each of a post’s variants.
  */
 export type PostAnalytics = {
     object: 'post_analytics';
     post_id: string;
     /**
-     * When Postrun read these metrics from the platform.
+     * The time these metrics are current as of.
      */
     fetched_at: string;
     variants: Array<PostVariantAnalytics>;
@@ -928,13 +923,13 @@ export type PostVariantAnalytics = {
 };
 
 /**
- * A connected account’s metrics, read live from the platform.
+ * A connected account’s metrics.
  */
 export type ConnectionAnalytics = {
     object: 'connection_analytics';
     connection_id: string;
     /**
-     * When Postrun read these metrics from the platform.
+     * The time these metrics are current as of.
      */
     fetched_at: string;
     metrics: AccountMetrics;
@@ -1013,7 +1008,7 @@ export type TikTokAccountMetrics = {
      */
     videos_count: number | null;
     /**
-     * Up to one row per UTC day for the 60 days ending yesterday, oldest first; accounts younger than 60 days have fewer. TikTok finalizes a day 24–48 hours after it ends, so the newest rows can still change.
+     * Up to one entry per UTC day for the 60 days ending yesterday, oldest first; accounts younger than 60 days have fewer. TikTok finalizes a day 24–48 hours after it ends, so the newest entries can still change.
      */
     daily: Array<TikTokAccountDay>;
 };
@@ -1196,7 +1191,7 @@ export type InstagramAccountMetrics = {
         } | null;
     };
     /**
-     * Up to one row per day for the last 30 days, oldest first. Reach is the only account metric Meta reports per day.
+     * Up to one entry per day for the last 30 days, oldest first. Reach is the only account metric Meta reports per day.
      */
     daily: Array<InstagramAccountDay>;
 };
@@ -1206,7 +1201,7 @@ export type InstagramAccountMetrics = {
  */
 export type InstagramAccountDay = {
     /**
-     * The day the row covers, YYYY-MM-DD. Meta reports days on Pacific time.
+     * The day this entry covers, YYYY-MM-DD. Meta reports days on Pacific time.
      */
     date: string;
     /**
@@ -1294,7 +1289,7 @@ export type FacebookPageMetrics = {
      */
     followers_count: number | null;
     /**
-     * Up to one row per day for the last 90 days, oldest first. Meta updates Page insights about once a day.
+     * Up to one entry per day for the last 90 days, oldest first. Meta updates Page insights about once a day.
      */
     daily: Array<FacebookPageDay>;
 };
@@ -1304,7 +1299,7 @@ export type FacebookPageMetrics = {
  */
 export type FacebookPageDay = {
     /**
-     * The day the row covers, YYYY-MM-DD. Meta reports days on Pacific time.
+     * The day this entry covers, YYYY-MM-DD. Meta reports days on Pacific time.
      */
     date: string;
     /**
@@ -1368,10 +1363,6 @@ export type DiscoverableAccount = {
      */
     name: string | null;
     /**
-     * ISO-4217 account currency, or null if the platform omits it.
-     */
-    currency: string | null;
-    /**
      * Social account @handle for this discoverable account, or null (gated handles).
      */
     username?: string | null;
@@ -1420,17 +1411,17 @@ export type ConnectSession = {
      */
     connect_token: string;
     /**
-     * The raw Nango connect-session token to pass to `nango.auth()` for the embedded (no-redirect) flow. ~30-min short-lived scoped bearer — keep in client memory, never log.
+     * Session token for the embedded (no-redirect) connect flow that `@postrun/react` runs in your page. Expires at `expires_at`, about 30 minutes after creation; keep it in memory and never log it.
      */
     connect_session_token: string;
     /**
-     * The Nango integration id for the platform, the first argument to `nango.auth()` (e.g. `facebook` for Meta, `twitter-v2` for X).
+     * Identifies the platform for the embedded connect flow (e.g. `twitter-v2` for X).
      */
     provider_config_key: string;
     /**
-     * The Nango host the embedded SDK constructs its client with (`new Nango({ host, connectSessionToken })`).
+     * Host that serves the embedded connect flow.
      */
-    nango_host: string;
+    connect_host: string;
     /**
      * ISO-8601 time when the session token expires.
      */
@@ -1452,12 +1443,7 @@ export type PostStatus = 'draft' | 'scheduled' | 'publishing' | 'partially_publi
 export type PostVariantStatus = 'draft' | 'scheduled' | 'publishing' | 'published' | 'failed';
 
 /**
- * Whether the connection targets a posting social network (`posting`) or a legacy, no-longer-supported ads platform (`ads`). Computed from the platform.
- */
-export type ConnectionKind = 'posting' | 'ads';
-
-/**
- * Lifecycle status: `pending` (no account chosen), `active` (account selected, grant healthy), or `needs_reauth` (the OAuth grant died — reconnect needed). Computed from reauth_at and external_account_id.
+ * Lifecycle status: `pending` (authorized, but no account chosen yet), `active` (an account is selected and its authorization works), or `needs_reauth` (the platform authorization stopped working; the user must reconnect).
  */
 export type ConnectionStatus = 'pending' | 'active' | 'needs_reauth';
 
@@ -2929,15 +2915,11 @@ export type ConnectionsListByProfileData = {
          */
         offset?: number;
         /**
-         * Return only the connection backed by this Nango grant id (exact match). Used by the hosted connect page to resolve the row a grant produced.
+         * Return only the connection a connect flow created: the `connectionId` the connect popup returns once the user authorizes (exact match).
          */
-        nango_connection_id?: string;
+        grant_id?: string;
         /**
-         * Return only connections of this kind (`posting` or `ads`). Translated server-side to a filter on the underlying `platform` column.
-         */
-        kind?: ConnectionKind;
-        /**
-         * Return only connections in this lifecycle status (`pending`, `active`, or `needs_reauth`). Translated server-side to predicates on `external_account_id`/`reauth_at`.
+         * Return only connections in this lifecycle status: `pending`, `active`, or `needs_reauth`.
          */
         status?: ConnectionStatus;
     };
@@ -4826,7 +4808,7 @@ export type MediaCreateData = {
          */
         profile_id: string;
         /**
-         * A public https URL to import the bytes from. When supplied, we fetch (SSRF-guarded), validate, transform, and store the media server-side — no signed upload target is returned (`upload` is null). Omit it to PUT the bytes to the signed upload target instead. Size limits match a direct upload: a video may be up to 4 GB, every other kind up to 1 GB (a larger source is rejected with `media_too_large`).
+         * A public https URL to import the bytes from. When supplied, Postrun fetches, validates and processes the file for you — no upload session is returned (`upload` is null). Omit it to upload the bytes in parts with the returned `upload` session instead. Size limits match a direct upload: a video may be up to 4 GB, every other kind up to 1 GB (a larger source is rejected with `media_too_large`).
          */
         source_url?: string;
         /**
@@ -5071,11 +5053,11 @@ export type MediaCreateResponses = {
         object: 'media';
         profile_id: string;
         /**
-         * The detected asset family (image/video/gif/document). We sniff it from the uploaded bytes. null only in the brief pre-detection window while status is `uploading`; non-null once probed.
+         * The asset family (image/video/gif/document), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized.
          */
         kind: MediaKind | null;
         /**
-         * The detected MIME of the uploaded original (e.g. video/mp4), sniffed from the bytes. null only in the brief pre-detection window while status is `uploading`.
+         * The MIME type of the uploaded original (e.g. video/mp4), detected from the file’s contents. null while `status` is `uploading`, and on a failed asset whose format isn’t supported or couldn’t be recognized.
          */
         content_type: string | null;
         status: MediaStatus;
@@ -5169,15 +5151,15 @@ export type MediaCreateResponses = {
         updated_at: string;
         upload: {
             /**
-             * The R2 multipart upload id. Echoed for your reference; the sub-endpoints read it from the asset, so you never pass it back.
+             * The multipart upload id. Echoed for your reference; the other upload endpoints read it from the asset, so you never pass it back.
              */
             upload_id: string;
             /**
-             * The R2 object key the parts assemble into (for your logs).
+             * An identifier for the assembled file, for your logs.
              */
             key: string;
             /**
-             * Chunk the file at exactly this many bytes. Every part except the last MUST be this size (an R2 requirement); the last part is whatever remains.
+             * Chunk the file at exactly this many bytes. Every part except the last must be this size; the last part is whatever remains.
              */
             part_size: number;
             /**
@@ -5613,7 +5595,7 @@ export type MediaUpdateData = {
             [key: string]: string | number | boolean;
         };
         /**
-         * Extend the targeted set with these post platforms. A ready asset resolves them immediately from its stored source; an un-probed one resolves them on the next read. Already-targeted targets are unaffected.
+         * Extend the targeted set with these post platforms. A ready image or GIF gains them right away. A ready video or document returns to `uploading`, and an `uploading` asset renders the new targets as you poll `GET /v1/media/{id}`. An asset still `processing` returns 409 `media_processing`; retry once it is `ready`. A `failed` asset keeps its targets unchanged. Already-targeted targets are unaffected.
          */
         targets?: Array<PostPlatform>;
     };
@@ -6227,7 +6209,7 @@ export type MediaListPartsError = MediaListPartsErrors[keyof MediaListPartsError
 
 export type MediaListPartsResponses = {
     /**
-     * The parts R2 already holds for this upload (ascending). Skip re-uploading these to resume after a dropped connection.
+     * The parts already received for this upload (ascending). Skip re-uploading these to resume after a dropped connection.
      */
     200: {
         parts: Array<{
@@ -6243,7 +6225,7 @@ export type MediaListPartsResponse = MediaListPartsResponses[keyof MediaListPart
 export type MediaCompleteData = {
     body: {
         /**
-         * Every part you uploaded, as `{ part_number, etag }`. The ETag is what R2 returned on each part PUT.
+         * Every part you uploaded, as `{ part_number, etag }`. The ETag is the `ETag` header each part upload returned.
          */
         parts: Array<{
             part_number: number;
@@ -8613,7 +8595,7 @@ export type PostsValidateResponses = {
             index: number;
             platform: PostPlatform;
             /**
-             * The post shape this variant publishes as, derived from its media exactly as publishing derives it (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, not yet probed, or doesn’t fit the platform (an issue says why).
+             * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
              */
             post_type: PostType | null;
         }>;
@@ -9097,7 +9079,7 @@ export type LogsListData = {
         /**
          * Only logs targeting this platform.
          */
-        platform?: 'meta_ads' | 'google_ads' | 'tiktok_ads' | 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+        platform?: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
         /**
          * Only logs with this outcome.
          */
@@ -9338,7 +9320,7 @@ export type LogsListResponses = {
             /**
              * Platform the action targeted, or null.
              */
-            platform: 'meta_ads' | 'google_ads' | 'tiktok_ads' | 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube' | null;
+            platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube' | null;
             /**
              * HTTP method of the originating request, or null.
              */
@@ -9356,7 +9338,7 @@ export type LogsListResponses = {
              */
             response_body?: unknown | null;
             /**
-             * Typed error `{ code, message }` for a failed action, or null on success. INVARIANT: `status: "error"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`. Stored as jsonb.
+             * Typed error `{ code, message }` for a failed action, or null on success. `status: "error"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`.
              */
             error: {
                 /**
@@ -9676,7 +9658,7 @@ export type LogsGetResponses = {
         /**
          * Platform the action targeted, or null.
          */
-        platform: 'meta_ads' | 'google_ads' | 'tiktok_ads' | 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube' | null;
+        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube' | null;
         /**
          * HTTP method of the originating request, or null.
          */
@@ -9694,7 +9676,7 @@ export type LogsGetResponses = {
          */
         response_body?: unknown | null;
         /**
-         * Typed error `{ code, message }` for a failed action, or null on success. INVARIANT: `status: "error"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`. Stored as jsonb.
+         * Typed error `{ code, message }` for a failed action, or null on success. `status: "error"` always carries a non-null `error`. For a publish that failed/partially-published it is the rollup summary (`post_publish_failed` / `post_partially_published`), distinct from any single target — the per-target reasons live in `outcome.targets[].error`.
          */
         error: {
             /**
@@ -11605,7 +11587,7 @@ export type TokensMintData = {
             type: 'all';
         };
         /**
-         * What the token grants — coarse `resource:read` / `resource:write` / `resource:delete` per business area, plus `posts:approve` (lets the token approve or reject posts). At least one is required (a token with no scopes can do nothing). Money/structural writes are not a scope: those endpoints are server-side only and a browser token simply cannot reach them.
+         * What the token grants — coarse `resource:read` / `resource:write` / `resource:delete` per business area, plus `posts:approve` (lets the token approve or reject posts). At least one is required (a token with no scopes can do nothing). Money/structural writes are not a scope: those endpoints accept only a secret `pr_` key, so a browser token cannot reach them.
          */
         scopes: Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete'>;
         /**

@@ -54,10 +54,11 @@ function landscapeVideo(id: string): MediaResource {
 function renderPost(
   media: MediaResource[],
   props: Partial<FacebookPostPreviewProps> = {},
+  settings?: FacebookPreviewVariant['settings'],
 ) {
   return render(
     <FacebookPostPreview
-      variant={fbVariant({ media: media.map((m) => ({ media_id: m.id })) })}
+      variant={fbVariant({ media: media.map((m) => ({ media_id: m.id })), settings })}
       connection={conn}
       media={media}
       {...props}
@@ -197,18 +198,28 @@ describe('<FacebookPostPreview> video', () => {
     expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'vid_1' }));
   });
 
-  it('shows a vertical video as a dark Reel with the overlay and click', () => {
+  it('shows a Reel as a dark Reel with the overlay and click', () => {
     const onMediaClick = vi.fn<(media: ResolvedMedia) => void>();
-    renderPost([readyVideo('vid_1', 'facebook_page')], {
-      onMediaClick,
-      mediaOverlay: pins,
-      theme: 'light',
-    });
+    renderPost(
+      [readyVideo('vid_1', 'facebook_page')],
+      { onMediaClick, mediaOverlay: pins, theme: 'light' },
+      { video_format: 'reel' },
+    );
 
     expect(screen.getByText('Reels')).toBeDefined();
     expect(screen.getByTestId('pin').textContent).toBe('vid_1');
     fireEvent.click(screen.getByRole('button', { name: 'Video' }));
     expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'vid_1' }));
+  });
+  it('shows a landscape video as a Reel when video_format is reel', () => {
+    renderPost([landscapeVideo('vid_1')], {}, { video_format: 'reel' });
+    expect(screen.getByText('Reels')).toBeDefined();
+  });
+
+  it('shows a vertical video as a feed video when video_format is video', () => {
+    renderPost([readyVideo('vid_1', 'facebook_page')], {}, { video_format: 'video' });
+    expect(screen.queryByText('Reels')).toBeNull();
+    expect(document.querySelector('video')?.getAttribute('src')).toBe('https://cdn.test/vid_1.mp4');
   });
 });
 

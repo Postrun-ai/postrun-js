@@ -11,7 +11,7 @@ import { FILL, FONT_STACK } from './theme';
 
 const REEL_ASPECT = 9 / 16;
 
-/** A vertical video as a Facebook Reel: always dark, 9:16, the Page and caption
+/** A video as a Facebook Reel: always dark, 9:16, the Page and caption
  * over the bottom of the video, and the Like, Comment and Share rail. */
 export function Reel({ className, style }: { className?: string; style?: CSSProperties }) {
   const { author, variant, media, mediaPending, mediaOverlay, onMediaClick } = useFacebookPreview();

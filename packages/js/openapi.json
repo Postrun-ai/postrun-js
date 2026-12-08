@@ -59,6 +59,7 @@
           "media_aspect_ratio_unsupported",
           "media_gif_unsupported",
           "media_gif_too_many_frames",
+          "media_upload_abandoned",
           "media_resolution_too_high",
           "media_format_recompressed",
           "media_resolution_downscaled",
@@ -123,8 +124,8 @@
           "instagram_not_authorized",
           "instagram_publish_failed",
           "instagram_comment_failed",
-          "facebook_reel_processing",
-          "facebook_reel_failed",
+          "facebook_video_processing",
+          "facebook_video_failed",
           "facebook_rate_limited",
           "facebook_duplicate_content",
           "facebook_temporarily_blocked",
@@ -288,6 +289,7 @@
                       "video_duration_exceeds_max",
                       "video_transform_failed",
                       "media_fetch_failed",
+                      "media_upload_abandoned",
                       "document_format_unsupported",
                       "document_too_large",
                       "document_too_many_pages"
@@ -503,6 +505,7 @@
                           "video_duration_exceeds_max",
                           "video_transform_failed",
                           "media_fetch_failed",
+                          "media_upload_abandoned",
                           "document_format_unsupported",
                           "document_too_large",
                           "document_too_many_pages"
@@ -564,6 +567,7 @@
                           "video_duration_exceeds_max",
                           "video_transform_failed",
                           "media_fetch_failed",
+                          "media_upload_abandoned",
                           "document_format_unsupported",
                           "document_too_large",
                           "document_too_many_pages"
@@ -2003,6 +2007,7 @@
               "media_aspect_ratio_unsupported",
               "media_gif_unsupported",
               "media_gif_too_many_frames",
+              "media_upload_abandoned",
               "media_resolution_too_high",
               "media_format_recompressed",
               "media_resolution_downscaled",
@@ -2067,8 +2072,8 @@
               "instagram_not_authorized",
               "instagram_publish_failed",
               "instagram_comment_failed",
-              "facebook_reel_processing",
-              "facebook_reel_failed",
+              "facebook_video_processing",
+              "facebook_video_failed",
               "facebook_rate_limited",
               "facebook_duplicate_content",
               "facebook_temporarily_blocked",
@@ -2361,7 +2366,7 @@
           "visibility": {
             "enum": ["PUBLIC", "CONNECTIONS"],
             "type": "string",
-            "description": "Audience. PUBLIC or CONNECTIONS."
+            "description": "Audience. PUBLIC or CONNECTIONS. A draft may omit it; scheduling or publishing requires it."
           },
           "article": {
             "type": "object",
@@ -2471,7 +2476,6 @@
             "description": "Inline @mentions encoded into the commentary at publish."
           }
         },
-        "required": ["visibility"],
         "additionalProperties": false,
         "description": "LinkedIn member or Company Page post settings."
       },
@@ -2487,6 +2491,11 @@
             "type": "string",
             "minLength": 1,
             "description": "Text comment posted on the post right after it publishes (the \"link in first comment\" play). Best-effort: a comment failure leaves the post published and surfaces a warning."
+          },
+          "video_format": {
+            "enum": ["reel", "video"],
+            "type": "string",
+            "description": "How the video posts. `reel`: Facebook Reels (3–90 s, 16:9 to 9:16, at least 540 px on the short side). `video`: an ordinary Page video (1 s to 20 min, up to 1 GB, any shape). Required to schedule or publish a post with a video (a draft saves without it); refused on a post without one. Facebook may still show a short video as a reel, depending on the Page’s own settings."
           }
         },
         "additionalProperties": false,
@@ -4273,7 +4282,8 @@
                 "const": "linkedin"
               },
               "settings": {
-                "$ref": "#/components/schemas/LinkedInPostSettings"
+                "$ref": "#/components/schemas/LinkedInPostSettings",
+                "default": {}
               },
               "connection_id": {
                 "anyOf": [
@@ -4300,7 +4310,7 @@
                 "description": "Ordered media references; the count drives the post-type rules."
               }
             },
-            "required": ["platform", "settings"],
+            "required": ["platform"],
             "additionalProperties": false
           },
           {
@@ -15553,6 +15563,7 @@
                                 "video_duration_exceeds_max",
                                 "video_transform_failed",
                                 "media_fetch_failed",
+                                "media_upload_abandoned",
                                 "document_format_unsupported",
                                 "document_too_large",
                                 "document_too_many_pages"
@@ -15768,6 +15779,7 @@
                                     "video_duration_exceeds_max",
                                     "video_transform_failed",
                                     "media_fetch_failed",
+                                    "media_upload_abandoned",
                                     "document_format_unsupported",
                                     "document_too_large",
                                     "document_too_many_pages"
@@ -15829,6 +15841,7 @@
                                     "video_duration_exceeds_max",
                                     "video_transform_failed",
                                     "media_fetch_failed",
+                                    "media_upload_abandoned",
                                     "document_format_unsupported",
                                     "document_too_large",
                                     "document_too_many_pages"
@@ -30851,6 +30864,7 @@
                               "media_aspect_ratio_unsupported",
                               "media_gif_unsupported",
                               "media_gif_too_many_frames",
+                              "media_upload_abandoned",
                               "media_resolution_too_high",
                               "media_format_recompressed",
                               "media_resolution_downscaled",
@@ -30915,8 +30929,8 @@
                               "instagram_not_authorized",
                               "instagram_publish_failed",
                               "instagram_comment_failed",
-                              "facebook_reel_processing",
-                              "facebook_reel_failed",
+                              "facebook_video_processing",
+                              "facebook_video_failed",
                               "facebook_rate_limited",
                               "facebook_duplicate_content",
                               "facebook_temporarily_blocked",
@@ -33925,6 +33939,7 @@
                                       "media_aspect_ratio_unsupported",
                                       "media_gif_unsupported",
                                       "media_gif_too_many_frames",
+                                      "media_upload_abandoned",
                                       "media_resolution_too_high",
                                       "media_format_recompressed",
                                       "media_resolution_downscaled",
@@ -33989,8 +34004,8 @@
                                       "instagram_not_authorized",
                                       "instagram_publish_failed",
                                       "instagram_comment_failed",
-                                      "facebook_reel_processing",
-                                      "facebook_reel_failed",
+                                      "facebook_video_processing",
+                                      "facebook_video_failed",
                                       "facebook_rate_limited",
                                       "facebook_duplicate_content",
                                       "facebook_temporarily_blocked",
@@ -35273,6 +35288,7 @@
                                 "media_aspect_ratio_unsupported",
                                 "media_gif_unsupported",
                                 "media_gif_too_many_frames",
+                                "media_upload_abandoned",
                                 "media_resolution_too_high",
                                 "media_format_recompressed",
                                 "media_resolution_downscaled",
@@ -35337,8 +35353,8 @@
                                 "instagram_not_authorized",
                                 "instagram_publish_failed",
                                 "instagram_comment_failed",
-                                "facebook_reel_processing",
-                                "facebook_reel_failed",
+                                "facebook_video_processing",
+                                "facebook_video_failed",
                                 "facebook_rate_limited",
                                 "facebook_duplicate_content",
                                 "facebook_temporarily_blocked",

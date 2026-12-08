@@ -204,7 +204,7 @@ describe('overlay placement of a 2:3 photo', () => {
     const media = [videoSized('vid_1', 'facebook_page', TALL)];
     expectPlacement(
       <FacebookPostPreview
-        variant={{ platform: 'facebook_page', media: refs(media) }}
+        variant={{ platform: 'facebook_page', media: refs(media), settings: { video_format: 'reel' } }}
         connection={connection({ platform: 'facebook_page' })}
         media={media}
         mediaOverlay={pins}

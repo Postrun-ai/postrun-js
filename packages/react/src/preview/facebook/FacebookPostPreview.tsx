@@ -9,7 +9,7 @@ import { MediaPlaceholder } from '../MediaPlaceholder';
 import { authorName } from '../author';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
-import { type PreviewConnection, type ResolvedMedia, isReadyMedia } from '../types';
+import { type PreviewConnection, isReadyMedia } from '../types';
 import { Actions } from './Actions';
 import { Caption } from './Caption';
 import { Header } from './Header';
@@ -34,7 +34,8 @@ export { useFacebookPreview };
  * How a Facebook Page post will look in the feed, from a Postrun Facebook
  * variant and the posting `Connection`: the Page header, the caption folded at
  * "… See more", one photo or Facebook's 2/3/4/5+ grid, a video cover, or the link
- * card, then Like, Comment and Share. A vertical video renders as a Reel.
+ * card, then Like, Comment and Share. A video with `video_format: 'reel'`
+ * renders as a Reel.
  *
  * Composable: `<FacebookPostPreview>` is `<FacebookPreviewRoot>` wrapping the
  * Header, Body, Content and Actions parts. Render the Root yourself to reorder,
@@ -75,10 +76,6 @@ type DataInput = Pick<
   'variant' | 'connection' | 'media' | 'linkPreview' | 'mediaOverlay' | 'onMediaClick' | 'time'
 >;
 
-function isVertical(item: ResolvedMedia | undefined) {
-  return Boolean(item?.width && item.height && item.height > item.width);
-}
-
 function useFacebookData({
   variant,
   connection,
@@ -102,7 +99,8 @@ function useFacebookData({
       time,
       media: ready,
       mediaPending: resolved.length > 0 && ready.length === 0,
-      isReel: isVertical(resolved.find((item) => item.kind === 'video')),
+      isReel:
+        variant.settings?.video_format === 'reel' && resolved.some((item) => item.kind === 'video'),
       link: domain && resolved.length === 0 ? { domain, ...linkPreview } : undefined,
       mediaOverlay,
       onMediaClick,

@@ -30,7 +30,7 @@ export interface FacebookPreviewData {
   media: readonly ReadyMedia[];
   /** Media is attached, but none of it has a Facebook rendition yet. */
   mediaPending: boolean;
-  /** A vertical video: Facebook publishes it as a Reel. */
+  /** A video posted with `video_format: 'reel'`. */
   isReel: boolean;
   /** The link card, only on a post without media (Facebook drops it otherwise). */
   link?: FacebookLink;

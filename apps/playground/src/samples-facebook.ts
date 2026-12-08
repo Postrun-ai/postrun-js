@@ -74,7 +74,13 @@ export interface FbSample {
   media: MediaResource[];
 }
 
-function sample(id: string, label: string, body: string, media: MediaResource[], link?: string): FbSample {
+function sample(
+  id: string,
+  label: string,
+  body: string,
+  media: MediaResource[],
+  settings?: FacebookPreviewVariant['settings'],
+): FbSample {
   return {
     id,
     label,
@@ -82,7 +88,7 @@ function sample(id: string, label: string, body: string, media: MediaResource[],
       platform: 'facebook_page',
       body,
       media: media.map((asset) => ({ media_id: asset.id })),
-      settings: link ? { link } : undefined,
+      settings,
     },
     media,
   };
@@ -110,13 +116,15 @@ export const FB_SAMPLES: FbSample[] = [
     photos(8),
   ),
   sample('video', 'Video', 'Watch Sam dial in the winter blend, start to finish. #embercoffee #baristalife', [landscapeVideo]),
-  sample('reel', 'Reel', 'Latte art, one slow pour at a time. #embercoffee #latteart', [verticalVideo]),
+  sample('reel', 'Reel', 'Latte art, one slow pour at a time. #embercoffee #latteart', [verticalVideo], {
+    video_format: 'reel',
+  }),
   sample(
     'link',
     'Link card',
     'Our winter menu is up: oat lattes, pour-over flights and a new cardamom bun. See it all at embercoffee.com/menu',
     [],
-    'https://embercoffee.com/menu',
+    { link: 'https://embercoffee.com/menu' },
   ),
   sample('processing', 'Processing', 'New photos from the roastery, still uploading.', [processingAsset('med_fb_wip')]),
   sample('empty', 'Empty', '', []),

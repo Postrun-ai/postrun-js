@@ -48,6 +48,7 @@ export const zErrorCode = z.enum([
     'media_aspect_ratio_unsupported',
     'media_gif_unsupported',
     'media_gif_too_many_frames',
+    'media_upload_abandoned',
     'media_resolution_too_high',
     'media_format_recompressed',
     'media_resolution_downscaled',
@@ -112,8 +113,8 @@ export const zErrorCode = z.enum([
     'instagram_not_authorized',
     'instagram_publish_failed',
     'instagram_comment_failed',
-    'facebook_reel_processing',
-    'facebook_reel_failed',
+    'facebook_video_processing',
+    'facebook_video_failed',
     'facebook_rate_limited',
     'facebook_duplicate_content',
     'facebook_temporarily_blocked',
@@ -252,6 +253,7 @@ export const zPostVariantError = z.object({
         'media_aspect_ratio_unsupported',
         'media_gif_unsupported',
         'media_gif_too_many_frames',
+        'media_upload_abandoned',
         'media_resolution_too_high',
         'media_format_recompressed',
         'media_resolution_downscaled',
@@ -316,8 +318,8 @@ export const zPostVariantError = z.object({
         'instagram_not_authorized',
         'instagram_publish_failed',
         'instagram_comment_failed',
-        'facebook_reel_processing',
-        'facebook_reel_failed',
+        'facebook_video_processing',
+        'facebook_video_failed',
         'facebook_rate_limited',
         'facebook_duplicate_content',
         'facebook_temporarily_blocked',
@@ -396,7 +398,7 @@ export const zPlatformStatus = z.object({
  * LinkedIn member or Company Page post settings.
  */
 export const zLinkedInPostSettings = z.object({
-    visibility: z.enum(['PUBLIC', 'CONNECTIONS']),
+    visibility: z.enum(['PUBLIC', 'CONNECTIONS']).optional(),
     article: z.object({
         source: z.url(),
         title: z.string().max(400).optional(),
@@ -429,7 +431,8 @@ export const zLinkedInPostSettings = z.object({
  */
 export const zFacebookPagePostSettings = z.object({
     link: z.url().optional(),
-    first_comment: z.string().min(1).optional()
+    first_comment: z.string().min(1).optional(),
+    video_format: z.enum(['reel', 'video']).optional()
 });
 
 /**
@@ -735,6 +738,7 @@ export const zMedia = z.object({
             'video_duration_exceeds_max',
             'video_transform_failed',
             'media_fetch_failed',
+            'media_upload_abandoned',
             'document_format_unsupported',
             'document_too_large',
             'document_too_many_pages'
@@ -790,6 +794,7 @@ export const zMedia = z.object({
                 'video_duration_exceeds_max',
                 'video_transform_failed',
                 'media_fetch_failed',
+                'media_upload_abandoned',
                 'document_format_unsupported',
                 'document_too_large',
                 'document_too_many_pages'
@@ -827,6 +832,7 @@ export const zMedia = z.object({
                 'video_duration_exceeds_max',
                 'video_transform_failed',
                 'media_fetch_failed',
+                'media_upload_abandoned',
                 'document_format_unsupported',
                 'document_too_large',
                 'document_too_many_pages'
@@ -1223,7 +1229,7 @@ export const zPostVariantInput = z.union([
     }),
     z.object({
         platform: z.literal('linkedin'),
-        settings: zLinkedInPostSettings,
+        settings: zLinkedInPostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
@@ -1586,6 +1592,7 @@ export const zMediaCreateResponse = z.object({
             'video_duration_exceeds_max',
             'video_transform_failed',
             'media_fetch_failed',
+            'media_upload_abandoned',
             'document_format_unsupported',
             'document_too_large',
             'document_too_many_pages'
@@ -1641,6 +1648,7 @@ export const zMediaCreateResponse = z.object({
                 'video_duration_exceeds_max',
                 'video_transform_failed',
                 'media_fetch_failed',
+                'media_upload_abandoned',
                 'document_format_unsupported',
                 'document_too_large',
                 'document_too_many_pages'
@@ -1678,6 +1686,7 @@ export const zMediaCreateResponse = z.object({
                 'video_duration_exceeds_max',
                 'video_transform_failed',
                 'media_fetch_failed',
+                'media_upload_abandoned',
                 'document_format_unsupported',
                 'document_too_large',
                 'document_too_many_pages'
@@ -2007,6 +2016,7 @@ export const zPostsValidateResponse = z.object({
             'media_aspect_ratio_unsupported',
             'media_gif_unsupported',
             'media_gif_too_many_frames',
+            'media_upload_abandoned',
             'media_resolution_too_high',
             'media_format_recompressed',
             'media_resolution_downscaled',
@@ -2071,8 +2081,8 @@ export const zPostsValidateResponse = z.object({
             'instagram_not_authorized',
             'instagram_publish_failed',
             'instagram_comment_failed',
-            'facebook_reel_processing',
-            'facebook_reel_failed',
+            'facebook_video_processing',
+            'facebook_video_failed',
             'facebook_rate_limited',
             'facebook_duplicate_content',
             'facebook_temporarily_blocked',
@@ -2261,6 +2271,7 @@ export const zLogsListResponse = z.object({
                 'media_aspect_ratio_unsupported',
                 'media_gif_unsupported',
                 'media_gif_too_many_frames',
+                'media_upload_abandoned',
                 'media_resolution_too_high',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
@@ -2325,8 +2336,8 @@ export const zLogsListResponse = z.object({
                 'instagram_not_authorized',
                 'instagram_publish_failed',
                 'instagram_comment_failed',
-                'facebook_reel_processing',
-                'facebook_reel_failed',
+                'facebook_video_processing',
+                'facebook_video_failed',
                 'facebook_rate_limited',
                 'facebook_duplicate_content',
                 'facebook_temporarily_blocked',
@@ -2502,6 +2513,7 @@ export const zLogsGetResponse = z.object({
             'media_aspect_ratio_unsupported',
             'media_gif_unsupported',
             'media_gif_too_many_frames',
+            'media_upload_abandoned',
             'media_resolution_too_high',
             'media_format_recompressed',
             'media_resolution_downscaled',
@@ -2566,8 +2578,8 @@ export const zLogsGetResponse = z.object({
             'instagram_not_authorized',
             'instagram_publish_failed',
             'instagram_comment_failed',
-            'facebook_reel_processing',
-            'facebook_reel_failed',
+            'facebook_video_processing',
+            'facebook_video_failed',
             'facebook_rate_limited',
             'facebook_duplicate_content',
             'facebook_temporarily_blocked',

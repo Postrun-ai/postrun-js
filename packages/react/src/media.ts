@@ -12,6 +12,7 @@ import {
   waitForMedia,
 } from '@postrun/js';
 import type {
+  CreateMediaResult,
   ListMediaQuery,
   MediaResource,
   MediaTarget,
@@ -41,6 +42,12 @@ export interface MediaUploadOptions {
   altText?: string;
   externalId?: string;
   metadata?: Metadata;
+  /**
+   * Called once per file as soon as its media record exists, before its bytes
+   * finish uploading, so you can attach `media.id` to a draft right away. Not
+   * called when creating the record fails.
+   */
+  onCreated?: (media: CreateMediaResult) => void;
 }
 
 /**
@@ -78,6 +85,8 @@ async function runUpload(
       },
     })
   ).data;
+
+  options.onCreated?.(created);
 
   if (created.upload) {
     // Resilient multipart upload: the SDK util drives `@uppy/aws-s3` headless —

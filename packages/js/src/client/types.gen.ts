@@ -9,7 +9,7 @@ export type ClientOptions = {
  *
  * The closed set of machine-readable Postrun error codes. Branch on this. Each links to https://docs.postrun.ai/errors/<code>.
  */
-export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
 
 /**
  * Structured detail from the wrapped platform: its own error code, the offending field path + value, and its request id (for that platform’s support).
@@ -47,7 +47,7 @@ export type Media = {
      * Asset-wide failure (the original itself is unusable, so no platform can succeed); null otherwise.
      */
     error: {
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
         message: string;
         hint?: string;
         allowed?: Array<string>;
@@ -85,7 +85,7 @@ export type Media = {
             height: number | null;
             bytes: number | null;
             warnings: Array<{
-                code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+                code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
                 message: string;
                 hint?: string;
                 allowed?: Array<string>;
@@ -96,7 +96,7 @@ export type Media = {
                 display_error: string;
             }>;
             errors: Array<{
-                code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+                code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
                 message: string;
                 hint?: string;
                 allowed?: Array<string>;
@@ -149,7 +149,7 @@ export type Connection = {
      */
     external_account_name: string | null;
     /**
-     * Display cache of the social account @handle, or null (platforms that gate it — e.g. LinkedIn).
+     * Display cache of the social account @handle, or null if unknown.
      */
     username: string | null;
     /**
@@ -157,7 +157,7 @@ export type Connection = {
      */
     avatar_url: string | null;
     /**
-     * Display cache of the social account canonical profile url, or null (gated handles).
+     * Display cache of the social account canonical profile url, or null if unknown.
      */
     profile_url: string | null;
     /**
@@ -223,7 +223,10 @@ export type Profile = {
     metadata: {
         [key: string]: string | number | boolean;
     };
-    approval_steps: ApprovalSteps;
+    /**
+     * Whether posts created or edited in this profile start `pending` and publish only once approved.
+     */
+    requires_approval: boolean;
     /**
      * ISO-8601 creation time.
      */
@@ -240,11 +243,11 @@ export type Post = {
     profile_id: string;
     external_id: string | null;
     /**
-     * Derived rollup of the variants’ statuses (never set directly).
+     * Derived rollup of the variants’ statuses (never set directly): `publishing` while any variant is publishing; otherwise `published` when every variant published, `partially_published` when some did; otherwise the first of `scheduled`, `failed`, `draft` that any variant has.
      */
     status: 'draft' | 'scheduled' | 'publishing' | 'partially_published' | 'published' | 'failed';
     /**
-     * Shared schedule (ISO-8601). null = draft or published now. While a post awaits approval, the earliest time it may publish — for `publish: "now"`, the time it was submitted; it publishes on final approval.
+     * Shared schedule (ISO-8601). null = a draft, or a `publish: "now"` post, either published or waiting to publish as soon as it is approved. A post approved after `schedule_at` is held, not published, until you PATCH it a new slot (`post.approved_late`).
      */
     schedule_at: string | null;
     tags: Array<string>;
@@ -256,9 +259,13 @@ export type Post = {
         [key: string]: string | number | boolean;
     };
     /**
-     * Approval-chain progress on the current revision. null when the post has no approval steps.
+     * Where the post stands with its approvers. null when its profile did not require approval when the post was created or its content last edited. Nothing publishes unless this is null or `approved`; editing the content sets it back to `pending`.
      */
-    approval: PostApproval | null;
+    approval_status: PostApprovalStatus | null;
+    /**
+     * When the post was approved or rejected, by Postrun’s clock; null while pending or without approval. An approval after `schedule_at` holds the post (`post.approved_late`).
+     */
+    approval_decided_at: string | null;
     variants: Array<PostVariant>;
     /**
      * ISO-8601 creation time.
@@ -270,22 +277,7 @@ export type Post = {
     updated_at: string;
 };
 
-export type PostApproval = {
-    status: 'pending' | 'approved' | 'rejected';
-    /**
-     * Opaque version of the post's content for this approval round. It increases on every content edit (by more than 1). Echo it back to approve or reject; never compute it.
-     */
-    revision: number;
-    current_step: string | null;
-    steps: Array<{
-        name: string;
-        status: 'approved' | 'rejected' | 'pending' | 'waiting';
-        decided_by: string | null;
-        decided_at: string | null;
-    }>;
-};
-
-export type ApprovalSteps = Array<string>;
+export type PostApprovalStatus = 'pending' | 'approved' | 'rejected';
 
 export type PostWriteResult = {
     id: string;
@@ -293,11 +285,11 @@ export type PostWriteResult = {
     profile_id: string;
     external_id: string | null;
     /**
-     * Derived rollup of the variants’ statuses (never set directly).
+     * Derived rollup of the variants’ statuses (never set directly): `publishing` while any variant is publishing; otherwise `published` when every variant published, `partially_published` when some did; otherwise the first of `scheduled`, `failed`, `draft` that any variant has.
      */
     status: 'draft' | 'scheduled' | 'publishing' | 'partially_published' | 'published' | 'failed';
     /**
-     * Shared schedule (ISO-8601). null = draft or published now. While a post awaits approval, the earliest time it may publish — for `publish: "now"`, the time it was submitted; it publishes on final approval.
+     * Shared schedule (ISO-8601). null = a draft, or a `publish: "now"` post, either published or waiting to publish as soon as it is approved. A post approved after `schedule_at` is held, not published, until you PATCH it a new slot (`post.approved_late`).
      */
     schedule_at: string | null;
     tags: Array<string>;
@@ -309,9 +301,13 @@ export type PostWriteResult = {
         [key: string]: string | number | boolean;
     };
     /**
-     * Approval-chain progress on the current revision. null when the post has no approval steps.
+     * Where the post stands with its approvers. null when its profile did not require approval when the post was created or its content last edited. Nothing publishes unless this is null or `approved`; editing the content sets it back to `pending`.
      */
-    approval: PostApproval | null;
+    approval_status: PostApprovalStatus | null;
+    /**
+     * When the post was approved or rejected, by Postrun’s clock; null while pending or without approval. An approval after `schedule_at` holds the post (`post.approved_late`).
+     */
+    approval_decided_at: string | null;
     variants: Array<PostVariant>;
     /**
      * ISO-8601 creation time.
@@ -322,99 +318,14 @@ export type PostWriteResult = {
      */
     updated_at: string;
     /**
-     * Whether this was a validate-only dry run.
+     * Whether this was a validate-only dry run: true means nothing was stored or published, and the post is a preview.
      */
     dry_run: boolean;
-    /**
-     * Whether the post was actually persisted (false on a dry run).
-     */
-    executed: boolean;
 };
 
 export type PostVariant = {
     platform: 'x';
-    /**
-     * X (Twitter) organic post settings.
-     */
-    settings: {
-        /**
-         * Who may reply. Omit (or `everyone`) = anyone. `everyone` is sugar that is normalised to an omitted field.
-         */
-        reply_settings?: 'everyone' | 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
-        /**
-         * Quote a post by id. Mutually exclusive with poll/card_uri/media. Enterprise-tier at publish.
-         */
-        quote_tweet_id?: string;
-        /**
-         * Create a poll. Mutually exclusive with media, quote, and card_uri.
-         */
-        poll?: {
-            /**
-             * 2–4 options, each 1–25 characters.
-             */
-            options: Array<string>;
-            /**
-             * Poll duration in minutes (5 min – 7 days).
-             */
-            duration_minutes: number;
-            /**
-             * Reply restriction for the poll post (same enum).
-             */
-            reply_settings?: 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
-        };
-        /**
-         * Reply/thread chaining controls.
-         */
-        reply?: {
-            /**
-             * Parent post id; required when `reply` is present.
-             */
-            in_reply_to_tweet_id: string;
-            /**
-             * User ids dropped from the auto-mention chain.
-             */
-            exclude_reply_user_ids?: Array<string>;
-            /**
-             * Auto-prepend the parent participants' @mentions.
-             */
-            auto_populate_reply_metadata?: boolean;
-        };
-        /**
-         * Post to an X Community.
-         */
-        community_id?: string;
-        /**
-         * Restrict to Super Followers (default false).
-         */
-        for_super_followers_only?: boolean;
-        /**
-         * Attach a place.
-         */
-        geo?: {
-            place_id: string;
-        };
-        /**
-         * Cards-API reference. Mutually exclusive with quote/poll/media.
-         */
-        card_uri?: string;
-        /**
-         * Tag ≤10 users on attached media.
-         */
-        media_tagged_user_ids?: Array<string>;
-        /**
-         * Continuation tweets (tweets 2..N of a thread), in order — each replies to the previous. The variant’s own `body` + `media` ARE the root (tweet 1); each continuation carries its own text and/or media (≤4 images or 1 video). Mutually exclusive with `poll`. Omit for a single tweet.
-         */
-        thread_items?: Array<{
-            body?: string;
-            media?: Array<{
-                media_id: string;
-                /**
-                 * Per-variant alt text; falls back to the asset's.
-                 */
-                alt_text_override?: string | null;
-            }>;
-        }>;
-    };
+    settings: XPostSettings;
     id: string;
     object: 'post_variant';
     /**
@@ -422,120 +333,22 @@ export type PostVariant = {
      */
     post_type: PostType | null;
     /**
-     * The connected account this variant publishes to. null when that connection was removed (disconnected) — the variant then fails at publish time with a `connection_removed` error; reconnect + reschedule to resume.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft saved before the account was connected), or the account was disconnected. Scheduling or publishing then fails with `connection_required`; set it with `PATCH /v1/posts/{id}`.
      */
     connection_id: string | null;
     body: string | null;
     status: PostVariantStatus;
-    /**
-     * Per-variant schedule override (ISO-8601); null inherits the post.
-     */
-    schedule_at: string | null;
-    result: {
-        /**
-         * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
-         */
-        platform_post_id: string;
-        permalink: string | null;
-        published_at: string;
-    } | null;
+    result: PostVariantResult | null;
     error: PostVariantError | null;
     /**
      * A non-fatal partial success on a published variant: the post is live, but part of it (a thread reply, a first comment, a custom thumbnail) did not complete. null when there is none.
      */
-    warning?: PostVariantError | null;
-    platform_status?: PlatformStatus | null;
-    media: Array<{
-        media_id: string;
-        /**
-         * Ordering of this media within the variant (e.g. carousel order).
-         */
-        position: number;
-        /**
-         * Per-variant alt text; falls back to the asset’s alt_text.
-         */
-        alt_text_override: string | null;
-        media: Media;
-    }>;
+    warning: PostVariantError | null;
+    platform_status: PlatformStatus | null;
+    media: Array<PostVariantMedia>;
 } | {
     platform: 'linkedin';
-    /**
-     * LinkedIn personal member post settings.
-     */
-    settings: {
-        /**
-         * Audience. PUBLIC or CONNECTIONS — CONTAINER/LOGGED_IN are invalid for member posts.
-         */
-        visibility: 'PUBLIC' | 'CONNECTIONS';
-        /**
-         * An article share card.
-         */
-        article?: {
-            /**
-             * Article URL. Required for an article post.
-             */
-            source: string;
-            /**
-             * Article headline, ≤400 characters.
-             */
-            title?: string;
-            /**
-             * Subtext on the article card, ≤4086 characters.
-             */
-            description?: string;
-            /**
-             * Optional thumbnail, referenced by OUR media id (resolved to a urn:li:image at publish).
-             */
-            thumbnail_media_id?: string;
-        };
-        /**
-         * A LinkedIn poll (mutually exclusive with other content).
-         */
-        poll?: {
-            /**
-             * The poll question, ≤140 characters.
-             */
-            question: string;
-            /**
-             * 2–4 options, each 1–30 characters.
-             */
-            options: Array<string>;
-            /**
-             * How long the poll runs.
-             */
-            duration: 'ONE_DAY' | 'THREE_DAYS' | 'SEVEN_DAYS' | 'FOURTEEN_DAYS';
-        };
-        /**
-         * Document-post display options (asset rides on media[]).
-         */
-        document?: {
-            /**
-             * Display title shown above the document. Required for document posts.
-             */
-            title: string;
-        };
-        /**
-         * Disable resharing of this post (default false).
-         */
-        disable_reshare?: boolean;
-        /**
-         * Inline @mentions encoded into the commentary at publish.
-         */
-        mentions?: Array<{
-            /**
-             * Whether the mentioned entity is a member or an organization.
-             */
-            type: 'person' | 'organization';
-            /**
-             * Rendered text; must match the entity name (case-sensitive) for the link to convert.
-             */
-            name: string;
-            /**
-             * The mentioned entity urn (supplied by the caller).
-             */
-            urn: string;
-        }>;
-    };
+    settings: LinkedInPostSettings;
     id: string;
     object: 'post_variant';
     /**
@@ -543,60 +356,26 @@ export type PostVariant = {
      */
     post_type: PostType | null;
     /**
-     * The connected account this variant publishes to. null when that connection was removed (disconnected) — the variant then fails at publish time with a `connection_removed` error; reconnect + reschedule to resume.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft saved before the account was connected), or the account was disconnected. Scheduling or publishing then fails with `connection_required`; set it with `PATCH /v1/posts/{id}`.
      */
     connection_id: string | null;
     body: string | null;
     status: PostVariantStatus;
-    /**
-     * Per-variant schedule override (ISO-8601); null inherits the post.
-     */
-    schedule_at: string | null;
-    result: {
-        /**
-         * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
-         */
-        platform_post_id: string;
-        permalink: string | null;
-        published_at: string;
-    } | null;
+    result: PostVariantResult | null;
     error: PostVariantError | null;
     /**
      * A non-fatal partial success on a published variant: the post is live, but part of it (a thread reply, a first comment, a custom thumbnail) did not complete. null when there is none.
      */
-    warning?: PostVariantError | null;
-    platform_status?: PlatformStatus | null;
-    media: Array<{
-        media_id: string;
-        /**
-         * Ordering of this media within the variant (e.g. carousel order).
-         */
-        position: number;
-        /**
-         * Per-variant alt text; falls back to the asset’s alt_text.
-         */
-        alt_text_override: string | null;
-        media: Media;
-    }>;
+    warning: PostVariantError | null;
+    platform_status: PlatformStatus | null;
+    media: Array<PostVariantMedia>;
     /**
      * LinkedIn content shape, DERIVED from the media + the article/poll sub-object (never sent). null while undetermined.
      */
     content_kind: 'text' | 'single_image' | 'video' | 'multi_image' | 'document' | 'article' | 'poll' | null;
 } | {
     platform: 'facebook_page';
-    /**
-     * Facebook Page organic post settings.
-     */
-    settings: {
-        /**
-         * URL to unfurl. A feed post needs a body (message) OR a link.
-         */
-        link?: string;
-        /**
-         * Text comment posted on the post right after it publishes (the "link in first comment" play). Best-effort: a comment failure leaves the post published and surfaces a warning.
-         */
-        first_comment?: string;
-    };
+    settings: FacebookPagePostSettings;
     id: string;
     object: 'post_variant';
     /**
@@ -604,93 +383,22 @@ export type PostVariant = {
      */
     post_type: PostType | null;
     /**
-     * The connected account this variant publishes to. null when that connection was removed (disconnected) — the variant then fails at publish time with a `connection_removed` error; reconnect + reschedule to resume.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft saved before the account was connected), or the account was disconnected. Scheduling or publishing then fails with `connection_required`; set it with `PATCH /v1/posts/{id}`.
      */
     connection_id: string | null;
     body: string | null;
     status: PostVariantStatus;
-    /**
-     * Per-variant schedule override (ISO-8601); null inherits the post.
-     */
-    schedule_at: string | null;
-    result: {
-        /**
-         * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
-         */
-        platform_post_id: string;
-        permalink: string | null;
-        published_at: string;
-    } | null;
+    result: PostVariantResult | null;
     error: PostVariantError | null;
     /**
      * A non-fatal partial success on a published variant: the post is live, but part of it (a thread reply, a first comment, a custom thumbnail) did not complete. null when there is none.
      */
-    warning?: PostVariantError | null;
-    platform_status?: PlatformStatus | null;
-    media: Array<{
-        media_id: string;
-        /**
-         * Ordering of this media within the variant (e.g. carousel order).
-         */
-        position: number;
-        /**
-         * Per-variant alt text; falls back to the asset’s alt_text.
-         */
-        alt_text_override: string | null;
-        media: Media;
-    }>;
+    warning: PostVariantError | null;
+    platform_status: PlatformStatus | null;
+    media: Array<PostVariantMedia>;
 } | {
     platform: 'instagram';
-    /**
-     * Instagram organic post settings (feed image/carousel + reels).
-     */
-    settings: {
-        /**
-         * Facebook Page id representing a location.
-         */
-        location_id?: string;
-        /**
-         * Tag users on an image; x/y are fractional positions in [0,1].
-         */
-        user_tags?: Array<{
-            /**
-             * IG username to tag.
-             */
-            username: string;
-            /**
-             * Horizontal position on the image, in [0,1].
-             */
-            x: number;
-            /**
-             * Vertical position on the image, in [0,1].
-             */
-            y: number;
-        }>;
-        /**
-         * ≤3 co-author usernames.
-         */
-        collaborators?: Array<string>;
-        /**
-         * Reel also appears in the main feed.
-         */
-        share_to_feed?: boolean;
-        /**
-         * Reel cover frame offset (ms).
-         */
-        thumb_offset?: number;
-        /**
-         * Custom reel cover image URL.
-         */
-        cover_url?: string;
-        /**
-         * Label for the reel's original audio.
-         */
-        audio_name?: string;
-        /**
-         * Text comment posted on the media right after it publishes (the "link in first comment" play). Best-effort: a comment failure leaves the post published and surfaces a warning.
-         */
-        first_comment?: string;
-    };
+    settings: InstagramPostSettings;
     id: string;
     object: 'post_variant';
     /**
@@ -698,96 +406,26 @@ export type PostVariant = {
      */
     post_type: PostType | null;
     /**
-     * The connected account this variant publishes to. null when that connection was removed (disconnected) — the variant then fails at publish time with a `connection_removed` error; reconnect + reschedule to resume.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft saved before the account was connected), or the account was disconnected. Scheduling or publishing then fails with `connection_required`; set it with `PATCH /v1/posts/{id}`.
      */
     connection_id: string | null;
     body: string | null;
     status: PostVariantStatus;
-    /**
-     * Per-variant schedule override (ISO-8601); null inherits the post.
-     */
-    schedule_at: string | null;
-    result: {
-        /**
-         * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
-         */
-        platform_post_id: string;
-        permalink: string | null;
-        published_at: string;
-    } | null;
+    result: PostVariantResult | null;
     error: PostVariantError | null;
     /**
      * A non-fatal partial success on a published variant: the post is live, but part of it (a thread reply, a first comment, a custom thumbnail) did not complete. null when there is none.
      */
-    warning?: PostVariantError | null;
-    platform_status?: PlatformStatus | null;
-    media: Array<{
-        media_id: string;
-        /**
-         * Ordering of this media within the variant (e.g. carousel order).
-         */
-        position: number;
-        /**
-         * Per-variant alt text; falls back to the asset’s alt_text.
-         */
-        alt_text_override: string | null;
-        media: Media;
-    }>;
+    warning: PostVariantError | null;
+    platform_status: PlatformStatus | null;
+    media: Array<PostVariantMedia>;
     /**
      * Instagram media type (IMAGE/CAROUSEL/REELS), DERIVED from the media (never sent). null while undetermined.
      */
     media_type: 'IMAGE' | 'CAROUSEL' | 'REELS' | null;
 } | {
     platform: 'tiktok';
-    /**
-     * TikTok organic post settings (video and photo posts).
-     */
-    settings: {
-        /**
-         * Who can view the post. Photo posts only (TikTok publishes every video publicly), and required on them. The account’s allowed set is returned by the creator-info endpoint.
-         */
-        privacy_level?: TikTokPrivacyLevel;
-        /**
-         * Disable comments on this post.
-         */
-        disable_comment?: boolean;
-        /**
-         * Disable Duet. Video posts only.
-         */
-        disable_duet?: boolean;
-        /**
-         * Disable Stitch. Video posts only.
-         */
-        disable_stitch?: boolean;
-        /**
-         * Which frame of the video becomes the cover, as an offset in milliseconds. Video posts only.
-         */
-        thumbnail_offset?: number;
-        /**
-         * Which image is the cover (0-based index into the ordered image list). Photo posts only.
-         */
-        photo_cover_index?: number;
-        /**
-         * Let TikTok add recommended music. Photo posts only.
-         */
-        auto_add_music?: boolean;
-        /**
-         * Label the post as a paid partnership with a third-party brand ("Paid partnership").
-         */
-        is_branded_content?: boolean;
-        /**
-         * Label the post as promoting your own brand or business ("Promotional content").
-         */
-        is_brand_organic?: boolean;
-        /**
-         * Label the video as AI-generated. Permanent once posted. Video posts only.
-         */
-        is_ai_generated?: boolean;
-        /**
-         * Publish as an "Only show in ads" video: it stays off the public profile and is used only in ads. Video posts only.
-         */
-        is_ads_only?: boolean;
-    };
+    settings: TikTokPostSettings;
     id: string;
     object: 'post_variant';
     /**
@@ -795,41 +433,19 @@ export type PostVariant = {
      */
     post_type: PostType | null;
     /**
-     * The connected account this variant publishes to. null when that connection was removed (disconnected) — the variant then fails at publish time with a `connection_removed` error; reconnect + reschedule to resume.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft saved before the account was connected), or the account was disconnected. Scheduling or publishing then fails with `connection_required`; set it with `PATCH /v1/posts/{id}`.
      */
     connection_id: string | null;
     body: string | null;
     status: PostVariantStatus;
-    /**
-     * Per-variant schedule override (ISO-8601); null inherits the post.
-     */
-    schedule_at: string | null;
-    result: {
-        /**
-         * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
-         */
-        platform_post_id: string;
-        permalink: string | null;
-        published_at: string;
-    } | null;
+    result: PostVariantResult | null;
     error: PostVariantError | null;
     /**
      * A non-fatal partial success on a published variant: the post is live, but part of it (a thread reply, a first comment, a custom thumbnail) did not complete. null when there is none.
      */
-    warning?: PostVariantError | null;
-    platform_status?: PlatformStatus | null;
-    media: Array<{
-        media_id: string;
-        /**
-         * Ordering of this media within the variant (e.g. carousel order).
-         */
-        position: number;
-        /**
-         * Per-variant alt text; falls back to the asset’s alt_text.
-         */
-        alt_text_override: string | null;
-        media: Media;
-    }>;
+    warning: PostVariantError | null;
+    platform_status: PlatformStatus | null;
+    media: Array<PostVariantMedia>;
 } | {
     platform: 'youtube';
     settings: YouTubePostSettings;
@@ -840,45 +456,26 @@ export type PostVariant = {
      */
     post_type: PostType | null;
     /**
-     * The connected account this variant publishes to. null when that connection was removed (disconnected) — the variant then fails at publish time with a `connection_removed` error; reconnect + reschedule to resume.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft saved before the account was connected), or the account was disconnected. Scheduling or publishing then fails with `connection_required`; set it with `PATCH /v1/posts/{id}`.
      */
     connection_id: string | null;
     body: string | null;
     status: PostVariantStatus;
-    /**
-     * Per-variant schedule override (ISO-8601); null inherits the post.
-     */
-    schedule_at: string | null;
-    result: {
-        /**
-         * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
-         */
-        platform_post_id: string;
-        permalink: string | null;
-        published_at: string;
-    } | null;
+    result: PostVariantResult | null;
     error: PostVariantError | null;
     /**
      * A non-fatal partial success on a published variant: the post is live, but part of it (a thread reply, a first comment, a custom thumbnail) did not complete. null when there is none.
      */
-    warning?: PostVariantError | null;
-    platform_status?: PlatformStatus | null;
-    media: Array<{
-        media_id: string;
-        /**
-         * Ordering of this media within the variant (e.g. carousel order).
-         */
-        position: number;
-        /**
-         * Per-variant alt text; falls back to the asset’s alt_text.
-         */
-        alt_text_override: string | null;
-        media: Media;
-    }>;
+    warning: PostVariantError | null;
+    platform_status: PlatformStatus | null;
+    media: Array<PostVariantMedia>;
 };
 
 export type PostVariantError = {
-    code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+    /**
+     * The typed error code the variant carries.
+     */
+    code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
     message: string;
     source?: ErrorSource;
     /**
@@ -886,7 +483,7 @@ export type PostVariantError = {
      */
     retry_at?: string;
     /**
-     * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string.
+     * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade.
      */
     display_error: string;
     /**
@@ -896,11 +493,36 @@ export type PostVariantError = {
 };
 
 /**
- * The platform’s own status for the published post, which can change after publish. null for platforms Postrun doesn’t track (every platform but YouTube).
+ * The live post on the platform (the platform is source of truth).
+ */
+export type PostVariantResult = {
+    /**
+     * The post’s id on the platform. For a TikTok post whose id TikTok hasn’t provided yet (`platform_status.state` is `processing`), its publish id (`v_pub_url~…`), and `permalink` is null.
+     */
+    platform_post_id: string;
+    permalink: string | null;
+    published_at: string;
+};
+
+export type PostVariantMedia = {
+    media_id: string;
+    /**
+     * Ordering of this media within the variant (e.g. carousel order).
+     */
+    position: number;
+    /**
+     * Per-variant alt text; falls back to the asset’s alt_text.
+     */
+    alt_text_override: string | null;
+    media: Media;
+};
+
+/**
+ * The platform’s own status for the published post, which can change after publish. Set on every YouTube video, and on a TikTok post that TikTok published before providing its post id; null otherwise.
  */
 export type PlatformStatus = {
     /**
-     * `processing`: the platform accepted the post and is still processing it, so it isn’t watchable yet. `ready`: processed, and visible as its privacy allows. `rejected`: the platform rejected it (e.g. a duplicate or a copyright claim), and the variant failed. `failed`: the platform could not process it, and the variant failed. `removed`: it no longer exists on the platform.
+     * `processing`: the platform accepted the post and is still processing it: a YouTube video isn’t watchable yet; a TikTok post is live, but TikTok hasn’t provided its post id. `ready`: processed, and visible as its privacy allows. `rejected`: the platform rejected it (e.g. a duplicate or a copyright claim), and the variant failed. `failed`: the platform could not process it, and the variant failed. `removed`: it no longer exists on the platform.
      */
     state: 'processing' | 'ready' | 'rejected' | 'failed' | 'removed';
     /**
@@ -911,6 +533,276 @@ export type PlatformStatus = {
      * When Postrun last saw the state change (ISO 8601).
      */
     updated_at: string;
+};
+
+/**
+ * X (Twitter) organic post settings.
+ */
+export type XPostSettings = {
+    /**
+     * Who may reply. Omit (or `everyone`) = anyone. `everyone` is sugar that is normalised to an omitted field.
+     */
+    reply_settings?: 'everyone' | 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
+    /**
+     * Quote a post by id. Mutually exclusive with poll/card_uri/media. Enterprise-tier at publish.
+     */
+    quote_tweet_id?: string;
+    /**
+     * Create a poll. Mutually exclusive with media, quote, and card_uri.
+     */
+    poll?: {
+        /**
+         * 2–4 options, each 1–25 characters.
+         */
+        options: Array<string>;
+        /**
+         * Poll duration in minutes (5 min – 7 days).
+         */
+        duration_minutes: number;
+        /**
+         * Reply restriction for the poll post (same enum).
+         */
+        reply_settings?: 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
+    };
+    /**
+     * Reply/thread chaining controls.
+     */
+    reply?: {
+        /**
+         * Parent post id; required when `reply` is present.
+         */
+        in_reply_to_tweet_id: string;
+        /**
+         * User ids dropped from the auto-mention chain.
+         */
+        exclude_reply_user_ids?: Array<string>;
+        /**
+         * Auto-prepend the parent participants' @mentions.
+         */
+        auto_populate_reply_metadata?: boolean;
+    };
+    /**
+     * Post to an X Community.
+     */
+    community_id?: string;
+    /**
+     * Restrict to Super Followers (default false).
+     */
+    for_super_followers_only?: boolean;
+    /**
+     * Attach a place.
+     */
+    geo?: {
+        place_id: string;
+    };
+    /**
+     * Cards-API reference. Mutually exclusive with quote/poll/media.
+     */
+    card_uri?: string;
+    /**
+     * Tag ≤10 users on attached media.
+     */
+    media_tagged_user_ids?: Array<string>;
+    /**
+     * Continuation tweets (tweets 2..N of a thread), in order — each replies to the previous. The variant’s own `body` + `media` ARE the root (tweet 1); each continuation carries its own text and/or media (≤20 images or 1 video). Mutually exclusive with `poll`. Omit for a single tweet.
+     */
+    thread_items?: Array<{
+        body?: string;
+        media?: Array<PostVariantMediaInput>;
+    }>;
+};
+
+/**
+ * LinkedIn member or Company Page post settings.
+ */
+export type LinkedInPostSettings = {
+    /**
+     * Audience. PUBLIC or CONNECTIONS.
+     */
+    visibility: 'PUBLIC' | 'CONNECTIONS';
+    /**
+     * An article share card.
+     */
+    article?: {
+        /**
+         * Article URL. Required for an article post.
+         */
+        source: string;
+        /**
+         * Article headline, ≤400 characters.
+         */
+        title?: string;
+        /**
+         * Subtext on the article card, ≤4086 characters.
+         */
+        description?: string;
+        /**
+         * Optional thumbnail, referenced by OUR media id (resolved to a urn:li:image at publish).
+         */
+        thumbnail_media_id?: string;
+    };
+    /**
+     * A LinkedIn poll (mutually exclusive with other content).
+     */
+    poll?: {
+        /**
+         * The poll question, ≤140 characters.
+         */
+        question: string;
+        /**
+         * 2–4 options, each 1–30 characters.
+         */
+        options: Array<string>;
+        /**
+         * How long the poll runs.
+         */
+        duration: 'ONE_DAY' | 'THREE_DAYS' | 'SEVEN_DAYS' | 'FOURTEEN_DAYS';
+    };
+    /**
+     * Document-post display options (asset rides on media[]).
+     */
+    document?: {
+        /**
+         * Display title shown above the document. Required for document posts.
+         */
+        title: string;
+    };
+    /**
+     * Disable resharing of this post (default false).
+     */
+    disable_reshare?: boolean;
+    /**
+     * Inline @mentions encoded into the commentary at publish.
+     */
+    mentions?: Array<{
+        /**
+         * Whether the mentioned entity is a member or an organization.
+         */
+        type: 'person' | 'organization';
+        /**
+         * Rendered text; must match the entity name (case-sensitive) for the link to convert.
+         */
+        name: string;
+        /**
+         * The mentioned entity urn (supplied by the caller).
+         */
+        urn: string;
+    }>;
+};
+
+/**
+ * Facebook Page organic post settings.
+ */
+export type FacebookPagePostSettings = {
+    /**
+     * URL to unfurl. A feed post needs a body (message) OR a link.
+     */
+    link?: string;
+    /**
+     * Text comment posted on the post right after it publishes (the "link in first comment" play). Best-effort: a comment failure leaves the post published and surfaces a warning.
+     */
+    first_comment?: string;
+};
+
+/**
+ * Instagram organic post settings (feed image/carousel + reels).
+ */
+export type InstagramPostSettings = {
+    /**
+     * Facebook Page id representing a location.
+     */
+    location_id?: string;
+    /**
+     * Tag users on an image; x/y are fractional positions in [0,1].
+     */
+    user_tags?: Array<{
+        /**
+         * IG username to tag.
+         */
+        username: string;
+        /**
+         * Horizontal position on the image, in [0,1].
+         */
+        x: number;
+        /**
+         * Vertical position on the image, in [0,1].
+         */
+        y: number;
+    }>;
+    /**
+     * ≤3 co-author usernames.
+     */
+    collaborators?: Array<string>;
+    /**
+     * Reel also appears in the main feed.
+     */
+    share_to_feed?: boolean;
+    /**
+     * Reel cover frame offset (ms).
+     */
+    thumb_offset?: number;
+    /**
+     * Custom reel cover image URL.
+     */
+    cover_url?: string;
+    /**
+     * Label for the reel's original audio.
+     */
+    audio_name?: string;
+    /**
+     * Text comment posted on the media right after it publishes (the "link in first comment" play). Best-effort: a comment failure leaves the post published and surfaces a warning.
+     */
+    first_comment?: string;
+};
+
+/**
+ * TikTok organic post settings (video and photo posts).
+ */
+export type TikTokPostSettings = {
+    /**
+     * Who can view the post. Photo posts only (TikTok publishes every video publicly), and required on them. The account’s allowed set is returned by the creator-info endpoint.
+     */
+    privacy_level?: TikTokPrivacyLevel;
+    /**
+     * Disable comments on this post.
+     */
+    disable_comment?: boolean;
+    /**
+     * Disable Duet. Video posts only.
+     */
+    disable_duet?: boolean;
+    /**
+     * Disable Stitch. Video posts only.
+     */
+    disable_stitch?: boolean;
+    /**
+     * Which frame of the video becomes the cover, as an offset in milliseconds. Video posts only.
+     */
+    thumbnail_offset?: number;
+    /**
+     * Which image is the cover (0-based index into the ordered image list). Photo posts only.
+     */
+    photo_cover_index?: number;
+    /**
+     * Let TikTok add recommended music. Photo posts only.
+     */
+    auto_add_music?: boolean;
+    /**
+     * Label the post as a paid partnership with a third-party brand ("Paid partnership").
+     */
+    is_branded_content?: boolean;
+    /**
+     * Label the post as promoting your own brand or business ("Promotional content").
+     */
+    is_brand_organic?: boolean;
+    /**
+     * Label the post as AI-generated ("Creator labeled as AI-generated"). Permanent once posted.
+     */
+    is_ai_generated?: boolean;
+    /**
+     * Publish as an "Only show in ads" video: it stays off the public profile and is used only in ads. Video posts only.
+     */
+    is_ads_only?: boolean;
 };
 
 /**
@@ -1012,7 +904,7 @@ export type PostAnalytics = {
 export type PostVariantAnalytics = {
     variant_id: string;
     /**
-     * The connected account this variant published to. null when that connection was removed.
+     * The connected account this variant publishes to. null when no account is attached: none was chosen yet (a draft), or it was disconnected.
      */
     connection_id: string | null;
     platform: PostPlatform;
@@ -1025,7 +917,7 @@ export type PostVariantAnalytics = {
          */
         retry_at?: string;
         /**
-         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string.
+         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade.
          */
         display_error: string;
     } | null;
@@ -1572,92 +1464,11 @@ export type TikTokPrivacyLevel = 'PUBLIC_TO_EVERYONE' | 'MUTUAL_FOLLOW_FRIENDS' 
  */
 export type PostVariantInput = {
     platform: 'x';
+    settings?: XPostSettings;
     /**
-     * X (Twitter) organic post settings.
+     * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
-    settings?: {
-        /**
-         * Who may reply. Omit (or `everyone`) = anyone. `everyone` is sugar that is normalised to an omitted field.
-         */
-        reply_settings?: 'everyone' | 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
-        /**
-         * Quote a post by id. Mutually exclusive with poll/card_uri/media. Enterprise-tier at publish.
-         */
-        quote_tweet_id?: string;
-        /**
-         * Create a poll. Mutually exclusive with media, quote, and card_uri.
-         */
-        poll?: {
-            /**
-             * 2–4 options, each 1–25 characters.
-             */
-            options: Array<string>;
-            /**
-             * Poll duration in minutes (5 min – 7 days).
-             */
-            duration_minutes: number;
-            /**
-             * Reply restriction for the poll post (same enum).
-             */
-            reply_settings?: 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
-        };
-        /**
-         * Reply/thread chaining controls.
-         */
-        reply?: {
-            /**
-             * Parent post id; required when `reply` is present.
-             */
-            in_reply_to_tweet_id: string;
-            /**
-             * User ids dropped from the auto-mention chain.
-             */
-            exclude_reply_user_ids?: Array<string>;
-            /**
-             * Auto-prepend the parent participants' @mentions.
-             */
-            auto_populate_reply_metadata?: boolean;
-        };
-        /**
-         * Post to an X Community.
-         */
-        community_id?: string;
-        /**
-         * Restrict to Super Followers (default false).
-         */
-        for_super_followers_only?: boolean;
-        /**
-         * Attach a place.
-         */
-        geo?: {
-            place_id: string;
-        };
-        /**
-         * Cards-API reference. Mutually exclusive with quote/poll/media.
-         */
-        card_uri?: string;
-        /**
-         * Tag ≤10 users on attached media.
-         */
-        media_tagged_user_ids?: Array<string>;
-        /**
-         * Continuation tweets (tweets 2..N of a thread), in order — each replies to the previous. The variant’s own `body` + `media` ARE the root (tweet 1); each continuation carries its own text and/or media (≤4 images or 1 video). Mutually exclusive with `poll`. Omit for a single tweet.
-         */
-        thread_items?: Array<{
-            body?: string;
-            media?: Array<{
-                media_id: string;
-                /**
-                 * Per-variant alt text; falls back to the asset's.
-                 */
-                alt_text_override?: string | null;
-            }>;
-        }>;
-    };
-    /**
-     * The connected account this variant publishes to.
-     */
-    connection_id: string;
+    connection_id?: string | null;
     /**
      * Caption / commentary / message for the post.
      */
@@ -1665,96 +1476,14 @@ export type PostVariantInput = {
     /**
      * Ordered media references; the count drives the post-type rules.
      */
-    media?: Array<{
-        media_id: string;
-        /**
-         * Per-variant alt text; falls back to the asset's.
-         */
-        alt_text_override?: string | null;
-    }>;
+    media?: Array<PostVariantMediaInput>;
 } | {
     platform: 'linkedin';
+    settings: LinkedInPostSettings;
     /**
-     * LinkedIn personal member post settings.
+     * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
-    settings: {
-        /**
-         * Audience. PUBLIC or CONNECTIONS — CONTAINER/LOGGED_IN are invalid for member posts.
-         */
-        visibility: 'PUBLIC' | 'CONNECTIONS';
-        /**
-         * An article share card.
-         */
-        article?: {
-            /**
-             * Article URL. Required for an article post.
-             */
-            source: string;
-            /**
-             * Article headline, ≤400 characters.
-             */
-            title?: string;
-            /**
-             * Subtext on the article card, ≤4086 characters.
-             */
-            description?: string;
-            /**
-             * Optional thumbnail, referenced by OUR media id (resolved to a urn:li:image at publish).
-             */
-            thumbnail_media_id?: string;
-        };
-        /**
-         * A LinkedIn poll (mutually exclusive with other content).
-         */
-        poll?: {
-            /**
-             * The poll question, ≤140 characters.
-             */
-            question: string;
-            /**
-             * 2–4 options, each 1–30 characters.
-             */
-            options: Array<string>;
-            /**
-             * How long the poll runs.
-             */
-            duration: 'ONE_DAY' | 'THREE_DAYS' | 'SEVEN_DAYS' | 'FOURTEEN_DAYS';
-        };
-        /**
-         * Document-post display options (asset rides on media[]).
-         */
-        document?: {
-            /**
-             * Display title shown above the document. Required for document posts.
-             */
-            title: string;
-        };
-        /**
-         * Disable resharing of this post (default false).
-         */
-        disable_reshare?: boolean;
-        /**
-         * Inline @mentions encoded into the commentary at publish.
-         */
-        mentions?: Array<{
-            /**
-             * Whether the mentioned entity is a member or an organization.
-             */
-            type: 'person' | 'organization';
-            /**
-             * Rendered text; must match the entity name (case-sensitive) for the link to convert.
-             */
-            name: string;
-            /**
-             * The mentioned entity urn (supplied by the caller).
-             */
-            urn: string;
-        }>;
-    };
-    /**
-     * The connected account this variant publishes to.
-     */
-    connection_id: string;
+    connection_id?: string | null;
     /**
      * Caption / commentary / message for the post.
      */
@@ -1762,69 +1491,14 @@ export type PostVariantInput = {
     /**
      * Ordered media references; the count drives the post-type rules.
      */
-    media?: Array<{
-        media_id: string;
-        /**
-         * Per-variant alt text; falls back to the asset's.
-         */
-        alt_text_override?: string | null;
-    }>;
+    media?: Array<PostVariantMediaInput>;
 } | {
     platform: 'instagram';
+    settings: InstagramPostSettings;
     /**
-     * Instagram organic post settings (feed image/carousel + reels).
+     * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
-    settings: {
-        /**
-         * Facebook Page id representing a location.
-         */
-        location_id?: string;
-        /**
-         * Tag users on an image; x/y are fractional positions in [0,1].
-         */
-        user_tags?: Array<{
-            /**
-             * IG username to tag.
-             */
-            username: string;
-            /**
-             * Horizontal position on the image, in [0,1].
-             */
-            x: number;
-            /**
-             * Vertical position on the image, in [0,1].
-             */
-            y: number;
-        }>;
-        /**
-         * ≤3 co-author usernames.
-         */
-        collaborators?: Array<string>;
-        /**
-         * Reel also appears in the main feed.
-         */
-        share_to_feed?: boolean;
-        /**
-         * Reel cover frame offset (ms).
-         */
-        thumb_offset?: number;
-        /**
-         * Custom reel cover image URL.
-         */
-        cover_url?: string;
-        /**
-         * Label for the reel's original audio.
-         */
-        audio_name?: string;
-        /**
-         * Text comment posted on the media right after it publishes (the "link in first comment" play). Best-effort: a comment failure leaves the post published and surfaces a warning.
-         */
-        first_comment?: string;
-    };
-    /**
-     * The connected account this variant publishes to.
-     */
-    connection_id: string;
+    connection_id?: string | null;
     /**
      * Caption / commentary / message for the post.
      */
@@ -1832,32 +1506,14 @@ export type PostVariantInput = {
     /**
      * Ordered media references; the count drives the post-type rules.
      */
-    media?: Array<{
-        media_id: string;
-        /**
-         * Per-variant alt text; falls back to the asset's.
-         */
-        alt_text_override?: string | null;
-    }>;
+    media?: Array<PostVariantMediaInput>;
 } | {
     platform: 'facebook_page';
+    settings?: FacebookPagePostSettings;
     /**
-     * Facebook Page organic post settings.
+     * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
-    settings?: {
-        /**
-         * URL to unfurl. A feed post needs a body (message) OR a link.
-         */
-        link?: string;
-        /**
-         * Text comment posted on the post right after it publishes (the "link in first comment" play). Best-effort: a comment failure leaves the post published and surfaces a warning.
-         */
-        first_comment?: string;
-    };
-    /**
-     * The connected account this variant publishes to.
-     */
-    connection_id: string;
+    connection_id?: string | null;
     /**
      * Caption / commentary / message for the post.
      */
@@ -1865,68 +1521,14 @@ export type PostVariantInput = {
     /**
      * Ordered media references; the count drives the post-type rules.
      */
-    media?: Array<{
-        media_id: string;
-        /**
-         * Per-variant alt text; falls back to the asset's.
-         */
-        alt_text_override?: string | null;
-    }>;
+    media?: Array<PostVariantMediaInput>;
 } | {
     platform: 'tiktok';
+    settings?: TikTokPostSettings;
     /**
-     * TikTok organic post settings (video and photo posts).
+     * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
-    settings?: {
-        /**
-         * Who can view the post. Photo posts only (TikTok publishes every video publicly), and required on them. The account’s allowed set is returned by the creator-info endpoint.
-         */
-        privacy_level?: TikTokPrivacyLevel;
-        /**
-         * Disable comments on this post.
-         */
-        disable_comment?: boolean;
-        /**
-         * Disable Duet. Video posts only.
-         */
-        disable_duet?: boolean;
-        /**
-         * Disable Stitch. Video posts only.
-         */
-        disable_stitch?: boolean;
-        /**
-         * Which frame of the video becomes the cover, as an offset in milliseconds. Video posts only.
-         */
-        thumbnail_offset?: number;
-        /**
-         * Which image is the cover (0-based index into the ordered image list). Photo posts only.
-         */
-        photo_cover_index?: number;
-        /**
-         * Let TikTok add recommended music. Photo posts only.
-         */
-        auto_add_music?: boolean;
-        /**
-         * Label the post as a paid partnership with a third-party brand ("Paid partnership").
-         */
-        is_branded_content?: boolean;
-        /**
-         * Label the post as promoting your own brand or business ("Promotional content").
-         */
-        is_brand_organic?: boolean;
-        /**
-         * Label the video as AI-generated. Permanent once posted. Video posts only.
-         */
-        is_ai_generated?: boolean;
-        /**
-         * Publish as an "Only show in ads" video: it stays off the public profile and is used only in ads. Video posts only.
-         */
-        is_ads_only?: boolean;
-    };
-    /**
-     * The connected account this variant publishes to.
-     */
-    connection_id: string;
+    connection_id?: string | null;
     /**
      * Caption / commentary / message for the post.
      */
@@ -1934,20 +1536,14 @@ export type PostVariantInput = {
     /**
      * Ordered media references; the count drives the post-type rules.
      */
-    media?: Array<{
-        media_id: string;
-        /**
-         * Per-variant alt text; falls back to the asset's.
-         */
-        alt_text_override?: string | null;
-    }>;
+    media?: Array<PostVariantMediaInput>;
 } | {
     platform: 'youtube';
     settings?: YouTubePostSettings;
     /**
-     * The connected account this variant publishes to.
+     * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
-    connection_id: string;
+    connection_id?: string | null;
     /**
      * Caption / commentary / message for the post.
      */
@@ -1955,13 +1551,15 @@ export type PostVariantInput = {
     /**
      * Ordered media references; the count drives the post-type rules.
      */
-    media?: Array<{
-        media_id: string;
-        /**
-         * Per-variant alt text; falls back to the asset's.
-         */
-        alt_text_override?: string | null;
-    }>;
+    media?: Array<PostVariantMediaInput>;
+};
+
+export type PostVariantMediaInput = {
+    media_id: string;
+    /**
+     * Per-variant alt text; falls back to the asset's.
+     */
+    alt_text_override?: string | null;
 };
 
 export type CreatePostBody = {
@@ -1974,7 +1572,7 @@ export type CreatePostBody = {
      */
     publish?: 'now' | 'schedule' | 'draft';
     /**
-     * UTC ISO-8601 publish time. Required when publish = schedule.
+     * ISO-8601 publish time, with `Z` or an offset, at least a minute ahead. Required when publish = schedule, and refused with draft or now.
      */
     schedule_at?: string;
     external_id?: string;
@@ -3097,9 +2695,12 @@ export type ProfilesUpdateResponses = {
 
 export type ProfilesUpdateResponse = ProfilesUpdateResponses[keyof ProfilesUpdateResponses];
 
-export type ProfilesSetApprovalStepsData = {
+export type ProfilesSetRequiresApprovalData = {
     body: {
-        approval_steps: ApprovalSteps;
+        /**
+         * Whether posts created or edited in this profile need approval before they publish.
+         */
+        requires_approval: boolean;
     };
     headers?: {
         /**
@@ -3114,10 +2715,10 @@ export type ProfilesSetApprovalStepsData = {
         id: string;
     };
     query?: never;
-    url: '/profiles/{id}/approval-steps';
+    url: '/profiles/{id}/requires-approval';
 };
 
-export type ProfilesSetApprovalStepsErrors = {
+export type ProfilesSetRequiresApprovalErrors = {
     /**
      * An RFC 9457 problem response.
      */
@@ -3295,16 +2896,16 @@ export type ProfilesSetApprovalStepsErrors = {
     };
 };
 
-export type ProfilesSetApprovalStepsError = ProfilesSetApprovalStepsErrors[keyof ProfilesSetApprovalStepsErrors];
+export type ProfilesSetRequiresApprovalError = ProfilesSetRequiresApprovalErrors[keyof ProfilesSetRequiresApprovalErrors];
 
-export type ProfilesSetApprovalStepsResponses = {
+export type ProfilesSetRequiresApprovalResponses = {
     /**
      * OK
      */
     200: Profile;
 };
 
-export type ProfilesSetApprovalStepsResponse = ProfilesSetApprovalStepsResponses[keyof ProfilesSetApprovalStepsResponses];
+export type ProfilesSetRequiresApprovalResponse = ProfilesSetRequiresApprovalResponses[keyof ProfilesSetRequiresApprovalResponses];
 
 export type ConnectionsListByProfileData = {
     body?: never;
@@ -4488,7 +4089,7 @@ export type ConnectionsListAccountsResponses = {
          */
         object: 'list';
         /**
-         * The accounts reachable through this connection.
+         * The accounts reachable through this connection, omitting any already connected on this profile.
          */
         data: Array<DiscoverableAccount>;
     };
@@ -4499,7 +4100,7 @@ export type ConnectionsListAccountsResponse = ConnectionsListAccountsResponses[k
 export type ConnectionsConnectData = {
     body: {
         /**
-         * A platform a connection can start an OAuth connect flow for (X, LinkedIn, Facebook Pages, Instagram, TikTok, YouTube).
+         * A platform a connection can start an OAuth connect flow for (X, LinkedIn, Facebook Pages, Instagram, TikTok, YouTube). A LinkedIn connection is a personal profile or a Company Page.
          */
         platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
     };
@@ -5486,7 +5087,7 @@ export type MediaCreateResponses = {
          * Asset-wide failure (the original itself is unusable, so no platform can succeed); null otherwise.
          */
         error: {
-            code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+            code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
             message: string;
             hint?: string;
             allowed?: Array<string>;
@@ -5524,7 +5125,7 @@ export type MediaCreateResponses = {
                 height: number | null;
                 bytes: number | null;
                 warnings: Array<{
-                    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+                    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
                     message: string;
                     hint?: string;
                     allowed?: Array<string>;
@@ -5535,7 +5136,7 @@ export type MediaCreateResponses = {
                     display_error: string;
                 }>;
                 errors: Array<{
-                    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+                    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
                     message: string;
                     hint?: string;
                     allowed?: Array<string>;
@@ -7080,7 +6681,7 @@ export type PostsListData = {
          */
         scheduled_before?: string;
         /**
-         * Only posts changed at or after this ISO-8601 time (inclusive) — the cheap delta cursor for live-status polling. "Changed" tracks BOTH envelope edits and variant status transitions (publish lifecycle), via greatest(post.updated_at, max(variant.updated_at)). Pass the timestamp from your previous poll to fetch only what moved since. A post with no recorded change time is excluded (NULL >= x is NULL in SQL).
+         * Only posts changed at or after this ISO-8601 time (inclusive) — the cheap delta cursor for live-status polling. "Changed" tracks BOTH envelope edits and variant status transitions (publish lifecycle), via greatest(post.updated_at, max(variant.updated_at)). Pass the timestamp from your previous poll to fetch only what moved since.
          */
         updated_after?: string;
         /**
@@ -7454,7 +7055,7 @@ export type PostsCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable';
+        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7916,7 +7517,10 @@ export type PostsGetResponse = PostsGetResponses[keyof PostsGetResponses];
 export type PostsUpdateData = {
     body?: {
         publish?: 'now' | 'schedule' | 'draft';
-        schedule_at?: string | null;
+        /**
+         * ISO-8601 publish time, with `Z` or an offset, at least a minute ahead. Alone it reschedules the post; required with publish = schedule, and refused with draft or now.
+         */
+        schedule_at?: string;
         external_id?: string | null;
         /**
          * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
@@ -8081,7 +7685,7 @@ export type PostsUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable';
+        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8347,11 +7951,7 @@ export type PostsRetryResponses = {
 export type PostsRetryResponse = PostsRetryResponses[keyof PostsRetryResponses];
 
 export type PostsApproveData = {
-    body: {
-        /**
-         * The `approval.revision` the approver reviewed. If the post’s content changed since, the decision is refused with 409 `approval_revision_stale`.
-         */
-        revision: number;
+    body?: {
         /**
          * Preview the post as it would read after this decision, without recording it or publishing anything.
          */
@@ -8434,7 +8034,7 @@ export type PostsApproveErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'forbidden' | 'approval_step_not_allowed';
+        code: 'forbidden';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8484,7 +8084,7 @@ export type PostsApproveErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'approval_not_required';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8563,11 +8163,7 @@ export type PostsApproveResponses = {
 export type PostsApproveResponse = PostsApproveResponses[keyof PostsApproveResponses];
 
 export type PostsRejectData = {
-    body: {
-        /**
-         * The `approval.revision` the approver reviewed. If the post’s content changed since, the decision is refused with 409 `approval_revision_stale`.
-         */
-        revision: number;
+    body?: {
         /**
          * Preview the post as it would read after this decision, without recording it or publishing anything.
          */
@@ -8650,7 +8246,7 @@ export type PostsRejectErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'forbidden' | 'approval_step_not_allowed';
+        code: 'forbidden';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8700,7 +8296,7 @@ export type PostsRejectErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'approval_not_required';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8930,7 +8526,7 @@ export type PostsValidateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_media';
+        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8982,7 +8578,7 @@ export type PostsValidateResponses = {
         object: 'validation';
         publishable: boolean;
         issues: Array<{
-            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
             message: string;
             hint?: string;
             allowed?: Array<string>;
@@ -9762,7 +9358,7 @@ export type LogsListResponses = {
                 /**
                  * Stable, machine-readable error code from the closed registry.
                  */
-                code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+                code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
                 /**
                  * Human-readable, non-sensitive message.
                  */
@@ -9782,7 +9378,7 @@ export type LogsListResponses = {
                 targets: Array<{
                     variant_id: string;
                     /**
-                     * The connected account this variant targets. null when that connection was removed before publish.
+                     * The connected account this variant targets. null when no account is attached (none was chosen, or it was disconnected).
                      */
                     connection_id: string | null;
                     platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
@@ -9790,49 +9386,11 @@ export type LogsListResponses = {
                     platform_post_id: string | null;
                     permalink: string | null;
                     published_at: string | null;
-                    error: {
-                        /**
-                         * The typed error code the variant carries.
-                         */
-                        code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
-                        message: string;
-                        source?: ErrorSource;
-                        /**
-                         * When the limit behind this error resets, so a retry can succeed (ISO 8601). Present only when the platform publishes its reset time.
-                         */
-                        retry_at?: string;
-                        /**
-                         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade.
-                         */
-                        display_error: string;
-                        /**
-                         * `true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers or something outside the post is fixed (reconnect, billing), and `POST /v1/posts/{id}/retry` re-sends it. `false`: the post must change first, or a re-send could post it twice or harm the account.
-                         */
-                        retryable?: boolean;
-                    } | null;
+                    error: PostVariantError | null;
                     /**
                      * A non-fatal partial-success detail on a published variant (the post is live, but part of it — e.g. a thread continuation — did not complete). Absent on a clean success.
                      */
-                    warning?: {
-                        /**
-                         * The typed error code the variant carries.
-                         */
-                        code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
-                        message: string;
-                        source?: ErrorSource;
-                        /**
-                         * When the limit behind this error resets, so a retry can succeed (ISO 8601). Present only when the platform publishes its reset time.
-                         */
-                        retry_at?: string;
-                        /**
-                         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade.
-                         */
-                        display_error: string;
-                        /**
-                         * `true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers or something outside the post is fixed (reconnect, billing), and `POST /v1/posts/{id}/retry` re-sends it. `false`: the post must change first, or a re-send could post it twice or harm the account.
-                         */
-                        retryable?: boolean;
-                    };
+                    warning?: PostVariantError;
                     platform_status?: PlatformStatus;
                 }>;
             } | null;
@@ -10138,7 +9696,7 @@ export type LogsGetResponses = {
             /**
              * Stable, machine-readable error code from the closed registry.
              */
-            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
             /**
              * Human-readable, non-sensitive message.
              */
@@ -10158,7 +9716,7 @@ export type LogsGetResponses = {
             targets: Array<{
                 variant_id: string;
                 /**
-                 * The connected account this variant targets. null when that connection was removed before publish.
+                 * The connected account this variant targets. null when no account is attached (none was chosen, or it was disconnected).
                  */
                 connection_id: string | null;
                 platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
@@ -10166,49 +9724,11 @@ export type LogsGetResponses = {
                 platform_post_id: string | null;
                 permalink: string | null;
                 published_at: string | null;
-                error: {
-                    /**
-                     * The typed error code the variant carries.
-                     */
-                    code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
-                    message: string;
-                    source?: ErrorSource;
-                    /**
-                     * When the limit behind this error resets, so a retry can succeed (ISO 8601). Present only when the platform publishes its reset time.
-                     */
-                    retry_at?: string;
-                    /**
-                     * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade.
-                     */
-                    display_error: string;
-                    /**
-                     * `true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers or something outside the post is fixed (reconnect, billing), and `POST /v1/posts/{id}/retry` re-sends it. `false`: the post must change first, or a re-send could post it twice or harm the account.
-                     */
-                    retryable?: boolean;
-                } | null;
+                error: PostVariantError | null;
                 /**
                  * A non-fatal partial-success detail on a published variant (the post is live, but part of it — e.g. a thread continuation — did not complete). Absent on a clean success.
                  */
-                warning?: {
-                    /**
-                     * The typed error code the variant carries.
-                     */
-                    code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'approval_not_pending' | 'approval_revision_stale' | 'approval_step_not_allowed' | 'invalid_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_resolution_too_low' | 'media_gif_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_reel_processing' | 'facebook_reel_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_removed' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
-                    message: string;
-                    source?: ErrorSource;
-                    /**
-                     * When the limit behind this error resets, so a retry can succeed (ISO 8601). Present only when the platform publishes its reset time.
-                     */
-                    retry_at?: string;
-                    /**
-                     * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade.
-                     */
-                    display_error: string;
-                    /**
-                     * `true`: the post itself is fine — sending it again unchanged can succeed once the platform recovers or something outside the post is fixed (reconnect, billing), and `POST /v1/posts/{id}/retry` re-sends it. `false`: the post must change first, or a re-send could post it twice or harm the account.
-                     */
-                    retryable?: boolean;
-                };
+                warning?: PostVariantError;
                 platform_status?: PlatformStatus;
             }>;
         } | null;
@@ -10525,7 +10045,7 @@ export type WebhooksCreateEndpointData = {
         /**
          * Event types to deliver to this endpoint. An empty array delivers all events.
          */
-        event_types: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_updated' | 'connection.needs_reauth' | 'connection.restored'>;
+        event_types: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
     };
     headers?: {
         /**
@@ -11217,7 +10737,7 @@ export type WebhooksUpdateEndpointData = {
         /**
          * Replace the subscription. Omit to leave unchanged; an empty array delivers all events.
          */
-        event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_updated' | 'connection.needs_reauth' | 'connection.restored'>;
+        event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
     };
     path: {
         /**
@@ -12081,17 +11601,9 @@ export type TokensMintData = {
             type: 'all';
         };
         /**
-         * What the token grants — coarse `resource:read` / `resource:write` / `resource:delete` per business area, plus `posts:approve` (lets the token approve or reject posts; requires `sub`). At least one is required (a token with no scopes can do nothing). Money/structural writes are not a scope: those endpoints are server-side only and a browser token simply cannot reach them.
+         * What the token grants — coarse `resource:read` / `resource:write` / `resource:delete` per business area, plus `posts:approve` (lets the token approve or reject posts). At least one is required (a token with no scopes can do nothing). Money/structural writes are not a scope: those endpoints are server-side only and a browser token simply cannot reach them.
          */
         scopes: Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete'>;
-        /**
-         * Your user's id, recorded as `decided_by` on approval decisions. Required with `posts:approve`.
-         */
-        sub?: string;
-        /**
-         * Limits which approval steps this token may decide, e.g. `["client"]`. Omit to allow any step; `[]` allows none.
-         */
-        approver_steps?: ApprovalSteps;
         /**
          * Token lifetime in seconds. Default 900 (15 min), max 1800 (30 min). Short TTL is the revocation model — there is no revocation store.
          */

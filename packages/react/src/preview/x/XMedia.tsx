@@ -6,7 +6,7 @@ import { MediaFrame, naturalAspect, photoClick } from '../MediaFrame';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import type { ReadyMedia } from '../types';
 
-/** X attaches at most four photos or one video. */
+/** X takes up to 20 photos or one video; this grid lays out the first four. */
 const MAX_MEDIA = 4;
 
 /** to-tweet's fallback size when an asset's dimensions are unknown (3:2). */

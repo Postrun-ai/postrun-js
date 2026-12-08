@@ -37,18 +37,18 @@ export const zErrorCode = z.enum([
     'not_publishable',
     'post_not_retryable',
     'approval_not_required',
-    'approval_not_pending',
-    'approval_revision_stale',
-    'approval_step_not_allowed',
     'invalid_connection',
+    'invalid_connection_platform',
+    'duplicate_connection',
     'invalid_media',
     'schedule_in_past',
     'profile_scope_invalid',
     'media_unprobeable',
     'media_too_large',
     'media_aspect_ratio_unsupported',
-    'media_resolution_too_low',
     'media_gif_unsupported',
+    'media_gif_too_many_frames',
+    'media_resolution_too_high',
     'media_format_recompressed',
     'media_resolution_downscaled',
     'video_container_unsupported',
@@ -147,7 +147,7 @@ export const zErrorCode = z.enum([
     'post_publish_failed',
     'post_partially_published',
     'connection_platform_mismatch',
-    'connection_removed',
+    'connection_required',
     'connection_pending',
     'publish_interrupted',
     'publish_outcome_unknown',
@@ -189,29 +189,6 @@ export const zConnectionCapabilities = z.object({
     custom_thumbnails: z.boolean()
 });
 
-export const zPostApproval = z.object({
-    status: z.enum([
-        'pending',
-        'approved',
-        'rejected'
-    ]),
-    revision: z.int().gte(-9007199254740991).lte(9007199254740991),
-    current_step: z.string().nullable(),
-    steps: z.array(z.object({
-        name: z.string(),
-        status: z.enum([
-            'approved',
-            'rejected',
-            'pending',
-            'waiting'
-        ]),
-        decided_by: z.string().nullable(),
-        decided_at: z.iso.datetime({ offset: true }).nullable()
-    }))
-});
-
-export const zApprovalSteps = z.array(z.string().regex(/^[a-z0-9_]{1,40}$/)).max(10);
-
 export const zProfile = z.object({
     id: z.string(),
     name: z.string(),
@@ -222,10 +199,16 @@ export const zProfile = z.object({
         z.number(),
         z.boolean()
     ])),
-    approval_steps: zApprovalSteps,
+    requires_approval: z.boolean(),
     created_at: z.string().nullable(),
     updated_at: z.string().nullable()
 });
+
+export const zPostApprovalStatus = z.enum([
+    'pending',
+    'approved',
+    'rejected'
+]);
 
 export const zPostVariantError = z.object({
     code: z.enum([
@@ -258,18 +241,18 @@ export const zPostVariantError = z.object({
         'not_publishable',
         'post_not_retryable',
         'approval_not_required',
-        'approval_not_pending',
-        'approval_revision_stale',
-        'approval_step_not_allowed',
         'invalid_connection',
+        'invalid_connection_platform',
+        'duplicate_connection',
         'invalid_media',
         'schedule_in_past',
         'profile_scope_invalid',
         'media_unprobeable',
         'media_too_large',
         'media_aspect_ratio_unsupported',
-        'media_resolution_too_low',
         'media_gif_unsupported',
+        'media_gif_too_many_frames',
+        'media_resolution_too_high',
         'media_format_recompressed',
         'media_resolution_downscaled',
         'video_container_unsupported',
@@ -368,7 +351,7 @@ export const zPostVariantError = z.object({
         'post_publish_failed',
         'post_partially_published',
         'connection_platform_mismatch',
-        'connection_removed',
+        'connection_required',
         'connection_pending',
         'publish_interrupted',
         'publish_outcome_unknown',
@@ -386,7 +369,16 @@ export const zPostVariantError = z.object({
 });
 
 /**
- * The platform’s own status for the published post, which can change after publish. null for platforms Postrun doesn’t track (every platform but YouTube).
+ * The live post on the platform (the platform is source of truth).
+ */
+export const zPostVariantResult = z.object({
+    platform_post_id: z.string(),
+    permalink: z.string().nullable(),
+    published_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * The platform’s own status for the published post, which can change after publish. Set on every YouTube video, and on a TikTok post that TikTok published before providing its post id; null otherwise.
  */
 export const zPlatformStatus = z.object({
     state: z.enum([
@@ -398,6 +390,64 @@ export const zPlatformStatus = z.object({
     ]),
     reason: z.string().nullable(),
     updated_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * LinkedIn member or Company Page post settings.
+ */
+export const zLinkedInPostSettings = z.object({
+    visibility: z.enum(['PUBLIC', 'CONNECTIONS']),
+    article: z.object({
+        source: z.url(),
+        title: z.string().max(400).optional(),
+        description: z.string().max(4086).optional(),
+        thumbnail_media_id: z.string().optional()
+    }).optional(),
+    poll: z.object({
+        question: z.string().min(1).max(140),
+        options: z.array(z.string().min(1).max(30)).min(2).max(4),
+        duration: z.enum([
+            'ONE_DAY',
+            'THREE_DAYS',
+            'SEVEN_DAYS',
+            'FOURTEEN_DAYS'
+        ])
+    }).optional(),
+    document: z.object({
+        title: z.string().min(1).max(400)
+    }).optional(),
+    disable_reshare: z.boolean().optional(),
+    mentions: z.array(z.object({
+        type: z.enum(['person', 'organization']),
+        name: z.string().min(1),
+        urn: z.string().regex(/^urn:li:(person|organization):/)
+    })).optional()
+});
+
+/**
+ * Facebook Page organic post settings.
+ */
+export const zFacebookPagePostSettings = z.object({
+    link: z.url().optional(),
+    first_comment: z.string().min(1).optional()
+});
+
+/**
+ * Instagram organic post settings (feed image/carousel + reels).
+ */
+export const zInstagramPostSettings = z.object({
+    location_id: z.string().optional(),
+    user_tags: z.array(z.object({
+        username: z.string().min(1),
+        x: z.number().gte(0).lte(1),
+        y: z.number().gte(0).lte(1)
+    })).optional(),
+    collaborators: z.array(z.string().min(1)).max(3).optional(),
+    share_to_feed: z.boolean().optional(),
+    thumb_offset: z.int().gte(0).lte(9007199254740991).optional(),
+    cover_url: z.url().optional(),
+    audio_name: z.string().optional(),
+    first_comment: z.string().min(1).optional()
 });
 
 /**
@@ -665,8 +715,10 @@ export const zMedia = z.object({
             'media_format_unsupported',
             'media_too_large',
             'media_aspect_ratio_unsupported',
-            'media_resolution_too_low',
             'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
             'media_format_recompressed',
             'media_resolution_downscaled',
             'video_container_unsupported',
@@ -718,8 +770,10 @@ export const zMedia = z.object({
                 'media_format_unsupported',
                 'media_too_large',
                 'media_aspect_ratio_unsupported',
-                'media_resolution_too_low',
                 'media_gif_unsupported',
+                'media_gif_too_many_frames',
+                'media_resolution_too_high',
+                'instagram_aspect_ratio_unsupported',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
                 'video_container_unsupported',
@@ -753,8 +807,10 @@ export const zMedia = z.object({
                 'media_format_unsupported',
                 'media_too_large',
                 'media_aspect_ratio_unsupported',
-                'media_resolution_too_low',
                 'media_gif_unsupported',
+                'media_gif_too_many_frames',
+                'media_resolution_too_high',
+                'instagram_aspect_ratio_unsupported',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
                 'video_container_unsupported',
@@ -790,6 +846,13 @@ export const zMedia = z.object({
     ])),
     created_at: z.string(),
     updated_at: z.string()
+});
+
+export const zPostVariantMedia = z.object({
+    media_id: z.string(),
+    position: z.int().gte(-9007199254740991).lte(9007199254740991),
+    alt_text_override: z.string().nullable(),
+    media: zMedia
 });
 
 export const zPostPlatform = z.enum([
@@ -903,320 +966,21 @@ export const zTikTokPrivacyLevel = z.enum([
     'SELF_ONLY'
 ]);
 
-export const zPostVariant = z.union([
-    z.object({
-        platform: z.literal('x'),
-        settings: z.object({
-            reply_settings: z.enum([
-                'everyone',
-                'following',
-                'mentionedUsers',
-                'subscribers',
-                'verified'
-            ]).optional(),
-            quote_tweet_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
-            poll: z.object({
-                options: z.array(z.string().min(1).max(25)).min(2).max(4),
-                duration_minutes: z.int().gte(5).lte(10080),
-                reply_settings: z.enum([
-                    'following',
-                    'mentionedUsers',
-                    'subscribers',
-                    'verified'
-                ]).optional()
-            }).optional(),
-            reply: z.object({
-                in_reply_to_tweet_id: z.string().regex(/^[0-9]{1,19}$/),
-                exclude_reply_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).optional(),
-                auto_populate_reply_metadata: z.boolean().optional()
-            }).optional(),
-            community_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
-            for_super_followers_only: z.boolean().optional(),
-            geo: z.object({
-                place_id: z.string()
-            }).optional(),
-            card_uri: z.string().optional(),
-            media_tagged_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).max(10).optional(),
-            thread_items: z.array(z.object({
-                body: z.string().optional(),
-                media: z.array(z.object({
-                    media_id: z.string(),
-                    alt_text_override: z.string().nullish()
-                })).max(4).optional()
-            })).optional()
-        }),
-        id: z.string(),
-        object: z.literal('post_variant'),
-        post_type: zPostType.nullable(),
-        connection_id: z.string().nullable(),
-        body: z.string().nullable(),
-        status: zPostVariantStatus,
-        schedule_at: z.string().nullable(),
-        result: z.object({
-            platform_post_id: z.string(),
-            permalink: z.string().nullable(),
-            published_at: z.string()
-        }).nullable(),
-        error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullish(),
-        platform_status: zPlatformStatus.nullish(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            position: z.int().gte(-9007199254740991).lte(9007199254740991),
-            alt_text_override: z.string().nullable(),
-            media: zMedia
-        }))
-    }),
-    z.object({
-        platform: z.literal('linkedin'),
-        settings: z.object({
-            visibility: z.enum(['PUBLIC', 'CONNECTIONS']),
-            article: z.object({
-                source: z.url(),
-                title: z.string().max(400).optional(),
-                description: z.string().max(4086).optional(),
-                thumbnail_media_id: z.string().optional()
-            }).optional(),
-            poll: z.object({
-                question: z.string().min(1).max(140),
-                options: z.array(z.string().min(1).max(30)).min(2).max(4),
-                duration: z.enum([
-                    'ONE_DAY',
-                    'THREE_DAYS',
-                    'SEVEN_DAYS',
-                    'FOURTEEN_DAYS'
-                ])
-            }).optional(),
-            document: z.object({
-                title: z.string().min(1).max(400)
-            }).optional(),
-            disable_reshare: z.boolean().optional(),
-            mentions: z.array(z.object({
-                type: z.enum(['person', 'organization']),
-                name: z.string().min(1),
-                urn: z.string().regex(/^urn:li:(person|organization):/)
-            })).optional()
-        }),
-        id: z.string(),
-        object: z.literal('post_variant'),
-        post_type: zPostType.nullable(),
-        connection_id: z.string().nullable(),
-        body: z.string().nullable(),
-        status: zPostVariantStatus,
-        schedule_at: z.string().nullable(),
-        result: z.object({
-            platform_post_id: z.string(),
-            permalink: z.string().nullable(),
-            published_at: z.string()
-        }).nullable(),
-        error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullish(),
-        platform_status: zPlatformStatus.nullish(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            position: z.int().gte(-9007199254740991).lte(9007199254740991),
-            alt_text_override: z.string().nullable(),
-            media: zMedia
-        })),
-        content_kind: z.enum([
-            'text',
-            'single_image',
-            'video',
-            'multi_image',
-            'document',
-            'article',
-            'poll'
-        ]).nullable()
-    }),
-    z.object({
-        platform: z.literal('facebook_page'),
-        settings: z.object({
-            link: z.url().optional(),
-            first_comment: z.string().min(1).optional()
-        }),
-        id: z.string(),
-        object: z.literal('post_variant'),
-        post_type: zPostType.nullable(),
-        connection_id: z.string().nullable(),
-        body: z.string().nullable(),
-        status: zPostVariantStatus,
-        schedule_at: z.string().nullable(),
-        result: z.object({
-            platform_post_id: z.string(),
-            permalink: z.string().nullable(),
-            published_at: z.string()
-        }).nullable(),
-        error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullish(),
-        platform_status: zPlatformStatus.nullish(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            position: z.int().gte(-9007199254740991).lte(9007199254740991),
-            alt_text_override: z.string().nullable(),
-            media: zMedia
-        }))
-    }),
-    z.object({
-        platform: z.literal('instagram'),
-        settings: z.object({
-            location_id: z.string().optional(),
-            user_tags: z.array(z.object({
-                username: z.string().min(1),
-                x: z.number().gte(0).lte(1),
-                y: z.number().gte(0).lte(1)
-            })).optional(),
-            collaborators: z.array(z.string().min(1)).max(3).optional(),
-            share_to_feed: z.boolean().optional(),
-            thumb_offset: z.int().gte(0).lte(9007199254740991).optional(),
-            cover_url: z.url().optional(),
-            audio_name: z.string().optional(),
-            first_comment: z.string().min(1).optional()
-        }),
-        id: z.string(),
-        object: z.literal('post_variant'),
-        post_type: zPostType.nullable(),
-        connection_id: z.string().nullable(),
-        body: z.string().nullable(),
-        status: zPostVariantStatus,
-        schedule_at: z.string().nullable(),
-        result: z.object({
-            platform_post_id: z.string(),
-            permalink: z.string().nullable(),
-            published_at: z.string()
-        }).nullable(),
-        error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullish(),
-        platform_status: zPlatformStatus.nullish(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            position: z.int().gte(-9007199254740991).lte(9007199254740991),
-            alt_text_override: z.string().nullable(),
-            media: zMedia
-        })),
-        media_type: z.enum([
-            'IMAGE',
-            'CAROUSEL',
-            'REELS'
-        ]).nullable()
-    }),
-    z.object({
-        platform: z.literal('tiktok'),
-        settings: z.object({
-            privacy_level: zTikTokPrivacyLevel.optional(),
-            disable_comment: z.boolean().optional(),
-            disable_duet: z.boolean().optional(),
-            disable_stitch: z.boolean().optional(),
-            thumbnail_offset: z.int().gte(0).lte(9007199254740991).optional(),
-            photo_cover_index: z.int().gte(0).lte(9007199254740991).optional(),
-            auto_add_music: z.boolean().optional(),
-            is_branded_content: z.boolean().optional(),
-            is_brand_organic: z.boolean().optional(),
-            is_ai_generated: z.boolean().optional(),
-            is_ads_only: z.boolean().optional()
-        }),
-        id: z.string(),
-        object: z.literal('post_variant'),
-        post_type: zPostType.nullable(),
-        connection_id: z.string().nullable(),
-        body: z.string().nullable(),
-        status: zPostVariantStatus,
-        schedule_at: z.string().nullable(),
-        result: z.object({
-            platform_post_id: z.string(),
-            permalink: z.string().nullable(),
-            published_at: z.string()
-        }).nullable(),
-        error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullish(),
-        platform_status: zPlatformStatus.nullish(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            position: z.int().gte(-9007199254740991).lte(9007199254740991),
-            alt_text_override: z.string().nullable(),
-            media: zMedia
-        }))
-    }),
-    z.object({
-        platform: z.literal('youtube'),
-        settings: zYouTubePostSettings,
-        id: z.string(),
-        object: z.literal('post_variant'),
-        post_type: zPostType.nullable(),
-        connection_id: z.string().nullable(),
-        body: z.string().nullable(),
-        status: zPostVariantStatus,
-        schedule_at: z.string().nullable(),
-        result: z.object({
-            platform_post_id: z.string(),
-            permalink: z.string().nullable(),
-            published_at: z.string()
-        }).nullable(),
-        error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullish(),
-        platform_status: zPlatformStatus.nullish(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            position: z.int().gte(-9007199254740991).lte(9007199254740991),
-            alt_text_override: z.string().nullable(),
-            media: zMedia
-        }))
-    })
-]);
-
-export const zPost = z.object({
-    id: z.string(),
-    object: z.literal('post'),
-    profile_id: z.string(),
-    external_id: z.string().nullable(),
-    status: z.enum([
-        'draft',
-        'scheduled',
-        'publishing',
-        'partially_published',
-        'published',
-        'failed'
-    ]),
-    schedule_at: z.string().nullable(),
-    tags: z.array(z.string()),
-    notes: z.string().nullable(),
-    metadata: z.record(z.string(), z.union([
-        z.string().max(500),
-        z.number(),
-        z.boolean()
-    ])),
-    approval: zPostApproval.nullable(),
-    variants: z.array(zPostVariant),
-    created_at: z.string(),
-    updated_at: z.string()
-});
-
-export const zPostWriteResult = z.object({
-    id: z.string(),
-    object: z.literal('post'),
-    profile_id: z.string(),
-    external_id: z.string().nullable(),
-    status: z.enum([
-        'draft',
-        'scheduled',
-        'publishing',
-        'partially_published',
-        'published',
-        'failed'
-    ]),
-    schedule_at: z.string().nullable(),
-    tags: z.array(z.string()),
-    notes: z.string().nullable(),
-    metadata: z.record(z.string(), z.union([
-        z.string().max(500),
-        z.number(),
-        z.boolean()
-    ])),
-    approval: zPostApproval.nullable(),
-    variants: z.array(zPostVariant),
-    created_at: z.string(),
-    updated_at: z.string(),
-    dry_run: z.boolean(),
-    executed: z.boolean()
+/**
+ * TikTok organic post settings (video and photo posts).
+ */
+export const zTikTokPostSettings = z.object({
+    privacy_level: zTikTokPrivacyLevel.optional(),
+    disable_comment: z.boolean().optional(),
+    disable_duet: z.boolean().optional(),
+    disable_stitch: z.boolean().optional(),
+    thumbnail_offset: z.int().gte(0).lte(9007199254740991).optional(),
+    photo_cover_index: z.int().gte(0).lte(9007199254740991).optional(),
+    auto_add_music: z.boolean().optional(),
+    is_branded_content: z.boolean().optional(),
+    is_brand_organic: z.boolean().optional(),
+    is_ai_generated: z.boolean().optional(),
+    is_ads_only: z.boolean().optional()
 });
 
 /**
@@ -1237,162 +1001,260 @@ export const zTikTokCreatorInfo = z.object({
     max_video_duration_sec: z.int().gte(-9007199254740991).lte(9007199254740991)
 });
 
+export const zPostVariantMediaInput = z.object({
+    media_id: z.string(),
+    alt_text_override: z.string().nullish()
+});
+
+/**
+ * X (Twitter) organic post settings.
+ */
+export const zXPostSettings = z.object({
+    reply_settings: z.enum([
+        'everyone',
+        'following',
+        'mentionedUsers',
+        'subscribers',
+        'verified'
+    ]).optional(),
+    quote_tweet_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
+    poll: z.object({
+        options: z.array(z.string().min(1).max(25)).min(2).max(4),
+        duration_minutes: z.int().gte(5).lte(10080),
+        reply_settings: z.enum([
+            'following',
+            'mentionedUsers',
+            'subscribers',
+            'verified'
+        ]).optional()
+    }).optional(),
+    reply: z.object({
+        in_reply_to_tweet_id: z.string().regex(/^[0-9]{1,19}$/),
+        exclude_reply_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).optional(),
+        auto_populate_reply_metadata: z.boolean().optional()
+    }).optional(),
+    community_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
+    for_super_followers_only: z.boolean().optional(),
+    geo: z.object({
+        place_id: z.string()
+    }).optional(),
+    card_uri: z.string().optional(),
+    media_tagged_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).max(10).optional(),
+    thread_items: z.array(z.object({
+        body: z.string().optional(),
+        media: z.array(zPostVariantMediaInput).max(20).optional()
+    })).optional()
+});
+
+export const zPostVariant = z.union([
+    z.object({
+        platform: z.literal('x'),
+        settings: zXPostSettings,
+        id: z.string(),
+        object: z.literal('post_variant'),
+        post_type: zPostType.nullable(),
+        connection_id: z.string().nullable(),
+        body: z.string().nullable(),
+        status: zPostVariantStatus,
+        result: zPostVariantResult.nullable(),
+        error: zPostVariantError.nullable(),
+        warning: zPostVariantError.nullable(),
+        platform_status: zPlatformStatus.nullable(),
+        media: z.array(zPostVariantMedia)
+    }),
+    z.object({
+        platform: z.literal('linkedin'),
+        settings: zLinkedInPostSettings,
+        id: z.string(),
+        object: z.literal('post_variant'),
+        post_type: zPostType.nullable(),
+        connection_id: z.string().nullable(),
+        body: z.string().nullable(),
+        status: zPostVariantStatus,
+        result: zPostVariantResult.nullable(),
+        error: zPostVariantError.nullable(),
+        warning: zPostVariantError.nullable(),
+        platform_status: zPlatformStatus.nullable(),
+        media: z.array(zPostVariantMedia),
+        content_kind: z.enum([
+            'text',
+            'single_image',
+            'video',
+            'multi_image',
+            'document',
+            'article',
+            'poll'
+        ]).nullable()
+    }),
+    z.object({
+        platform: z.literal('facebook_page'),
+        settings: zFacebookPagePostSettings,
+        id: z.string(),
+        object: z.literal('post_variant'),
+        post_type: zPostType.nullable(),
+        connection_id: z.string().nullable(),
+        body: z.string().nullable(),
+        status: zPostVariantStatus,
+        result: zPostVariantResult.nullable(),
+        error: zPostVariantError.nullable(),
+        warning: zPostVariantError.nullable(),
+        platform_status: zPlatformStatus.nullable(),
+        media: z.array(zPostVariantMedia)
+    }),
+    z.object({
+        platform: z.literal('instagram'),
+        settings: zInstagramPostSettings,
+        id: z.string(),
+        object: z.literal('post_variant'),
+        post_type: zPostType.nullable(),
+        connection_id: z.string().nullable(),
+        body: z.string().nullable(),
+        status: zPostVariantStatus,
+        result: zPostVariantResult.nullable(),
+        error: zPostVariantError.nullable(),
+        warning: zPostVariantError.nullable(),
+        platform_status: zPlatformStatus.nullable(),
+        media: z.array(zPostVariantMedia),
+        media_type: z.enum([
+            'IMAGE',
+            'CAROUSEL',
+            'REELS'
+        ]).nullable()
+    }),
+    z.object({
+        platform: z.literal('tiktok'),
+        settings: zTikTokPostSettings,
+        id: z.string(),
+        object: z.literal('post_variant'),
+        post_type: zPostType.nullable(),
+        connection_id: z.string().nullable(),
+        body: z.string().nullable(),
+        status: zPostVariantStatus,
+        result: zPostVariantResult.nullable(),
+        error: zPostVariantError.nullable(),
+        warning: zPostVariantError.nullable(),
+        platform_status: zPlatformStatus.nullable(),
+        media: z.array(zPostVariantMedia)
+    }),
+    z.object({
+        platform: z.literal('youtube'),
+        settings: zYouTubePostSettings,
+        id: z.string(),
+        object: z.literal('post_variant'),
+        post_type: zPostType.nullable(),
+        connection_id: z.string().nullable(),
+        body: z.string().nullable(),
+        status: zPostVariantStatus,
+        result: zPostVariantResult.nullable(),
+        error: zPostVariantError.nullable(),
+        warning: zPostVariantError.nullable(),
+        platform_status: zPlatformStatus.nullable(),
+        media: z.array(zPostVariantMedia)
+    })
+]);
+
+export const zPost = z.object({
+    id: z.string(),
+    object: z.literal('post'),
+    profile_id: z.string(),
+    external_id: z.string().nullable(),
+    status: z.enum([
+        'draft',
+        'scheduled',
+        'publishing',
+        'partially_published',
+        'published',
+        'failed'
+    ]),
+    schedule_at: z.iso.datetime({ offset: true }).nullable(),
+    tags: z.array(z.string()),
+    notes: z.string().nullable(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])),
+    approval_status: zPostApprovalStatus.nullable(),
+    approval_decided_at: z.iso.datetime({ offset: true }).nullable(),
+    variants: z.array(zPostVariant),
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
+});
+
+export const zPostWriteResult = z.object({
+    id: z.string(),
+    object: z.literal('post'),
+    profile_id: z.string(),
+    external_id: z.string().nullable(),
+    status: z.enum([
+        'draft',
+        'scheduled',
+        'publishing',
+        'partially_published',
+        'published',
+        'failed'
+    ]),
+    schedule_at: z.iso.datetime({ offset: true }).nullable(),
+    tags: z.array(z.string()),
+    notes: z.string().nullable(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])),
+    approval_status: zPostApprovalStatus.nullable(),
+    approval_decided_at: z.iso.datetime({ offset: true }).nullable(),
+    variants: z.array(zPostVariant),
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true }),
+    dry_run: z.boolean()
+});
+
 /**
  * A single platform variant of a post: connection, platform, body, ordered media, and native typed settings. The post SHAPE (post_type, and LinkedIn content_kind / Instagram media_type) is DERIVED from the media — never sent.
  */
 export const zPostVariantInput = z.union([
     z.object({
         platform: z.literal('x'),
-        settings: z.object({
-            reply_settings: z.enum([
-                'everyone',
-                'following',
-                'mentionedUsers',
-                'subscribers',
-                'verified'
-            ]).optional(),
-            quote_tweet_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
-            poll: z.object({
-                options: z.array(z.string().min(1).max(25)).min(2).max(4),
-                duration_minutes: z.int().gte(5).lte(10080),
-                reply_settings: z.enum([
-                    'following',
-                    'mentionedUsers',
-                    'subscribers',
-                    'verified'
-                ]).optional()
-            }).optional(),
-            reply: z.object({
-                in_reply_to_tweet_id: z.string().regex(/^[0-9]{1,19}$/),
-                exclude_reply_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).optional(),
-                auto_populate_reply_metadata: z.boolean().optional()
-            }).optional(),
-            community_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
-            for_super_followers_only: z.boolean().optional(),
-            geo: z.object({
-                place_id: z.string()
-            }).optional(),
-            card_uri: z.string().optional(),
-            media_tagged_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).max(10).optional(),
-            thread_items: z.array(z.object({
-                body: z.string().optional(),
-                media: z.array(z.object({
-                    media_id: z.string(),
-                    alt_text_override: z.string().nullish()
-                })).max(4).optional()
-            })).optional()
-        }).optional().default({}),
-        connection_id: z.string(),
+        settings: zXPostSettings.optional().default({}),
+        connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            alt_text_override: z.string().nullish()
-        })).optional().default([])
+        media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('linkedin'),
-        settings: z.object({
-            visibility: z.enum(['PUBLIC', 'CONNECTIONS']),
-            article: z.object({
-                source: z.url(),
-                title: z.string().max(400).optional(),
-                description: z.string().max(4086).optional(),
-                thumbnail_media_id: z.string().optional()
-            }).optional(),
-            poll: z.object({
-                question: z.string().min(1).max(140),
-                options: z.array(z.string().min(1).max(30)).min(2).max(4),
-                duration: z.enum([
-                    'ONE_DAY',
-                    'THREE_DAYS',
-                    'SEVEN_DAYS',
-                    'FOURTEEN_DAYS'
-                ])
-            }).optional(),
-            document: z.object({
-                title: z.string().min(1).max(400)
-            }).optional(),
-            disable_reshare: z.boolean().optional(),
-            mentions: z.array(z.object({
-                type: z.enum(['person', 'organization']),
-                name: z.string().min(1),
-                urn: z.string().regex(/^urn:li:(person|organization):/)
-            })).optional()
-        }),
-        connection_id: z.string(),
+        settings: zLinkedInPostSettings,
+        connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            alt_text_override: z.string().nullish()
-        })).optional().default([])
+        media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('instagram'),
-        settings: z.object({
-            location_id: z.string().optional(),
-            user_tags: z.array(z.object({
-                username: z.string().min(1),
-                x: z.number().gte(0).lte(1),
-                y: z.number().gte(0).lte(1)
-            })).optional(),
-            collaborators: z.array(z.string().min(1)).max(3).optional(),
-            share_to_feed: z.boolean().optional(),
-            thumb_offset: z.int().gte(0).lte(9007199254740991).optional(),
-            cover_url: z.url().optional(),
-            audio_name: z.string().optional(),
-            first_comment: z.string().min(1).optional()
-        }),
-        connection_id: z.string(),
+        settings: zInstagramPostSettings,
+        connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            alt_text_override: z.string().nullish()
-        })).optional().default([])
+        media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('facebook_page'),
-        settings: z.object({
-            link: z.url().optional(),
-            first_comment: z.string().min(1).optional()
-        }).optional().default({}),
-        connection_id: z.string(),
+        settings: zFacebookPagePostSettings.optional().default({}),
+        connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            alt_text_override: z.string().nullish()
-        })).optional().default([])
+        media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('tiktok'),
-        settings: z.object({
-            privacy_level: zTikTokPrivacyLevel.optional(),
-            disable_comment: z.boolean().optional(),
-            disable_duet: z.boolean().optional(),
-            disable_stitch: z.boolean().optional(),
-            thumbnail_offset: z.int().gte(0).lte(9007199254740991).optional(),
-            photo_cover_index: z.int().gte(0).lte(9007199254740991).optional(),
-            auto_add_music: z.boolean().optional(),
-            is_branded_content: z.boolean().optional(),
-            is_brand_organic: z.boolean().optional(),
-            is_ai_generated: z.boolean().optional(),
-            is_ads_only: z.boolean().optional()
-        }).optional().default({}),
-        connection_id: z.string(),
+        settings: zTikTokPostSettings.optional().default({}),
+        connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            alt_text_override: z.string().nullish()
-        })).optional().default([])
+        media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('youtube'),
         settings: zYouTubePostSettings.optional().default({}),
-        connection_id: z.string(),
+        connection_id: z.string().nullish().default(null),
         body: z.string().optional(),
-        media: z.array(z.object({
-            media_id: z.string(),
-            alt_text_override: z.string().nullish()
-        })).optional().default([])
+        media: z.array(zPostVariantMediaInput).optional().default([])
     })
 ]);
 
@@ -1506,22 +1368,22 @@ export const zProfilesUpdatePath = z.object({
  */
 export const zProfilesUpdateResponse = zProfile;
 
-export const zProfilesSetApprovalStepsBody = z.object({
-    approval_steps: zApprovalSteps
+export const zProfilesSetRequiresApprovalBody = z.object({
+    requires_approval: z.boolean()
 });
 
-export const zProfilesSetApprovalStepsHeaders = z.object({
+export const zProfilesSetRequiresApprovalHeaders = z.object({
     'Idempotency-Key': z.string().min(1).max(255).optional()
 });
 
-export const zProfilesSetApprovalStepsPath = z.object({
+export const zProfilesSetRequiresApprovalPath = z.object({
     id: z.string()
 });
 
 /**
  * OK
  */
-export const zProfilesSetApprovalStepsResponse = zProfile;
+export const zProfilesSetRequiresApprovalResponse = zProfile;
 
 export const zConnectionsListByProfilePath = z.object({
     id: z.string()
@@ -1704,8 +1566,10 @@ export const zMediaCreateResponse = z.object({
             'media_format_unsupported',
             'media_too_large',
             'media_aspect_ratio_unsupported',
-            'media_resolution_too_low',
             'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
             'media_format_recompressed',
             'media_resolution_downscaled',
             'video_container_unsupported',
@@ -1757,8 +1621,10 @@ export const zMediaCreateResponse = z.object({
                 'media_format_unsupported',
                 'media_too_large',
                 'media_aspect_ratio_unsupported',
-                'media_resolution_too_low',
                 'media_gif_unsupported',
+                'media_gif_too_many_frames',
+                'media_resolution_too_high',
+                'instagram_aspect_ratio_unsupported',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
                 'video_container_unsupported',
@@ -1792,8 +1658,10 @@ export const zMediaCreateResponse = z.object({
                 'media_format_unsupported',
                 'media_too_large',
                 'media_aspect_ratio_unsupported',
-                'media_resolution_too_low',
                 'media_gif_unsupported',
+                'media_gif_too_many_frames',
+                'media_resolution_too_high',
+                'instagram_aspect_ratio_unsupported',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
                 'video_container_unsupported',
@@ -2009,7 +1877,7 @@ export const zPostsUpdateBody = z.object({
         'schedule',
         'draft'
     ]).optional(),
-    schedule_at: z.iso.datetime({ offset: true }).nullish(),
+    schedule_at: z.iso.datetime({ offset: true }).optional(),
     external_id: z.string().min(1).max(255).nullish(),
     metadata: z.record(z.string(), z.union([
         z.string().max(500),
@@ -2053,7 +1921,6 @@ export const zPostsRetryPath = z.object({
 export const zPostsRetryResponse = zPostWriteResult;
 
 export const zPostsApproveBody = z.object({
-    revision: z.int().gte(1).lte(9007199254740991),
     dry_run: z.boolean().optional().default(false)
 });
 
@@ -2071,7 +1938,6 @@ export const zPostsApprovePath = z.object({
 export const zPostsApproveResponse = zPostWriteResult;
 
 export const zPostsRejectBody = z.object({
-    revision: z.int().gte(1).lte(9007199254740991),
     dry_run: z.boolean().optional().default(false)
 });
 
@@ -2130,18 +1996,18 @@ export const zPostsValidateResponse = z.object({
             'not_publishable',
             'post_not_retryable',
             'approval_not_required',
-            'approval_not_pending',
-            'approval_revision_stale',
-            'approval_step_not_allowed',
             'invalid_connection',
+            'invalid_connection_platform',
+            'duplicate_connection',
             'invalid_media',
             'schedule_in_past',
             'profile_scope_invalid',
             'media_unprobeable',
             'media_too_large',
             'media_aspect_ratio_unsupported',
-            'media_resolution_too_low',
             'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_resolution_too_high',
             'media_format_recompressed',
             'media_resolution_downscaled',
             'video_container_unsupported',
@@ -2240,7 +2106,7 @@ export const zPostsValidateResponse = z.object({
             'post_publish_failed',
             'post_partially_published',
             'connection_platform_mismatch',
-            'connection_removed',
+            'connection_required',
             'connection_pending',
             'publish_interrupted',
             'publish_outcome_unknown',
@@ -2384,18 +2250,18 @@ export const zLogsListResponse = z.object({
                 'not_publishable',
                 'post_not_retryable',
                 'approval_not_required',
-                'approval_not_pending',
-                'approval_revision_stale',
-                'approval_step_not_allowed',
                 'invalid_connection',
+                'invalid_connection_platform',
+                'duplicate_connection',
                 'invalid_media',
                 'schedule_in_past',
                 'profile_scope_invalid',
                 'media_unprobeable',
                 'media_too_large',
                 'media_aspect_ratio_unsupported',
-                'media_resolution_too_low',
                 'media_gif_unsupported',
+                'media_gif_too_many_frames',
+                'media_resolution_too_high',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
                 'video_container_unsupported',
@@ -2494,7 +2360,7 @@ export const zLogsListResponse = z.object({
                 'post_publish_failed',
                 'post_partially_published',
                 'connection_platform_mismatch',
-                'connection_removed',
+                'connection_required',
                 'connection_pending',
                 'publish_interrupted',
                 'publish_outcome_unknown',
@@ -2536,320 +2402,8 @@ export const zLogsListResponse = z.object({
                 platform_post_id: z.string().nullable(),
                 permalink: z.string().nullable(),
                 published_at: z.string().nullable(),
-                error: z.object({
-                    code: z.enum([
-                        'unauthorized',
-                        'forbidden',
-                        'not_found',
-                        'conflict',
-                        'validation_failed',
-                        'unknown_field',
-                        'invalid_value',
-                        'invalid_field',
-                        'rate_limited',
-                        'internal_error',
-                        'idempotency_key_invalid',
-                        'idempotency_key_reused',
-                        'idempotency_request_in_progress',
-                        'account_not_available',
-                        'connection_reauth_required',
-                        'connection_not_pending',
-                        'not_implemented',
-                        'connection_discovery_failed',
-                        'tiktok_creator_info_unavailable',
-                        'tiktok_analytics_unavailable',
-                        'instagram_analytics_unavailable',
-                        'facebook_analytics_unavailable',
-                        'media_processing',
-                        'media_upload_init_failed',
-                        'media_upload_incomplete',
-                        'media_upload_invalid_parts',
-                        'not_publishable',
-                        'post_not_retryable',
-                        'approval_not_required',
-                        'approval_not_pending',
-                        'approval_revision_stale',
-                        'approval_step_not_allowed',
-                        'invalid_connection',
-                        'invalid_media',
-                        'schedule_in_past',
-                        'profile_scope_invalid',
-                        'media_unprobeable',
-                        'media_too_large',
-                        'media_aspect_ratio_unsupported',
-                        'media_resolution_too_low',
-                        'media_gif_unsupported',
-                        'media_format_recompressed',
-                        'media_resolution_downscaled',
-                        'video_container_unsupported',
-                        'video_codec_unsupported',
-                        'video_audio_codec_unsupported',
-                        'video_too_large',
-                        'video_too_small',
-                        'video_dimensions_unsupported',
-                        'video_dimensions_too_large',
-                        'video_fps_unsupported',
-                        'video_fps_too_low',
-                        'video_aspect_unsupported',
-                        'video_duration_too_short',
-                        'video_duration_exceeds_max',
-                        'video_transform_failed',
-                        'media_fetch_failed',
-                        'document_format_unsupported',
-                        'document_too_large',
-                        'document_too_many_pages',
-                        'media_format_indeterminate',
-                        'media_format_unsupported',
-                        'media_count_invalid',
-                        'body_too_long',
-                        'content_missing',
-                        'content_conflict',
-                        'content_incomplete',
-                        'media_type_mismatch',
-                        'tag_limit_exceeded',
-                        'reel_field_on_non_reel',
-                        'field_placement_invalid',
-                        'title_too_long',
-                        'characters_not_allowed',
-                        'media_not_ready',
-                        'media_failed',
-                        'media_unsupported',
-                        'media_kind_mismatch',
-                        'variant_unparseable',
-                        'publishing_unavailable',
-                        'x_duplicate_content',
-                        'x_not_authorized',
-                        'x_access_not_permitted',
-                        'x_rate_limited',
-                        'x_publish_failed',
-                        'x_media_upload_failed',
-                        'x_thread_incomplete',
-                        'linkedin_duplicate_content',
-                        'linkedin_auth_expired',
-                        'linkedin_permission_denied',
-                        'linkedin_rate_limited',
-                        'linkedin_media_processing',
-                        'linkedin_media_failed',
-                        'linkedin_media_upload_failed',
-                        'linkedin_publish_failed',
-                        'instagram_media_processing',
-                        'instagram_container_expired',
-                        'instagram_container_failed',
-                        'instagram_rate_limited',
-                        'instagram_daily_limit_reached',
-                        'instagram_aspect_ratio_unsupported',
-                        'instagram_media_unsupported',
-                        'instagram_not_authorized',
-                        'instagram_publish_failed',
-                        'instagram_comment_failed',
-                        'facebook_reel_processing',
-                        'facebook_reel_failed',
-                        'facebook_rate_limited',
-                        'facebook_duplicate_content',
-                        'facebook_temporarily_blocked',
-                        'facebook_not_authorized',
-                        'facebook_publish_failed',
-                        'facebook_comment_failed',
-                        'tiktok_privacy_not_allowed',
-                        'tiktok_interaction_not_allowed',
-                        'tiktok_thumbnail_offset_invalid',
-                        'tiktok_duration_exceeds_max',
-                        'tiktok_media_processing',
-                        'tiktok_not_authorized',
-                        'tiktok_rate_limited',
-                        'tiktok_spam_risk',
-                        'tiktok_file_format_invalid',
-                        'tiktok_duration_invalid',
-                        'tiktok_frame_rate_invalid',
-                        'tiktok_resolution_invalid',
-                        'tiktok_media_pull_failed',
-                        'tiktok_server_error',
-                        'tiktok_publish_failed',
-                        'youtube_long_upload_not_allowed',
-                        'youtube_not_authorized',
-                        'youtube_daily_limit_reached',
-                        'youtube_upload_failed',
-                        'youtube_invalid_metadata',
-                        'youtube_upload_unconfirmed',
-                        'youtube_video_rejected',
-                        'youtube_processing_failed',
-                        'youtube_thumbnail_failed',
-                        'post_publish_failed',
-                        'post_partially_published',
-                        'connection_platform_mismatch',
-                        'connection_removed',
-                        'connection_pending',
-                        'publish_interrupted',
-                        'publish_outcome_unknown',
-                        'plan_limit_reached',
-                        'billing_required',
-                        'x_link_requires_paid_plan',
-                        'analytics_not_supported',
-                        'analytics_no_data'
-                    ]),
-                    message: z.string(),
-                    source: zErrorSource.optional(),
-                    retry_at: z.iso.datetime({ offset: true }).optional(),
-                    display_error: z.string(),
-                    retryable: z.boolean().optional()
-                }).nullable(),
-                warning: z.object({
-                    code: z.enum([
-                        'unauthorized',
-                        'forbidden',
-                        'not_found',
-                        'conflict',
-                        'validation_failed',
-                        'unknown_field',
-                        'invalid_value',
-                        'invalid_field',
-                        'rate_limited',
-                        'internal_error',
-                        'idempotency_key_invalid',
-                        'idempotency_key_reused',
-                        'idempotency_request_in_progress',
-                        'account_not_available',
-                        'connection_reauth_required',
-                        'connection_not_pending',
-                        'not_implemented',
-                        'connection_discovery_failed',
-                        'tiktok_creator_info_unavailable',
-                        'tiktok_analytics_unavailable',
-                        'instagram_analytics_unavailable',
-                        'facebook_analytics_unavailable',
-                        'media_processing',
-                        'media_upload_init_failed',
-                        'media_upload_incomplete',
-                        'media_upload_invalid_parts',
-                        'not_publishable',
-                        'post_not_retryable',
-                        'approval_not_required',
-                        'approval_not_pending',
-                        'approval_revision_stale',
-                        'approval_step_not_allowed',
-                        'invalid_connection',
-                        'invalid_media',
-                        'schedule_in_past',
-                        'profile_scope_invalid',
-                        'media_unprobeable',
-                        'media_too_large',
-                        'media_aspect_ratio_unsupported',
-                        'media_resolution_too_low',
-                        'media_gif_unsupported',
-                        'media_format_recompressed',
-                        'media_resolution_downscaled',
-                        'video_container_unsupported',
-                        'video_codec_unsupported',
-                        'video_audio_codec_unsupported',
-                        'video_too_large',
-                        'video_too_small',
-                        'video_dimensions_unsupported',
-                        'video_dimensions_too_large',
-                        'video_fps_unsupported',
-                        'video_fps_too_low',
-                        'video_aspect_unsupported',
-                        'video_duration_too_short',
-                        'video_duration_exceeds_max',
-                        'video_transform_failed',
-                        'media_fetch_failed',
-                        'document_format_unsupported',
-                        'document_too_large',
-                        'document_too_many_pages',
-                        'media_format_indeterminate',
-                        'media_format_unsupported',
-                        'media_count_invalid',
-                        'body_too_long',
-                        'content_missing',
-                        'content_conflict',
-                        'content_incomplete',
-                        'media_type_mismatch',
-                        'tag_limit_exceeded',
-                        'reel_field_on_non_reel',
-                        'field_placement_invalid',
-                        'title_too_long',
-                        'characters_not_allowed',
-                        'media_not_ready',
-                        'media_failed',
-                        'media_unsupported',
-                        'media_kind_mismatch',
-                        'variant_unparseable',
-                        'publishing_unavailable',
-                        'x_duplicate_content',
-                        'x_not_authorized',
-                        'x_access_not_permitted',
-                        'x_rate_limited',
-                        'x_publish_failed',
-                        'x_media_upload_failed',
-                        'x_thread_incomplete',
-                        'linkedin_duplicate_content',
-                        'linkedin_auth_expired',
-                        'linkedin_permission_denied',
-                        'linkedin_rate_limited',
-                        'linkedin_media_processing',
-                        'linkedin_media_failed',
-                        'linkedin_media_upload_failed',
-                        'linkedin_publish_failed',
-                        'instagram_media_processing',
-                        'instagram_container_expired',
-                        'instagram_container_failed',
-                        'instagram_rate_limited',
-                        'instagram_daily_limit_reached',
-                        'instagram_aspect_ratio_unsupported',
-                        'instagram_media_unsupported',
-                        'instagram_not_authorized',
-                        'instagram_publish_failed',
-                        'instagram_comment_failed',
-                        'facebook_reel_processing',
-                        'facebook_reel_failed',
-                        'facebook_rate_limited',
-                        'facebook_duplicate_content',
-                        'facebook_temporarily_blocked',
-                        'facebook_not_authorized',
-                        'facebook_publish_failed',
-                        'facebook_comment_failed',
-                        'tiktok_privacy_not_allowed',
-                        'tiktok_interaction_not_allowed',
-                        'tiktok_thumbnail_offset_invalid',
-                        'tiktok_duration_exceeds_max',
-                        'tiktok_media_processing',
-                        'tiktok_not_authorized',
-                        'tiktok_rate_limited',
-                        'tiktok_spam_risk',
-                        'tiktok_file_format_invalid',
-                        'tiktok_duration_invalid',
-                        'tiktok_frame_rate_invalid',
-                        'tiktok_resolution_invalid',
-                        'tiktok_media_pull_failed',
-                        'tiktok_server_error',
-                        'tiktok_publish_failed',
-                        'youtube_long_upload_not_allowed',
-                        'youtube_not_authorized',
-                        'youtube_daily_limit_reached',
-                        'youtube_upload_failed',
-                        'youtube_invalid_metadata',
-                        'youtube_upload_unconfirmed',
-                        'youtube_video_rejected',
-                        'youtube_processing_failed',
-                        'youtube_thumbnail_failed',
-                        'post_publish_failed',
-                        'post_partially_published',
-                        'connection_platform_mismatch',
-                        'connection_removed',
-                        'connection_pending',
-                        'publish_interrupted',
-                        'publish_outcome_unknown',
-                        'plan_limit_reached',
-                        'billing_required',
-                        'x_link_requires_paid_plan',
-                        'analytics_not_supported',
-                        'analytics_no_data'
-                    ]),
-                    message: z.string(),
-                    source: zErrorSource.optional(),
-                    retry_at: z.iso.datetime({ offset: true }).optional(),
-                    display_error: z.string(),
-                    retryable: z.boolean().optional()
-                }).optional(),
+                error: zPostVariantError.nullable(),
+                warning: zPostVariantError.optional(),
                 platform_status: zPlatformStatus.optional()
             }))
         }).nullable(),
@@ -2937,18 +2491,18 @@ export const zLogsGetResponse = z.object({
             'not_publishable',
             'post_not_retryable',
             'approval_not_required',
-            'approval_not_pending',
-            'approval_revision_stale',
-            'approval_step_not_allowed',
             'invalid_connection',
+            'invalid_connection_platform',
+            'duplicate_connection',
             'invalid_media',
             'schedule_in_past',
             'profile_scope_invalid',
             'media_unprobeable',
             'media_too_large',
             'media_aspect_ratio_unsupported',
-            'media_resolution_too_low',
             'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_resolution_too_high',
             'media_format_recompressed',
             'media_resolution_downscaled',
             'video_container_unsupported',
@@ -3047,7 +2601,7 @@ export const zLogsGetResponse = z.object({
             'post_publish_failed',
             'post_partially_published',
             'connection_platform_mismatch',
-            'connection_removed',
+            'connection_required',
             'connection_pending',
             'publish_interrupted',
             'publish_outcome_unknown',
@@ -3089,320 +2643,8 @@ export const zLogsGetResponse = z.object({
             platform_post_id: z.string().nullable(),
             permalink: z.string().nullable(),
             published_at: z.string().nullable(),
-            error: z.object({
-                code: z.enum([
-                    'unauthorized',
-                    'forbidden',
-                    'not_found',
-                    'conflict',
-                    'validation_failed',
-                    'unknown_field',
-                    'invalid_value',
-                    'invalid_field',
-                    'rate_limited',
-                    'internal_error',
-                    'idempotency_key_invalid',
-                    'idempotency_key_reused',
-                    'idempotency_request_in_progress',
-                    'account_not_available',
-                    'connection_reauth_required',
-                    'connection_not_pending',
-                    'not_implemented',
-                    'connection_discovery_failed',
-                    'tiktok_creator_info_unavailable',
-                    'tiktok_analytics_unavailable',
-                    'instagram_analytics_unavailable',
-                    'facebook_analytics_unavailable',
-                    'media_processing',
-                    'media_upload_init_failed',
-                    'media_upload_incomplete',
-                    'media_upload_invalid_parts',
-                    'not_publishable',
-                    'post_not_retryable',
-                    'approval_not_required',
-                    'approval_not_pending',
-                    'approval_revision_stale',
-                    'approval_step_not_allowed',
-                    'invalid_connection',
-                    'invalid_media',
-                    'schedule_in_past',
-                    'profile_scope_invalid',
-                    'media_unprobeable',
-                    'media_too_large',
-                    'media_aspect_ratio_unsupported',
-                    'media_resolution_too_low',
-                    'media_gif_unsupported',
-                    'media_format_recompressed',
-                    'media_resolution_downscaled',
-                    'video_container_unsupported',
-                    'video_codec_unsupported',
-                    'video_audio_codec_unsupported',
-                    'video_too_large',
-                    'video_too_small',
-                    'video_dimensions_unsupported',
-                    'video_dimensions_too_large',
-                    'video_fps_unsupported',
-                    'video_fps_too_low',
-                    'video_aspect_unsupported',
-                    'video_duration_too_short',
-                    'video_duration_exceeds_max',
-                    'video_transform_failed',
-                    'media_fetch_failed',
-                    'document_format_unsupported',
-                    'document_too_large',
-                    'document_too_many_pages',
-                    'media_format_indeterminate',
-                    'media_format_unsupported',
-                    'media_count_invalid',
-                    'body_too_long',
-                    'content_missing',
-                    'content_conflict',
-                    'content_incomplete',
-                    'media_type_mismatch',
-                    'tag_limit_exceeded',
-                    'reel_field_on_non_reel',
-                    'field_placement_invalid',
-                    'title_too_long',
-                    'characters_not_allowed',
-                    'media_not_ready',
-                    'media_failed',
-                    'media_unsupported',
-                    'media_kind_mismatch',
-                    'variant_unparseable',
-                    'publishing_unavailable',
-                    'x_duplicate_content',
-                    'x_not_authorized',
-                    'x_access_not_permitted',
-                    'x_rate_limited',
-                    'x_publish_failed',
-                    'x_media_upload_failed',
-                    'x_thread_incomplete',
-                    'linkedin_duplicate_content',
-                    'linkedin_auth_expired',
-                    'linkedin_permission_denied',
-                    'linkedin_rate_limited',
-                    'linkedin_media_processing',
-                    'linkedin_media_failed',
-                    'linkedin_media_upload_failed',
-                    'linkedin_publish_failed',
-                    'instagram_media_processing',
-                    'instagram_container_expired',
-                    'instagram_container_failed',
-                    'instagram_rate_limited',
-                    'instagram_daily_limit_reached',
-                    'instagram_aspect_ratio_unsupported',
-                    'instagram_media_unsupported',
-                    'instagram_not_authorized',
-                    'instagram_publish_failed',
-                    'instagram_comment_failed',
-                    'facebook_reel_processing',
-                    'facebook_reel_failed',
-                    'facebook_rate_limited',
-                    'facebook_duplicate_content',
-                    'facebook_temporarily_blocked',
-                    'facebook_not_authorized',
-                    'facebook_publish_failed',
-                    'facebook_comment_failed',
-                    'tiktok_privacy_not_allowed',
-                    'tiktok_interaction_not_allowed',
-                    'tiktok_thumbnail_offset_invalid',
-                    'tiktok_duration_exceeds_max',
-                    'tiktok_media_processing',
-                    'tiktok_not_authorized',
-                    'tiktok_rate_limited',
-                    'tiktok_spam_risk',
-                    'tiktok_file_format_invalid',
-                    'tiktok_duration_invalid',
-                    'tiktok_frame_rate_invalid',
-                    'tiktok_resolution_invalid',
-                    'tiktok_media_pull_failed',
-                    'tiktok_server_error',
-                    'tiktok_publish_failed',
-                    'youtube_long_upload_not_allowed',
-                    'youtube_not_authorized',
-                    'youtube_daily_limit_reached',
-                    'youtube_upload_failed',
-                    'youtube_invalid_metadata',
-                    'youtube_upload_unconfirmed',
-                    'youtube_video_rejected',
-                    'youtube_processing_failed',
-                    'youtube_thumbnail_failed',
-                    'post_publish_failed',
-                    'post_partially_published',
-                    'connection_platform_mismatch',
-                    'connection_removed',
-                    'connection_pending',
-                    'publish_interrupted',
-                    'publish_outcome_unknown',
-                    'plan_limit_reached',
-                    'billing_required',
-                    'x_link_requires_paid_plan',
-                    'analytics_not_supported',
-                    'analytics_no_data'
-                ]),
-                message: z.string(),
-                source: zErrorSource.optional(),
-                retry_at: z.iso.datetime({ offset: true }).optional(),
-                display_error: z.string(),
-                retryable: z.boolean().optional()
-            }).nullable(),
-            warning: z.object({
-                code: z.enum([
-                    'unauthorized',
-                    'forbidden',
-                    'not_found',
-                    'conflict',
-                    'validation_failed',
-                    'unknown_field',
-                    'invalid_value',
-                    'invalid_field',
-                    'rate_limited',
-                    'internal_error',
-                    'idempotency_key_invalid',
-                    'idempotency_key_reused',
-                    'idempotency_request_in_progress',
-                    'account_not_available',
-                    'connection_reauth_required',
-                    'connection_not_pending',
-                    'not_implemented',
-                    'connection_discovery_failed',
-                    'tiktok_creator_info_unavailable',
-                    'tiktok_analytics_unavailable',
-                    'instagram_analytics_unavailable',
-                    'facebook_analytics_unavailable',
-                    'media_processing',
-                    'media_upload_init_failed',
-                    'media_upload_incomplete',
-                    'media_upload_invalid_parts',
-                    'not_publishable',
-                    'post_not_retryable',
-                    'approval_not_required',
-                    'approval_not_pending',
-                    'approval_revision_stale',
-                    'approval_step_not_allowed',
-                    'invalid_connection',
-                    'invalid_media',
-                    'schedule_in_past',
-                    'profile_scope_invalid',
-                    'media_unprobeable',
-                    'media_too_large',
-                    'media_aspect_ratio_unsupported',
-                    'media_resolution_too_low',
-                    'media_gif_unsupported',
-                    'media_format_recompressed',
-                    'media_resolution_downscaled',
-                    'video_container_unsupported',
-                    'video_codec_unsupported',
-                    'video_audio_codec_unsupported',
-                    'video_too_large',
-                    'video_too_small',
-                    'video_dimensions_unsupported',
-                    'video_dimensions_too_large',
-                    'video_fps_unsupported',
-                    'video_fps_too_low',
-                    'video_aspect_unsupported',
-                    'video_duration_too_short',
-                    'video_duration_exceeds_max',
-                    'video_transform_failed',
-                    'media_fetch_failed',
-                    'document_format_unsupported',
-                    'document_too_large',
-                    'document_too_many_pages',
-                    'media_format_indeterminate',
-                    'media_format_unsupported',
-                    'media_count_invalid',
-                    'body_too_long',
-                    'content_missing',
-                    'content_conflict',
-                    'content_incomplete',
-                    'media_type_mismatch',
-                    'tag_limit_exceeded',
-                    'reel_field_on_non_reel',
-                    'field_placement_invalid',
-                    'title_too_long',
-                    'characters_not_allowed',
-                    'media_not_ready',
-                    'media_failed',
-                    'media_unsupported',
-                    'media_kind_mismatch',
-                    'variant_unparseable',
-                    'publishing_unavailable',
-                    'x_duplicate_content',
-                    'x_not_authorized',
-                    'x_access_not_permitted',
-                    'x_rate_limited',
-                    'x_publish_failed',
-                    'x_media_upload_failed',
-                    'x_thread_incomplete',
-                    'linkedin_duplicate_content',
-                    'linkedin_auth_expired',
-                    'linkedin_permission_denied',
-                    'linkedin_rate_limited',
-                    'linkedin_media_processing',
-                    'linkedin_media_failed',
-                    'linkedin_media_upload_failed',
-                    'linkedin_publish_failed',
-                    'instagram_media_processing',
-                    'instagram_container_expired',
-                    'instagram_container_failed',
-                    'instagram_rate_limited',
-                    'instagram_daily_limit_reached',
-                    'instagram_aspect_ratio_unsupported',
-                    'instagram_media_unsupported',
-                    'instagram_not_authorized',
-                    'instagram_publish_failed',
-                    'instagram_comment_failed',
-                    'facebook_reel_processing',
-                    'facebook_reel_failed',
-                    'facebook_rate_limited',
-                    'facebook_duplicate_content',
-                    'facebook_temporarily_blocked',
-                    'facebook_not_authorized',
-                    'facebook_publish_failed',
-                    'facebook_comment_failed',
-                    'tiktok_privacy_not_allowed',
-                    'tiktok_interaction_not_allowed',
-                    'tiktok_thumbnail_offset_invalid',
-                    'tiktok_duration_exceeds_max',
-                    'tiktok_media_processing',
-                    'tiktok_not_authorized',
-                    'tiktok_rate_limited',
-                    'tiktok_spam_risk',
-                    'tiktok_file_format_invalid',
-                    'tiktok_duration_invalid',
-                    'tiktok_frame_rate_invalid',
-                    'tiktok_resolution_invalid',
-                    'tiktok_media_pull_failed',
-                    'tiktok_server_error',
-                    'tiktok_publish_failed',
-                    'youtube_long_upload_not_allowed',
-                    'youtube_not_authorized',
-                    'youtube_daily_limit_reached',
-                    'youtube_upload_failed',
-                    'youtube_invalid_metadata',
-                    'youtube_upload_unconfirmed',
-                    'youtube_video_rejected',
-                    'youtube_processing_failed',
-                    'youtube_thumbnail_failed',
-                    'post_publish_failed',
-                    'post_partially_published',
-                    'connection_platform_mismatch',
-                    'connection_removed',
-                    'connection_pending',
-                    'publish_interrupted',
-                    'publish_outcome_unknown',
-                    'plan_limit_reached',
-                    'billing_required',
-                    'x_link_requires_paid_plan',
-                    'analytics_not_supported',
-                    'analytics_no_data'
-                ]),
-                message: z.string(),
-                source: zErrorSource.optional(),
-                retry_at: z.iso.datetime({ offset: true }).optional(),
-                display_error: z.string(),
-                retryable: z.boolean().optional()
-            }).optional(),
+            error: zPostVariantError.nullable(),
+            warning: zPostVariantError.optional(),
             platform_status: zPlatformStatus.optional()
         }))
     }).nullable(),
@@ -3451,7 +2693,11 @@ export const zWebhooksCreateEndpointBody = z.object({
         'post.failed',
         'post.completed',
         'post.platform_status_changed',
-        'post.approval_updated',
+        'post.approval_requested',
+        'post.approved',
+        'post.rejected',
+        'post.approved_late',
+        'post.approval_overdue',
         'connection.needs_reauth',
         'connection.restored'
     ]))
@@ -3514,7 +2760,11 @@ export const zWebhooksUpdateEndpointBody = z.object({
         'post.failed',
         'post.completed',
         'post.platform_status_changed',
-        'post.approval_updated',
+        'post.approval_requested',
+        'post.approved',
+        'post.rejected',
+        'post.approved_late',
+        'post.approval_overdue',
         'connection.needs_reauth',
         'connection.restored'
     ])).optional()
@@ -3596,8 +2846,6 @@ export const zTokensMintBody = z.object({
         'media:write',
         'media:delete'
     ])).min(1),
-    sub: z.string().min(1).max(255).optional(),
-    approver_steps: zApprovalSteps.optional(),
     ttl_seconds: z.int().gte(60).lte(1800).optional().default(900)
 });
 

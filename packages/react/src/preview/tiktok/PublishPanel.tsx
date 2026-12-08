@@ -25,7 +25,7 @@ import { Notice, Row, Switch, TOKENS } from './ui';
 /**
  * The TikTok publish/confirmation panel — the surface that turns a preview into
  * an explicit publish flow. It composes the editable caption, the photo-only
- * audience, interactions, commercial disclosure, the video-only AI-generated
+ * audience, interactions, commercial disclosure, the AI-generated
  * toggle, the processing notice, the consent declaration directly above the
  * button, and the consent-gated Post button — which fires `onPost` ONLY on an
  * explicit click and is disabled until the post is valid. TikTok publishes every

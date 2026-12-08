@@ -3,7 +3,9 @@ import type { AwsS3Part } from '@uppy/aws-s3';
 
 import { createPostrunClient } from '../client';
 import type { PostrunClient } from '../client';
+import { PostrunNetworkError } from '../errors';
 import type { MultipartSession } from './upload-file';
+import { UploadError } from './upload-error';
 
 /**
  * We unit-test OUR signing-fn wiring (the request shapes + the listParts S3
@@ -30,10 +32,12 @@ type AwsS3Options = {
 };
 
 let captured: AwsS3Options | undefined;
-// When set, the fake Uppy's `upload()` reports this file as failed.
+// When set, the fake Uppy's `upload()` fails the file with this error the way
+// real Uppy does: the original error on `upload-error`, only its message on
+// `result.failed[].error`.
 let failWith: Error | undefined;
 // Event handlers the SUT registers (so a test can drive `progress`).
-let handlers: Record<string, (arg: number) => void>;
+let handlers: Record<string, (...args: unknown[]) => void>;
 // Set true when the SUT cancels the upload (the abort path).
 let cancelled: boolean;
 // Test hook fired INSIDE `upload()` — e.g. to abort mid-flight.
@@ -45,7 +49,7 @@ vi.mock('@uppy/core', () => {
       captured = options;
       return this;
     }
-    on(event: string, handler: (arg: number) => void) {
+    on(event: string, handler: (...args: unknown[]) => void) {
       handlers[event] = handler;
       return this;
     }
@@ -55,9 +59,11 @@ vi.mock('@uppy/core', () => {
     async upload() {
       onUploadStart?.();
       handlers.progress?.(50); // emit a mid-upload progress tick (0–100)
-      return failWith
-        ? { successful: [], failed: [{ error: failWith }] }
-        : { successful: [], failed: [] };
+      if (!failWith) {
+        return { successful: [], failed: [] };
+      }
+      handlers['upload-error']?.({ id: 'file-id' }, failWith);
+      return { successful: [], failed: [{ error: failWith.message }] };
     }
     cancelAll() {
       cancelled = true;
@@ -257,13 +263,36 @@ test('a mid-flight abort cancels the Uppy upload and rejects with AbortError', a
   expect(onProgress).not.toHaveBeenCalledWith(1); // never reports success on abort
 });
 
-test('uploadFile throws UploadError when a part fails', async () => {
-  failWith = new Error('part 2 died');
-  await expect(
-    uploadFile(new File(['x'], 'a.mp4'), {
-      mediaId: 'med_1',
-      session: SESSION,
-      client: client(),
-    }),
-  ).rejects.toThrow(/Multipart upload failed/);
+function failedUpload(): Promise<unknown> {
+  return uploadFile(new File(['x'], 'a.mp4'), {
+    mediaId: 'med_1',
+    session: SESSION,
+    client: client(),
+  }).catch((caught: unknown) => caught);
+}
+
+test('uploadFile throws UploadError carrying the original error when a part fails', async () => {
+  failWith = Object.assign(new Error('Non 2xx'), { source: { status: 500 } });
+
+  const error = await failedUpload();
+
+  expect(error).toBeInstanceOf(UploadError);
+  expect(error).toMatchObject({ message: 'Multipart upload failed.' });
+  expect(error instanceof Error && error.cause).toBe(failWith);
+});
+
+test('a part PUT that gets no response throws PostrunNetworkError', async () => {
+  // Uppy's XHR `error` event: no response, so the XHR status is 0.
+  failWith = Object.assign(new Error('Unknown error'), { source: { status: 0 } });
+
+  const error = await failedUpload();
+
+  expect(error).toBeInstanceOf(PostrunNetworkError);
+  expect(error instanceof Error && error.cause).toBe(failWith);
+});
+
+test('a signing call that cannot reach Postrun throws its PostrunNetworkError', async () => {
+  failWith = new PostrunNetworkError({ cause: new TypeError('Failed to fetch') });
+
+  expect(await failedUpload()).toBe(failWith);
 });

@@ -14,8 +14,9 @@ export type PostrunErrorCode = ErrorCode;
 
 /**
  * The RFC 9457 problem body the Postrun API returns on every transport error —
- * its `encodeProblem` emits `{ type, title, status, code, detail, request_id?,
- * errors? }`, with the human message in `detail`.
+ * its `encodeProblem` emits `{ type, title, status, code, display_error, detail,
+ * request_id?, errors? }`: the developer message in `detail`, the end-user line
+ * in `display_error`.
  *
  * Modeled here with a tolerant Zod schema rather than DERIVED from the generated
  * types ON PURPOSE: the OpenAPI spec narrows `code` per-endpoint+status, so there
@@ -27,13 +28,21 @@ const ProblemSchema = z.object({
   title: z.string().optional(),
   status: z.number().optional(),
   code: z.string().optional(),
+  display_error: z.string().optional(),
   detail: z.string().optional(),
   // RFC 9457 calls the occurrence id `instance`; our bodies emit it as
   // `request_id`. Tolerate both, preferring `request_id`.
   request_id: z.string().optional(),
   instance: z.string().optional(),
   errors: z
-    .array(z.object({ field: z.string(), code: z.string(), detail: z.string() }))
+    .array(
+      z.object({
+        field: z.string(),
+        code: z.string(),
+        detail: z.string(),
+        display_error: z.string().optional(),
+      }),
+    )
     .optional(),
 });
 
@@ -47,6 +56,11 @@ export class PostrunError extends Error {
   readonly status: number;
   /** The machine-readable code to branch on (closed union), if the body had one. */
   readonly code?: PostrunErrorCode;
+  /**
+   * A short, friendly line you can show your end user as-is (the API's
+   * `display_error`). `message` is developer-grade and not meant for display.
+   */
+  readonly displayError?: string;
   /** The request id for support/debugging (our `request_id`, or RFC `instance`). */
   readonly request_id?: string;
   /** Per-field validation problems on a 422, surfaced for convenience. */
@@ -62,8 +76,22 @@ export class PostrunError extends Error {
     // is the typed union, not a bare string — an unknown code stays `undefined`
     // (no swallowed surprise) rather than being cast in.
     this.code = zErrorCode.safeParse(problem?.code).data;
+    this.displayError = problem?.display_error;
     this.request_id = problem?.request_id ?? problem?.instance;
     this.fieldErrors = problem?.errors ?? [];
     this.problem = problem;
+  }
+}
+
+/**
+ * The request never got a response from Postrun: the device is offline, DNS or
+ * TLS failed, or the connection dropped. There is no status and no problem body,
+ * so this is deliberately not a {@link PostrunError}. `cause` is the original
+ * error. Check `instanceof PostrunNetworkError` to tell the user they're offline.
+ */
+export class PostrunNetworkError extends Error {
+  constructor(options: { cause: unknown }) {
+    super("Couldn't reach Postrun. Check your connection and try again.", options);
+    this.name = 'PostrunNetworkError';
   }
 }

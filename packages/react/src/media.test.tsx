@@ -462,3 +462,55 @@ test('a delete invalidates the cached list so it refetches', async () => {
 
   await waitFor(() => expect(listGets()).toBeGreaterThan(before));
 });
+
+test('useMediaUpload onCreated fires once per file with the media id while the bytes are still uploading', async () => {
+  mockMedia(['ready']);
+  const releases: Array<() => void> = [];
+  mockedUpload.mockImplementation(
+    async () =>
+      new Promise<void>((resolve) => {
+        releases.push(resolve);
+      }),
+  );
+  const onCreated = vi.fn();
+  const { result } = renderHook(() => useMediaUpload(), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    result.current.add([videoFile(), videoFile()], {
+      profileId: 'prof_1',
+      targets: ['instagram'],
+      onCreated,
+    });
+  });
+
+  await waitFor(() => expect(onCreated).toHaveBeenCalledTimes(2));
+  expect(onCreated).toHaveBeenCalledWith(expect.objectContaining({ id: 'med_1' }));
+  expect(releases).toHaveLength(2);
+  expect(result.current.items.every((item) => item.status === 'uploading')).toBe(
+    true,
+  );
+
+  await act(async () => {
+    releases.forEach((release) => release());
+  });
+  await waitFor(() => expect(result.current.isUploading).toBe(false));
+  expect(onCreated).toHaveBeenCalledTimes(2);
+});
+
+test('useMediaUpload onCreated never fires when creating the media fails', async () => {
+  recordFetch({ code: 'forbidden', detail: 'Nope.' }, 403);
+  const onCreated = vi.fn();
+  const { result } = renderHook(() => useMediaUpload(), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    await result.current.add(videoFile(), { profileId: 'prof_1', onCreated });
+  });
+
+  expect(result.current.items[0]?.status).toBe('failed');
+  expect(result.current.items[0]?.error).toBeInstanceOf(PostrunError);
+  expect(onCreated).not.toHaveBeenCalled();
+});

@@ -175,9 +175,10 @@ describe('<XPostPreview>', () => {
       connection_id: 'conn_1',
       body: 'shipped from a fetched post',
       status: 'draft',
-      schedule_at: null,
       result: null,
       error: null,
+      warning: null,
+      platform_status: null,
       media: [
         {
           media_id: 'm1',

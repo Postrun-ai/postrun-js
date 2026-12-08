@@ -45,7 +45,8 @@
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "generate": "openapi-ts"
+    "generate": "openapi-ts",
+    "spec:check": "cmp openapi.json"
   },
   "dependencies": {
     "@uppy/aws-s3": "^5.1.0",

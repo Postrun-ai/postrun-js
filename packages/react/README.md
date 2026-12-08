@@ -36,7 +36,7 @@ calls `getToken` to supply it. The secret key never touches the browser.
 `useConnections` · `useConnection` · `useDiscoverableAccounts` ·
 `useSelectAccount` · `useDisconnect`
 
-**Media** — `useMediaUpload` (signed upload → bytes → poll until ready) ·
+**Media** — `useMediaUpload` (create → bytes → poll until ready; `onCreated` hands you the id before the bytes finish) ·
 `useMedia` · `useUpdateMedia` · `useDeleteMedia`
 
 **Posts** — `usePosts` · `usePostsInfinite` · `useCalendar` · `usePost` ·

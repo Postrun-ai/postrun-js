@@ -149,9 +149,10 @@ describe('<LinkedInPostPreview>', () => {
       connection_id: 'conn_1',
       body: 'fetched linkedin post',
       status: 'draft',
-      schedule_at: null,
       result: null,
       error: null,
+      warning: null,
+      platform_status: null,
       media: [],
       settings: { visibility: 'PUBLIC' },
     };

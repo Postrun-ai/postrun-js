@@ -188,9 +188,10 @@ describe('<TikTokPostPreview>', () => {
       connection_id: 'conn_1',
       body: 'fetched tiktok post',
       status: 'draft',
-      schedule_at: null,
       result: null,
       error: null,
+      warning: null,
+      platform_status: null,
       media: [
         {
           media_id: 'med_1',

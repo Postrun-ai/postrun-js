@@ -1,5 +1,6 @@
 import Uppy from '@uppy/core';
 import AwsS3 from '@uppy/aws-s3';
+import * as z from 'zod';
 
 import type { PostrunClient } from '../client';
 import {
@@ -9,6 +10,7 @@ import {
   mediaSignPart,
 } from '../client/sdk.gen';
 import type { MediaCreateResponse } from '../client/types.gen';
+import { PostrunNetworkError } from '../errors';
 import { listedPartsToS3, s3PartsToComplete } from './casing';
 import { UploadError } from './upload-error';
 
@@ -41,8 +43,8 @@ export interface UploadFileOptions {
  *
  * Resolves when the upload is fully assembled on R2 (the object then settles
  * through the same probe/transform pipeline a `source_url` import does). Throws
- * {@link UploadError} on a hard failure, or a `DOMException('AbortError')` when
- * `signal` fires.
+ * {@link PostrunNetworkError} when a request got no response, {@link UploadError}
+ * on any other hard failure, or a `DOMException('AbortError')` when `signal` fires.
  */
 export async function uploadFile(
   file: Blob,
@@ -110,6 +112,12 @@ export async function uploadFile(
   // (one file here) — forward it as a 0..1 fraction.
   uppy.on('progress', (percent) => onProgress?.(percent / 100));
 
+  // `result.failed[].error` keeps only the message; the error itself arrives here.
+  let uploadError: unknown;
+  uppy.on('upload-error', (_file, error) => {
+    uploadError = error;
+  });
+
   const onAbort = () => {
     uppy.cancelAll();
   };
@@ -125,9 +133,7 @@ export async function uploadFile(
 
     const failed = result?.failed ?? [];
     if (failed.length > 0) {
-      throw new UploadError('Multipart upload failed.', {
-        cause: failed[0]?.error,
-      });
+      throw uploadFailure(uploadError ?? failed[0]?.error);
     }
 
     onProgress?.(1);
@@ -135,6 +141,19 @@ export async function uploadFile(
     signal?.removeEventListener('abort', onAbort);
     uppy.destroy();
   }
+}
+
+/** Uppy's part PUT rejects with `source` = the XHR; status 0 means no response. */
+const NoResponse = z.object({ source: z.object({ status: z.literal(0) }) });
+
+function uploadFailure(cause: unknown): Error {
+  if (cause instanceof PostrunNetworkError) {
+    return cause;
+  }
+  if (NoResponse.safeParse(cause).success) {
+    return new PostrunNetworkError({ cause });
+  }
+  return new UploadError('Multipart upload failed.', { cause });
 }
 
 /** Uppy needs a file name; a bare `Blob` has none, so fall back to a stable one. */

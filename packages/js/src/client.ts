@@ -1,6 +1,6 @@
 import { createClient, createConfig } from './client/client';
 import type { Client } from './client/client';
-import { PostrunError } from './errors';
+import { PostrunError, PostrunNetworkError } from './errors';
 import { createTokenCache } from './token-cache';
 import type { TokenCache } from './token-cache';
 
@@ -36,27 +36,42 @@ const UNAUTHORIZED = 401;
  * content-type, …) is preserved. A refresh failure surfaces the original `401`.
  * Bounded to one retry (no recursion), so a genuinely bad credential just
  * returns the second `401` for the error interceptor to surface.
+ *
+ * A send that gets no response at all rejects with `PostrunNetworkError`. This is
+ * the only place that can tell a network failure apart from the caller's own
+ * abort or a `getToken` failure, which also reach the error interceptor without
+ * a response.
  */
 function createRetryingFetch(tokenCache: TokenCache): typeof fetch {
-  const realFetch: typeof fetch = (...args) => globalThis.fetch(...args);
+  const send = async (request: Request): Promise<Response> => {
+    try {
+      return await globalThis.fetch(request);
+    } catch (error) {
+      if (request.signal.aborted) {
+        throw error;
+      }
+      throw new PostrunNetworkError({ cause: error });
+    }
+  };
 
   return async (input, init) => {
     const request = new Request(input, init);
     const retryable = request.clone();
 
-    const response = await realFetch(request);
+    const response = await send(request);
     if (response.status !== UNAUTHORIZED) {
       return response;
     }
 
+    let token: string;
     try {
-      const token = await tokenCache.refresh();
-      const headers = new Headers(retryable.headers);
-      headers.set('Authorization', `Bearer ${token}`);
-      return await realFetch(new Request(retryable, { headers }));
+      token = await tokenCache.refresh();
     } catch {
       return response;
     }
+    const headers = new Headers(retryable.headers);
+    headers.set('Authorization', `Bearer ${token}`);
+    return send(new Request(retryable, { headers }));
   };
 }
 
@@ -115,7 +130,8 @@ function serializeQuery(query: Record<string, unknown>): string {
  * directly (no `{ data, error }` to unwrap) — the throw-based shape every major
  * SDK uses. The error interceptor maps the raw failure to a typed `PostrunError`
  * (status + machine `code` + RFC 9457 problem), so `catch` always gets the same
- * actionable shape.
+ * actionable shape. A request that never reached the API throws
+ * `PostrunNetworkError` instead.
  */
 export function createPostrunClient(
   options: PostrunClientOptions,
@@ -133,7 +149,7 @@ export function createPostrunClient(
   );
 
   client.interceptors.error.use((error, response) =>
-    error instanceof PostrunError
+    error instanceof PostrunError || error instanceof PostrunNetworkError
       ? error
       : new PostrunError(response?.status ?? 0, error),
   );

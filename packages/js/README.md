@@ -56,7 +56,7 @@ const { data } = await postsList({ client: postrun, query: { limit: 20 } });
 
 ## Typed errors
 
-Every failed request throws a `PostrunError`. Its `code` is the **closed
+Every request the API answers with an error throws a `PostrunError`. Its `code` is the **closed
 `PostrunErrorCode` union** generated from the API's error registry, so you get
 autocomplete and exhaustive branching — never a bare string.
 
@@ -98,9 +98,18 @@ try {
 | --- | --- | --- |
 | `status` | `number` | HTTP status. |
 | `code` | `PostrunErrorCode \| undefined` | Closed union; `undefined` only for an unrecognized code. |
+| `displayError` | `string \| undefined` | A short line you can show your end user as-is. `message` is for developers. |
 | `request_id` | `string \| undefined` | Quote this in support requests. |
-| `fieldErrors` | `{ field, code, detail }[]` | Per-field validation problems (empty unless 422). |
+| `fieldErrors` | `{ field, code, detail, display_error? }[]` | Per-field validation problems (empty unless 422). |
 | `problem` | `PostrunProblem \| undefined` | The full parsed RFC 9457 body. |
+
+A request that never reached Postrun (offline, DNS, dropped connection) throws a
+`PostrunNetworkError` instead. It has no status or code; `cause` is the original
+error. Uploads throw it too.
+
+```ts
+if (err instanceof PostrunNetworkError) showToast("You're offline.");
+```
 
 ## Client-side validation — `@postrun/js/schemas`
 

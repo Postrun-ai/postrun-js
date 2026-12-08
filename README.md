@@ -30,6 +30,11 @@ pnpm install
 pnpm build       # turbo build, all packages
 pnpm typecheck
 pnpm test
+
+# After syncing packages/js/openapi.json from the API, regenerate the client:
+pnpm generate
+# Fail if the SDK's spec differs from an API spec file:
+pnpm --filter @postrun/js spec:check ../../../postrun/apps/api/openapi.json
 ```
 
 ## License

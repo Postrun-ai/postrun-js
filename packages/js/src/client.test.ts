@@ -2,7 +2,7 @@ import { afterEach, expect, test, vi } from 'vitest';
 
 import { createPostrunClient } from './client';
 import { postsList, profilesList } from './client/sdk.gen';
-import { PostrunError } from './errors';
+import { PostrunError, PostrunNetworkError } from './errors';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -142,4 +142,35 @@ test('PostrunError extracts the message (detail) and code from the RFC 9457 body
   expect(error.message).toBe('No profile with that id.');
   expect(error.code).toBe('not_found');
   expect(error.status).toBe(404);
+});
+
+test('a fetch that never gets a response throws PostrunNetworkError, not PostrunError', async () => {
+  const offline = new TypeError('Failed to fetch');
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async () => {
+      throw offline;
+    }),
+  );
+
+  const error = await profilesList({ client: client() }).catch(
+    (caught: unknown) => caught,
+  );
+
+  expect(error).toBeInstanceOf(PostrunNetworkError);
+  expect(error).not.toBeInstanceOf(PostrunError);
+  if (error instanceof PostrunNetworkError) {
+    expect(error.cause).toBe(offline);
+  }
+});
+
+test('a 500 response still throws PostrunError', async () => {
+  recordFetch(500, { code: 'internal_error', detail: 'boom' });
+
+  const error = await profilesList({ client: client() }).catch(
+    (caught: unknown) => caught,
+  );
+
+  expect(error).toBeInstanceOf(PostrunError);
+  expect(error).not.toBeInstanceOf(PostrunNetworkError);
 });

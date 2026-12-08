@@ -65,3 +65,35 @@ test('PostrunError defaults fieldErrors to an empty array when absent', () => {
 
   expect(error.fieldErrors).toEqual([]);
 });
+
+test('PostrunError surfaces display_error on a 422 and on each field error', () => {
+  const error = new PostrunError(422, {
+    code: 'validation_failed',
+    detail: 'variants.0.body: Body exceeds 280 characters.',
+    display_error: "Some details aren't valid. Check the highlighted fields.",
+    errors: [
+      {
+        field: 'variants.0.body',
+        code: 'body_too_long',
+        detail: 'Body exceeds 280 characters.',
+        display_error: 'This post is too long for X.',
+      },
+    ],
+  });
+
+  expect(error.displayError).toBe(
+    "Some details aren't valid. Check the highlighted fields.",
+  );
+  expect(error.fieldErrors[0]?.display_error).toBe('This post is too long for X.');
+});
+
+test('PostrunError surfaces display_error on a 409', () => {
+  const error = new PostrunError(409, {
+    code: 'conflict',
+    detail: 'external_id "acme" is already used by prof_1.',
+    display_error: 'That already exists.',
+  });
+
+  expect(error.displayError).toBe('That already exists.');
+  expect(error.message).toBe('external_id "acme" is already used by prof_1.');
+});

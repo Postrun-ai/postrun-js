@@ -21,7 +21,7 @@ export * from './client/sdk.gen';
 // PostsGetResponse, …) for callers that want the raw contract shapes.
 export type * from './client/types.gen';
 
-export { PostrunError } from './errors';
+export { PostrunError, PostrunNetworkError } from './errors';
 export type {
   PostrunProblem,
   PostrunErrorCode,

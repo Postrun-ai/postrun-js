@@ -59,9 +59,10 @@ describe('a preview variant needs only what the preview reads', () => {
       connection_id: null,
       body: BODY,
       status: 'draft',
-      schedule_at: null,
       result: null,
       error: null,
+      warning: null,
+      platform_status: null,
       media: [],
       settings: { visibility: 'PUBLIC' },
     };

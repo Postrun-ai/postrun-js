@@ -6,7 +6,3 @@
  * would, with zero network cost. Refreshed by `pnpm generate`.
  */
 export * from '../client/zod.gen';
-
-// Hand-written validators that re-apply the API's cross-field rules OpenAPI can't
-// express (e.g. an approver token's required `sub`). Layered on the generated zod.
-export * from './token-mint';

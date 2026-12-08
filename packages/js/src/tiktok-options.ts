@@ -62,8 +62,8 @@ export interface TikTokOptionsValue {
   commercial_disclosure: boolean;
   your_brand: boolean;
   branded_content: boolean;
-  /** AI-generated content disclosure → the API's `is_ai_generated`. Video-only,
-   * off by default. */
+  /** AI-generated content disclosure → the API's `is_ai_generated`. Off by
+   * default. */
   ai_generated: boolean;
 }
 
@@ -317,9 +317,8 @@ export function toggleInteraction(
 /**
  * Map the composer's positive value into the SDK's `tiktok` settings — INVERTING
  * `allow_*` into TikTok's `disable_*`. The API rejects video-only fields
- * (`disable_duet`/`disable_stitch`/`is_ai_generated`) on a photo and
- * `privacy_level` on a video (`field_placement_invalid`), so each post kind sends
- * only its own.
+ * (`disable_duet`/`disable_stitch`) on a photo and `privacy_level` on a video
+ * (`field_placement_invalid`), so each post kind sends only its own.
  */
 export function tiktokSettings(
   value: TikTokOptionsValue,
@@ -329,6 +328,7 @@ export function tiktokSettings(
     disable_comment: !value.allow_comment,
     is_brand_organic: discloses(value, 'your_brand'),
     is_branded_content: discloses(value, 'branded_content'),
+    is_ai_generated: value.ai_generated,
   };
 
   return isVideo
@@ -336,7 +336,6 @@ export function tiktokSettings(
         ...base,
         disable_duet: !value.allow_duet,
         disable_stitch: !value.allow_stitch,
-        is_ai_generated: value.ai_generated,
       }
     : { ...base, privacy_level: value.privacy_level };
 }

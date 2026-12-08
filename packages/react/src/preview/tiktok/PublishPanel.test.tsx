@@ -97,7 +97,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
     ).toBe(true);
   });
 
-  it('hides the AIGC toggle on a photo post (video-only field)', () => {
+  it('shows the AIGC toggle on a photo post too', () => {
     renderPanel(ready, vi.fn(), {
       postType: 'carousel',
       variant: {
@@ -105,7 +105,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
         media: [{ media_id: 'a' }, { media_id: 'b' }],
       },
     });
-    expect(screen.queryByText('AI-generated content')).toBeNull();
+    expect(screen.getByText('AI-generated content')).toBeDefined();
   });
 });
 

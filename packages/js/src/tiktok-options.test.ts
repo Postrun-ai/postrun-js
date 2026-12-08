@@ -216,13 +216,17 @@ describe('tiktokSettings mapping', () => {
     });
   });
 
-  it('photo sends privacy_level and omits the video-only fields', () => {
-    const v = { ...defaultTikTokOptions(), privacy_level: 'SELF_ONLY' as const };
+  it('photo sends privacy_level and the AI label, and omits the video-only fields', () => {
+    const v = {
+      ...defaultTikTokOptions(),
+      privacy_level: 'SELF_ONLY' as const,
+      ai_generated: true,
+    };
     const settings = tiktokSettings(v, false);
     expect(settings.privacy_level).toBe('SELF_ONLY');
+    expect(settings.is_ai_generated).toBe(true);
     expect(settings).not.toHaveProperty('disable_duet');
     expect(settings).not.toHaveProperty('disable_stitch');
-    expect(settings).not.toHaveProperty('is_ai_generated');
     expect(settings.disable_comment).toBe(true);
   });
 

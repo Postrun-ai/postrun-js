@@ -130,22 +130,18 @@ export function TikTokPublishPanel({
         isVideo={isVideo}
       />
 
-      {isVideo ? (
-        <>
-          <Divider />
-          <Row
-            label="AI-generated content"
-            sublabel="Disclose if this video was created or substantially edited with AI."
-            control={
-              <Switch
-                checked={options.ai_generated}
-                ariaLabel="AI-generated content"
-                onChange={(next) => onOptionsChange({ ...options, ai_generated: next })}
-              />
-            }
+      <Divider />
+      <Row
+        label="AI-generated content"
+        sublabel="Disclose if this post was created or substantially edited with AI."
+        control={
+          <Switch
+            checked={options.ai_generated}
+            ariaLabel="AI-generated content"
+            onChange={(next) => onOptionsChange({ ...options, ai_generated: next })}
           />
-        </>
-      ) : null}
+        }
+      />
 
       <Divider />
       <Notice>{TIKTOK_PROCESSING_NOTICE}</Notice>

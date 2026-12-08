@@ -24,7 +24,7 @@
 | `settings.auto_add_music` | `boolean?` | photo-only |
 | `settings.is_branded_content` | `boolean?` | paid partnership; **incompatible w/ SELF_ONLY** |
 | `settings.is_brand_organic` | `boolean?` | own-brand promotion |
-| `settings.is_ai_generated` | `boolean?` | **video-only** AIGC disclosure |
+| `settings.is_ai_generated` | `boolean?` | AIGC disclosure (video and photo) |
 
 **Creator info** — `TikTokCreatorInfo` (from `useTikTokCreatorInfo(connId)`):
 `creator{nickname, username, avatar_url|null}` · `privacy_options[]` (typed subset) ·
@@ -113,7 +113,7 @@ returns `ResolvedMedia` with an honest `state: 'ready' | 'processing'`.
 ## J. AIGC — SHOULD
 
 40. Video + `is_ai_generated` → show AIGC label in the preview.
-41. Photo → AIGC hidden (video-only field).
+41. Photo + `is_ai_generated` → show AIGC label too (TikTok added it to photo posts 2026-11-27).
 
 ## K. Presentation / cross-cutting
 

@@ -207,17 +207,18 @@ export type CreatePostInput = CreatePostBody;
 export type UpdatePostInput = NonNullable<PostsUpdateData['body']>;
 
 /**
- * The validate-post request body — the composition-only subset of the create
- * body (`profile_id` + `variants`). `buildCreatePost` produces a superset, so
- * its output is structurally assignable here. Derived from the contract.
+ * The validate-post request body — the composition subset of the create body
+ * (`profile_id` + `variants`) and the `publish` mode the verdict is for (`now`
+ * or `schedule`, never `draft`). Derived from the contract.
  */
 export type ValidatePostInput = NonNullable<PostsValidateData['body']>;
 
 /**
  * The server's publish-readiness verdict for a composed post — `{ object,
- * publishable, issues }`. The SERVER is the sole authority on validity; the SDK
- * only builds a best-effort payload and relays this result. Derived from the
- * contract, never hand-declared.
+ * publishable, issues, variants }`, each variant with its derived `post_type` and
+ * its limit `usage` (`{ used, max }` per limit). The SERVER is the sole authority
+ * on validity and on counting; the SDK only builds the payload and relays this
+ * result. Derived from the contract, never hand-declared.
  */
 export type PostValidation = PostsValidateResponse;
 

@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { hashKey, useMutation, useQuery } from '@tanstack/react-query';
 
 import { useCallback } from 'react';
 
@@ -20,6 +20,7 @@ import type {
   Post,
   PostValidation,
   UpdatePostInput,
+  ValidatePostInput,
   ValidationIssue,
 } from '@postrun/js';
 
@@ -232,6 +233,24 @@ export function useCreatePost(profileId: string) {
   };
 }
 
+/** What `validate` checks: the composition, and the write it is for (`publish`,
+ * `now` by default; a `schedule` verdict lets an account that needs reconnecting
+ * through, since it can be reconnected before the post is due). */
+type ValidateInput = Pick<ComposePostInput, 'content' | 'channels'> &
+  Pick<ValidatePostInput, 'publish'>;
+
+/** A `POST /v1/posts/validate` verdict, and whether it answers the composition
+ * as it is now. Gate a publish only on a `current` one: an older verdict says
+ * nothing about content edited since. */
+export interface CheckedValidation {
+  verdict: PostValidation;
+  current: boolean;
+}
+
+/** Identifies a composition by value (key order ignored), so a host that rebuilds
+ * the same input each render still matches the verdict it got. */
+const compositionKey = (input: ValidateInput) => hashKey([input]);
+
 /**
  * Validate a composed post WITHOUT saving or publishing it — the read-scoped
  * `POST /v1/posts/validate`. Builds the same best-effort variant set as
@@ -244,6 +263,10 @@ export function useCreatePost(profileId: string) {
  * stable callback (safe in deps); the caller debounces for live-as-you-type — the
  * hook never debounces internally. One call, no waterfall (connections are loaded
  * once by the shared `useConnections`).
+ *
+ * `validationFor(input)` hands back the latest verdict tied to the composition it
+ * checked: `current` only while `input` equals what was validated, so an edit not
+ * yet re-validated can never pass as checked (null before the first verdict).
  */
 export function useValidatePost(profileId: string) {
   const { client, queryClient } = usePostrun();
@@ -254,15 +277,20 @@ export function useValidatePost(profileId: string) {
   // — no `onSuccess` invalidation runs). `data` holds the latest verdict.
   const mutation = useMutation(
     {
-      mutationFn: async (
-        input: Omit<ComposePostInput, 'profileId'>,
-      ): Promise<PostValidation> =>
-        (
+      mutationFn: async (input: ValidateInput) => {
+        const { publish, ...composition } = input;
+        const { variants } = buildCreatePost(
+          { ...composition, profileId },
+          connected,
+        );
+        const verdict = (
           await postsValidate({
             client,
-            body: buildCreatePost({ ...input, profileId }, connected),
+            body: { profile_id: profileId, variants, publish },
           })
-        ).data,
+        ).data;
+        return { verdict, checked: compositionKey(input) };
+      },
     },
     queryClient,
   );
@@ -271,17 +299,30 @@ export function useValidatePost(profileId: string) {
   // Query v5, so this callback is too — safe to put in an effect's deps.
   const { mutateAsync } = mutation;
   const validate = useCallback(
-    (input: Omit<ComposePostInput, 'profileId'>): Promise<PostValidation> =>
-      mutateAsync(input),
+    async (input: ValidateInput): Promise<PostValidation> =>
+      (await mutateAsync(input)).verdict,
     [mutateAsync],
   );
 
-  const issues: ValidationIssue[] = mutation.data?.issues ?? [];
+  const latest = mutation.data;
+  const validationFor = useCallback(
+    (input: ValidateInput): CheckedValidation | null =>
+      latest === undefined
+        ? null
+        : {
+            verdict: latest.verdict,
+            current: latest.checked === compositionKey(input),
+          },
+    [latest],
+  );
+
+  const issues: ValidationIssue[] = latest?.verdict.issues ?? [];
 
   return {
     validate,
+    validationFor,
     // The server's verdict (undefined until the first call resolves).
-    publishable: mutation.data?.publishable,
+    publishable: latest?.verdict.publishable,
     issues,
     isPending: mutation.isPending,
     error: mutation.error,

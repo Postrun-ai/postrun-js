@@ -4,7 +4,6 @@ import type {
   PostType,
   TikTokCreatorInfo,
   TikTokOptionsValue,
-  TikTokPostVariant,
 } from '@postrun/js';
 import {
   brandedContentDeclared,
@@ -13,8 +12,10 @@ import {
 } from '@postrun/js';
 import type { CSSProperties } from 'react';
 
+import type { CheckedValidation } from '../../posts';
+
 import { AudienceSelect } from './AudienceSelect';
-import { captionMaxFor, TikTokCaptionField } from './CaptionField';
+import { TikTokCaptionField } from './CaptionField';
 import { CommercialDisclosure } from './CommercialDisclosure';
 import { Declaration } from './Declaration';
 import { InteractionToggles } from './InteractionToggles';
@@ -28,19 +29,24 @@ import { Notice, Row, Switch, TOKENS } from './ui';
  * audience, interactions, commercial disclosure, the AI-generated
  * toggle, the processing notice, the consent declaration directly above the
  * button, and the consent-gated Post button — which fires `onPost` ONLY on an
- * explicit click and is disabled until the post is valid. TikTok publishes every
+ * explicit click and is enabled only once the server's verdict on the content as
+ * it is now says this variant has no issues. TikTok publishes every
  * video publicly, so the audience select is shown for photo posts only.
  *
  * All logic comes from `@postrun/js` (the single source); this is the render.
  */
 export interface TikTokPublishPanelProps {
-  /** The variant — supplies the media count for the readiness gate. */
-  variant: TikTokPostVariant;
   /** The post shape this publish flow is for. It's server-DERIVED from the media
    * (read-only on the API), so the composer passes the shape it knows it's
    * building — `video` vs a `single_image` / `carousel` photo post — which drives
-   * the caption cap, the interaction set, and the media-count rule. */
+   * the audience and interaction controls. */
   postType: PostType;
+  /** The latest `POST /v1/posts/validate` verdict for the post this panel
+   * publishes, tied to the content it checked: `useValidatePost`'s
+   * `validationFor(input)`, or null until the first one. The server decides: Post
+   * is enabled only when a CURRENT verdict reports no issue for this variant. The
+   * caption shows the counter it measured, marked as re-checking while stale. */
+  validation: CheckedValidation | null;
   /** Live creator info (audience options, interaction gates). */
   creatorInfo: TikTokCreatorInfo;
   /** Editable caption (controlled) + its setter. */
@@ -59,17 +65,9 @@ export interface TikTokPublishPanelProps {
   style?: CSSProperties;
 }
 
-/** Media-count validity per post_type (mirrors the publish contract). */
-function mediaCountValid(postType: PostType, count: number): boolean {
-  if (postType === 'carousel') {
-    return count >= 2 && count <= 35;
-  }
-  return count === 1; // video | single_image
-}
-
 export function TikTokPublishPanel({
-  variant,
   postType,
+  validation,
   creatorInfo,
   caption,
   onCaptionChange,
@@ -83,9 +81,17 @@ export function TikTokPublishPanel({
 }: TikTokPublishPanelProps) {
   const isVideo = postType === 'video';
 
-  const captionOver = caption.length > captionMaxFor(postType);
-  const mediaOk = mediaCountValid(postType, variant.media?.length ?? 0);
-  const ready = !captionOver && mediaOk && tiktokOptionsReady(options, isVideo);
+  const verdict = validation?.verdict;
+  const current = validation?.current === true;
+  // The SDK builds at most one TikTok variant, and its position follows the
+  // SDK's variant order, not the host's channel order.
+  const entry = verdict?.variants.find((v) => v.platform === 'tiktok');
+  const accepted =
+    current &&
+    entry !== undefined &&
+    verdict?.issues.every((issue) => issue.variant_index !== entry.index) ===
+      true;
+  const ready = accepted && tiktokOptionsReady(options, isVideo);
 
   return (
     <div
@@ -101,7 +107,8 @@ export function TikTokPublishPanel({
       <TikTokCaptionField
         value={caption}
         onChange={onCaptionChange}
-        postType={postType}
+        usage={entry?.usage.body}
+        stale={!current}
       />
 
       {isVideo ? null : (

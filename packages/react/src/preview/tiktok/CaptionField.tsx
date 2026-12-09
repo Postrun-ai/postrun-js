@@ -1,35 +1,30 @@
 'use client';
 
-import type { PostType } from '@postrun/js';
-import { captionMaxFor } from '@postrun/js';
+import type { UsageCounter } from '@postrun/js';
 import { useId } from 'react';
 import type { CSSProperties } from 'react';
 
 import { TT_VAR, varRef } from './theme';
 
 /**
- * The editable TikTok caption: it stays editable up to the
- * moment of posting, and it two-way binds to the live preview (type → the card
- * overlay updates). Controlled: the host owns the value and passes the
- * `post_type` so the cap is correct (video title ≤ 2200, photo description ≤
- * 4000 — the caps live in `@postrun/js`, derived from our publish contract).
- *
- * The count is UTF-16 code units (`value.length`), which is exactly what the API
- * gate measures, so the editor never disagrees with the server.
+ * The editable TikTok caption: it stays editable up to the moment of posting, and
+ * it two-way binds to the live preview (type → the card overlay updates).
+ * Controlled: the host owns the value and passes the caption counter from
+ * `POST /v1/posts/validate`, which counts the caption and picks its cap (a video
+ * and a photo post differ), so this field holds no limit of its own.
  */
-
-// Caption caps + `captionMaxFor` live in `@postrun/js` (the single source);
-// re-exported here so React consumers can grab them alongside the field.
-export { TIKTOK_CAPTION_MAX, captionMaxFor } from '@postrun/js';
-
 export interface TikTokCaptionFieldProps {
   /** The caption text (controlled). */
   value: string;
   /** Fired on every edit — keep your variant `body` in sync with this. */
   onChange: (value: string) => void;
-  /** Drives the cap (video → 2200, photo → 4000). Server-derived from the media;
-   * the composer passes the shape it's building. */
-  postType: PostType;
+  /** The caption counter: `usage.body` of this variant's entry in
+   * `POST /v1/posts/validate`'s `variants`. Omit it (or pass null) until the
+   * first verdict; the field then shows no count. */
+  usage?: UsageCounter | null;
+  /** The caption changed since `usage` was measured: the count is shown as
+   * re-checking and never flags the caption over its cap. */
+  stale?: boolean;
   /** Placeholder shown when empty. */
   placeholder?: string;
   className?: string;
@@ -39,15 +34,14 @@ export interface TikTokCaptionFieldProps {
 export function TikTokCaptionField({
   value,
   onChange,
-  postType,
+  usage = null,
+  stale = false,
   placeholder = 'Describe your post…',
   className,
   style,
 }: TikTokCaptionFieldProps) {
   const id = useId();
-  const max = captionMaxFor(postType);
-  const count = value.length;
-  const over = count > max;
+  const over = usage !== null && !stale && usage.used > usage.max;
 
   return (
     <div className={className} style={{ ...wrapStyle, ...style }}>
@@ -55,14 +49,18 @@ export function TikTokCaptionField({
         <label htmlFor={id} style={labelStyle}>
           Caption
         </label>
-        <span
-          style={{
-            ...countStyle,
-            color: over ? varRef(TT_VAR.accent) : varRef(TT_VAR.muted),
-          }}
-        >
-          {count.toLocaleString()} / {max.toLocaleString()}
-        </span>
+        {usage === null ? null : (
+          <span
+            style={{
+              ...countStyle,
+              color: over ? varRef(TT_VAR.accent) : varRef(TT_VAR.muted),
+              opacity: stale ? 0.6 : 1,
+            }}
+          >
+            {usage.used.toLocaleString()} / {usage.max.toLocaleString()}
+            {stale ? ' · checking…' : null}
+          </span>
+        )}
       </div>
       <textarea
         id={id}
@@ -70,6 +68,7 @@ export function TikTokCaptionField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={4}
+        aria-invalid={over}
         style={{
           ...textareaStyle,
           borderColor: over ? varRef(TT_VAR.accent) : varRef(TT_VAR.border),

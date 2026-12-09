@@ -351,7 +351,7 @@ export const connectionsListAccountsQueryKey = (options: Options<ConnectionsList
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `connections:read` scoped to the profile that owns the connection.
  *
- * Lists the external accounts reachable through this connection’s OAuth grant — the picker shown after OAuth, while the connection is still pending account selection. Accounts already connected to this profile are omitted. Returns 404 if the connection does not exist in your account, and 501 if account discovery is not yet supported for the connection’s platform.
+ * Lists the external accounts reachable through this connection’s OAuth grant — the picker shown after OAuth, while the connection is still pending account selection. Accounts already connected to this profile are omitted. Returns 404 if the connection does not exist in your account, 409 if the connection must be reconnected, and 501 if account discovery is not yet supported for the connection’s platform.
  */
 export const connectionsListAccountsOptions = (options: Options<ConnectionsListAccountsData>) => queryOptions<ConnectionsListAccountsResponse, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ReturnType<typeof connectionsListAccountsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -488,7 +488,7 @@ export const mediaCreateMutation = (options?: Partial<Options<MediaCreateData>>)
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:delete` scoped to the profile that owns the media asset.
  *
- * Deletes a media asset and its stored renditions.
+ * Deletes a media asset and its stored renditions. A file any post still uses (draft, scheduled or published) is refused with `media_in_use`, listing those posts in `post_ids`.
  */
 export const mediaDeleteMutation = (options?: Partial<Options<MediaDeleteData>>): UseMutationOptions<MediaDeleteResponse, MediaDeleteError, Options<MediaDeleteData>> => {
     const mutationOptions: UseMutationOptions<MediaDeleteResponse, MediaDeleteError, Options<MediaDeleteData>> = {
@@ -552,7 +552,7 @@ export const mediaUpdateMutation = (options?: Partial<Options<MediaUpdateData>>)
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:write` scoped to the profile that owns the media asset.
  *
- * Returns a presigned URL to PUT one part of a multipart upload. Chunk the file at the session’s `part_size` and sign each 1-indexed part; read each part PUT’s `ETag` for `complete`.
+ * Returns a presigned URL to PUT one part of a multipart upload. Chunk the file at the session’s `part_size` and sign each 1-indexed part; read each part PUT’s `ETag` for `complete`. An upload that was aborted or not completed within 24 hours returns 409 `media_upload_abandoned`; any other asset with no upload in progress returns 409 `conflict`.
  */
 export const mediaSignPartMutation = (options?: Partial<Options<MediaSignPartData>>): UseMutationOptions<MediaSignPartResponse, MediaSignPartError, Options<MediaSignPartData>> => {
     const mutationOptions: UseMutationOptions<MediaSignPartResponse, MediaSignPartError, Options<MediaSignPartData>> = {
@@ -575,7 +575,7 @@ export const mediaListPartsQueryKey = (options: Options<MediaListPartsData>) => 
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:write` scoped to the profile that owns the media asset.
  *
- * Lists the parts already uploaded for this asset’s multipart upload (ascending). Skip re-uploading these to resume after a dropped connection.
+ * Lists the parts already uploaded for this asset’s multipart upload (ascending). Skip re-uploading these to resume after a dropped connection. An upload that was aborted or not completed within 24 hours returns 409 `media_upload_abandoned`; any other asset with no upload in progress returns 409 `conflict`.
  */
 export const mediaListPartsOptions = (options: Options<MediaListPartsData>) => queryOptions<MediaListPartsResponse, MediaListPartsError, MediaListPartsResponse, ReturnType<typeof mediaListPartsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -595,7 +595,7 @@ export const mediaListPartsOptions = (options: Options<MediaListPartsData>) => q
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:write` scoped to the profile that owns the media asset.
  *
- * Finishes a multipart upload by assembling the uploaded parts. Send every part as `{ part_number, etag }`. Idempotent: completing an already-finished upload returns the asset.
+ * Finishes a multipart upload by assembling the uploaded parts, then starts processing the file. Send every part as `{ part_number, etag }`. An image usually comes back `ready`; a video or document comes back `processing`, then turns `ready`. Idempotent: completing an already-finished upload returns the asset and never processes it twice. A 5xx is safe to retry.
  */
 export const mediaCompleteMutation = (options?: Partial<Options<MediaCompleteData>>): UseMutationOptions<MediaCompleteResponse, MediaCompleteError, Options<MediaCompleteData>> => {
     const mutationOptions: UseMutationOptions<MediaCompleteResponse, MediaCompleteError, Options<MediaCompleteData>> = {
@@ -616,7 +616,7 @@ export const mediaCompleteMutation = (options?: Partial<Options<MediaCompleteDat
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `media:write` scoped to the profile that owns the media asset.
  *
- * Aborts an in-flight multipart upload and discards its parts. Idempotent: aborting an already-finished or unknown upload still returns the asset.
+ * Aborts an in-flight multipart upload, discards its parts, and marks the asset `failed` with `media_upload_abandoned`. Idempotent: aborting an already-finished or unknown upload still returns the asset.
  */
 export const mediaAbortMutation = (options?: Partial<Options<MediaAbortData>>): UseMutationOptions<MediaAbortResponse, MediaAbortError, Options<MediaAbortData>> => {
     const mutationOptions: UseMutationOptions<MediaAbortResponse, MediaAbortError, Options<MediaAbortData>> = {
@@ -838,7 +838,7 @@ export const postsRejectMutation = (options?: Partial<Options<PostsRejectData>>)
  *
  * **Authentication.** Secret `pr_` API key, or a browser-safe frontend token granting `posts:read` scoped to the target profile.
  *
- * Runs the exact ownership + publish-readiness checks the create path runs under dry_run, with no side effects. Returns a per-issue verdict (`publishable` + `issues[]`) on 200; a profile outside your account is a 404, and a reference to a connection/media outside the profile, to a connection on another platform than its variant, or to one connection from two variants, is a typed 422.
+ * Runs the exact ownership + publish-readiness checks a `POST /v1/posts` dry run runs with the same `publish` (`now` by default, or `schedule`), with no side effects. Returns a per-issue verdict (`publishable` + `issues[]`) on 200; a profile outside your account is a 404, and a reference to a connection/media outside the profile, to a connection on another platform than its variant, or to one connection from two variants, is a typed 422.
  */
 export const postsValidateMutation = (options?: Partial<Options<PostsValidateData>>): UseMutationOptions<PostsValidateResponse, PostsValidateError, Options<PostsValidateData>> => {
     const mutationOptions: UseMutationOptions<PostsValidateResponse, PostsValidateError, Options<PostsValidateData>> = {

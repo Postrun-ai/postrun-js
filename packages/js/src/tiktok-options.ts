@@ -1,7 +1,6 @@
 import type {
   MediaResource,
   Post,
-  PostType,
   SettingsFor,
   TikTokCreatorInfo,
 } from './resources';
@@ -21,21 +20,6 @@ import { tiktokPrivacyLabel } from './tiktok';
  * controlled FORM value, the selection rules, and the mapping into the SDK's
  * per-platform `tiktok` settings.
  */
-
-/** TikTok caption caps, mirrored from the publish contract (`BODY_MAX.tiktok_*`).
- * A video post caps the title (2200), a photo post the description (4000). Lives
- * here (not in React) so non-React consumers (MCP, API client, scripts) can use
- * it. The server enforces these; the editor surfaces them. */
-export const TIKTOK_CAPTION_MAX = { video: 2200, photo: 4000 } as const;
-
-/** The caption cap for a given post_type (video → title cap, photo → description).
- * `post_type` is server-derived from the media (read-only) — the composer passes
- * the shape it knows it's building (a video post vs a photo post). */
-export function captionMaxFor(postType: PostType): number {
-  return postType === 'video'
-    ? TIKTOK_CAPTION_MAX.video
-    : TIKTOK_CAPTION_MAX.photo;
-}
 
 /** The creator-gated interactions we surface — DERIVED from the creator-info
  * contract (`interaction` keys), never hand-listed, so it can never drift from
@@ -398,7 +382,7 @@ export function tiktokDurationError(
 /**
  * Is the TikTok post ready to publish (client-side gate mirroring the API)?
  * A photo needs an audience; any post with disclosure on needs a brand kind.
- * The caption-cap + media-count checks live with their own components.
+ * The caption and media limits come from `POST /v1/posts/validate`'s `usage`.
  */
 export function tiktokOptionsReady(
   value: TikTokOptionsValue,

@@ -78,8 +78,6 @@ export {
   InteractionToggles,
   CommercialDisclosure,
   Declaration,
-  TIKTOK_CAPTION_MAX,
-  captionMaxFor,
 } from './tiktok';
 export type {
   TikTokPostPreviewProps,

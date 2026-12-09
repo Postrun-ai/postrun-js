@@ -9,7 +9,7 @@ export type ClientOptions = {
  *
  * The closed set of machine-readable Postrun error codes. Branch on this. Each links to https://docs.postrun.ai/errors/<code>.
  */
-export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_upload_abandoned' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
 
 /**
  * Structured detail from the wrapped platform: its own error code, the offending field path + value, and its request id (for that platform’s support).
@@ -47,7 +47,7 @@ export type Media = {
      * Asset-wide failure (the original itself is unusable, so no platform can succeed); null otherwise.
      */
     error: {
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
         message: string;
         hint?: string;
         allowed?: Array<string>;
@@ -59,7 +59,7 @@ export type Media = {
     } | null;
     source: {
         /**
-         * MIME of the original, e.g. image/heic.
+         * Format of the original: the MIME type for an image, GIF or document (e.g. image/heic), the container for a video (e.g. mp4, mov).
          */
         format: string;
         bytes: number;
@@ -72,45 +72,27 @@ export type Media = {
          */
         height: number | null;
         duration_ms: number | null;
+        /**
+         * Images only: whether the original is animated (an animated WebP or PNG).
+         */
+        animated?: boolean;
+        /**
+         * GIFs only: how many frames the original has.
+         */
+        frames?: number;
     } | null;
     alt_text: string | null;
     per_platform: {
-        [key: string]: {
-            status: 'processing' | 'ready' | 'failed';
-            /**
-             * Public URL of this platform’s rendition (null until ready).
-             */
-            url: string | null;
-            width: number | null;
-            height: number | null;
-            bytes: number | null;
-            warnings: Array<{
-                code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
-                message: string;
-                hint?: string;
-                allowed?: Array<string>;
-                got?: string;
-                /**
-                 * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
-                 */
-                display_error: string;
-            }>;
-            errors: Array<{
-                code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
-                message: string;
-                hint?: string;
-                allowed?: Array<string>;
-                got?: string;
-                /**
-                 * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
-                 */
-                display_error: string;
-            }>;
-        };
+        x?: MediaPlatformEntry;
+        linkedin?: MediaPlatformEntry;
+        facebook_page?: MediaFacebookPageEntry;
+        instagram?: MediaPlatformEntry;
+        tiktok?: MediaPlatformEntry;
+        youtube?: MediaPlatformEntry;
     };
     external_id: string | null;
     /**
-     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
      */
     metadata: {
         [key: string]: string | number | boolean;
@@ -123,6 +105,76 @@ export type Media = {
      * ISO-8601 last-update time.
      */
     updated_at: string;
+};
+
+export type MediaPlatformEntry = {
+    status: 'processing' | 'ready' | 'failed';
+    /**
+     * Public URL of this platform’s rendition (null until ready).
+     */
+    url: string | null;
+    width: number | null;
+    height: number | null;
+    bytes: number | null;
+    warnings: Array<{
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+        message: string;
+        hint?: string;
+        allowed?: Array<string>;
+        got?: string;
+        /**
+         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
+         */
+        display_error: string;
+    }>;
+    errors: Array<{
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+        message: string;
+        hint?: string;
+        allowed?: Array<string>;
+        got?: string;
+        /**
+         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
+         */
+        display_error: string;
+    }>;
+};
+
+export type MediaFacebookPageEntry = {
+    status: 'processing' | 'ready' | 'failed';
+    /**
+     * Public URL of this platform’s rendition (null until ready).
+     */
+    url: string | null;
+    width: number | null;
+    height: number | null;
+    bytes: number | null;
+    warnings: Array<{
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+        message: string;
+        hint?: string;
+        allowed?: Array<string>;
+        got?: string;
+        /**
+         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
+         */
+        display_error: string;
+    }>;
+    errors: Array<{
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+        message: string;
+        hint?: string;
+        allowed?: Array<string>;
+        got?: string;
+        /**
+         * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
+         */
+        display_error: string;
+    }>;
+    /**
+     * The copy a Reel (`"video_format": "reel"`) publishes when the video breaks a Reel rule an ordinary Page video does not have, such as a frame rate under 24 fps. Absent when a Reel publishes this same file.
+     */
+    reel?: MediaPlatformEntry;
 };
 
 export type Connection = {
@@ -172,15 +224,36 @@ export type Connection = {
      */
     updated_at: string | null;
     /**
-     * What the connected YouTube channel can publish right now. null when the connection isn’t YouTube, isn’t `active`, or YouTube couldn’t say right now.
+     * What the connected account can publish: X’s text limit, or what a YouTube channel can upload. null when the connection isn’t `active`, its platform has no account-dependent limits, or YouTube couldn’t say right now.
      */
     capabilities: ConnectionCapabilities | null;
 };
 
 /**
+ * What the connected account can publish, in its platform’s own shape. Branch on `platform`.
+ */
+export type ConnectionCapabilities = XCapabilities | YouTubeCapabilities;
+
+/**
+ * What the connected X account can publish. Read from X when the account was connected; reconnect the account to pick up a change to its X subscription.
+ */
+export type XCapabilities = {
+    platform: 'x';
+    /**
+     * Whether the account can publish posts longer than 280 characters, which X allows with an X Premium subscription.
+     */
+    long_posts: boolean;
+    /**
+     * The longest post text the account can publish: 25,000 with X Premium, 280 otherwise. Counted the way X counts (a link counts as 23 characters, and emoji and CJK characters count as 2), not by plain string length.
+     */
+    max_text_length: number;
+};
+
+/**
  * What the connected YouTube channel can publish right now.
  */
-export type ConnectionCapabilities = {
+export type YouTubeCapabilities = {
+    platform: 'youtube';
     /**
      * Whether the channel can upload videos longer than 15 minutes: `allowed`; `needs_verification` (the channel owner unlocks them by verifying the channel by phone in YouTube Studio, under Settings → Channel → Feature eligibility); or `not_allowed` (YouTube isn’t allowing them on this channel — the same page says why).
      */
@@ -248,7 +321,7 @@ export type Post = {
     tags: Array<string>;
     notes: string | null;
     /**
-     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
      */
     metadata: {
         [key: string]: string | number | boolean;
@@ -290,7 +363,7 @@ export type PostWriteResult = {
     tags: Array<string>;
     notes: string | null;
     /**
-     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
      */
     metadata: {
         [key: string]: string | number | boolean;
@@ -470,7 +543,7 @@ export type PostVariantError = {
     /**
      * The typed error code the variant carries.
      */
-    code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_upload_abandoned' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+    code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
     message: string;
     source?: ErrorSource;
     /**
@@ -521,7 +594,7 @@ export type PlatformStatus = {
      */
     state: 'processing' | 'ready' | 'rejected' | 'failed' | 'removed';
     /**
-     * The platform’s own reason for `rejected` or `failed` (YouTube’s `rejectionReason` or `failureReason`, e.g. `duplicate` or `codec`). null otherwise.
+     * The platform’s own reason for `rejected` or `failed`, in its words (on YouTube, e.g. `duplicate` or `codec`). null otherwise.
      */
     reason: string | null;
     /**
@@ -882,6 +955,137 @@ export type TikTokCreatorInfo = {
         stitch: boolean;
     };
     max_video_duration_sec: number;
+};
+
+/**
+ * One submitted variant: the post shape it derives and `usage`, how much of each of its platform’s limits it uses. Every limit over its `max` has a matching entry in `issues`, so a composer renders `used / max` and counts nothing itself.
+ */
+export type PostValidationVariant = {
+    /**
+     * The variant’s position in the submitted `variants`.
+     */
+    index: number;
+    /**
+     * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
+     */
+    post_type: PostType | null;
+    platform: 'x';
+    usage: XPostUsage;
+} | {
+    /**
+     * The variant’s position in the submitted `variants`.
+     */
+    index: number;
+    /**
+     * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
+     */
+    post_type: PostType | null;
+    platform: 'linkedin';
+    usage: LinkedInPostUsage;
+} | {
+    /**
+     * The variant’s position in the submitted `variants`.
+     */
+    index: number;
+    /**
+     * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
+     */
+    post_type: PostType | null;
+    platform: 'facebook_page';
+    usage: FacebookPagePostUsage;
+} | {
+    /**
+     * The variant’s position in the submitted `variants`.
+     */
+    index: number;
+    /**
+     * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
+     */
+    post_type: PostType | null;
+    platform: 'instagram';
+    usage: InstagramPostUsage;
+} | {
+    /**
+     * The variant’s position in the submitted `variants`.
+     */
+    index: number;
+    /**
+     * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
+     */
+    post_type: PostType | null;
+    platform: 'tiktok';
+    usage: TikTokPostUsage;
+} | {
+    /**
+     * The variant’s position in the submitted `variants`.
+     */
+    index: number;
+    /**
+     * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
+     */
+    post_type: PostType | null;
+    platform: 'youtube';
+    usage: YouTubePostUsage;
+};
+
+/**
+ * How much of one platform limit a variant uses (`used`), counted the way the platform counts it, and the limit publishing applies to this variant (`max`). When `used` is over `max`, `issues` carries the matching error for this variant.
+ */
+export type UsageCounter = {
+    used: number;
+    max: number;
+};
+
+/**
+ * X limits. `body` is X’s weighted length: a link counts 23, an emoji or CJK character 2. Its `max` is the connected account’s limit (280, or 25,000 with X Premium), and 25,000 until a connected account is attached. `media` counts photos (up to 20) or a single video or GIF.
+ */
+export type XPostUsage = {
+    body: UsageCounter;
+    media: UsageCounter;
+};
+
+/**
+ * LinkedIn limits. `body` counts characters of the commentary (up to 3,000). `media` counts images (up to 20), or a single video or document.
+ */
+export type LinkedInPostUsage = {
+    body: UsageCounter;
+    media: UsageCounter;
+};
+
+/**
+ * Facebook Page limits. `body` counts characters of the message (up to 63,206). `media` counts photos (up to 10), or a single video.
+ */
+export type FacebookPagePostUsage = {
+    body: UsageCounter;
+    media: UsageCounter;
+};
+
+/**
+ * Instagram limits. `body` counts characters of the caption (up to 2,200), `hashtags` its #hashtags (up to 30), `mentions` its @mentions (up to 20), and `media` the photos and videos (up to 20).
+ */
+export type InstagramPostUsage = {
+    body: UsageCounter;
+    hashtags: UsageCounter;
+    mentions: UsageCounter;
+    media: UsageCounter;
+};
+
+/**
+ * TikTok limits. `body` counts characters of the caption: up to 2,200 on a video, 4,000 on a photo post and while the post’s shape is unknown. `mentions` counts its @mentions (up to 30). `media` counts photos (up to 35), or a single video.
+ */
+export type TikTokPostUsage = {
+    body: UsageCounter;
+    mentions: UsageCounter;
+    media: UsageCounter;
+};
+
+/**
+ * YouTube limits. `title` counts characters (up to 100). `description` is the variant’s `body` in UTF-8 bytes (up to 5,000). `tags` counts the characters of all tags together as YouTube does: a tag that contains a space counts its surrounding quotes, and the commas between tags count (up to 500).
+ */
+export type YouTubePostUsage = {
+    title: UsageCounter;
+    description: UsageCounter;
+    tags: UsageCounter;
 };
 
 /**
@@ -1460,7 +1664,7 @@ export type PostVariantInput = {
      */
     connection_id?: string | null;
     /**
-     * Caption / commentary / message for the post.
+     * Caption / commentary / message for the post, up to 100,000 characters.
      */
     body?: string;
     /**
@@ -1475,7 +1679,7 @@ export type PostVariantInput = {
      */
     connection_id?: string | null;
     /**
-     * Caption / commentary / message for the post.
+     * Caption / commentary / message for the post, up to 100,000 characters.
      */
     body?: string;
     /**
@@ -1484,13 +1688,13 @@ export type PostVariantInput = {
     media?: Array<PostVariantMediaInput>;
 } | {
     platform: 'instagram';
-    settings: InstagramPostSettings;
+    settings?: InstagramPostSettings;
     /**
      * The connected account this variant publishes to. Omit it (or send null) on a draft whose account is not connected yet; it is required before the post can be scheduled or published.
      */
     connection_id?: string | null;
     /**
-     * Caption / commentary / message for the post.
+     * Caption / commentary / message for the post, up to 100,000 characters.
      */
     body?: string;
     /**
@@ -1505,7 +1709,7 @@ export type PostVariantInput = {
      */
     connection_id?: string | null;
     /**
-     * Caption / commentary / message for the post.
+     * Caption / commentary / message for the post, up to 100,000 characters.
      */
     body?: string;
     /**
@@ -1520,7 +1724,7 @@ export type PostVariantInput = {
      */
     connection_id?: string | null;
     /**
-     * Caption / commentary / message for the post.
+     * Caption / commentary / message for the post, up to 100,000 characters.
      */
     body?: string;
     /**
@@ -1535,7 +1739,7 @@ export type PostVariantInput = {
      */
     connection_id?: string | null;
     /**
-     * Caption / commentary / message for the post.
+     * Caption / commentary / message for the post, up to 100,000 characters.
      */
     body?: string;
     /**
@@ -1567,7 +1771,7 @@ export type CreatePostBody = {
     schedule_at?: string;
     external_id?: string;
     /**
-     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+     * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
      */
     metadata?: {
         [key: string]: string | number | boolean;
@@ -1626,7 +1830,7 @@ export type ProfilesListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -1751,7 +1955,7 @@ export type ProfilesListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -1872,7 +2076,7 @@ export type ProfilesCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -1997,7 +2201,7 @@ export type ProfilesCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2073,7 +2277,7 @@ export type ProfilesDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2198,7 +2402,7 @@ export type ProfilesDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2287,7 +2491,7 @@ export type ProfilesGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2412,7 +2616,7 @@ export type ProfilesGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2476,7 +2680,7 @@ export type ProfilesUpdateData = {
          */
         description?: string | null;
         /**
-         * New id for this client/brand (unique within your account). Omit to leave unchanged.
+         * New id for this client/brand (unique within your account). Omit to leave unchanged. Requires a secret key or a token for all profiles.
          */
         external_id?: string;
         /**
@@ -2507,7 +2711,7 @@ export type ProfilesUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2632,7 +2836,7 @@ export type ProfilesUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2719,7 +2923,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2844,7 +3048,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -2915,7 +3119,7 @@ export type ConnectionsListByProfileData = {
          */
         offset?: number;
         /**
-         * Return only the connection a connect flow created: the `connectionId` the connect popup returns once the user authorizes (exact match).
+         * Return only the connection a connect flow created: the grant id the hosted connect page hands back once the user authorizes (exact match).
          */
         grant_id?: string;
         /**
@@ -2937,7 +3141,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3062,7 +3266,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3169,7 +3373,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3294,7 +3498,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3383,7 +3587,7 @@ export type ConnectionsGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3508,7 +3712,7 @@ export type ConnectionsGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3595,7 +3799,7 @@ export type ConnectionsSelectErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3720,7 +3924,7 @@ export type ConnectionsSelectErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'account_not_available';
+        code: 'idempotency_key_reused' | 'account_not_available' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -3846,479 +4050,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    401: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'unauthorized';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    403: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'forbidden';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    404: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'not_found';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    409: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'conflict' | 'idempotency_request_in_progress';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    422: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'idempotency_key_reused';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    429: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'rate_limited';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    501: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'not_implemented';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    502: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'connection_discovery_failed';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-};
-
-export type ConnectionsListAccountsError = ConnectionsListAccountsErrors[keyof ConnectionsListAccountsErrors];
-
-export type ConnectionsListAccountsResponses = {
-    /**
-     * OK
-     */
-    200: {
-        /**
-         * Always the string `list`.
-         */
-        object: 'list';
-        /**
-         * The accounts reachable through this connection, omitting any already connected on this profile.
-         */
-        data: Array<DiscoverableAccount>;
-    };
-};
-
-export type ConnectionsListAccountsResponse = ConnectionsListAccountsResponses[keyof ConnectionsListAccountsResponses];
-
-export type ConnectionsConnectData = {
-    body: {
-        /**
-         * A platform a connection can start an OAuth connect flow for (X, LinkedIn, Facebook Pages, Instagram, TikTok, YouTube). A LinkedIn connection is a personal profile or a Company Page.
-         */
-        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
-    };
-    headers?: {
-        /**
-         * Optional. A unique key (1–255 chars; a UUID is ideal) that makes this write safe to retry: the first request executes and its outcome is stored; an identical retry replays that exact outcome instead of re-executing. A retry with the same key but a different body returns 422; a retry while the first is still in flight returns 409. See https://docs.postrun.ai/idempotency.
-         */
-        'Idempotency-Key'?: string;
-    };
-    path: {
-        /**
-         * Profile id.
-         */
-        id: string;
-    };
-    query?: never;
-    url: '/profiles/{id}/connect';
-};
-
-export type ConnectionsConnectErrors = {
-    /**
-     * An RFC 9457 problem response.
-     */
-    400: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'idempotency_key_invalid';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    401: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'unauthorized';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    403: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'forbidden';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    404: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'not_found';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    409: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'conflict' | 'idempotency_request_in_progress';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    422: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'idempotency_key_reused';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-    /**
-     * An RFC 9457 problem response.
-     */
-    429: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'rate_limited';
-        display_error: string;
-        detail?: string;
-        request_id?: string;
-        source?: ErrorSource;
-        errors?: Array<{
-            field: string;
-            code: string;
-            detail: string;
-            display_error: string;
-            hint?: string;
-            allowed?: Array<string>;
-            got?: string;
-        }>;
-    };
-};
-
-export type ConnectionsConnectError = ConnectionsConnectErrors[keyof ConnectionsConnectErrors];
-
-export type ConnectionsConnectResponses = {
-    /**
-     * OK
-     */
-    201: ConnectSession;
-};
-
-export type ConnectionsConnectResponse = ConnectionsConnectResponses[keyof ConnectionsConnectResponses];
-
-export type ConnectionsGetAnalyticsData = {
-    body?: never;
-    path: {
-        /**
-         * Connection id.
-         */
-        id: string;
-    };
-    query?: never;
-    url: '/connections/{id}/analytics';
-};
-
-export type ConnectionsGetAnalyticsErrors = {
-    /**
-     * An RFC 9457 problem response.
-     */
-    400: {
-        type: string;
-        title: string;
-        status: number;
-        /**
-         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
-         */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -4443,7 +4175,483 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    429: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'rate_limited';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    501: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'not_implemented';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    502: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'connection_discovery_failed';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+};
+
+export type ConnectionsListAccountsError = ConnectionsListAccountsErrors[keyof ConnectionsListAccountsErrors];
+
+export type ConnectionsListAccountsResponses = {
+    /**
+     * OK
+     */
+    200: {
+        /**
+         * Always the string `list`.
+         */
+        object: 'list';
+        /**
+         * The accounts reachable through this connection, omitting any already connected on this profile.
+         */
+        data: Array<DiscoverableAccount>;
+    };
+};
+
+export type ConnectionsListAccountsResponse = ConnectionsListAccountsResponses[keyof ConnectionsListAccountsResponses];
+
+export type ConnectionsConnectData = {
+    body: {
+        /**
+         * A platform a connection can start an OAuth connect flow for (X, LinkedIn, Facebook Pages, Instagram, TikTok, YouTube). A LinkedIn connection is a personal profile or a Company Page.
+         */
+        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+        /**
+         * Where to send the user when the connect flow ends. Use an https URL, or http://localhost for local testing. When the hosted connect page runs in its own tab, it sends the user back to this URL with the outcome added as query parameters: `status` (`connected_active`, `connected_pending`, `cancelled` or `error`), `connection_id` when the connection is known, and `reason` when `status` is `error`. Other query parameters and the fragment are kept. When the page runs in a popup, it instead posts a message with `source: 'postrun:connect'` and the same fields to this URL's origin. Treat `connection_id` as a hint, not proof: confirm it with `GET /v1/connections/{id}` before you rely on it.
+         */
+        return_url?: string;
+    };
+    headers?: {
+        /**
+         * Optional. A unique key (1–255 chars; a UUID is ideal) that makes this write safe to retry: the first request executes and its outcome is stored; an identical retry replays that exact outcome instead of re-executing. A retry with the same key but a different body returns 422; a retry while the first is still in flight returns 409. See https://docs.postrun.ai/idempotency.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        /**
+         * Profile id.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/profiles/{id}/connect';
+};
+
+export type ConnectionsConnectErrors = {
+    /**
+     * An RFC 9457 problem response.
+     */
+    400: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    401: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'unauthorized';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    403: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'forbidden';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    404: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'not_found';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    409: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    422: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    429: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'rate_limited';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+};
+
+export type ConnectionsConnectError = ConnectionsConnectErrors[keyof ConnectionsConnectErrors];
+
+export type ConnectionsConnectResponses = {
+    /**
+     * OK
+     */
+    201: ConnectSession;
+};
+
+export type ConnectionsConnectResponse = ConnectionsConnectResponses[keyof ConnectionsConnectResponses];
+
+export type ConnectionsGetAnalyticsData = {
+    body?: never;
+    path: {
+        /**
+         * Connection id.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/connections/{id}/analytics';
+};
+
+export type ConnectionsGetAnalyticsErrors = {
+    /**
+     * An RFC 9457 problem response.
+     */
+    400: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    401: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'unauthorized';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    403: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'forbidden';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    404: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'not_found';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    409: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress' | 'connection_reauth_required';
+        display_error: string;
+        detail?: string;
+        request_id?: string;
+        source?: ErrorSource;
+        errors?: Array<{
+            field: string;
+            code: string;
+            detail: string;
+            display_error: string;
+            hint?: string;
+            allowed?: Array<string>;
+            got?: string;
+        }>;
+    };
+    /**
+     * An RFC 9457 problem response.
+     */
+    422: {
+        type: string;
+        title: string;
+        status: number;
+        /**
+         * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -4595,7 +4803,7 @@ export type MediaListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -4720,7 +4928,7 @@ export type MediaListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -4822,7 +5030,7 @@ export type MediaCreateData = {
         alt_text?: string;
         external_id?: string;
         /**
-         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
          */
         metadata?: {
             [key: string]: string | number | boolean;
@@ -4850,7 +5058,7 @@ export type MediaCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -4975,7 +5183,7 @@ export type MediaCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5073,7 +5281,7 @@ export type MediaCreateResponses = {
          * Asset-wide failure (the original itself is unusable, so no platform can succeed); null otherwise.
          */
         error: {
-            code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
+            code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
             message: string;
             hint?: string;
             allowed?: Array<string>;
@@ -5085,7 +5293,7 @@ export type MediaCreateResponses = {
         } | null;
         source: {
             /**
-             * MIME of the original, e.g. image/heic.
+             * Format of the original: the MIME type for an image, GIF or document (e.g. image/heic), the container for a video (e.g. mp4, mov).
              */
             format: string;
             bytes: number;
@@ -5098,45 +5306,27 @@ export type MediaCreateResponses = {
              */
             height: number | null;
             duration_ms: number | null;
+            /**
+             * Images only: whether the original is animated (an animated WebP or PNG).
+             */
+            animated?: boolean;
+            /**
+             * GIFs only: how many frames the original has.
+             */
+            frames?: number;
         } | null;
         alt_text: string | null;
         per_platform: {
-            [key: string]: {
-                status: 'processing' | 'ready' | 'failed';
-                /**
-                 * Public URL of this platform’s rendition (null until ready).
-                 */
-                url: string | null;
-                width: number | null;
-                height: number | null;
-                bytes: number | null;
-                warnings: Array<{
-                    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
-                    message: string;
-                    hint?: string;
-                    allowed?: Array<string>;
-                    got?: string;
-                    /**
-                     * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
-                     */
-                    display_error: string;
-                }>;
-                errors: Array<{
-                    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages';
-                    message: string;
-                    hint?: string;
-                    allowed?: Array<string>;
-                    got?: string;
-                    /**
-                     * A short, friendly end-user line for `code` (render verbatim). `message` stays developer-grade; this is the display string. Size/limit codes interpolate the human cap/size.
-                     */
-                    display_error: string;
-                }>;
-            };
+            x?: MediaPlatformEntry;
+            linkedin?: MediaPlatformEntry;
+            facebook_page?: MediaFacebookPageEntry;
+            instagram?: MediaPlatformEntry;
+            tiktok?: MediaPlatformEntry;
+            youtube?: MediaPlatformEntry;
         };
         external_id: string | null;
         /**
-         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
          */
         metadata: {
             [key: string]: string | number | boolean;
@@ -5201,7 +5391,7 @@ export type MediaDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5301,7 +5491,7 @@ export type MediaDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'media_in_use';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5315,6 +5505,10 @@ export type MediaDeleteErrors = {
             allowed?: Array<string>;
             got?: string;
         }>;
+        /**
+         * The posts that still use the media asset (drafts, scheduled and published alike). Present only on `media_in_use`: edit or delete these posts, then retry the delete.
+         */
+        post_ids?: Array<string>;
     };
     /**
      * An RFC 9457 problem response.
@@ -5326,7 +5520,7 @@ export type MediaDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5406,7 +5600,7 @@ export type MediaGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5531,7 +5725,7 @@ export type MediaGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5589,13 +5783,13 @@ export type MediaUpdateData = {
         alt_text?: string | null;
         external_id?: string | null;
         /**
-         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
          */
         metadata?: {
             [key: string]: string | number | boolean;
         };
         /**
-         * Extend the targeted set with these post platforms. A ready image or GIF gains them right away. A ready video or document returns to `uploading`, and an `uploading` asset renders the new targets as you poll `GET /v1/media/{id}`. An asset still `processing` returns 409 `media_processing`; retry once it is `ready`. A `failed` asset keeps its targets unchanged. Already-targeted targets are unaffected.
+         * Extend the targeted set with these post platforms. A ready image or GIF gains them right away. A ready video or document stays `ready`, and each new target is `processing` until it is `ready`; poll `GET /v1/media/{id}`. An asset still `uploading` prepares the new targets once its upload completes. An asset still `processing` returns 409 `media_processing`; retry once it is `ready`. A `failed` asset returns 409 `media_unrecoverable`; upload the file again as a new asset. Already-targeted targets are unaffected.
          */
         targets?: Array<PostPlatform>;
     };
@@ -5626,7 +5820,7 @@ export type MediaUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5726,7 +5920,7 @@ export type MediaUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'media_processing';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'media_processing' | 'media_unrecoverable';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5751,7 +5945,7 @@ export type MediaUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5832,7 +6026,7 @@ export type MediaSignPartErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5932,7 +6126,7 @@ export type MediaSignPartErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'media_upload_abandoned';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -5957,7 +6151,7 @@ export type MediaSignPartErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6038,7 +6232,7 @@ export type MediaListPartsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6138,7 +6332,7 @@ export type MediaListPartsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'media_upload_abandoned';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6163,7 +6357,7 @@ export type MediaListPartsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6253,7 +6447,7 @@ export type MediaCompleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6378,7 +6572,7 @@ export type MediaCompleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'media_upload_invalid_parts';
+        code: 'idempotency_key_reused' | 'media_upload_invalid_parts' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6454,7 +6648,7 @@ export type MediaAbortErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6579,7 +6773,7 @@ export type MediaAbortErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6689,7 +6883,7 @@ export type PostsListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6814,7 +7008,7 @@ export type PostsListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -6916,7 +7110,7 @@ export type PostsCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7041,7 +7235,7 @@ export type PostsCreateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable';
+        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7117,7 +7311,7 @@ export type PostsDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7242,7 +7436,7 @@ export type PostsDeleteErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7322,7 +7516,7 @@ export type PostsGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7447,7 +7641,7 @@ export type PostsGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7509,7 +7703,7 @@ export type PostsUpdateData = {
         schedule_at?: string;
         external_id?: string | null;
         /**
-         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are out of scope for v1 (kept out to keep the contract scalar + exact-match). Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
+         * Customer-owned key/value context, returned on reads and filterable on list endpoints (exact match). Values are scalars: string (≤500 chars), number, or boolean. At most 50 keys; keys ≤40 chars; total serialized JSON must fit in 16 KiB. Arrays and nested objects are not supported. Keep a key’s value type consistent across records — filtering matches type-exactly. Never derive auth/scopes from metadata.
          */
         metadata?: {
             [key: string]: string | number | boolean;
@@ -7546,7 +7740,7 @@ export type PostsUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7671,7 +7865,7 @@ export type PostsUpdateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable';
+        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'not_publishable' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7758,7 +7952,7 @@ export type PostsRetryErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7883,7 +8077,7 @@ export type PostsRetryErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -7970,7 +8164,7 @@ export type PostsApproveErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8095,7 +8289,7 @@ export type PostsApproveErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8182,7 +8376,7 @@ export type PostsRejectErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8307,7 +8501,7 @@ export type PostsRejectErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8370,6 +8564,10 @@ export type PostsValidateData = {
          * One entry per channel; at least one.
          */
         variants: Array<PostVariantInput>;
+        /**
+         * The write to check against: now = publishing immediately; schedule = publishing at a later time. An account that needs reconnecting blocks only now, since it can be reconnected before a scheduled post is due.
+         */
+        publish?: 'now' | 'schedule';
     };
     path?: never;
     query?: never;
@@ -8387,7 +8585,7 @@ export type PostsValidateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8512,7 +8710,7 @@ export type PostsValidateErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media';
+        code: 'idempotency_key_reused' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8564,7 +8762,7 @@ export type PostsValidateResponses = {
         object: 'validation';
         publishable: boolean;
         issues: Array<{
-            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_upload_abandoned' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
             message: string;
             hint?: string;
             allowed?: Array<string>;
@@ -8588,17 +8786,7 @@ export type PostsValidateResponses = {
         /**
          * One entry per submitted variant, in order.
          */
-        variants: Array<{
-            /**
-             * The variant’s position in the submitted `variants`.
-             */
-            index: number;
-            platform: PostPlatform;
-            /**
-             * The post shape this variant publishes as, derived from its media exactly as it will be when it publishes (a YouTube video is a `short` or a `video`). null when no shape can be derived — e.g. the media is missing, still processing, or doesn’t fit the platform (an issue says why).
-             */
-            post_type: PostType | null;
-        }>;
+        variants: Array<PostValidationVariant>;
     };
 };
 
@@ -8627,7 +8815,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8752,7 +8940,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8853,7 +9041,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -8978,7 +9166,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -9115,7 +9303,7 @@ export type LogsListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -9240,7 +9428,7 @@ export type LogsListErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -9344,7 +9532,7 @@ export type LogsListResponses = {
                 /**
                  * Stable, machine-readable error code from the closed registry.
                  */
-                code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_upload_abandoned' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+                code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
                 /**
                  * Human-readable, non-sensitive message.
                  */
@@ -9461,7 +9649,7 @@ export type LogsGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -9586,7 +9774,7 @@ export type LogsGetErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -9682,7 +9870,7 @@ export type LogsGetResponses = {
             /**
              * Stable, machine-readable error code from the closed registry.
              */
-            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_aspect_ratio_unsupported' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_upload_abandoned' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+            code: 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_type_mismatch' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_daily_limit_reached' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_comment_failed' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
             /**
              * Human-readable, non-sensitive message.
              */
@@ -9786,7 +9974,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -9911,7 +10099,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10055,7 +10243,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10180,7 +10368,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10285,7 +10473,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10410,7 +10598,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10499,7 +10687,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10624,7 +10812,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10746,7 +10934,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10871,7 +11059,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -10971,7 +11159,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11096,7 +11284,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11172,7 +11360,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11297,7 +11485,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11386,7 +11574,7 @@ export type WebhooksPingErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11511,7 +11699,7 @@ export type WebhooksPingErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused';
+        code: 'idempotency_key_reused' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11611,7 +11799,7 @@ export type TokensMintErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_invalid';
+        code: 'idempotency_key_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;
@@ -11736,7 +11924,7 @@ export type TokensMintErrors = {
         /**
          * The machine-readable error code — branch on this. Narrowed to the codes this endpoint can return at this status.
          */
-        code: 'idempotency_key_reused' | 'profile_scope_invalid';
+        code: 'idempotency_key_reused' | 'profile_scope_invalid' | 'validation_failed';
         display_error: string;
         detail?: string;
         request_id?: string;

@@ -112,12 +112,17 @@ Silent truncation can be flagged. We clamp the caption to 2 lines with a
 the entire caption is readable in the preview. Keep the full text in the editable
 field too. Postiz only `line-clamp-6`s and relies on the editor — do better.
 
-### 3.7 Caps come from the contract, counted the way the API counts
-Caption caps differ by post type (TikTok: video title 2200 / photo description
-4000) — mirror the contract's values, and count **UTF-16 code units**
-(`value.length`) so the editor never disagrees with the server gate. Don't enforce
-a limit the contract doesn't model (TikTok's 90-char photo *title* isn't in our
-schema — our body maps to the 4000 description; enforcing 90 = false reject).
+### 3.7 Limits come from validate, never from the component
+A component holds no platform limit and counts nothing. `POST /v1/posts/validate`
+returns `usage` on each entry of `variants`: one `{ used, max }` counter per limit,
+counted the way the platform counts (X weighted, YouTube's description in bytes)
+and capped for this post (TikTok's caption cap differs for a video and a photo
+post). Render `used / max` from it and flag `used > max`; the matching issue is
+always in `issues`. A verdict answers only the content it checked: gate on a
+current one (`useValidatePost`'s `validationFor(input)`) and show an older count as
+re-checking. Find a variant's entry by `platform`, not by the host's channel
+order. Don't invent a limit the contract doesn't model (TikTok's
+90-char photo *title* isn't in our schema — our body maps to the description).
 
 ### 3.8 Theming: media card always-dark; controls panel themes
 A video/photo surface is always dark on these platforms — the **card stays dark**.

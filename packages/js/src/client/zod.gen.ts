@@ -31,6 +31,8 @@ export const zErrorCode = z.enum([
     'instagram_analytics_unavailable',
     'facebook_analytics_unavailable',
     'media_processing',
+    'media_in_use',
+    'media_unrecoverable',
     'media_upload_init_failed',
     'media_upload_incomplete',
     'media_upload_invalid_parts',
@@ -45,10 +47,11 @@ export const zErrorCode = z.enum([
     'profile_scope_invalid',
     'media_unprobeable',
     'media_too_large',
-    'media_aspect_ratio_unsupported',
     'media_gif_unsupported',
     'media_gif_too_many_frames',
+    'media_animation_unsupported',
     'media_upload_abandoned',
+    'media_processing_failed',
     'media_resolution_too_high',
     'media_format_recompressed',
     'media_resolution_downscaled',
@@ -57,6 +60,7 @@ export const zErrorCode = z.enum([
     'video_audio_codec_unsupported',
     'video_too_large',
     'video_too_small',
+    'video_bitrate_too_high',
     'video_dimensions_unsupported',
     'video_dimensions_too_large',
     'video_fps_unsupported',
@@ -70,6 +74,7 @@ export const zErrorCode = z.enum([
     'document_too_large',
     'document_too_many_pages',
     'media_format_indeterminate',
+    'media_empty',
     'media_format_unsupported',
     'media_count_invalid',
     'body_too_long',
@@ -150,6 +155,7 @@ export const zErrorCode = z.enum([
     'connection_platform_mismatch',
     'connection_required',
     'connection_pending',
+    'connection_needs_reauth',
     'publish_interrupted',
     'publish_outcome_unknown',
     'plan_limit_reached',
@@ -177,10 +183,209 @@ export const zErrorSource = z.object({
     platform_request_id: z.string().optional()
 });
 
+export const zMediaPlatformEntry = z.object({
+    status: z.enum([
+        'processing',
+        'ready',
+        'failed'
+    ]),
+    url: z.string().nullable(),
+    width: z.int().gt(0).lte(9007199254740991).nullable(),
+    height: z.int().gt(0).lte(9007199254740991).nullable(),
+    bytes: z.int().gte(0).lte(9007199254740991).nullable(),
+    warnings: z.array(z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    })),
+    errors: z.array(z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    }))
+});
+
+export const zMediaFacebookPageEntry = z.object({
+    status: z.enum([
+        'processing',
+        'ready',
+        'failed'
+    ]),
+    url: z.string().nullable(),
+    width: z.int().gt(0).lte(9007199254740991).nullable(),
+    height: z.int().gt(0).lte(9007199254740991).nullable(),
+    bytes: z.int().gte(0).lte(9007199254740991).nullable(),
+    warnings: z.array(z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    })),
+    errors: z.array(z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    })),
+    reel: zMediaPlatformEntry.optional()
+});
+
+/**
+ * What the connected X account can publish. Read from X when the account was connected; reconnect the account to pick up a change to its X subscription.
+ */
+export const zXCapabilities = z.object({
+    platform: z.literal('x'),
+    long_posts: z.boolean(),
+    max_text_length: z.int().gte(-9007199254740991).lte(9007199254740991)
+});
+
 /**
  * What the connected YouTube channel can publish right now.
  */
-export const zConnectionCapabilities = z.object({
+export const zYouTubeCapabilities = z.object({
+    platform: z.literal('youtube'),
     long_uploads: z.enum([
         'allowed',
         'needs_verification',
@@ -189,6 +394,14 @@ export const zConnectionCapabilities = z.object({
     max_video_duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991),
     custom_thumbnails: z.boolean()
 });
+
+/**
+ * What the connected account can publish, in its platform’s own shape. Branch on `platform`.
+ */
+export const zConnectionCapabilities = z.union([
+    zXCapabilities,
+    zYouTubeCapabilities
+]);
 
 export const zProfile = z.object({
     id: z.string(),
@@ -236,6 +449,8 @@ export const zPostVariantError = z.object({
         'instagram_analytics_unavailable',
         'facebook_analytics_unavailable',
         'media_processing',
+        'media_in_use',
+        'media_unrecoverable',
         'media_upload_init_failed',
         'media_upload_incomplete',
         'media_upload_invalid_parts',
@@ -250,10 +465,11 @@ export const zPostVariantError = z.object({
         'profile_scope_invalid',
         'media_unprobeable',
         'media_too_large',
-        'media_aspect_ratio_unsupported',
         'media_gif_unsupported',
         'media_gif_too_many_frames',
+        'media_animation_unsupported',
         'media_upload_abandoned',
+        'media_processing_failed',
         'media_resolution_too_high',
         'media_format_recompressed',
         'media_resolution_downscaled',
@@ -262,6 +478,7 @@ export const zPostVariantError = z.object({
         'video_audio_codec_unsupported',
         'video_too_large',
         'video_too_small',
+        'video_bitrate_too_high',
         'video_dimensions_unsupported',
         'video_dimensions_too_large',
         'video_fps_unsupported',
@@ -275,6 +492,7 @@ export const zPostVariantError = z.object({
         'document_too_large',
         'document_too_many_pages',
         'media_format_indeterminate',
+        'media_empty',
         'media_format_unsupported',
         'media_count_invalid',
         'body_too_long',
@@ -355,6 +573,7 @@ export const zPostVariantError = z.object({
         'connection_platform_mismatch',
         'connection_required',
         'connection_pending',
+        'connection_needs_reauth',
         'publish_interrupted',
         'publish_outcome_unknown',
         'plan_limit_reached',
@@ -457,7 +676,7 @@ export const zInstagramPostSettings = z.object({
  * YouTube video settings (videos and Shorts).
  */
 export const zYouTubePostSettings = z.object({
-    title: z.string().optional(),
+    title: z.string().max(1000).optional(),
     privacy_status: z.enum([
         'public',
         'unlisted',
@@ -465,7 +684,7 @@ export const zYouTubePostSettings = z.object({
     ]).optional(),
     self_declared_made_for_kids: z.boolean().optional(),
     contains_synthetic_media: z.boolean().optional(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string().max(500)).max(500).optional(),
     category_id: z.string().regex(/^[0-9]+$/).optional(),
     thumbnail_media_id: z.string().optional(),
     notify_subscribers: z.boolean().optional(),
@@ -475,6 +694,66 @@ export const zYouTubePostSettings = z.object({
     default_language: z.string().optional(),
     default_audio_language: z.string().optional(),
     recording_date: z.iso.datetime({ offset: true }).optional()
+});
+
+/**
+ * How much of one platform limit a variant uses (`used`), counted the way the platform counts it, and the limit publishing applies to this variant (`max`). When `used` is over `max`, `issues` carries the matching error for this variant.
+ */
+export const zUsageCounter = z.object({
+    used: z.int().gte(0).lte(9007199254740991),
+    max: z.int().gte(0).lte(9007199254740991)
+});
+
+/**
+ * X limits. `body` is X’s weighted length: a link counts 23, an emoji or CJK character 2. Its `max` is the connected account’s limit (280, or 25,000 with X Premium), and 25,000 until a connected account is attached. `media` counts photos (up to 20) or a single video or GIF.
+ */
+export const zXPostUsage = z.object({
+    body: zUsageCounter,
+    media: zUsageCounter
+});
+
+/**
+ * LinkedIn limits. `body` counts characters of the commentary (up to 3,000). `media` counts images (up to 20), or a single video or document.
+ */
+export const zLinkedInPostUsage = z.object({
+    body: zUsageCounter,
+    media: zUsageCounter
+});
+
+/**
+ * Facebook Page limits. `body` counts characters of the message (up to 63,206). `media` counts photos (up to 10), or a single video.
+ */
+export const zFacebookPagePostUsage = z.object({
+    body: zUsageCounter,
+    media: zUsageCounter
+});
+
+/**
+ * Instagram limits. `body` counts characters of the caption (up to 2,200), `hashtags` its #hashtags (up to 30), `mentions` its @mentions (up to 20), and `media` the photos and videos (up to 20).
+ */
+export const zInstagramPostUsage = z.object({
+    body: zUsageCounter,
+    hashtags: zUsageCounter,
+    mentions: zUsageCounter,
+    media: zUsageCounter
+});
+
+/**
+ * TikTok limits. `body` counts characters of the caption: up to 2,200 on a video, 4,000 on a photo post and while the post’s shape is unknown. `mentions` counts its @mentions (up to 30). `media` counts photos (up to 35), or a single video.
+ */
+export const zTikTokPostUsage = z.object({
+    body: zUsageCounter,
+    mentions: zUsageCounter,
+    media: zUsageCounter
+});
+
+/**
+ * YouTube limits. `title` counts characters (up to 100). `description` is the variant’s `body` in UTF-8 bytes (up to 5,000). `tags` counts the characters of all tags together as YouTube does: a tag that contains a space counts its surrounding quotes, and the commas between tags count (up to 500).
+ */
+export const zYouTubePostUsage = z.object({
+    title: zUsageCounter,
+    description: zUsageCounter,
+    tags: zUsageCounter
 });
 
 /**
@@ -715,10 +994,11 @@ export const zMedia = z.object({
             'media_unprobeable',
             'media_format_indeterminate',
             'media_format_unsupported',
+            'media_empty',
             'media_too_large',
-            'media_aspect_ratio_unsupported',
             'media_gif_unsupported',
             'media_gif_too_many_frames',
+            'media_animation_unsupported',
             'media_resolution_too_high',
             'instagram_aspect_ratio_unsupported',
             'media_format_recompressed',
@@ -728,6 +1008,7 @@ export const zMedia = z.object({
             'video_audio_codec_unsupported',
             'video_too_large',
             'video_too_small',
+            'video_bitrate_too_high',
             'video_dimensions_unsupported',
             'video_dimensions_too_large',
             'video_fps_unsupported',
@@ -738,6 +1019,7 @@ export const zMedia = z.object({
             'video_transform_failed',
             'media_fetch_failed',
             'media_upload_abandoned',
+            'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
             'document_too_many_pages'
@@ -753,96 +1035,19 @@ export const zMedia = z.object({
         bytes: z.int().gte(0).lte(9007199254740991),
         width: z.int().gt(0).lte(9007199254740991).nullable(),
         height: z.int().gt(0).lte(9007199254740991).nullable(),
-        duration_ms: z.int().gte(0).lte(9007199254740991).nullable()
+        duration_ms: z.int().gte(0).lte(9007199254740991).nullable(),
+        animated: z.boolean().optional(),
+        frames: z.int().gte(0).lte(9007199254740991).optional()
     }).nullable(),
     alt_text: z.string().max(1000).nullable(),
-    per_platform: z.record(z.string(), z.object({
-        status: z.enum([
-            'processing',
-            'ready',
-            'failed'
-        ]),
-        url: z.string().nullable(),
-        width: z.int().gt(0).lte(9007199254740991).nullable(),
-        height: z.int().gt(0).lte(9007199254740991).nullable(),
-        bytes: z.int().gte(0).lte(9007199254740991).nullable(),
-        warnings: z.array(z.object({
-            code: z.enum([
-                'media_unprobeable',
-                'media_format_indeterminate',
-                'media_format_unsupported',
-                'media_too_large',
-                'media_aspect_ratio_unsupported',
-                'media_gif_unsupported',
-                'media_gif_too_many_frames',
-                'media_resolution_too_high',
-                'instagram_aspect_ratio_unsupported',
-                'media_format_recompressed',
-                'media_resolution_downscaled',
-                'video_container_unsupported',
-                'video_codec_unsupported',
-                'video_audio_codec_unsupported',
-                'video_too_large',
-                'video_too_small',
-                'video_dimensions_unsupported',
-                'video_dimensions_too_large',
-                'video_fps_unsupported',
-                'video_fps_too_low',
-                'video_aspect_unsupported',
-                'video_duration_too_short',
-                'video_duration_exceeds_max',
-                'video_transform_failed',
-                'media_fetch_failed',
-                'media_upload_abandoned',
-                'document_format_unsupported',
-                'document_too_large',
-                'document_too_many_pages'
-            ]),
-            message: z.string(),
-            hint: z.string().optional(),
-            allowed: z.array(z.string()).optional(),
-            got: z.string().optional(),
-            display_error: z.string()
-        })),
-        errors: z.array(z.object({
-            code: z.enum([
-                'media_unprobeable',
-                'media_format_indeterminate',
-                'media_format_unsupported',
-                'media_too_large',
-                'media_aspect_ratio_unsupported',
-                'media_gif_unsupported',
-                'media_gif_too_many_frames',
-                'media_resolution_too_high',
-                'instagram_aspect_ratio_unsupported',
-                'media_format_recompressed',
-                'media_resolution_downscaled',
-                'video_container_unsupported',
-                'video_codec_unsupported',
-                'video_audio_codec_unsupported',
-                'video_too_large',
-                'video_too_small',
-                'video_dimensions_unsupported',
-                'video_dimensions_too_large',
-                'video_fps_unsupported',
-                'video_fps_too_low',
-                'video_aspect_unsupported',
-                'video_duration_too_short',
-                'video_duration_exceeds_max',
-                'video_transform_failed',
-                'media_fetch_failed',
-                'media_upload_abandoned',
-                'document_format_unsupported',
-                'document_too_large',
-                'document_too_many_pages'
-            ]),
-            message: z.string(),
-            hint: z.string().optional(),
-            allowed: z.array(z.string()).optional(),
-            got: z.string().optional(),
-            display_error: z.string()
-        }))
-    })),
+    per_platform: z.object({
+        x: zMediaPlatformEntry.optional(),
+        linkedin: zMediaPlatformEntry.optional(),
+        facebook_page: zMediaFacebookPageEntry.optional(),
+        instagram: zMediaPlatformEntry.optional(),
+        tiktok: zMediaPlatformEntry.optional(),
+        youtube: zMediaPlatformEntry.optional()
+    }),
     external_id: z.string().nullable(),
     metadata: z.record(z.string(), z.union([
         z.string().max(500),
@@ -903,6 +1108,48 @@ export const zPostType = z.enum([
     'reel',
     'carousel',
     'short'
+]);
+
+/**
+ * One submitted variant: the post shape it derives and `usage`, how much of each of its platform’s limits it uses. Every limit over its `max` has a matching entry in `issues`, so a composer renders `used / max` and counts nothing itself.
+ */
+export const zPostValidationVariant = z.union([
+    z.object({
+        index: z.int().gte(-9007199254740991).lte(9007199254740991),
+        post_type: zPostType.nullable(),
+        platform: z.literal('x'),
+        usage: zXPostUsage
+    }),
+    z.object({
+        index: z.int().gte(-9007199254740991).lte(9007199254740991),
+        post_type: zPostType.nullable(),
+        platform: z.literal('linkedin'),
+        usage: zLinkedInPostUsage
+    }),
+    z.object({
+        index: z.int().gte(-9007199254740991).lte(9007199254740991),
+        post_type: zPostType.nullable(),
+        platform: z.literal('facebook_page'),
+        usage: zFacebookPagePostUsage
+    }),
+    z.object({
+        index: z.int().gte(-9007199254740991).lte(9007199254740991),
+        post_type: zPostType.nullable(),
+        platform: z.literal('instagram'),
+        usage: zInstagramPostUsage
+    }),
+    z.object({
+        index: z.int().gte(-9007199254740991).lte(9007199254740991),
+        post_type: zPostType.nullable(),
+        platform: z.literal('tiktok'),
+        usage: zTikTokPostUsage
+    }),
+    z.object({
+        index: z.int().gte(-9007199254740991).lte(9007199254740991),
+        post_type: zPostType.nullable(),
+        platform: z.literal('youtube'),
+        usage: zYouTubePostUsage
+    })
 ]);
 
 export const zPostStatus = z.enum([
@@ -1036,8 +1283,8 @@ export const zXPostSettings = z.object({
     card_uri: z.string().optional(),
     media_tagged_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).max(10).optional(),
     thread_items: z.array(z.object({
-        body: z.string().optional(),
-        media: z.array(zPostVariantMediaInput).max(20).optional()
+        body: z.string().max(100000).optional(),
+        media: z.array(zPostVariantMediaInput).optional()
     })).optional()
 });
 
@@ -1213,42 +1460,42 @@ export const zPostVariantInput = z.union([
         platform: z.literal('x'),
         settings: zXPostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
-        body: z.string().optional(),
+        body: z.string().max(100000).optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('linkedin'),
         settings: zLinkedInPostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
-        body: z.string().optional(),
+        body: z.string().max(100000).optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('instagram'),
-        settings: zInstagramPostSettings,
+        settings: zInstagramPostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
-        body: z.string().optional(),
+        body: z.string().max(100000).optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('facebook_page'),
         settings: zFacebookPagePostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
-        body: z.string().optional(),
+        body: z.string().max(100000).optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('tiktok'),
         settings: zTikTokPostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
-        body: z.string().optional(),
+        body: z.string().max(100000).optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
     }),
     z.object({
         platform: z.literal('youtube'),
         settings: zYouTubePostSettings.optional().default({}),
         connection_id: z.string().nullish().default(null),
-        body: z.string().optional(),
+        body: z.string().max(100000).optional(),
         media: z.array(zPostVariantMediaInput).optional().default([])
     })
 ]);
@@ -1466,7 +1713,8 @@ export const zConnectionsConnectBody = z.object({
         'instagram',
         'tiktok',
         'youtube'
-    ])
+    ]),
+    return_url: z.url().max(2048).optional()
 });
 
 export const zConnectionsConnectHeaders = z.object({
@@ -1558,10 +1806,11 @@ export const zMediaCreateResponse = z.object({
             'media_unprobeable',
             'media_format_indeterminate',
             'media_format_unsupported',
+            'media_empty',
             'media_too_large',
-            'media_aspect_ratio_unsupported',
             'media_gif_unsupported',
             'media_gif_too_many_frames',
+            'media_animation_unsupported',
             'media_resolution_too_high',
             'instagram_aspect_ratio_unsupported',
             'media_format_recompressed',
@@ -1571,6 +1820,7 @@ export const zMediaCreateResponse = z.object({
             'video_audio_codec_unsupported',
             'video_too_large',
             'video_too_small',
+            'video_bitrate_too_high',
             'video_dimensions_unsupported',
             'video_dimensions_too_large',
             'video_fps_unsupported',
@@ -1581,6 +1831,7 @@ export const zMediaCreateResponse = z.object({
             'video_transform_failed',
             'media_fetch_failed',
             'media_upload_abandoned',
+            'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
             'document_too_many_pages'
@@ -1596,96 +1847,19 @@ export const zMediaCreateResponse = z.object({
         bytes: z.int().gte(0).lte(9007199254740991),
         width: z.int().gt(0).lte(9007199254740991).nullable(),
         height: z.int().gt(0).lte(9007199254740991).nullable(),
-        duration_ms: z.int().gte(0).lte(9007199254740991).nullable()
+        duration_ms: z.int().gte(0).lte(9007199254740991).nullable(),
+        animated: z.boolean().optional(),
+        frames: z.int().gte(0).lte(9007199254740991).optional()
     }).nullable(),
     alt_text: z.string().max(1000).nullable(),
-    per_platform: z.record(z.string(), z.object({
-        status: z.enum([
-            'processing',
-            'ready',
-            'failed'
-        ]),
-        url: z.string().nullable(),
-        width: z.int().gt(0).lte(9007199254740991).nullable(),
-        height: z.int().gt(0).lte(9007199254740991).nullable(),
-        bytes: z.int().gte(0).lte(9007199254740991).nullable(),
-        warnings: z.array(z.object({
-            code: z.enum([
-                'media_unprobeable',
-                'media_format_indeterminate',
-                'media_format_unsupported',
-                'media_too_large',
-                'media_aspect_ratio_unsupported',
-                'media_gif_unsupported',
-                'media_gif_too_many_frames',
-                'media_resolution_too_high',
-                'instagram_aspect_ratio_unsupported',
-                'media_format_recompressed',
-                'media_resolution_downscaled',
-                'video_container_unsupported',
-                'video_codec_unsupported',
-                'video_audio_codec_unsupported',
-                'video_too_large',
-                'video_too_small',
-                'video_dimensions_unsupported',
-                'video_dimensions_too_large',
-                'video_fps_unsupported',
-                'video_fps_too_low',
-                'video_aspect_unsupported',
-                'video_duration_too_short',
-                'video_duration_exceeds_max',
-                'video_transform_failed',
-                'media_fetch_failed',
-                'media_upload_abandoned',
-                'document_format_unsupported',
-                'document_too_large',
-                'document_too_many_pages'
-            ]),
-            message: z.string(),
-            hint: z.string().optional(),
-            allowed: z.array(z.string()).optional(),
-            got: z.string().optional(),
-            display_error: z.string()
-        })),
-        errors: z.array(z.object({
-            code: z.enum([
-                'media_unprobeable',
-                'media_format_indeterminate',
-                'media_format_unsupported',
-                'media_too_large',
-                'media_aspect_ratio_unsupported',
-                'media_gif_unsupported',
-                'media_gif_too_many_frames',
-                'media_resolution_too_high',
-                'instagram_aspect_ratio_unsupported',
-                'media_format_recompressed',
-                'media_resolution_downscaled',
-                'video_container_unsupported',
-                'video_codec_unsupported',
-                'video_audio_codec_unsupported',
-                'video_too_large',
-                'video_too_small',
-                'video_dimensions_unsupported',
-                'video_dimensions_too_large',
-                'video_fps_unsupported',
-                'video_fps_too_low',
-                'video_aspect_unsupported',
-                'video_duration_too_short',
-                'video_duration_exceeds_max',
-                'video_transform_failed',
-                'media_fetch_failed',
-                'media_upload_abandoned',
-                'document_format_unsupported',
-                'document_too_large',
-                'document_too_many_pages'
-            ]),
-            message: z.string(),
-            hint: z.string().optional(),
-            allowed: z.array(z.string()).optional(),
-            got: z.string().optional(),
-            display_error: z.string()
-        }))
-    })),
+    per_platform: z.object({
+        x: zMediaPlatformEntry.optional(),
+        linkedin: zMediaPlatformEntry.optional(),
+        facebook_page: zMediaFacebookPageEntry.optional(),
+        instagram: zMediaPlatformEntry.optional(),
+        tiktok: zMediaPlatformEntry.optional(),
+        youtube: zMediaPlatformEntry.optional()
+    }),
     external_id: z.string().nullable(),
     metadata: z.record(z.string(), z.union([
         z.string().max(500),
@@ -1953,7 +2127,8 @@ export const zPostsRejectResponse = zPostWriteResult;
 
 export const zPostsValidateBody = z.object({
     profile_id: z.string(),
-    variants: z.array(zPostVariantInput).min(1)
+    variants: z.array(zPostVariantInput).min(1),
+    publish: z.enum(['now', 'schedule']).optional().default('now')
 });
 
 /**
@@ -1987,6 +2162,8 @@ export const zPostsValidateResponse = z.object({
             'instagram_analytics_unavailable',
             'facebook_analytics_unavailable',
             'media_processing',
+            'media_in_use',
+            'media_unrecoverable',
             'media_upload_init_failed',
             'media_upload_incomplete',
             'media_upload_invalid_parts',
@@ -2001,10 +2178,11 @@ export const zPostsValidateResponse = z.object({
             'profile_scope_invalid',
             'media_unprobeable',
             'media_too_large',
-            'media_aspect_ratio_unsupported',
             'media_gif_unsupported',
             'media_gif_too_many_frames',
+            'media_animation_unsupported',
             'media_upload_abandoned',
+            'media_processing_failed',
             'media_resolution_too_high',
             'media_format_recompressed',
             'media_resolution_downscaled',
@@ -2013,6 +2191,7 @@ export const zPostsValidateResponse = z.object({
             'video_audio_codec_unsupported',
             'video_too_large',
             'video_too_small',
+            'video_bitrate_too_high',
             'video_dimensions_unsupported',
             'video_dimensions_too_large',
             'video_fps_unsupported',
@@ -2026,6 +2205,7 @@ export const zPostsValidateResponse = z.object({
             'document_too_large',
             'document_too_many_pages',
             'media_format_indeterminate',
+            'media_empty',
             'media_format_unsupported',
             'media_count_invalid',
             'body_too_long',
@@ -2106,6 +2286,7 @@ export const zPostsValidateResponse = z.object({
             'connection_platform_mismatch',
             'connection_required',
             'connection_pending',
+            'connection_needs_reauth',
             'publish_interrupted',
             'publish_outcome_unknown',
             'plan_limit_reached',
@@ -2125,11 +2306,7 @@ export const zPostsValidateResponse = z.object({
         platform: zPostPlatform.optional(),
         display_error: z.string()
     })),
-    variants: z.array(z.object({
-        index: z.int().gte(-9007199254740991).lte(9007199254740991),
-        platform: zPostPlatform,
-        post_type: zPostType.nullable()
-    }))
+    variants: z.array(zPostValidationVariant)
 });
 
 export const zPostsGetAnalyticsPath = z.object({
@@ -2236,6 +2413,8 @@ export const zLogsListResponse = z.object({
                 'instagram_analytics_unavailable',
                 'facebook_analytics_unavailable',
                 'media_processing',
+                'media_in_use',
+                'media_unrecoverable',
                 'media_upload_init_failed',
                 'media_upload_incomplete',
                 'media_upload_invalid_parts',
@@ -2250,10 +2429,11 @@ export const zLogsListResponse = z.object({
                 'profile_scope_invalid',
                 'media_unprobeable',
                 'media_too_large',
-                'media_aspect_ratio_unsupported',
                 'media_gif_unsupported',
                 'media_gif_too_many_frames',
+                'media_animation_unsupported',
                 'media_upload_abandoned',
+                'media_processing_failed',
                 'media_resolution_too_high',
                 'media_format_recompressed',
                 'media_resolution_downscaled',
@@ -2262,6 +2442,7 @@ export const zLogsListResponse = z.object({
                 'video_audio_codec_unsupported',
                 'video_too_large',
                 'video_too_small',
+                'video_bitrate_too_high',
                 'video_dimensions_unsupported',
                 'video_dimensions_too_large',
                 'video_fps_unsupported',
@@ -2275,6 +2456,7 @@ export const zLogsListResponse = z.object({
                 'document_too_large',
                 'document_too_many_pages',
                 'media_format_indeterminate',
+                'media_empty',
                 'media_format_unsupported',
                 'media_count_invalid',
                 'body_too_long',
@@ -2355,6 +2537,7 @@ export const zLogsListResponse = z.object({
                 'connection_platform_mismatch',
                 'connection_required',
                 'connection_pending',
+                'connection_needs_reauth',
                 'publish_interrupted',
                 'publish_outcome_unknown',
                 'plan_limit_reached',
@@ -2475,6 +2658,8 @@ export const zLogsGetResponse = z.object({
             'instagram_analytics_unavailable',
             'facebook_analytics_unavailable',
             'media_processing',
+            'media_in_use',
+            'media_unrecoverable',
             'media_upload_init_failed',
             'media_upload_incomplete',
             'media_upload_invalid_parts',
@@ -2489,10 +2674,11 @@ export const zLogsGetResponse = z.object({
             'profile_scope_invalid',
             'media_unprobeable',
             'media_too_large',
-            'media_aspect_ratio_unsupported',
             'media_gif_unsupported',
             'media_gif_too_many_frames',
+            'media_animation_unsupported',
             'media_upload_abandoned',
+            'media_processing_failed',
             'media_resolution_too_high',
             'media_format_recompressed',
             'media_resolution_downscaled',
@@ -2501,6 +2687,7 @@ export const zLogsGetResponse = z.object({
             'video_audio_codec_unsupported',
             'video_too_large',
             'video_too_small',
+            'video_bitrate_too_high',
             'video_dimensions_unsupported',
             'video_dimensions_too_large',
             'video_fps_unsupported',
@@ -2514,6 +2701,7 @@ export const zLogsGetResponse = z.object({
             'document_too_large',
             'document_too_many_pages',
             'media_format_indeterminate',
+            'media_empty',
             'media_format_unsupported',
             'media_count_invalid',
             'body_too_long',
@@ -2594,6 +2782,7 @@ export const zLogsGetResponse = z.object({
             'connection_platform_mismatch',
             'connection_required',
             'connection_pending',
+            'connection_needs_reauth',
             'publish_interrupted',
             'publish_outcome_unknown',
             'plan_limit_reached',

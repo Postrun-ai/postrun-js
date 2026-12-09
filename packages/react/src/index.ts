@@ -72,12 +72,15 @@ export {
   useUpdatePost,
   useDeletePost,
 } from './posts';
-export type { CalendarFilters, LiveOptions } from './posts';
+export type { CalendarFilters, CheckedValidation, LiveOptions } from './posts';
 export { useTikTokCreatorInfo } from './tiktok';
 export type { TikTokCreatorInfo } from './tiktok';
 export type {
   MediaResource,
   PostValidation,
+  PostValidationVariant,
+  UsageCounter,
+  TikTokPostUsage,
   ValidationIssue,
   PostVariant,
   PostVariantError,
@@ -141,8 +144,6 @@ export {
   InteractionToggles,
   CommercialDisclosure,
   Declaration,
-  TIKTOK_CAPTION_MAX,
-  captionMaxFor,
   resolveVariantMedia,
   isReadyMedia,
   MediaOverlayBox,

@@ -88,8 +88,13 @@ export function TikTokDemo() {
         />
         <div className={panelLight ? 'panel panel-light' : 'panel'}>
           <TikTokPublishPanel
-            variant={variant}
             postType={sample.postType}
+            // The canned verdict checked the sample's own caption. There is no
+            // server here to re-check an edit, so an edited caption stays stale.
+            validation={{
+              verdict: sample.validation,
+              current: caption === (sample.variant.body ?? ''),
+            }}
             creatorInfo={creatorInfo}
             caption={caption}
             onCaptionChange={setCaption}

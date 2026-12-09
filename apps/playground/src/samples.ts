@@ -1,8 +1,11 @@
 import type {
   MediaResource,
   PostType,
+  PostValidation,
   TikTokCreatorInfo,
+  TikTokPostUsage,
   TikTokPostVariant,
+  ValidationIssue,
 } from '@postrun/js';
 
 import { processingAsset, readyImage, readyVideoAsset } from './samples-media';
@@ -96,16 +99,48 @@ export interface Sample {
    * media-count rule correctly. */
   postType: PostType;
   media: MediaResource[];
+  /** What `POST /v1/posts/validate` answers for the sample's original caption.
+   * Canned: there is no API behind the playground, so it doesn't follow edits. */
+  validation: PostValidation;
+}
+
+function verdict(
+  postType: PostType | null,
+  usage: TikTokPostUsage,
+  issues: ValidationIssue[] = [],
+): PostValidation {
+  return {
+    object: 'validation',
+    publishable: issues.length === 0,
+    issues,
+    variants: [{ index: 0, platform: 'tiktok', post_type: postType, usage }],
+  };
 }
 
 export const SAMPLES: Sample[] = [
-  { id: 'video', label: 'Video', variant: videoVariant, postType: 'video', media: videoMedia },
+  {
+    id: 'video',
+    label: 'Video',
+    variant: videoVariant,
+    postType: 'video',
+    media: videoMedia,
+    validation: verdict('video', {
+      body: { used: 160, max: 2200 },
+      mentions: { used: 1, max: 30 },
+      media: { used: 1, max: 1 },
+    }),
+  },
   {
     id: 'carousel',
     label: 'Photo carousel',
     variant: carouselVariant,
     postType: 'carousel',
     media: carouselMedia,
+    validation: verdict('carousel', {
+      body: { used: 58, max: 4000 },
+      mentions: { used: 0, max: 30 },
+      media: { used: 3, max: 35 },
+    }),
   },
   {
     id: 'single',
@@ -113,6 +148,11 @@ export const SAMPLES: Sample[] = [
     variant: singleImageVariant,
     postType: 'single_image',
     media: singleImageMedia,
+    validation: verdict('single_image', {
+      body: { used: 26, max: 4000 },
+      mentions: { used: 0, max: 30 },
+      media: { used: 1, max: 35 },
+    }),
   },
   {
     id: 'processing',
@@ -120,5 +160,24 @@ export const SAMPLES: Sample[] = [
     variant: processingVariant,
     postType: 'video',
     media: [processingAsset('med_video')],
+    validation: verdict(
+      null,
+      {
+        body: { used: 42, max: 4000 },
+        mentions: { used: 0, max: 30 },
+        media: { used: 1, max: 35 },
+      },
+      [
+        {
+          code: 'media_not_ready',
+          message: 'Referenced media is not ready to publish yet.',
+          display_error:
+            'Your media is still processing — please wait a moment and try again.',
+          variant_index: 0,
+          path: ['media', 0],
+          platform: 'tiktok',
+        },
+      ],
+    ),
   },
 ];

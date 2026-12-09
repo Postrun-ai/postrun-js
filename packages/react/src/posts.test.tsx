@@ -418,6 +418,61 @@ test('useValidatePost builds the body, calls /posts/validate, and returns the ve
   expect(result.current.issues).toEqual(VALIDATION.issues);
 });
 
+test('useValidatePost ties its verdict to the composition it checked', async () => {
+  mockValidateFlow();
+  const { result } = renderHook(() => useValidatePost('prof_1'), {
+    wrapper: testWrapper(),
+  });
+  await waitFor(() => expect(result.current.isReady).toBe(true));
+
+  const checked = { content: { body: 'hi' }, channels: { x: { settings: {} } } };
+  // The same composition rebuilt by the host (another object, keys reordered).
+  const same = { channels: { x: { settings: {} } }, content: { body: 'hi' } };
+  const edited = { content: { body: 'hi!' }, channels: { x: { settings: {} } } };
+
+  expect(result.current.validationFor(checked)).toBeNull();
+
+  await act(async () => {
+    await result.current.validate(checked);
+  });
+
+  await waitFor(() =>
+    expect(result.current.validationFor(checked)).toEqual({
+      verdict: VALIDATION,
+      current: true,
+    }),
+  );
+  expect(result.current.validationFor(same)?.current).toBe(true);
+  expect(result.current.validationFor(edited)).toEqual({
+    verdict: VALIDATION,
+    current: false,
+  });
+  expect(
+    result.current.validationFor({ ...checked, publish: 'schedule' })?.current,
+  ).toBe(false);
+});
+
+test('useValidatePost checks the write it is told and sends only what the endpoint accepts', async () => {
+  const calls = mockValidateFlow();
+  const { result } = renderHook(() => useValidatePost('prof_1'), {
+    wrapper: testWrapper(),
+  });
+  await waitFor(() => expect(result.current.isReady).toBe(true));
+
+  await act(async () => {
+    await result.current.validate({
+      content: { body: 'later' },
+      channels: { x: { settings: {} } },
+      publish: 'schedule',
+    });
+  });
+
+  const sent = calls.find((c) => new URL(c.url).pathname.endsWith('/posts/validate'))!;
+  const body = await sent.json();
+  expect(body.publish).toBe('schedule');
+  expect(Object.keys(body).sort()).toEqual(['profile_id', 'publish', 'variants']);
+});
+
 test('useValidatePost is a READ — read-only return shape, no mutation handle', async () => {
   mockValidateFlow();
   const { result } = renderHook(() => useValidatePost('prof_1'), {

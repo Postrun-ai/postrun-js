@@ -132,8 +132,6 @@ export {
   tiktokOptionsReady,
   tiktokOptionsFromSettings,
   tiktokDurationError,
-  captionMaxFor,
-  TIKTOK_CAPTION_MAX,
   TIKTOK_MUSIC_CONFIRMATION_URL,
   TIKTOK_BRANDED_CONTENT_POLICY_URL,
   TIKTOK_DISCLOSURE_REQUIRED_HINT,

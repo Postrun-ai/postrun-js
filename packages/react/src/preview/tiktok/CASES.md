@@ -13,8 +13,8 @@
 | --- | --- | --- |
 | `platform` | `'tiktok'` | discriminant |
 | `post_type` | `'video' \| 'single_image' \| 'carousel'` | drives media render + which settings are legal |
-| `body` | `string?` | **title** for video (≤2200), **description** for photo (≤4000). We have NO separate photo `title` field — body IS the description. |
-| `media` | `{ media_id, alt_text_override? }[]` | ordered; count rules: video=1, single_image=1, carousel=2–35 |
+| `body` | `string?` | **title** for video, **description** for photo; the cap for each comes from validate's `usage.body`. We have NO separate photo `title` field — body IS the description. |
+| `media` | `{ media_id, alt_text_override? }[]` | ordered; the count cap comes from validate's `usage.media` |
 | `settings.privacy_level` | `PUBLIC_TO_EVERYONE \| MUTUAL_FOLLOW_FRIENDS \| FOLLOWER_OF_CREATOR \| SELF_ONLY` (optional) | NO default — absent = "must choose" |
 | `settings.disable_comment` | `boolean?` | `true` = disabled (we invert allow→disable) |
 | `settings.disable_duet` | `boolean?` | **video-only** |
@@ -48,23 +48,23 @@ returns `ResolvedMedia` with an honest `state: 'ready' | 'processing'`.
 
 1. **Video** (`post_type:'video'`, 1 video) → video player/poster. Never a photo carousel.
 2. **Single image** (`single_image`, 1 image) → one image, no carousel chrome, no video player.
-3. **Carousel** (`carousel`, 2–35 images) → full image carousel (slider + dots), like the real photo post.
+3. **Carousel** (`carousel`, 2+ images) → full image carousel (slider + dots), like the real photo post.
 4. **GIF** media `kind:'gif'` on a photo post → render as image (TikTok photo = images).
 5. **Pixels not yet resolved** (`url` null + only a `media_id`, asset still `uploading`/`processing`) → skeleton/placeholder tile, never a broken `<img>`.
 6. **Compose-time upload** (asset still processing) → `resolveVariantMedia` returns `state:'processing'` → "Processing media…" tile (no local `File` path).
-7. **No media** (draft, `media:[]`) → empty media placeholder; Post disabled (TikTok requires media).
-8. **Count mismatch** (carousel w/ 1, video w/ 0/2) → render what exists, mark invalid, Post disabled.
+7. **No media** (draft, `media:[]`) → empty media placeholder; Post disabled because validate reports `content_missing` for the variant.
+8. **Count mismatch** (carousel w/ 1, video w/ 0/2) → render what exists; Post disabled because validate reports an issue for the variant (`media_count_invalid` / `media_type_mismatch` / `content_missing`).
 9. **#3 no watermark / unaltered**: media rendered clean — NO burnt-in logo, NO Postrun mark, NO fake-engagement overlay baked onto the pixels (Postiz burns icons over the frame; we must not — the audit checks "no watermark added"). Chrome (handle, rail) is preview-only overlay, never composited into media.
 
 ## B. Caption / title — MUST #2 (editable to the moment of posting)
 
-10. **Video title** present, ≤2200 → editable field; counter vs **2200**.
-11. **Photo description** present, ≤4000 → editable field; counter vs **4000**.
-12. **Over cap** → counter over-limit styling; Post disabled (`body_too_long`).
+10. **Video title** present → editable field; counter from validate's `usage.body`.
+11. **Photo description** present → editable field; counter from validate's `usage.body`.
+12. **Over cap** (`usage.body.used > max`) → counter over-limit styling; Post disabled because validate reports `body_too_long`.
 13. **Empty body** → allowed (body optional; media is the content); show placeholder text.
-14. **Editable in the preview** (not locked) → two-way bound; `onCaptionChange` fires; selecting the photo-vs-video cap by `post_type`.
+14. **Editable in the preview** (not locked) → two-way bound; `onCaptionChange` fires; the server picks the photo-vs-video cap.
 15. **Hashtags / @mentions** in body → rendered/highlighted (SHOULD).
-16. **Clarify**: the spec's "photo title ≤ 90 runes" is an adapter field we don't expose — our body maps to the 4000-char description. Don't enforce 90 (false reject). Note in UI copy if a title field is ever added.
+16. **Clarify**: the spec's "photo title ≤ 90 runes" is an adapter field we don't expose — our body maps to the description. Don't enforce 90 (false reject). Note in UI copy if a title field is ever added.
 
 ## C. Creator identity — MUST #4
 
@@ -104,7 +104,7 @@ returns `ResolvedMedia` with an honest `state: 'ready' | 'processing'`.
 ## H. Explicit-consent gate — MUST #9
 
 37. Post **click IS the consent** — `onPost` fires only on explicit user click. No auto-post, no publish on mount/effect, nothing sent before the click.
-38. **Post disabled until valid** = AND of: media-count valid · body ≤ cap · privacy chosen · disclosure complete · (branded ⇒ not private) · creator-info loaded. (SHOULD: disabled-until-valid.)
+38. **Post disabled until valid** = AND of: a CURRENT validate verdict (it checked the content as it is now, `useValidatePost`'s `validationFor`) has a TikTok entry and reports NO issue for it (the server decides: media count/shape, caps, settings) · privacy chosen · disclosure complete · (branded ⇒ not private) · creator-info loaded. No verdict yet, or one older than the last edit → disabled, and the caption counter reads `… · checking…`. The panel finds its entry by `platform`, never by position. (SHOULD: disabled-until-valid.)
 
 ## I. Processing notice — MUST #10
 

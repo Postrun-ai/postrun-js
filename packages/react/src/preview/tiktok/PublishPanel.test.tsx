@@ -1,4 +1,10 @@
-import type { TikTokCreatorInfo, TikTokOptionsValue, TikTokPostVariant } from '@postrun/js';
+import type {
+  PostValidation,
+  TikTokCreatorInfo,
+  TikTokOptionsValue,
+  TikTokPostUsage,
+  ValidationIssue,
+} from '@postrun/js';
 import { defaultTikTokOptions } from '@postrun/js';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
@@ -12,13 +18,39 @@ const creatorInfo: TikTokCreatorInfo = {
   max_video_duration_sec: 600,
 };
 
-const variant: TikTokPostVariant = {
-  platform: 'tiktok',
-  connection_id: 'conn_1',
-  body: 'hello',
-  media: [{ media_id: 'med_1' }],
-  settings: {},
+const usage: TikTokPostUsage = {
+  body: { used: 5, max: 2200 },
+  mentions: { used: 0, max: 30 },
+  media: { used: 1, max: 1 },
 };
+
+/** The `POST /v1/posts/validate` answer for a one-variant TikTok post. */
+function verdict(
+  issues: ValidationIssue[] = [],
+  variantUsage: TikTokPostUsage = usage,
+): PostValidation {
+  return {
+    object: 'validation',
+    publishable: issues.length === 0,
+    issues,
+    variants: [
+      { index: 0, platform: 'tiktok', post_type: 'video', usage: variantUsage },
+    ],
+  };
+}
+
+function issue(
+  code: ValidationIssue['code'],
+  variant_index = 0,
+): ValidationIssue {
+  return {
+    code,
+    message: code,
+    display_error: code,
+    variant_index,
+    path: ['media'],
+  };
+}
 
 function renderPanel(
   options: TikTokOptionsValue,
@@ -27,8 +59,8 @@ function renderPanel(
 ) {
   render(
     <TikTokPublishPanel
-      variant={variant}
       postType="video"
+      validation={{ verdict: verdict(), current: true }}
       creatorInfo={creatorInfo}
       caption="hello"
       onCaptionChange={() => {}}
@@ -74,8 +106,121 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
     expect(screen.getByText(/may take a few minutes/)).toBeDefined();
   });
 
-  it('disables Post when the caption exceeds the cap (#2)', () => {
-    renderPanel(ready, vi.fn(), { caption: 'a'.repeat(2201) });
+  it('shows the caption counter validate reported (#2)', () => {
+    renderPanel(ready);
+    expect(screen.getByText('5 / 2,200')).toBeDefined();
+  });
+
+  it.each([
+    ['no media', issue('content_missing')],
+    ['two videos', issue('media_type_mismatch')],
+    ['a caption over its cap', issue('body_too_long')],
+  ])('disables Post when validate refuses the variant for %s', (_label, refusal) => {
+    renderPanel(ready, vi.fn(), {
+      validation: { verdict: verdict([refusal]), current: true },
+    });
+    expect(
+      screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
+    ).toBe(true);
+  });
+
+  it('enables Post when only another variant has an issue', () => {
+    const validation = { verdict: verdict([issue('content_missing', 1)]), current: true };
+    renderPanel(ready, vi.fn(), { validation });
+    expect(
+      screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
+    ).toBe(false);
+  });
+
+  it('shows no counter and disables Post before the first verdict', () => {
+    renderPanel(ready, vi.fn(), { validation: null });
+    expect(screen.queryByText(/ \/ /)).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
+    ).toBe(true);
+  });
+
+  it('disables Post and marks the counter as re-checking once the content changed after a clean verdict', () => {
+    renderPanel(ready, vi.fn(), {
+      caption: 'a'.repeat(2201),
+      validation: { verdict: verdict(), current: false },
+    });
+    expect(
+      screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
+    ).toBe(true);
+    expect(screen.queryByText('5 / 2,200')).toBeNull();
+    expect(screen.getByText('5 / 2,200 · checking…')).toBeDefined();
+  });
+
+  it('does not mark the caption over its cap from an out-of-date verdict', () => {
+    renderPanel(ready, vi.fn(), {
+      validation: {
+        verdict: verdict([issue('body_too_long')], {
+          ...usage,
+          body: { used: 2201, max: 2200 },
+        }),
+        current: false,
+      },
+    });
+    expect(
+      screen.getByRole('textbox').getAttribute('aria-invalid'),
+    ).toBe('false');
+  });
+
+  it('finds the TikTok entry wherever the SDK placed it, and ignores the other variants’ issues', () => {
+    const tiktokSecond: PostValidation = {
+      object: 'validation',
+      publishable: false,
+      issues: [issue('body_too_long', 0)],
+      variants: [
+        {
+          index: 0,
+          platform: 'x',
+          post_type: 'text',
+          usage: { body: { used: 281, max: 280 }, media: { used: 0, max: 4 } },
+        },
+        { index: 1, platform: 'tiktok', post_type: 'video', usage },
+      ],
+    };
+    renderPanel(ready, vi.fn(), {
+      validation: { verdict: tiktokSecond, current: true },
+    });
+    expect(screen.getByText('5 / 2,200')).toBeDefined();
+    expect(
+      screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
+    ).toBe(false);
+  });
+
+  it('disables Post for an issue on the TikTok entry wherever it sits', () => {
+    const tiktokSecond: PostValidation = {
+      ...verdict(),
+      publishable: false,
+      issues: [issue('content_missing', 1)],
+      variants: [{ index: 1, platform: 'tiktok', post_type: 'video', usage }],
+    };
+    renderPanel(ready, vi.fn(), {
+      validation: { verdict: tiktokSecond, current: true },
+    });
+    expect(
+      screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
+    ).toBe(true);
+  });
+
+  it('disables Post when the verdict has no TikTok entry', () => {
+    const xOnly: PostValidation = {
+      ...verdict(),
+      variants: [
+        {
+          index: 0,
+          platform: 'x',
+          post_type: 'text',
+          usage: { body: { used: 5, max: 280 }, media: { used: 0, max: 4 } },
+        },
+      ],
+    };
+    renderPanel(ready, vi.fn(), {
+      validation: { verdict: xOnly, current: true },
+    });
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
     ).toBe(true);
@@ -98,13 +243,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
   });
 
   it('shows the AIGC toggle on a photo post too', () => {
-    renderPanel(ready, vi.fn(), {
-      postType: 'carousel',
-      variant: {
-        ...variant,
-        media: [{ media_id: 'a' }, { media_id: 'b' }],
-      },
-    });
+    renderPanel(ready, vi.fn(), { postType: 'carousel' });
     expect(screen.getByText('AI-generated content')).toBeDefined();
   });
 });

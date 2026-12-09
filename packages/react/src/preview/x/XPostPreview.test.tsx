@@ -1,7 +1,7 @@
 import type { PostVariant, XPostVariant } from '@postrun/js';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { TweetBody } from 'react-tweet';
-import { describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   cardOf,
@@ -10,6 +10,7 @@ import {
   processingMedia,
   readyMedia,
   readyVideo,
+  stubEmblaGlobals,
 } from '../test-helpers';
 import { XPostPreview, XPreviewRoot, useXPreview } from './XPostPreview';
 
@@ -32,6 +33,28 @@ function xVariant(overrides: Partial<XPostVariant> = {}): XPostVariant {
     settings: {},
     ...overrides,
   };
+}
+
+let unstubEmbla: () => void;
+beforeAll(() => {
+  unstubEmbla = stubEmblaGlobals();
+});
+afterAll(() => unstubEmbla());
+
+const ids = (count: number) => Array.from({ length: count }, (_, i) => `m${i + 1}`);
+
+/** `count` photos, each with an overlay showing its id. */
+function renderPhotos(count: number, onMediaClick = vi.fn()) {
+  render(
+    <XPostPreview
+      variant={xVariant({ media: ids(count).map((media_id) => ({ media_id })) })}
+      connection={conn}
+      media={ids(count).map((id) => readyMedia(id, 'x'))}
+      mediaOverlay={(item) => <span data-testid="overlay">{item.id}</span>}
+      onMediaClick={onMediaClick}
+    />,
+  );
+  return onMediaClick;
 }
 
 /** A single-image variant referencing `m1`. */
@@ -332,28 +355,13 @@ describe('<XPostPreview>', () => {
   });
 
   describe('media overlay and click', () => {
-    const ids = (count: number) => Array.from({ length: count }, (_, i) => `m${i + 1}`);
-
-    function renderGrid(count: number, onMediaClick = vi.fn()) {
-      render(
-        <XPostPreview
-          variant={xVariant({ media: ids(count).map((media_id) => ({ media_id })) })}
-          connection={conn}
-          media={ids(count).map((id) => readyMedia(id, 'x'))}
-          mediaOverlay={(item) => <span data-testid="overlay">{item.id}</span>}
-          onMediaClick={onMediaClick}
-        />,
-      );
-      return onMediaClick;
-    }
-
-    it.each([1, 2, 3, 4])('draws the overlay once per photo in a %i-photo grid', (count) => {
-      renderGrid(count);
+    it.each([1, 2, 3, 4, 5, 20])('draws the overlay once per photo with %i photos', (count) => {
+      renderPhotos(count);
       expect(screen.getAllByTestId('overlay').map((el) => el.textContent)).toEqual(ids(count));
     });
 
     it('reports the clicked photo', () => {
-      const onMediaClick = renderGrid(3);
+      const onMediaClick = renderPhotos(3);
 
       fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
       expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm2' }));
@@ -373,6 +381,82 @@ describe('<XPostPreview>', () => {
         />,
       );
       expect(screen.getByTestId('overlay').textContent).toBe('v1');
+    });
+  });
+
+  describe('five to twenty photos scroll sideways', () => {
+    const CARD_PX = 300;
+    const GAP_PX = 4;
+    const TEXT_START_PX = 68;
+
+    /** jsdom has no layout: give Embla a 500px row of 300px cards, 4px apart,
+     * the first where the text starts. */
+    function fakeRowLayout() {
+      const isCard = (el: HTMLElement) =>
+        el.parentElement?.parentElement?.parentElement?.getAttribute('aria-roledescription') ===
+        'carousel';
+      vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockImplementation(
+        function (this: HTMLElement) {
+          return isCard(this) ? CARD_PX : 500;
+        },
+      );
+      vi.spyOn(HTMLElement.prototype, 'offsetLeft', 'get').mockImplementation(
+        function (this: HTMLElement) {
+          const index = Array.from(this.parentElement?.children ?? []).indexOf(this);
+          return isCard(this) ? TEXT_START_PX + index * (CARD_PX + GAP_PX) : 0;
+        },
+      );
+    }
+
+    beforeEach(fakeRowLayout);
+    afterEach(() => vi.restoreAllMocks());
+
+    const next = () => screen.queryByRole('button', { name: 'Next' });
+    const previous = () => screen.queryByRole('button', { name: 'Previous' });
+
+    it.each([
+      [4, false],
+      [5, true],
+      [20, true],
+    ])('with %i photos, scrolls sideways: %s', (count, scrolls) => {
+      renderPhotos(count);
+      expect(screen.queryByRole('group', { name: 'Photos' }) !== null).toBe(scrolls);
+      expect(next() !== null).toBe(scrolls);
+    });
+
+    it.each([5, 20])('stops on each of %i photos with Next, then hides Next', (count) => {
+      renderPhotos(count);
+      let stops = 1;
+      for (let button = next(); button && stops <= count; button = next()) {
+        fireEvent.click(button);
+        stops += 1;
+      }
+      expect(stops).toBe(count);
+    });
+
+    it('shows Previous once scrolled, and hides it back at the first photo', () => {
+      renderPhotos(5);
+      expect(previous()).toBeNull();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+
+      expect(previous()).toBeNull();
+      expect(next()).not.toBeNull();
+    });
+
+    it('lays the arrows over the photos, so they never move the text or actions', () => {
+      renderPhotos(5);
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      for (const arrow of [next(), previous()]) {
+        expect(arrow?.style.position).toBe('absolute');
+      }
+    });
+
+    it('reports a click on a photo past the first screen', () => {
+      const onMediaClick = renderPhotos(20);
+      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[11]!);
+      expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm12' }));
     });
   });
 

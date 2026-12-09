@@ -15,6 +15,23 @@ export default defineConfig({
     path: './src/client',
   },
   postProcess: ['prettier'],
+  parser: {
+    patch: {
+      // The API declares JSON-encoded query params (`metadata`) as
+      // `content: application/json`. Hey API ignores `content` on params and
+      // defaults them to `style: form`, then emits a per-operation serializer
+      // that overrides `serializeQuery` in `src/client.ts` and sends
+      // `client=acme&n=3`, which the API drops (hey-api/hey-api#3526). Marking
+      // them deepObject stops that emission, so `serializeQuery` writes the JSON.
+      operations: (_method, _path, operation) => {
+        for (const parameter of operation.parameters ?? []) {
+          if ('content' in parameter && parameter.content?.['application/json']) {
+            parameter.style = 'deepObject';
+          }
+        }
+      },
+    },
+  },
   plugins: [
     '@hey-api/typescript',
     // The fetch client runtime is bundled into the generated output (self-

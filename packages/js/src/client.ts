@@ -93,9 +93,9 @@ function appendScalar(parts: string[], key: string, value: unknown): void {
  *    server never sees a `metadata` key and silently drops the filter.
  *  - **Scalar** → the value as-is.
  *
- * Operations needing a different shape (the ads reads' `metrics`/`segments`
- * params) carry their own per-call serializer in the generated SDK, which
- * overrides this.
+ * A per-call `querySerializer` in the generated SDK would override this; the
+ * `parser.patch` in `openapi-ts.config.ts` keeps Hey API from emitting one for
+ * the JSON-encoded params.
  */
 function serializeQuery(query: Record<string, unknown>): string {
   const parts: string[] = [];

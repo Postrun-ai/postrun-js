@@ -1,7 +1,7 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { createPostrunClient } from './client';
-import { postsList, profilesList } from './client/sdk.gen';
+import { mediaList, postsList, profilesList } from './client/sdk.gen';
 import { PostrunError, PostrunNetworkError } from './errors';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -77,22 +77,30 @@ test('interceptor populates code, request_id and fieldErrors from the problem bo
   }
 });
 
-test('serializes an object query param (metadata) as one URL-encoded JSON value', async () => {
-  const calls = recordFetch();
+test.each([
+  ['profilesList', profilesList],
+  ['mediaList', mediaList],
+  ['postsList', postsList],
+] as const)(
+  '%s sends the metadata filter as one JSON query value',
+  async (_name, list) => {
+    const calls = recordFetch();
 
-  await profilesList({
-    client: client(),
-    query: { metadata: { tier: 'pro', priority: 3 } },
-  });
+    await list({
+      client: client(),
+      query: { metadata: { client: 'acme', n: 3, vip: true } },
+    });
 
-  const url = new URL(calls[0]!.url);
-  // The API parses `metadata` as a JSON string; bracket form (metadata[tier]=pro)
-  // would mean the server never sees a `metadata` key and silently drops the filter.
-  expect(url.searchParams.get('metadata')).toBe(
-    JSON.stringify({ tier: 'pro', priority: 3 }),
-  );
-  expect(url.search).not.toContain('metadata%5B');
-});
+    // The API JSON-parses `metadata` and keeps scalar types (`n: 3` matches a
+    // stored number). Bracket or form keys (`client=acme&n=3`) never reach it
+    // as `metadata`, so the filter would be silently dropped.
+    const url = new URL(calls[0]!.url);
+    expect([...url.searchParams.keys()]).toEqual(['metadata']);
+    expect(url.searchParams.get('metadata')).toBe(
+      '{"client":"acme","n":3,"vip":true}',
+    );
+  },
+);
 
 test('serializes an array query param (status) as repeated params, not JSON', async () => {
   const calls = recordFetch(200, {

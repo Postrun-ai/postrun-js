@@ -113,7 +113,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
 
   it.each([
     ['no media', issue('content_missing')],
-    ['two videos', issue('media_type_mismatch')],
+    ['two videos', issue('media_multiple_videos')],
     ['a caption over its cap', issue('body_too_long')],
   ])('disables Post when validate refuses the variant for %s', (_label, refusal) => {
     renderPanel(ready, vi.fn(), {

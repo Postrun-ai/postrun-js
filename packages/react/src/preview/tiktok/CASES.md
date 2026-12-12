@@ -53,7 +53,7 @@ returns `ResolvedMedia` with an honest `state: 'ready' | 'processing'`.
 5. **Pixels not yet resolved** (`url` null + only a `media_id`, asset still `uploading`/`processing`) → skeleton/placeholder tile, never a broken `<img>`.
 6. **Compose-time upload** (asset still processing) → `resolveVariantMedia` returns `state:'processing'` → "Processing media…" tile (no local `File` path).
 7. **No media** (draft, `media:[]`) → empty media placeholder; Post disabled because validate reports `content_missing` for the variant.
-8. **Count mismatch** (carousel w/ 1, video w/ 0/2) → render what exists; Post disabled because validate reports an issue for the variant (`media_count_invalid` / `media_type_mismatch` / `content_missing`).
+8. **Count mismatch** (carousel w/ 1, video w/ 0/2) → render what exists; Post disabled because validate reports an issue for the variant (`media_count_invalid` / `media_multiple_videos` / `content_missing`).
 9. **#3 no watermark / unaltered**: media rendered clean — NO burnt-in logo, NO Postrun mark, NO fake-engagement overlay baked onto the pixels (Postiz burns icons over the frame; we must not — the audit checks "no watermark added"). Chrome (handle, rail) is preview-only overlay, never composited into media.
 
 ## B. Caption / title — MUST #2 (editable to the moment of posting)

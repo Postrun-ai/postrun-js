@@ -1,5 +1,11 @@
 # @postrun/js
 
+## 6.0.1
+
+### Patch Changes
+
+- e698437: `media_type_mismatch` is replaced by five specific codes: `media_document_unsupported`, `media_document_not_alone`, `media_gif_not_alone`, `media_multiple_videos` and `media_photos_and_video`. YouTube posts with only images now get `media_kind_mismatch`.
+
 ## 6.0.0
 
 ### Major Changes

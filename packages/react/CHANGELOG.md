@@ -1,5 +1,44 @@
 # @postrun/react
 
+## 6.1.0
+
+### Minor Changes
+
+- 1683995: Spec sync. A post variant's `warning` (one `PostVariantError` or `null`) is now `warnings`, a list that is empty when there is nothing to report. YouTube captions, first comment, playlists, categories, editing a live video and unpublishing are now typed. X posts no longer take `settings.quote_tweet_id`, so `XPostPreview` drops the quoted-post card: the `quotedTweet` prop and the `XPreviewQuotedTweet` type are removed.
+- 1683995: Every post preview (X, LinkedIn, Instagram, Facebook, TikTok, YouTube) now renders inside its own shadow root, so the page's CSS (Tailwind preflight, resets, global `img`/`svg`/`button` rules) can't change how it looks, and its styles can't leak into the page.
+
+  - `className` and `style` now land on the element that holds the card (the shadow host), so sizing, margins and `--pr-*` palette overrides work as before; a class can no longer restyle the card's own border or radius.
+  - Each `*PreviewRoot`, each `*PostPreview` and `ReelPreview` take `isolated` (default `true`). Pass `isolated={false}` when your own CSS must style the parts you render inside a Root.
+  - `react-tweet` is now bundled with its styles, which the X preview renders inside its root. You no longer need your bundler to load react-tweet's CSS for the X preview.
+  - YouTube cards take their font from `--pr-yt-font` (falling back to `Roboto, Arial, sans-serif`). Set that custom property on the preview, for example to a `next/font` variable, instead of passing `style.fontFamily`.
+  - New dependency: `react-shadow`.
+
+- 1683995: YouTube analytics.
+
+  - Spec sync. `PostMetrics` and `AccountMetrics` gain YouTube: `YouTubePostMetrics` (`statistics`, YouTube's live view, like and comment counts, and `analytics`, YouTube Analytics' lifetime totals, `null` until YouTube has processed the video's first day) and `YouTubeAccountMetrics` (`statistics`, plus `daily` and `daily_by_content_type` for the last 90 Pacific-time days). `ErrorCode` gains `youtube_analytics_unavailable`. `RequestLog`, `RequestLogSummary` and `RequestLogError` are named types.
+  - `hasAnalytics` and `hasPostAnalytics` are true for `youtube`.
+  - `postMetricSections(metrics, postType)` returns a post's metrics by source, each `MetricSection` with a `title`, a `note` saying how current the numbers are, and its `rows`. A YouTube video has two: its live counts, and its YouTube Analytics totals, whose `rows` are `null` (and `note` says YouTube is still processing) until YouTube has them. TikTok, Instagram and Facebook posts have one untitled section. `postMetricRows` is deprecated: it flattens the sections, so a YouTube video's two "Views" rows can't be told apart.
+  - Each `MetricSection` has `headline`, the few numbers to show first and largest (a post's views, reach and likes; a YouTube video's live counts), and `rows`, the rest. `postMetricRows` still lists every row, headline first, so a Facebook post's breakdowns now come last and a Facebook reel leads with plays, average watch time and new followers.
+  - `postMetricSkeleton(platform, postType)` and `accountMetricSkeleton(platform)` return the sections and rows a read will have, with `null` values, so a loading state can draw the final layout.
+  - `MetricRow.breakdown` is `true` on a metric whose value is a breakdown by type, even while it's `null`.
+  - `accountMetricNote(metrics)` says how current an account's numbers are. It needs only `{ platform }`, so it can show while the numbers load.
+  - `accountTrend` returns `breakdown`: the trend split by the network's own content types, one `MetricSeries` per type. A YouTube channel's daily views split into Videos, Shorts and Live; other networks return `[]`.
+  - `MetricFormat` gains `minutes`.
+
+- 1683995: YouTube composer support.
+
+  - `@postrun/js`: `youtube-options` — `YouTubeOptionsValue` (the contract's YouTube settings, so editing keeps every saved setting), `youtubeMissingFields` / `youtubeOptionsReady` for the title, visibility and made-for-kids choices YouTube requires, `youtubeSettings` / `youtubeOptionsFromSettings`, `addYouTubeTags`, and YouTube's own wording: the visibility, made-for-kids and license choices, the COPPA notice, and the upload notice its API Terms of Service (§9.1) require beside the upload button.
+  - `@postrun/react`: `YouTubePostPreview` — the Shorts player for a `short`, the watch page for a long-form video: the custom thumbnail (else the video's first frame), the title clamped as YouTube clamps it, the Unlisted/Private label, the channel, the description folded at three lines with its links, hashtags and timestamps highlighted, "How this was made" for altered content and "Comments are turned off" for a video made for kids. No invented views, dates or counts; before the video is ready it shows the player's shape and what it waits for. Composable through `YouTubePreviewRoot` and its parts. `YouTubeUploadNotice` renders the required upload notice. `tokenizeCaption` highlights a YouTube description (`'youtube'`). The watch page and Shorts player are adapted from `@gobrand/social-previews` (MIT).
+
+### Patch Changes
+
+- 1683995: `useConnect` and `<Connect>` no longer report a connect as cancelled while the user is still signing in. Google, X, LinkedIn, Facebook and Instagram sign-in pages cut the page's link to the popup, so the popup looked closed while it was still open, and a connect that then succeeded was reported as `cancelled`. The flow now waits for the platform's answer. Give users a Cancel button while `state.phase` is `connecting` and wire it to `reset()`: it ends the attempt, returns to `idle` and fires no callback. The platform's popup may stay open, so the user closes it themselves.
+- Updated dependencies [1683995]
+- Updated dependencies [1683995]
+- Updated dependencies [1683995]
+- Updated dependencies [1683995]
+  - @postrun/js@6.1.0
+
 ## 6.0.1
 
 ### Patch Changes

@@ -108,7 +108,9 @@ A successful connect auto-refetches your `useConnections` list, so the new accou
 shows up with no manual refetch. Prefer callbacks to reading `state.phase`? Use
 `onSuccess()` (fires on success — `active` **or** `connected_pending`, ideal for
 "close the dialog"), `onConnected(connection)` (only `active`, hands you the bound
-connection), `onError(reason)`, and `onCancelled()`.
+connection), `onError(reason)`, and `onCancelled()`. While `state.phase` is
+`connecting`, show a Cancel wired to `reset()`: it ends the attempt and fires no
+callback.
 
 **Multi-platform picker?** A session is pre-minted on mount, which is ideal for a
 dedicated button but would mint one per platform in a "pick a network" list. Set

@@ -16,6 +16,7 @@ import {
   LinkedInPreviewActions,
   LinkedInPreviewContent,
   LinkedInPreviewHeader,
+  LinkedInPostPreview,
   LinkedInPreviewRoot,
   TikTokPreviewActions,
   TikTokPreviewContent,
@@ -29,7 +30,7 @@ import {
   useTikTokPreview,
   useXPreview,
 } from '../index';
-import { connection } from './test-helpers';
+import { connection, hostOf, inPreview } from './test-helpers';
 
 const BODY = 'big news today';
 
@@ -82,9 +83,9 @@ describe('composable previews: a custom part replaces the default body', () => {
         <XPreviewActions />
       </XPreviewRoot>,
     );
-    expect(screen.getByText('Acme Studio')).toBeDefined();
-    expect(screen.getByText(`custom: ${BODY}`)).toBeDefined();
-    expect(screen.queryByText(BODY)).toBeNull();
+    expect(inPreview().getByText('Acme Studio')).toBeDefined();
+    expect(inPreview().getByText(`custom: ${BODY}`)).toBeDefined();
+    expect(inPreview().queryByText(BODY)).toBeNull();
   });
 
   it('LinkedIn', () => {
@@ -100,9 +101,9 @@ describe('composable previews: a custom part replaces the default body', () => {
         <LinkedInPreviewActions />
       </LinkedInPreviewRoot>,
     );
-    expect(screen.getByText('Acme Studio')).toBeDefined();
-    expect(screen.getByText(`custom: ${BODY} (CONNECTIONS)`)).toBeDefined();
-    expect(screen.queryByText(BODY)).toBeNull();
+    expect(inPreview().getByText('Acme Studio')).toBeDefined();
+    expect(inPreview().getByText(`custom: ${BODY} (CONNECTIONS)`)).toBeDefined();
+    expect(inPreview().queryByText(BODY)).toBeNull();
   });
 
   it('Instagram', () => {
@@ -118,8 +119,8 @@ describe('composable previews: a custom part replaces the default body', () => {
         <CustomBody />
       </InstagramPreviewRoot>,
     );
-    expect(screen.getByText(`custom: acmestudio ${BODY}`)).toBeDefined();
-    expect(screen.queryByText(BODY)).toBeNull();
+    expect(inPreview().getByText(`custom: acmestudio ${BODY}`)).toBeDefined();
+    expect(inPreview().queryByText(BODY)).toBeNull();
   });
 
   it('TikTok', () => {
@@ -134,8 +135,8 @@ describe('composable previews: a custom part replaces the default body', () => {
         <TikTokPreviewActions />
       </TikTokPreviewRoot>,
     );
-    expect(screen.getByText(`custom: acmestudio ${BODY}`)).toBeDefined();
-    expect(screen.queryByText(BODY)).toBeNull();
+    expect(inPreview().getByText(`custom: acmestudio ${BODY}`)).toBeDefined();
+    expect(inPreview().queryByText(BODY)).toBeNull();
   });
 });
 
@@ -146,5 +147,36 @@ describe('composable previews: a part outside its root', () => {
       'must be rendered inside <LinkedInPreviewRoot>',
     );
     vi.restoreAllMocks();
+  });
+});
+
+describe('preview isolation', () => {
+  it('renders the card in a shadow root, with className and style on its host', () => {
+    const { container } = render(
+      <LinkedInPostPreview
+        variant={liVariant()}
+        connection={connection({ platform: 'linkedin' })}
+        className="mine"
+        style={{ margin: 8 }}
+      />,
+    );
+    expect(screen.queryByText(BODY)).toBeNull();
+    expect(inPreview().getByText(BODY)).toBeDefined();
+    expect(hostOf(container).className).toBe('mine');
+    expect(hostOf(container).style.margin).toBe('8px');
+  });
+
+  it('renders in the page with isolated={false}, where your CSS reaches your parts', () => {
+    const { container } = render(
+      <LinkedInPreviewRoot
+        variant={liVariant()}
+        connection={connection({ platform: 'linkedin' })}
+        isolated={false}
+      >
+        <p className="mine">custom part</p>
+      </LinkedInPreviewRoot>,
+    );
+    expect(hostOf(container).shadowRoot).toBeNull();
+    expect(screen.getByText('custom part').className).toBe('mine');
   });
 });

@@ -4,7 +4,7 @@ import twitterText, { type EntityWithIndices } from 'twitter-text';
 /** The networks whose caption a Postrun card highlights, by SDK platform. */
 export type CaptionNetwork = Extract<
   PostPlatform,
-  'x' | 'linkedin' | 'instagram' | 'tiktok' | 'facebook_page'
+  'x' | 'linkedin' | 'instagram' | 'tiktok' | 'facebook_page' | 'youtube'
 >;
 
 /** A run of a caption: plain text, or a part the network highlights. X's
@@ -49,6 +49,7 @@ const MATCHERS: Record<
   instagram: tagMatches,
   tiktok: tagMatches,
   facebook_page: facebookMatches,
+  youtube: youtubeMatches,
 };
 
 const WORD = String.raw`[\p{L}\p{M}\p{N}_]+`;
@@ -93,6 +94,16 @@ function linkedinMatches(text: string, { mentionNames = [] }: TokenizeCaptionOpt
 /** Facebook: links, bare domains included, and #hashtags. */
 function facebookMatches(text: string): Match[] {
   return [...linkMatches(text, { bareDomains: true }), ...regexMatches(text, HASHTAG, 'hashtag')];
+}
+
+const TIMESTAMP = /(?<![\p{L}\p{N}_:])(?:\d{1,2}:)?\d{1,2}:[0-5]\d(?![\p{L}\p{N}_:])/gu;
+
+function youtubeMatches(text: string): Match[] {
+  return [
+    ...linkMatches(text, { bareDomains: false }),
+    ...regexMatches(text, TIMESTAMP, 'link'),
+    ...tagMatches(text),
+  ];
 }
 
 /** Links found by twitter-text, so closing punctuation stays out of them. */

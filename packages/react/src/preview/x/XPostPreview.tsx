@@ -4,7 +4,6 @@ import { memo, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import {
   type EnrichedTweet,
-  QuotedTweet,
   TweetContainer,
   TweetInReplyTo,
   type TwitterComponents,
@@ -14,6 +13,7 @@ import type { MediaResource } from '@postrun/js';
 
 import { CaptionTokens } from '../CaptionTokens';
 import { MediaPlaceholder } from '../MediaPlaceholder';
+import { PreviewHost } from '../PreviewHost';
 import { authorName } from '../author';
 import { createPreviewContext } from '../context';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
@@ -23,7 +23,6 @@ import {
   isReadyMedia,
   type PreviewConnection,
   type ReadyMedia,
-  type XPreviewQuotedTweet,
   type XPreviewVariant,
 } from '../types';
 import { XAvatar, XHeader } from './XHeader';
@@ -32,6 +31,7 @@ import { XPoll } from './XPoll';
 import { XPreviewActions } from './XPreviewActions';
 import { enrichAsText } from './enrich-as-text';
 import { makeRawMediaImg, rawSrcLookup } from './raw-media';
+import { REACT_TWEET_CSS } from './react-tweet-css';
 import { toTweet } from './to-tweet';
 
 /**
@@ -59,8 +59,6 @@ export interface XPreviewRootProps {
   media?: readonly MediaResource[];
   /** Show the X verified badge — our API doesn't store it, so you supply it. */
   verified?: boolean;
-  /** Content for the quoted card when `settings.quote_tweet_id` is set. */
-  quotedTweet?: XPreviewQuotedTweet;
   /** The replied-to account's handle (our schema only stores the parent id). */
   replyToHandle?: string;
   /** Color scheme. `auto` (default) follows the OS color scheme; `inherit`
@@ -70,6 +68,10 @@ export interface XPreviewRootProps {
   className?: string;
   /** Inline styles on the wrapper — e.g. react-tweet CSS variables. */
   style?: CSSProperties;
+  /** Render inside a shadow root, so the page's CSS can't reach the card and
+   * the card's can't leak out. Default true. Set false when your own CSS must
+   * style parts you pass as children. */
+  isolated?: boolean;
   /** Override react-tweet's internal pieces (e.g. `next/image` avatars). The
    * card draws its own media, so `MediaImg` only reaches react-tweet parts you
    * render yourself. */
@@ -103,7 +105,7 @@ export interface XPreviewData {
   media: readonly ReadyMedia[];
   /** Media is attached, but none of it has an X rendition yet. */
   mediaPending: boolean;
-  /** No body, media, poll, or quote: the body shows X's composer prompt. */
+  /** No body, media, or poll: the body shows X's composer prompt. */
   isEmpty: boolean;
   mediaOverlay?: MediaOverlay;
   onMediaClick?: MediaClick;
@@ -121,7 +123,6 @@ export function XPreviewRoot({
   connection,
   media,
   verified,
-  quotedTweet,
   replyToHandle,
   theme = 'auto',
   className,
@@ -130,6 +131,7 @@ export function XPreviewRoot({
   mediaOverlay,
   onMediaClick,
   hideCounts = false,
+  isolated,
   children,
 }: XPreviewRootProps) {
   const resolved = useMemo(
@@ -139,12 +141,11 @@ export function XPreviewRoot({
 
   const data = useMemo<XPreviewData>(() => {
     const ready = resolved.filter(isReadyMedia);
-    const readyQuoted = (quotedTweet?.media ?? []).filter(isReadyMedia);
 
     // react-tweet transforms media src for Twitter's CDN; map that transform back
     // to our raw url so customer/compose-time media renders.
     const components: TwitterComponents = {
-      MediaImg: makeRawMediaImg(rawSrcLookup(ready, readyQuoted)),
+      MediaImg: makeRawMediaImg(rawSrcLookup(ready)),
       ...componentsProp,
     };
 
@@ -158,17 +159,6 @@ export function XPreviewRoot({
           verified,
         },
         media: ready,
-        quotedTweet: quotedTweet
-          ? {
-              author: {
-                name: quotedTweet.name,
-                username: quotedTweet.username,
-                avatar_url: quotedTweet.avatar_url,
-              },
-              body: quotedTweet.body,
-              media: readyQuoted,
-            }
-          : undefined,
         replyToHandle,
       }),
     );
@@ -179,11 +169,7 @@ export function XPreviewRoot({
       components,
       media: ready,
       mediaPending: resolved.length > 0 && ready.length === 0,
-      isEmpty:
-        !variant.body &&
-        resolved.length === 0 &&
-        !variant.settings?.poll &&
-        !tweet.quoted_tweet,
+      isEmpty: !variant.body && resolved.length === 0 && !variant.settings?.poll,
       mediaOverlay,
       onMediaClick,
       hideCounts,
@@ -193,7 +179,6 @@ export function XPreviewRoot({
     resolved,
     connection,
     verified,
-    quotedTweet,
     replyToHandle,
     componentsProp,
     mediaOverlay,
@@ -203,20 +188,21 @@ export function XPreviewRoot({
 
   return (
     <XPreviewProvider value={data}>
-      <div
-        data-pr-x=""
-        data-theme={theme === 'light' || theme === 'dark' ? theme : undefined}
-        className={className}
-        style={{ colorScheme: colorSchemeFor(theme), ...style }}
-      >
-        <style>{FEED_CARD_CSS}</style>
-        <TweetContainer>
-          <div style={beside}>
-            <XAvatar tweet={data.tweet} components={data.components} />
-            <div style={column}>{children}</div>
-          </div>
-        </TweetContainer>
-      </div>
+      <PreviewHost isolated={isolated} className={className} style={style}>
+        <div
+          data-pr-x=""
+          data-theme={theme === 'light' || theme === 'dark' ? theme : undefined}
+          style={{ colorScheme: colorSchemeFor(theme) }}
+        >
+          <style>{REACT_TWEET_CSS + FEED_CARD_CSS}</style>
+          <TweetContainer>
+            <div style={beside}>
+              <XAvatar tweet={data.tweet} components={data.components} />
+              <div style={column}>{children}</div>
+            </div>
+          </TweetContainer>
+        </div>
+      </PreviewHost>
     </XPreviewProvider>
   );
 }
@@ -291,20 +277,18 @@ const emptyBodyStyle: CSSProperties = {
 
 const HIGHLIGHT = 'var(--tweet-color-blue-primary)';
 
-/** Media (or its processing tile), the poll, and the quoted post. */
+/** Media (or its processing tile) and the poll. */
 export function XPreviewContent() {
-  const { variant, tweet, media, mediaPending, mediaOverlay, onMediaClick, hideCounts } =
-    useXPreview();
+  const { variant, media, mediaPending, mediaOverlay, onMediaClick, hideCounts } = useXPreview();
   return (
     <>
       <XMedia media={media} overlay={mediaOverlay} onClick={onMediaClick} />
       {mediaPending ? <ProcessingTile /> : null}
-      {/* Poll is mutually exclusive with media/quote/card (enforced by the
+      {/* Poll is mutually exclusive with media/card (enforced by the
           contract), so it renders in their place. */}
       {variant.settings?.poll ? (
         <XPoll poll={variant.settings.poll} hideCounts={hideCounts} />
       ) : null}
-      {tweet.quoted_tweet ? <QuotedTweet tweet={tweet.quoted_tweet} /> : null}
     </>
   );
 }

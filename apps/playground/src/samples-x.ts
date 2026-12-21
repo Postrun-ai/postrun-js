@@ -1,5 +1,5 @@
 import type { MediaResource, XPostVariant } from '@postrun/js';
-import type { PreviewConnection, XPreviewQuotedTweet } from '@preview/types';
+import type { PreviewConnection } from '@preview/types';
 
 import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
 
@@ -26,7 +26,6 @@ export interface XSample {
   variant: XPostVariant;
   /** Uploaded assets the compose variant resolves its ids against. */
   media: MediaResource[];
-  quotedTweet?: XPreviewQuotedTweet;
   replyToHandle?: string;
 }
 
@@ -99,21 +98,6 @@ export const X_SAMPLES: XSample[] = [
       },
     }),
     media: [],
-  },
-  {
-    id: 'quote',
-    label: 'Quote',
-    variant: v({
-      body: 'This is exactly right 👇',
-      settings: { quote_tweet_id: '1700000000000000000' },
-    }),
-    media: [],
-    quotedTweet: {
-      name: 'Jane Dev',
-      username: 'janedev',
-      avatar_url: null,
-      body: 'The best preview is the one that looks identical to the real thing.',
-    },
   },
   {
     id: 'reply',

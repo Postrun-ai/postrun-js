@@ -6,7 +6,9 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { MediaResource } from '@postrun/js';
 
 import { MediaPlaceholder } from '../MediaPlaceholder';
+import { PreviewHost } from '../PreviewHost';
 import { authorName } from '../author';
+import { colorSchemeFor } from '../theme';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
 import { type PreviewConnection, isReadyMedia } from '../types';
@@ -25,7 +27,7 @@ import {
   FacebookPreviewProvider,
   useFacebookPreview,
 } from './context';
-import { FB, FONT_STACK, type FacebookTheme, themeStyle } from './theme';
+import { FB, FONT_STACK, PALETTE, type FacebookTheme } from './theme';
 
 export type { FacebookLinkPreview, FacebookPreviewVariant, FacebookPreviewData };
 export { useFacebookPreview };
@@ -65,6 +67,10 @@ export interface FacebookPreviewRootProps {
   time?: string;
   className?: string;
   style?: CSSProperties;
+  /** Render inside a shadow root, so the page's CSS can't reach the card and
+   * the card's can't leak out. Default true. Set false when your own CSS must
+   * style parts you pass as children. */
+  isolated?: boolean;
   /** The parts to render, in order: ours, yours, or a mix. */
   children: ReactNode;
 }
@@ -108,14 +114,29 @@ function useFacebookData({
   }, [variant, resolved, connection, linkPreview, mediaOverlay, onMediaClick, time]);
 }
 
-type FrameProps = Pick<FacebookPreviewRootProps, 'theme' | 'className' | 'style' | 'children'>;
+type FrameProps = Pick<
+  FacebookPreviewRootProps,
+  'theme' | 'className' | 'style' | 'isolated' | 'children'
+>;
 
-function FeedFrame({ data, theme = 'auto', className, style, children }: FrameProps & { data: FacebookPreviewData }) {
+function FeedFrame({
+  data,
+  theme = 'auto',
+  className,
+  style,
+  isolated,
+  children,
+}: FrameProps & { data: FacebookPreviewData }) {
   return (
     <FacebookPreviewProvider value={data}>
-      <div className={className} style={{ ...themeStyle(theme), ...cardStyle, ...style }}>
-        {children}
-      </div>
+      <PreviewHost
+        isolated={isolated}
+        maxWidth={480}
+        className={className}
+        style={{ ...PALETTE, ...style }}
+      >
+        <div style={{ colorScheme: colorSchemeFor(theme), ...cardStyle }}>{children}</div>
+      </PreviewHost>
     </FacebookPreviewProvider>
   );
 }
@@ -125,18 +146,23 @@ const cardStyle: CSSProperties = {
   color: FB.text,
   border: `1px solid ${FB.divider}`,
   borderRadius: 8,
-  width: '100%',
-  maxWidth: 480,
   boxSizing: 'border-box',
   overflow: 'hidden',
   fontFamily: FONT_STACK,
 };
 
 /** The feed card frame (theme and palette) and the data every part reads. */
-export function FacebookPreviewRoot({ theme, className, style, children, ...input }: FacebookPreviewRootProps) {
+export function FacebookPreviewRoot({
+  theme,
+  className,
+  style,
+  isolated,
+  children,
+  ...input
+}: FacebookPreviewRootProps) {
   const data = useFacebookData(input);
   return (
-    <FeedFrame data={data} theme={theme} className={className} style={style}>
+    <FeedFrame data={data} theme={theme} className={className} style={style} isolated={isolated}>
       {children}
     </FeedFrame>
   );
@@ -192,19 +218,19 @@ const processingStyle: CSSProperties = {
 /** Like, Comment and Share, never with counts. */
 export const FacebookPreviewActions = Actions;
 
-function FacebookPostPreviewImpl({ theme, className, style, ...input }: FacebookPostPreviewProps) {
+function FacebookPostPreviewImpl({ theme, className, style, isolated, ...input }: FacebookPostPreviewProps) {
   const data = useFacebookData(input);
 
   if (data.isReel) {
     return (
       <FacebookPreviewProvider value={data}>
-        <Reel className={className} style={style} />
+        <Reel className={className} style={style} isolated={isolated} />
       </FacebookPreviewProvider>
     );
   }
 
   return (
-    <FeedFrame data={data} theme={theme} className={className} style={style}>
+    <FeedFrame data={data} theme={theme} className={className} style={style} isolated={isolated}>
       <FacebookPreviewHeader />
       <FacebookPreviewBody />
       <FacebookPreviewContent />

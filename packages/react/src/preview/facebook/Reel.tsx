@@ -4,6 +4,7 @@ import { LuForward, LuMessageCircle, LuThumbsUp } from 'react-icons/lu';
 import { ExpandableText } from '../ExpandableText';
 import { MediaPlaceholder } from '../MediaPlaceholder';
 import { MediaFrame } from '../MediaFrame';
+import { PreviewHost } from '../PreviewHost';
 import { Avatar } from './Header';
 import { PlayButton } from './VideoCover';
 import { useFacebookPreview } from './context';
@@ -13,58 +14,66 @@ const REEL_ASPECT = 9 / 16;
 
 /** A video as a Facebook Reel: always dark, 9:16, the Page and caption
  * over the bottom of the video, and the Like, Comment and Share rail. */
-export function Reel({ className, style }: { className?: string; style?: CSSProperties }) {
+export function Reel({
+  className,
+  style,
+  isolated,
+}: {
+  className?: string;
+  style?: CSSProperties;
+  isolated?: boolean;
+}) {
   const { author, variant, media, mediaPending, mediaOverlay, onMediaClick } = useFacebookPreview();
   const video = media.find((item) => item.kind !== 'image');
 
   return (
-    <div className={className} style={{ ...cardStyle, ...style }}>
-      {video ? (
-        <MediaFrame
-          media={video}
-          frameAspect={REEL_ASPECT}
-          overlay={mediaOverlay}
-          onClick={onMediaClick}
-          style={FILL}
-        >
-          <video src={video.src} preload="metadata" muted playsInline style={FILL} />
-        </MediaFrame>
-      ) : (
-        <MediaPlaceholder
-          label={mediaPending ? 'Processing media…' : 'No media yet'}
-          color="rgba(255, 255, 255, 0.6)"
-          background="transparent"
-          shimmer={mediaPending}
-        />
-      )}
-      <div style={topShadeStyle} />
-      <div style={bottomShadeStyle} />
-      <span style={titleStyle}>Reels</span>
-      <PlayButton />
-      <div style={railStyle} aria-hidden>
-        <LuThumbsUp size={26} strokeWidth={1.75} />
-        <LuMessageCircle size={26} strokeWidth={1.75} style={{ transform: 'scaleX(-1)' }} />
-        <LuForward size={26} strokeWidth={1.75} />
-      </div>
-      <div style={infoStyle}>
-        <div style={authorStyle}>
-          <Avatar src={author.avatar_url} size={32} />
-          <span style={nameStyle}>{author.name}</span>
-          <span style={followStyle}>Follow</span>
+    <PreviewHost isolated={isolated} maxWidth={300} className={className} style={style}>
+      <div style={cardStyle}>
+        {video ? (
+          <MediaFrame
+            media={video}
+            frameAspect={REEL_ASPECT}
+            overlay={mediaOverlay}
+            onClick={onMediaClick}
+            style={FILL}
+          >
+            <video src={video.src} preload="metadata" muted playsInline style={FILL} />
+          </MediaFrame>
+        ) : (
+          <MediaPlaceholder
+            label={mediaPending ? 'Processing media…' : 'No media yet'}
+            color="rgba(255, 255, 255, 0.6)"
+            background="transparent"
+            shimmer={mediaPending}
+          />
+        )}
+        <div style={topShadeStyle} />
+        <div style={bottomShadeStyle} />
+        <span style={titleStyle}>Reels</span>
+        <PlayButton />
+        <div style={railStyle} aria-hidden>
+          <LuThumbsUp size={26} strokeWidth={1.75} />
+          <LuMessageCircle size={26} strokeWidth={1.75} style={{ transform: 'scaleX(-1)' }} />
+          <LuForward size={26} strokeWidth={1.75} />
         </div>
-        {variant.body ? (
-          <ExpandableText text={variant.body} lines={1} style={captionStyle} />
-        ) : null}
-        <span style={audioStyle}>♫ Original audio</span>
+        <div style={infoStyle}>
+          <div style={authorStyle}>
+            <Avatar src={author.avatar_url} size={32} />
+            <span style={nameStyle}>{author.name}</span>
+            <span style={followStyle}>Follow</span>
+          </div>
+          {variant.body ? (
+            <ExpandableText text={variant.body} lines={1} style={captionStyle} />
+          ) : null}
+          <span style={audioStyle}>♫ Original audio</span>
+        </div>
       </div>
-    </div>
+    </PreviewHost>
   );
 }
 
 const cardStyle: CSSProperties = {
   position: 'relative',
-  width: '100%',
-  maxWidth: 300,
   aspectRatio: REEL_ASPECT,
   borderRadius: 12,
   overflow: 'hidden',

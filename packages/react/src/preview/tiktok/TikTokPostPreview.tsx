@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import type { TikTokCreatorInfo } from '@postrun/js';
 
+import { PreviewHost } from '../PreviewHost';
 import { createPreviewContext } from '../context';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
@@ -89,6 +90,7 @@ export function TikTokPreviewRoot({
   hideCounts = false,
   className,
   style,
+  isolated,
   children,
 }: TikTokPreviewRootProps) {
   const resolved = useMemo(
@@ -115,10 +117,12 @@ export function TikTokPreviewRoot({
 
   return (
     <TikTokPreviewProvider value={data}>
-      <div className={className} style={{ ...cardStyle, ...style }}>
-        <style>{KEYFRAMES}</style>
-        {children}
-      </div>
+      <PreviewHost isolated={isolated} maxWidth={320} className={className} style={style}>
+        <div style={cardStyle}>
+          <style>{KEYFRAMES}</style>
+          {children}
+        </div>
+      </PreviewHost>
     </TikTokPreviewProvider>
   );
 }
@@ -222,8 +226,6 @@ function Disc({ url }: { url: string | null }) {
 
 const cardStyle: CSSProperties = {
   position: 'relative',
-  width: '100%',
-  maxWidth: 320,
   aspectRatio: '9 / 16',
   borderRadius: 16,
   overflow: 'hidden',

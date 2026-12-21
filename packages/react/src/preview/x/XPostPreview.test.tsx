@@ -6,7 +6,9 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } 
 import {
   cardOf,
   connection,
+  inPreview,
   mediaAsset,
+  previewBody,
   processingMedia,
   readyMedia,
   readyVideo,
@@ -72,23 +74,23 @@ describe('<XPostPreview>', () => {
       />,
     );
 
-    expect(screen.getByText('Acme Studio')).toBeDefined();
-    expect(screen.getByText(/acmestudio/)).toBeDefined();
-    expect(screen.getByText(/shipping day/)).toBeDefined();
+    expect(inPreview().getByText('Acme Studio')).toBeDefined();
+    expect(inPreview().getByText(/acmestudio/)).toBeDefined();
+    expect(inPreview().getByText(/shipping day/)).toBeDefined();
   });
 
   it('defaults to no data-theme (auto / inherit)', () => {
     const { container } = render(
       <XPostPreview variant={xVariant()} connection={conn} />,
     );
-    expect(container.firstElementChild?.getAttribute('data-theme')).toBeNull();
+    expect(cardOf(container).getAttribute('data-theme')).toBeNull();
   });
 
   it('sets data-theme="dark" when theme is dark', () => {
     const { container } = render(
       <XPostPreview variant={xVariant()} connection={conn} theme="dark" />,
     );
-    expect(container.firstElementChild?.getAttribute('data-theme')).toBe('dark');
+    expect(cardOf(container).getAttribute('data-theme')).toBe('dark');
   });
 
   it('forwards className to the wrapper for customer styling', () => {
@@ -108,12 +110,12 @@ describe('<XPostPreview>', () => {
         }}
       />,
     );
-    expect(screen.getByTestId('custom-avatar')).toBeDefined();
+    expect(inPreview().getByTestId('custom-avatar')).toBeDefined();
   });
 
   it('renders a media image with its alt text (from the asset)', () => {
     render(<XPostPreview variant={withImage()} connection={conn} media={image} />);
-    expect(screen.getByAltText('a cat')).toBeDefined();
+    expect(inPreview().getByAltText('a cat')).toBeDefined();
   });
 
   it("renders media with the ORIGINAL rendition src, not react-tweet's CDN transform", () => {
@@ -131,7 +133,7 @@ describe('<XPostPreview>', () => {
       },
     });
     render(<XPostPreview variant={withImage()} connection={conn} media={[asset]} />);
-    const img = screen.getByAltText('Image');
+    const img = inPreview().getByAltText('Image');
     expect(img.getAttribute('src')).toBe('https://cdn.customer.com/photo.jpg');
   });
 
@@ -150,7 +152,7 @@ describe('<XPostPreview>', () => {
       },
     });
     render(<XPostPreview variant={withImage()} connection={conn} media={[asset]} />);
-    const img = screen.getByAltText('Image');
+    const img = inPreview().getByAltText('Image');
     expect(img.getAttribute('src')).toBe('/uploads/photo.jpg');
   });
 
@@ -164,18 +166,7 @@ describe('<XPostPreview>', () => {
         media={image}
       />,
     );
-    expect(screen.getByAltText('from the override')).toBeDefined();
-  });
-
-  it('renders the quoted card from quotedTweet', () => {
-    render(
-      <XPostPreview
-        variant={xVariant({ settings: { quote_tweet_id: '123' } })}
-        connection={conn}
-        quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: 'original take' }}
-      />,
-    );
-    expect(screen.getByText(/original take/)).toBeDefined();
+    expect(inPreview().getByAltText('from the override')).toBeDefined();
   });
 
   it('renders reply context when a reply and parent handle are present', () => {
@@ -186,7 +177,7 @@ describe('<XPostPreview>', () => {
         replyToHandle="someone"
       />,
     );
-    expect(screen.getByText(/Replying to/i)).toBeDefined();
+    expect(inPreview().getByText(/Replying to/i)).toBeDefined();
   });
 
   it('accepts a FETCHED (read-shape) variant with enriched media inline', () => {
@@ -200,7 +191,7 @@ describe('<XPostPreview>', () => {
       status: 'draft',
       result: null,
       error: null,
-      warning: null,
+      warnings: [],
       platform_status: null,
       media: [
         {
@@ -214,31 +205,31 @@ describe('<XPostPreview>', () => {
     };
     // No `media` prop — the read variant carries its asset inline.
     render(<XPostPreview variant={fetched} connection={conn} />);
-    expect(screen.getByText(/shipped from a fetched post/)).toBeDefined();
-    expect(screen.getByAltText('inline cat')).toBeDefined();
+    expect(inPreview().getByText(/shipped from a fetched post/)).toBeDefined();
+    expect(inPreview().getByAltText('inline cat')).toBeDefined();
   });
 
   it("shows X's muted placeholder body when there's no body or media", () => {
     render(<XPostPreview variant={xVariant()} connection={conn} />);
-    expect(screen.getByText("What's happening?")).toBeDefined();
+    expect(inPreview().getByText("What's happening?")).toBeDefined();
   });
 
   it('does not show the placeholder once a body is present', () => {
     render(<XPostPreview variant={xVariant({ body: 'hi' })} connection={conn} />);
-    expect(screen.queryByText("What's happening?")).toBeNull();
+    expect(inPreview().queryByText("What's happening?")).toBeNull();
   });
 
   it('does not show the placeholder when only media is present', () => {
     render(<XPostPreview variant={withImage()} connection={conn} media={image} />);
-    expect(screen.queryByText("What's happening?")).toBeNull();
+    expect(inPreview().queryByText("What's happening?")).toBeNull();
   });
 
   it('shows the processing tile when media is attached but its rendition is not ready', () => {
     render(
       <XPostPreview variant={withImage()} connection={conn} media={[processingMedia('m1')]} />,
     );
-    expect(screen.getByText('Processing media…')).toBeDefined();
-    expect(screen.queryByText("What's happening?")).toBeNull();
+    expect(inPreview().getByText('Processing media…')).toBeDefined();
+    expect(inPreview().queryByText("What's happening?")).toBeNull();
   });
 
   it('renders a poll with its options and an honest 0-vote footer', () => {
@@ -251,18 +242,18 @@ describe('<XPostPreview>', () => {
         connection={conn}
       />,
     );
-    expect(screen.getByText('Yes')).toBeDefined();
-    expect(screen.getByText('No')).toBeDefined();
-    expect(screen.getByText(/0 votes · 1 day left/)).toBeDefined();
+    expect(inPreview().getByText('Yes')).toBeDefined();
+    expect(inPreview().getByText('No')).toBeDefined();
+    expect(inPreview().getByText(/0 votes · 1 day left/)).toBeDefined();
   });
 
   describe('the caption is text, never HTML', () => {
     it('shows markup in the body literally', () => {
-      const { container } = render(
+      render(
         <XPostPreview variant={xVariant({ body: HOSTILE })} connection={conn} />,
       );
-      expect(container.textContent).toContain(HOSTILE);
-      expect(container.querySelector('img[src="x"]')).toBeNull();
+      expect(previewBody().textContent).toContain(HOSTILE);
+      expect(previewBody().querySelector('img[src="x"]')).toBeNull();
     });
 
     it('hands parts a tweet that react-tweet renders as text', () => {
@@ -278,27 +269,15 @@ describe('<XPostPreview>', () => {
           <ReactTweetBody />
         </XPreviewRoot>,
       );
-      const body = screen.getByTestId('react-tweet-body');
+      const body = inPreview().getByTestId('react-tweet-body');
       expect(body.textContent).toBe(HOSTILE);
       expect(body.querySelector('img')).toBeNull();
-    });
-
-    it('shows markup in the quoted post literally', () => {
-      const { container } = render(
-        <XPostPreview
-          variant={xVariant({ settings: { quote_tweet_id: '123' } })}
-          connection={conn}
-          quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: `#launch ${HOSTILE}` }}
-        />,
-      );
-      expect(container.textContent).toContain(`#launch ${HOSTILE}`);
-      expect(container.querySelector('img[src="x"]')).toBeNull();
     });
   });
 
   describe('an unpublished post links nowhere', () => {
     it('has no link to an x.com status that does not exist yet', () => {
-      const { container } = render(
+      render(
         <XPostPreview
           variant={withImage({ body: 'hi', media: [{ media_id: 'm1' }, { media_id: 'm2' }] })}
           connection={conn}
@@ -306,67 +285,42 @@ describe('<XPostPreview>', () => {
           verified
         />,
       );
-      const hrefs = Array.from(container.querySelectorAll('a'), (a) => a.getAttribute('href'));
+      const hrefs = Array.from(previewBody().querySelectorAll('a'), (a) => a.getAttribute('href'));
       expect(hrefs.filter((href) => href?.includes('/status/'))).toEqual([]);
-      expect(screen.getByText('Acme Studio')).toBeDefined();
-      expect(screen.getByText('@acmestudio')).toBeDefined();
-      expect(screen.getByRole('img', { name: 'Verified account' })).toBeDefined();
-    });
-
-    it('draws no quoted card without a real quoted post to link to', () => {
-      const { container } = render(
-        <XPostPreview
-          variant={xVariant({ body: 'agreed' })}
-          connection={conn}
-          quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: 'original take' }}
-        />,
-      );
-      expect(screen.queryByText(/original take/)).toBeNull();
-      expect(container.querySelectorAll('a')).toHaveLength(0);
-    });
-
-    it('links a quoted card only to the quoted post', () => {
-      const { container } = render(
-        <XPostPreview
-          variant={xVariant({ body: 'agreed', settings: { quote_tweet_id: '123' } })}
-          connection={conn}
-          quotedTweet={{ name: 'Quoted Co', username: 'quotedco', body: 'original take' }}
-        />,
-      );
-      const hrefs = Array.from(container.querySelectorAll('a'), (a) => a.getAttribute('href'));
-      expect(hrefs.length).toBeGreaterThan(0);
-      expect(hrefs.every((href) => href === 'https://x.com/quotedco/status/123')).toBe(true);
+      expect(inPreview().getByText('Acme Studio')).toBeDefined();
+      expect(inPreview().getByText('@acmestudio')).toBeDefined();
+      expect(inPreview().getByRole('img', { name: 'Verified account' })).toBeDefined();
     });
 
     it('shows the video’s first frame instead of a broken poster', () => {
-      const { container } = render(
+      render(
         <XPostPreview
           variant={xVariant({ media: [{ media_id: 'v1' }] })}
           connection={conn}
           media={[readyVideo('v1', 'x')]}
         />,
       );
-      const video = container.querySelector('video');
+      const video = previewBody().querySelector('video');
       expect(video?.getAttribute('src')).toBe('https://cdn.test/v1.mp4');
       expect(video?.getAttribute('poster')).toBeNull();
       expect(video?.getAttribute('preload')).toBe('metadata');
-      expect(screen.queryByText('Watch on X')).toBeNull();
+      expect(inPreview().queryByText('Watch on X')).toBeNull();
     });
   });
 
   describe('media overlay and click', () => {
     it.each([1, 2, 3, 4, 5, 20])('draws the overlay once per photo with %i photos', (count) => {
       renderPhotos(count);
-      expect(screen.getAllByTestId('overlay').map((el) => el.textContent)).toEqual(ids(count));
+      expect(inPreview().getAllByTestId('overlay').map((el) => el.textContent)).toEqual(ids(count));
     });
 
     it('reports the clicked photo', () => {
       const onMediaClick = renderPhotos(3);
 
-      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+      fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[1]!);
       expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm2' }));
 
-      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[2]!);
+      fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[2]!);
       expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm3' }));
       expect(onMediaClick).toHaveBeenCalledTimes(2);
     });
@@ -380,7 +334,7 @@ describe('<XPostPreview>', () => {
           mediaOverlay={(item) => <span data-testid="overlay">{item.id}</span>}
         />,
       );
-      expect(screen.getByTestId('overlay').textContent).toBe('v1');
+      expect(inPreview().getByTestId('overlay').textContent).toBe('v1');
     });
   });
 
@@ -411,8 +365,8 @@ describe('<XPostPreview>', () => {
     beforeEach(fakeRowLayout);
     afterEach(() => vi.restoreAllMocks());
 
-    const next = () => screen.queryByRole('button', { name: 'Next' });
-    const previous = () => screen.queryByRole('button', { name: 'Previous' });
+    const next = () => inPreview().queryByRole('button', { name: 'Next' });
+    const previous = () => inPreview().queryByRole('button', { name: 'Previous' });
 
     it.each([
       [4, false],
@@ -420,7 +374,7 @@ describe('<XPostPreview>', () => {
       [20, true],
     ])('with %i photos, scrolls sideways: %s', (count, scrolls) => {
       renderPhotos(count);
-      expect(screen.queryByRole('group', { name: 'Photos' }) !== null).toBe(scrolls);
+      expect(inPreview().queryByRole('group', { name: 'Photos' }) !== null).toBe(scrolls);
       expect(next() !== null).toBe(scrolls);
     });
 
@@ -438,8 +392,8 @@ describe('<XPostPreview>', () => {
       renderPhotos(5);
       expect(previous()).toBeNull();
 
-      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-      fireEvent.click(screen.getByRole('button', { name: 'Previous' }));
+      fireEvent.click(inPreview().getByRole('button', { name: 'Next' }));
+      fireEvent.click(inPreview().getByRole('button', { name: 'Previous' }));
 
       expect(previous()).toBeNull();
       expect(next()).not.toBeNull();
@@ -447,7 +401,7 @@ describe('<XPostPreview>', () => {
 
     it('lays the arrows over the photos, so they never move the text or actions', () => {
       renderPhotos(5);
-      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      fireEvent.click(inPreview().getByRole('button', { name: 'Next' }));
       for (const arrow of [next(), previous()]) {
         expect(arrow?.style.position).toBe('absolute');
       }
@@ -455,7 +409,7 @@ describe('<XPostPreview>', () => {
 
     it('reports a click on a photo past the first screen', () => {
       const onMediaClick = renderPhotos(20);
-      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[11]!);
+      fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[11]!);
       expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm12' }));
     });
   });
@@ -466,8 +420,8 @@ describe('<XPostPreview>', () => {
 
     it('drops the poll’s vote count with hideCounts', () => {
       render(<XPostPreview variant={pollVariant()} connection={conn} hideCounts />);
-      expect(screen.queryByText(/votes/)).toBeNull();
-      expect(screen.getByText('1 day left')).toBeDefined();
+      expect(inPreview().queryByText(/votes/)).toBeNull();
+      expect(inPreview().getByText('1 day left')).toBeDefined();
     });
 
     it('follows the host’s color-scheme with theme="inherit"', () => {
@@ -515,47 +469,47 @@ describe('<XPostPreview>', () => {
 
     it('puts the name, @handle and "· now" on one line, with More on the right', () => {
       renderFeedPost();
-      const header = parentOf(screen.getByText('Acme Studio'));
+      const header = parentOf(inPreview().getByText('Acme Studio'));
       expect(header.textContent).toBe('Acme Studio@acmestudio·now');
       expect(header.lastElementChild?.getAttribute('aria-label')).toBe('More');
     });
 
     it.each([null, ''])('drops only the "@handle" when the handle is %j: "Name · now"', (username) => {
       render(<XPostPreview variant={xVariant({ body: 'hi' })} connection={{ ...conn, username }} />);
-      const header = parentOf(screen.getByText('Acme Studio'));
+      const header = parentOf(inPreview().getByText('Acme Studio'));
       expect(header.textContent).toBe('Acme Studio·now');
     });
 
     it('has no X logo and no Follow button in the header', () => {
       renderFeedPost();
-      const header = parentOf(screen.getByText('Acme Studio'));
+      const header = parentOf(inPreview().getByText('Acme Studio'));
       const icons = Array.from(header.querySelectorAll('svg'), (svg) =>
         svg.getAttribute('aria-label'),
       );
       expect(icons).toEqual(['Verified account', 'More']);
-      expect(screen.queryByText('Follow')).toBeNull();
+      expect(inPreview().queryByText('Follow')).toBeNull();
     });
 
     it('draws a 40px avatar with the text, media and actions beside it', () => {
       renderFeedPost();
-      const avatar = screen.getByAltText('Acme Studio');
+      const avatar = inPreview().getByAltText('Acme Studio');
       expect(avatar.getAttribute('width')).toBe('40');
       const column = parentOf(avatar).nextElementSibling;
-      expect(column?.contains(screen.getByText('shipping day'))).toBe(true);
-      expect(column?.contains(screen.getByAltText('a cat'))).toBe(true);
-      expect(column?.contains(screen.getByRole('group', { name: 'Post actions' }))).toBe(true);
+      expect(column?.contains(inPreview().getByText('shipping day'))).toBe(true);
+      expect(column?.contains(inPreview().getByAltText('a cat'))).toBe(true);
+      expect(column?.contains(inPreview().getByRole('group', { name: 'Post actions' }))).toBe(true);
     });
 
     it('sets the text at 15px on 20px', () => {
       renderFeedPost();
-      const body = screen.getByText('shipping day');
+      const body = inPreview().getByText('shipping day');
       expect(body.style.fontSize).toBe('15px');
       expect(body.style.lineHeight).toBe('20px');
     });
 
     it('shows six icon-only actions: reply, repost, like, views, bookmark, share', () => {
       renderFeedPost();
-      const actions = screen.getByRole('group', { name: 'Post actions' });
+      const actions = inPreview().getByRole('group', { name: 'Post actions' });
       const names = within(actions)
         .getAllByRole('img')
         .map((icon) => icon.getAttribute('aria-label'));
@@ -565,17 +519,17 @@ describe('<XPostPreview>', () => {
   });
 
   it('highlights the caption from tokenizeCaption, as text that links nowhere', () => {
-    const { container } = render(
+    render(
       <XPostPreview variant={xVariant({ body: 'Fresh #oatlatte. at acme.com' })} connection={conn} />,
     );
-    expect(screen.getByText('#oatlatte').tagName).toBe('SPAN');
-    expect(screen.getByText('acme.com').tagName).toBe('SPAN');
-    expect(container.querySelectorAll('a')).toHaveLength(0);
+    expect(inPreview().getByText('#oatlatte').tagName).toBe('SPAN');
+    expect(inPreview().getByText('acme.com').tagName).toBe('SPAN');
+    expect(previewBody().querySelectorAll('a')).toHaveLength(0);
   });
 
   it('leaves a click on a video to its own controls', () => {
     const onMediaClick = vi.fn();
-    const { container } = render(
+    render(
       <XPostPreview
         variant={xVariant({ media: [{ media_id: 'v1' }] })}
         connection={conn}
@@ -583,12 +537,12 @@ describe('<XPostPreview>', () => {
         onMediaClick={onMediaClick}
       />,
     );
-    const video = container.querySelector('video');
+    const video = previewBody().querySelector('video');
     if (!video) {
       throw new Error('no video');
     }
     fireEvent.click(video);
     expect(onMediaClick).not.toHaveBeenCalled();
-    expect(container.querySelector('[role="button"], button')).toBeNull();
+    expect(previewBody().querySelector('[role="button"], button')).toBeNull();
   });
 });

@@ -2,12 +2,16 @@ import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import {
   type AnalyticsPlatform,
+  accountMetricNote,
   accountMetricRows,
+  accountMetricSkeleton,
   accountTrend,
   formatMetric,
   hasAnalytics,
   hasPostAnalytics,
   postMetricRows,
+  postMetricSections,
+  postMetricSkeleton,
 } from './analytics';
 import type {
   FacebookPageDay,
@@ -17,6 +21,9 @@ import type {
   PostVariantStatus,
   TikTokAccountDay,
   TikTokPostMetrics,
+  YouTubeAccountDay,
+  YouTubeAccountMetrics,
+  YouTubePostMetrics,
 } from './client/types.gen';
 
 const TIKTOK_POST: TikTokPostMetrics = {
@@ -70,8 +77,139 @@ const FACEBOOK_POST: FacebookPostMetrics = {
   post_video_likes_by_reaction_type: null,
 };
 
+const YOUTUBE_VIDEO: YouTubePostMetrics = {
+  platform: 'youtube',
+  statistics: { view_count: 6100, like_count: 315, comment_count: 23 },
+  analytics: {
+    views: 5200,
+    engaged_views: 4100,
+    estimated_minutes_watched: 830,
+    average_view_duration: 9,
+    average_view_percentage: 64.2,
+    likes: 310,
+    dislikes: 4,
+    comments: 22,
+    shares: 17,
+    subscribers_gained: 12,
+    subscribers_lost: 1,
+    videos_added_to_playlists: 6,
+  },
+};
+
 const labels = (rows: ReadonlyArray<{ label: string }>) =>
   rows.map((row) => row.label);
+
+describe('postMetricSections', () => {
+  it('gives a TikTok post one untitled section with TikTok’s delay, views, reach and likes first', () => {
+    const [section, ...rest] = postMetricSections(TIKTOK_POST, 'video');
+
+    expect(rest).toEqual([]);
+    expect(section).toMatchObject({
+      title: null,
+      note: 'TikTok updates these numbers 24–48 hours after the activity.',
+    });
+    expect(labels(section?.headline ?? [])).toEqual([
+      'Views',
+      'Reach',
+      'Likes',
+    ]);
+    expect([...(section?.headline ?? []), ...(section?.rows ?? [])]).toEqual(
+      postMetricRows(TIKTOK_POST, 'video'),
+    );
+  });
+
+  it('leads a Facebook post with views, viewers and clicks, never a breakdown', () => {
+    const [section] = postMetricSections(FACEBOOK_POST, 'text');
+
+    expect(labels(section?.headline ?? [])).toEqual([
+      'Views',
+      'Viewers',
+      'Clicks',
+    ]);
+  });
+
+  it('splits a YouTube video into its live counts and its YouTube Analytics totals', () => {
+    const [live, analytics] = postMetricSections(YOUTUBE_VIDEO, 'video');
+
+    expect(live?.title).toBe('Live counts');
+    expect(live?.rows).toEqual([]);
+    expect(live?.headline).toEqual([
+      { key: 'view_count', label: 'Views', format: 'count', value: 6100 },
+      { key: 'like_count', label: 'Likes', format: 'count', value: 315 },
+      { key: 'comment_count', label: 'Comments', format: 'count', value: 23 },
+    ]);
+    expect(analytics?.title).toBe('YouTube Analytics');
+    expect(analytics?.headline).toEqual([]);
+    expect(analytics?.note).toMatch(/48–72 hours behind the live counts/);
+    expect(labels(analytics?.rows ?? [])).toEqual([
+      'Views',
+      'Engaged views',
+      'Watch time',
+      'Avg. view duration',
+      'Avg. % viewed',
+      'Shares',
+      'Dislikes',
+      'Subscribers gained',
+      'Subscribers lost',
+      'Added to playlists',
+    ]);
+    expect(
+      analytics?.rows?.map((row) => formatMetric(row.value, row.format)),
+    ).toEqual([
+      '5.2K',
+      '4.1K',
+      '13.8h',
+      '9s',
+      '64.2%',
+      '17',
+      '4',
+      '12',
+      '1',
+      '6',
+    ]);
+  });
+
+  it('says YouTube is still processing a video whose Analytics totals are null', () => {
+    const [live, analytics] = postMetricSections(
+      { ...YOUTUBE_VIDEO, analytics: null },
+      'short',
+    );
+
+    expect(live?.headline).toHaveLength(3);
+    expect(analytics).toEqual({
+      key: 'analytics',
+      title: 'YouTube Analytics',
+      note: 'YouTube is still processing this video. Watch time, engaged views and more appear 48–72 hours after the end of the day it went live.',
+      headline: [],
+      rows: null,
+    });
+  });
+});
+
+describe('postMetricSkeleton', () => {
+  const strip = (sections: ReturnType<typeof postMetricSections>) =>
+    sections.map((section) => ({
+      ...section,
+      headline: section.headline.map((row) => ({ ...row, value: null })),
+      rows: section.rows?.map((row) => ({ ...row, value: null })) ?? null,
+    }));
+
+  it.each([
+    ['tiktok', TIKTOK_POST, 'video'],
+    ['instagram', INSTAGRAM_REEL, 'reel'],
+    ['instagram', INSTAGRAM_REEL, 'carousel'],
+    ['facebook_page', FACEBOOK_POST, 'text'],
+    ['facebook_page', FACEBOOK_POST, 'reel'],
+    ['youtube', YOUTUBE_VIDEO, 'video'],
+  ] as const)(
+    'draws a %s %s post as its loaded sections, without values',
+    (platform, metrics, postType) => {
+      expect(postMetricSkeleton(platform, postType)).toEqual(
+        strip(postMetricSections(metrics, postType)),
+      );
+    },
+  );
+});
 
 describe('postMetricRows', () => {
   it('lists a TikTok post’s metrics with their raw values', () => {
@@ -146,24 +284,27 @@ describe('postMetricRows', () => {
       expect(labels(rows)).toEqual([
         'Views',
         'Viewers',
-        'Reactions',
         'Clicks',
-        'Clicks by type',
         'Comments',
         'Shares',
+        'Reactions',
+        'Clicks by type',
       ]);
-      expect(rows[2]?.value).toEqual({ like: 40, love: 6 });
+      expect(rows[5]).toMatchObject({
+        value: { like: 40, love: 6 },
+        breakdown: true,
+      });
     },
   );
 
   it('gives a Facebook reel the reel metrics', () => {
     expect(labels(postMetricRows(FACEBOOK_POST, 'reel'))).toEqual([
       'Plays',
+      'Avg. watch time',
+      'New followers',
       'Total plays',
       'Replays',
-      'Avg. watch time',
       'Watch time',
-      'New followers',
       'Reactions',
     ]);
   });
@@ -175,6 +316,7 @@ describe('formatMetric', () => {
       'count',
       'seconds',
       'milliseconds',
+      'minutes',
       'ratio',
       'percent',
     ] as const) {
@@ -195,6 +337,8 @@ describe('formatMetric', () => {
 
   it('shows a duration in the largest unit that keeps it readable', () => {
     expect(formatMetric(4.118, 'seconds')).toBe('4.1s');
+    expect(formatMetric(42, 'minutes')).toBe('42m');
+    expect(formatMetric(830, 'minutes')).toBe('13.8h');
     expect(formatMetric(6120, 'milliseconds')).toBe('6.1s');
     expect(formatMetric(750, 'seconds')).toBe('12.5m');
     expect(formatMetric(33_048_000, 'milliseconds')).toBe('9.2h');
@@ -297,6 +441,52 @@ describe('accountMetricRows', () => {
       ),
     ).toEqual(['Followers']);
   });
+
+  it('lists a YouTube channel’s live counts', () => {
+    expect(
+      accountMetricRows({
+        platform: 'youtube',
+        statistics: {
+          subscriber_count: 12_300,
+          view_count: 987_654,
+          video_count: null,
+        },
+        daily: [],
+        daily_by_content_type: [],
+      }),
+    ).toEqual([
+      {
+        key: 'subscriber_count',
+        label: 'Subscribers',
+        format: 'count',
+        value: 12_300,
+      },
+      { key: 'view_count', label: 'Views', format: 'count', value: 987_654 },
+      { key: 'video_count', label: 'Videos', format: 'count', value: null },
+    ]);
+  });
+});
+
+describe('accountMetricSkeleton', () => {
+  it('draws the same rows a loaded Instagram account has', () => {
+    expect(labels(accountMetricSkeleton('instagram'))).toEqual([
+      'Followers',
+      'Following',
+      'Posts',
+      'Views · 30d',
+      'Reach · 30d',
+      'Engaged · 30d',
+      'Interactions · 30d',
+    ]);
+  });
+});
+
+describe('accountMetricNote', () => {
+  it('says a YouTube channel’s counts are live and its daily views trail', () => {
+    expect(accountMetricNote({ platform: 'youtube' })).toBe(
+      'Subscribers, views and videos are live counts. The trend shows daily views from YouTube Analytics, by Pacific-time day, 48–72 hours behind.',
+    );
+  });
 });
 
 describe('accountTrend', () => {
@@ -351,6 +541,7 @@ describe('accountTrend', () => {
         { date: '2026-10-01', value: 0 },
         { date: '2026-10-03', value: 1200 },
       ],
+      breakdown: [],
     });
   });
 
@@ -380,7 +571,11 @@ describe('accountTrend', () => {
           { date: '2026-10-02', reach: null },
         ],
       }),
-    ).toEqual({ label: 'Reach', points: [{ date: '2026-10-01', value: 900 }] });
+    ).toEqual({
+      label: 'Reach',
+      points: [{ date: '2026-10-01', value: 900 }],
+      breakdown: [],
+    });
   });
 
   it('follows a Facebook Page’s end-of-day followers', () => {
@@ -396,6 +591,66 @@ describe('accountTrend', () => {
         { date: '2026-10-01', value: 860 },
         { date: '2026-10-02', value: 870 },
       ],
+      breakdown: [],
+    });
+  });
+
+  const youtubeDay = (
+    date: string,
+    views: number | null,
+  ): YouTubeAccountDay => ({
+    date,
+    views,
+    engaged_views: null,
+    estimated_minutes_watched: null,
+    average_view_duration: null,
+    likes: null,
+    comments: null,
+    shares: null,
+    subscribers_gained: null,
+    subscribers_lost: null,
+  });
+
+  const CHANNEL: YouTubeAccountMetrics = {
+    platform: 'youtube',
+    statistics: { subscriber_count: null, view_count: null, video_count: null },
+    daily: [youtubeDay('2026-10-12', 100), youtubeDay('2026-10-13', 900)],
+    daily_by_content_type: [
+      { ...youtubeDay('2026-10-12', 100), content_type: 'VIDEO_ON_DEMAND' },
+      { ...youtubeDay('2026-10-13', 700), content_type: 'SHORTS' },
+      { ...youtubeDay('2026-10-13', 200), content_type: 'VIDEO_ON_DEMAND' },
+      { ...youtubeDay('2026-10-13', 5), content_type: 'PODCAST_EPISODE' },
+      { ...youtubeDay('2026-10-13', null), content_type: 'LIVE_STREAM' },
+    ],
+  };
+
+  it('follows a YouTube channel’s daily views, split by YouTube’s content types as reported', () => {
+    expect(accountTrend(CHANNEL)).toEqual({
+      label: 'Views',
+      points: [
+        { date: '2026-10-12', value: 100 },
+        { date: '2026-10-13', value: 900 },
+      ],
+      breakdown: [
+        {
+          key: 'VIDEO_ON_DEMAND',
+          label: 'Videos',
+          points: [
+            { date: '2026-10-12', value: 100 },
+            { date: '2026-10-13', value: 200 },
+          ],
+        },
+        {
+          key: 'SHORTS',
+          label: 'Shorts',
+          points: [{ date: '2026-10-13', value: 700 }],
+        },
+        {
+          key: 'PODCAST_EPISODE',
+          label: 'Podcast episode',
+          points: [{ date: '2026-10-13', value: 5 }],
+        },
+      ],
     });
   });
 });
@@ -405,6 +660,7 @@ describe('hasAnalytics', () => {
     ['tiktok', true],
     ['instagram', true],
     ['facebook_page', true],
+    ['youtube', true],
     ['x', false],
     ['linkedin', false],
   ])('is %s → %s', (platform, expected) => {

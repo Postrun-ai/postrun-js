@@ -1,10 +1,13 @@
 import type { LinkedInPostVariant, PostVariant } from '@postrun/js';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
 import {
   cardOf,
+  hostOf,
   connection,
+  inPreview,
+  previewBody,
   readyMedia,
   readyVideo,
 } from '../test-helpers';
@@ -40,14 +43,14 @@ describe('<LinkedInPostPreview>', () => {
         connection={conn} headline={HEADLINE} verified
       />,
     );
-    expect(screen.getByText('Acme Studio')).toBeDefined();
-    expect(screen.getByText('Founder & CEO at Acme')).toBeDefined();
-    expect(screen.getByText(/big news today/)).toBeDefined();
+    expect(inPreview().getByText('Acme Studio')).toBeDefined();
+    expect(inPreview().getByText('Founder & CEO at Acme')).toBeDefined();
+    expect(inPreview().getByText(/big news today/)).toBeDefined();
   });
 
   it('shows the public globe icon for PUBLIC visibility', () => {
     render(<LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified />);
-    expect(screen.getByLabelText('Public')).toBeDefined();
+    expect(inPreview().getByLabelText('Public')).toBeDefined();
   });
 
   it('shows the connections icon for CONNECTIONS visibility', () => {
@@ -59,7 +62,7 @@ describe('<LinkedInPostPreview>', () => {
         connection={conn} headline={HEADLINE} verified
       />,
     );
-    expect(screen.getByLabelText('Connections')).toBeDefined();
+    expect(inPreview().getByLabelText('Connections')).toBeDefined();
   });
 
   it('renders a media image', () => {
@@ -70,13 +73,13 @@ describe('<LinkedInPostPreview>', () => {
         media={image}
       />,
     );
-    expect(screen.getByAltText('a cat')).toBeDefined();
+    expect(inPreview().getByAltText('a cat')).toBeDefined();
   });
 
   it('renders the static action bar by default', () => {
     render(<LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified />);
-    expect(screen.getByText('Like')).toBeDefined();
-    expect(screen.getByText('Repost')).toBeDefined();
+    expect(inPreview().getByText('Like')).toBeDefined();
+    expect(inPreview().getByText('Repost')).toBeDefined();
   });
 
   it('sets color-scheme dark when theme is dark (palette via light-dark())', () => {
@@ -85,7 +88,7 @@ describe('<LinkedInPostPreview>', () => {
     );
     const card = cardOf(container);
     expect(card.style.colorScheme).toBe('dark');
-    expect(card.style.getPropertyValue('--pr-li-bg')).toContain('light-dark');
+    expect(hostOf(container).style.getPropertyValue('--pr-li-bg')).toContain('light-dark');
   });
 
   it('follows the OS color scheme by default (auto → color-scheme: light dark)', () => {
@@ -119,8 +122,8 @@ describe('<LinkedInPostPreview>', () => {
         connection={conn} headline={HEADLINE} verified
       />,
     );
-    expect(screen.getByText('We launched')).toBeDefined();
-    expect(screen.getByText('acme.com')).toBeDefined();
+    expect(inPreview().getByText('We launched')).toBeDefined();
+    expect(inPreview().getByText('acme.com')).toBeDefined();
   });
 
   it('dispatches to the poll when a poll sub-object is present', () => {
@@ -135,8 +138,8 @@ describe('<LinkedInPostPreview>', () => {
         connection={conn} headline={HEADLINE} verified
       />,
     );
-    expect(screen.getByText('Best day?')).toBeDefined();
-    expect(screen.getByText('Mon')).toBeDefined();
+    expect(inPreview().getByText('Best day?')).toBeDefined();
+    expect(inPreview().getByText('Mon')).toBeDefined();
   });
 
   it('accepts a FETCHED (read-shape) variant straight from the API', () => {
@@ -151,34 +154,34 @@ describe('<LinkedInPostPreview>', () => {
       status: 'draft',
       result: null,
       error: null,
-      warning: null,
+      warnings: [],
       platform_status: null,
       media: [],
       settings: { visibility: 'PUBLIC' },
     };
     render(<LinkedInPostPreview variant={fetched} connection={conn} headline={HEADLINE} verified />);
-    expect(screen.getByText(/fetched linkedin post/)).toBeDefined();
+    expect(inPreview().getByText(/fetched linkedin post/)).toBeDefined();
   });
 
   it('shows a muted placeholder body when the post is empty', () => {
     render(<LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified />);
-    expect(screen.getByText('What do you want to talk about?')).toBeDefined();
+    expect(inPreview().getByText('What do you want to talk about?')).toBeDefined();
   });
 
   it('pins the card to a stable width so empty and populated cards match (zero shift)', () => {
     const { container } = render(
       <LinkedInPostPreview variant={liVariant()} connection={conn} headline={HEADLINE} verified />,
     );
-    const card = cardOf(container);
-    expect(card.style.width).toBe('100%');
-    expect(card.style.maxWidth).toBe('552px');
+    const host = hostOf(container);
+    expect(host.style.width).toBe('100%');
+    expect(host.style.maxWidth).toBe('552px');
   });
 
   it('hides the placeholder once there is a body', () => {
     render(
       <LinkedInPostPreview variant={liVariant({ body: 'hello' })} connection={conn} headline={HEADLINE} verified />,
     );
-    expect(screen.queryByText('What do you want to talk about?')).toBeNull();
+    expect(inPreview().queryByText('What do you want to talk about?')).toBeNull();
   });
 
   it('hides the placeholder when only media is present', () => {
@@ -189,7 +192,7 @@ describe('<LinkedInPostPreview>', () => {
         media={image}
       />,
     );
-    expect(screen.queryByText('What do you want to talk about?')).toBeNull();
+    expect(inPreview().queryByText('What do you want to talk about?')).toBeNull();
   });
 
   it('dispatches to the document card when a document sub-object is present', () => {
@@ -204,13 +207,13 @@ describe('<LinkedInPostPreview>', () => {
         connection={conn} headline={HEADLINE} verified
       />,
     );
-    expect(screen.getByText('Q3 Deck.pdf')).toBeDefined();
+    expect(inPreview().getByText('Q3 Deck.pdf')).toBeDefined();
   });
 
   describe('media overlay and click', () => {
     const ids = (count: number) => Array.from({ length: count }, (_, i) => `m${i + 1}`);
     const overlay = (item: { id: string }) => <span data-testid="overlay">{item.id}</span>;
-    const overlaid = () => screen.getAllByTestId('overlay').map((el) => el.textContent);
+    const overlaid = () => inPreview().getAllByTestId('overlay').map((el) => el.textContent);
 
     function renderPhotos(count: number, onMediaClick = vi.fn()) {
       render(
@@ -238,11 +241,11 @@ describe('<LinkedInPostPreview>', () => {
     it('reports the clicked tile, and the first hidden photo from the "+N" tile', () => {
       const onMediaClick = renderPhotos(6);
 
-      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+      fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[1]!);
       expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm2' }));
 
-      expect(screen.getByText('+2')).toBeDefined();
-      fireEvent.click(screen.getByRole('button', { name: '2 more photos' }));
+      expect(inPreview().getByText('+2')).toBeDefined();
+      fireEvent.click(inPreview().getByRole('button', { name: '2 more photos' }));
       expect(onMediaClick).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'm5' }));
     });
 
@@ -295,8 +298,8 @@ describe('<LinkedInPostPreview>', () => {
           hideCounts
         />,
       );
-      expect(screen.queryByText(/votes/)).toBeNull();
-      expect(screen.getByText('1 day left')).toBeDefined();
+      expect(inPreview().queryByText(/votes/)).toBeNull();
+      expect(inPreview().getByText('1 day left')).toBeDefined();
     });
 
     it('follows the host’s color-scheme with theme="inherit"', () => {
@@ -305,7 +308,7 @@ describe('<LinkedInPostPreview>', () => {
       );
       const card = cardOf(container);
       expect(card.style.colorScheme).toBe('');
-      expect(card.style.getPropertyValue('--pr-li-bg')).toContain('light-dark');
+      expect(hostOf(container).style.getPropertyValue('--pr-li-bg')).toContain('light-dark');
     });
   });
 
@@ -316,14 +319,14 @@ describe('<LinkedInPostPreview>', () => {
         connection={conn}
       />,
     );
-    const link = screen.getByRole('link', { name: 'https://acme.com/launch' });
+    const link = inPreview().getByRole('link', { name: 'https://acme.com/launch' });
     expect(link.getAttribute('href')).toBe('https://acme.com/launch');
-    expect(screen.getByText('#team')).toBeDefined();
+    expect(inPreview().getByText('#team')).toBeDefined();
   });
 
   it('leaves a click on a video to its own controls', () => {
     const onMediaClick = vi.fn();
-    const { container } = render(
+    render(
       <LinkedInPostPreview
         variant={liVariant({ media: [{ media_id: 'v1' }] })}
         connection={conn}
@@ -331,12 +334,12 @@ describe('<LinkedInPostPreview>', () => {
         onMediaClick={onMediaClick}
       />,
     );
-    const video = container.querySelector('video');
+    const video = previewBody().querySelector('video');
     if (!video) {
       throw new Error('no video');
     }
     fireEvent.click(video);
     expect(onMediaClick).not.toHaveBeenCalled();
-    expect(container.querySelector('[role="button"]')).toBeNull();
+    expect(previewBody().querySelector('[role="button"]')).toBeNull();
   });
 });

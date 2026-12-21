@@ -3,9 +3,25 @@
 import * as z from 'zod';
 
 /**
- * ErrorCode
- *
- * The closed set of machine-readable Postrun error codes. Branch on this. Each links to https://docs.postrun.ai/errors/<code>.
+ * The error as the platform reported it. Present only when the error came from a platform.
+ */
+export const zErrorSource = z.object({
+    platform: z.enum([
+        'x',
+        'linkedin',
+        'instagram',
+        'facebook',
+        'tiktok',
+        'youtube'
+    ]),
+    platform_code: z.string().optional(),
+    field: z.string().optional(),
+    value: z.string().optional(),
+    platform_request_id: z.string().optional()
+});
+
+/**
+ * An error code. Branch on this value. Each code has a reference page at `https://docs.postrun.ai/errors/<code>`.
  */
 export const zErrorCode = z.enum([
     'unauthorized',
@@ -30,6 +46,9 @@ export const zErrorCode = z.enum([
     'tiktok_analytics_unavailable',
     'instagram_analytics_unavailable',
     'facebook_analytics_unavailable',
+    'youtube_analytics_unavailable',
+    'youtube_playlists_unavailable',
+    'youtube_categories_unavailable',
     'media_processing',
     'media_in_use',
     'media_unrecoverable',
@@ -38,6 +57,9 @@ export const zErrorCode = z.enum([
     'media_upload_invalid_parts',
     'not_publishable',
     'post_not_retryable',
+    'variant_not_published',
+    'unpublish_failed',
+    'edit_failed',
     'approval_not_required',
     'invalid_connection',
     'invalid_connection_platform',
@@ -73,6 +95,7 @@ export const zErrorCode = z.enum([
     'document_format_unsupported',
     'document_too_large',
     'document_too_many_pages',
+    'media_caption_invalid',
     'media_format_indeterminate',
     'media_empty',
     'media_format_unsupported',
@@ -102,6 +125,7 @@ export const zErrorCode = z.enum([
     'x_access_not_permitted',
     'x_rate_limited',
     'x_publish_failed',
+    'x_publish_rejected',
     'x_media_upload_failed',
     'x_thread_incomplete',
     'linkedin_duplicate_content',
@@ -116,11 +140,15 @@ export const zErrorCode = z.enum([
     'instagram_container_expired',
     'instagram_container_failed',
     'instagram_rate_limited',
+    'instagram_activity_restricted',
     'instagram_daily_limit_reached',
+    'instagram_trial_reel_limit_reached',
+    'instagram_trial_reels_unavailable',
     'instagram_aspect_ratio_unsupported',
     'instagram_media_unsupported',
     'instagram_not_authorized',
     'instagram_publish_failed',
+    'instagram_publish_rejected',
     'instagram_comment_failed',
     'facebook_video_processing',
     'facebook_video_failed',
@@ -129,6 +157,8 @@ export const zErrorCode = z.enum([
     'facebook_temporarily_blocked',
     'facebook_not_authorized',
     'facebook_publish_failed',
+    'facebook_publish_rejected',
+    'facebook_media_fetch_failed',
     'facebook_comment_failed',
     'tiktok_privacy_not_allowed',
     'tiktok_interaction_not_allowed',
@@ -146,6 +176,8 @@ export const zErrorCode = z.enum([
     'tiktok_server_error',
     'tiktok_publish_failed',
     'youtube_long_upload_not_allowed',
+    'youtube_playlist_not_found',
+    'youtube_category_not_found',
     'youtube_not_authorized',
     'youtube_daily_limit_reached',
     'youtube_upload_failed',
@@ -154,6 +186,9 @@ export const zErrorCode = z.enum([
     'youtube_video_rejected',
     'youtube_processing_failed',
     'youtube_thumbnail_failed',
+    'youtube_comment_failed',
+    'youtube_playlist_failed',
+    'youtube_caption_failed',
     'post_publish_failed',
     'post_partially_published',
     'connection_platform_mismatch',
@@ -170,23 +205,8 @@ export const zErrorCode = z.enum([
 ]);
 
 /**
- * Structured detail from the wrapped platform: its own error code, the offending field path + value, and its request id (for that platform’s support).
+ * The result of preparing a media asset for one platform: whether the platform can publish it, and the rendition it publishes.
  */
-export const zErrorSource = z.object({
-    platform: z.enum([
-        'x',
-        'linkedin',
-        'instagram',
-        'facebook',
-        'tiktok',
-        'youtube'
-    ]),
-    platform_code: z.string().optional(),
-    field: z.string().optional(),
-    value: z.string().optional(),
-    platform_request_id: z.string().optional()
-});
-
 export const zMediaPlatformEntry = z.object({
     status: z.enum([
         'processing',
@@ -230,7 +250,8 @@ export const zMediaPlatformEntry = z.object({
             'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
-            'document_too_many_pages'
+            'document_too_many_pages',
+            'media_caption_invalid'
         ]),
         message: z.string(),
         hint: z.string().optional(),
@@ -271,7 +292,8 @@ export const zMediaPlatformEntry = z.object({
             'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
-            'document_too_many_pages'
+            'document_too_many_pages',
+            'media_caption_invalid'
         ]),
         message: z.string(),
         hint: z.string().optional(),
@@ -281,6 +303,9 @@ export const zMediaPlatformEntry = z.object({
     }))
 });
 
+/**
+ * The result of preparing a media asset for a Facebook Page. A video can also have a separate rendition for a Reel, in `reel`.
+ */
 export const zMediaFacebookPageEntry = z.object({
     status: z.enum([
         'processing',
@@ -324,7 +349,8 @@ export const zMediaFacebookPageEntry = z.object({
             'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
-            'document_too_many_pages'
+            'document_too_many_pages',
+            'media_caption_invalid'
         ]),
         message: z.string(),
         hint: z.string().optional(),
@@ -365,7 +391,8 @@ export const zMediaFacebookPageEntry = z.object({
             'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
-            'document_too_many_pages'
+            'document_too_many_pages',
+            'media_caption_invalid'
         ]),
         message: z.string(),
         hint: z.string().optional(),
@@ -377,7 +404,7 @@ export const zMediaFacebookPageEntry = z.object({
 });
 
 /**
- * What the connected X account can publish. Read from X when the account was connected; reconnect the account to pick up a change to its X subscription.
+ * What the X account can publish. Postrun reads the account's X subscription when the connection is created. A later change to the subscription does not change these values.
  */
 export const zXCapabilities = z.object({
     platform: z.literal('x'),
@@ -386,7 +413,7 @@ export const zXCapabilities = z.object({
 });
 
 /**
- * What the connected YouTube channel can publish right now.
+ * What the YouTube channel can publish, as YouTube reports it when you request the connection.
  */
 export const zYouTubeCapabilities = z.object({
     platform: z.literal('youtube'),
@@ -400,13 +427,16 @@ export const zYouTubeCapabilities = z.object({
 });
 
 /**
- * What the connected account can publish, in its platform’s own shape. Branch on `platform`.
+ * What the platform account can publish, in its platform's own shape. Branch on `platform`.
  */
 export const zConnectionCapabilities = z.union([
     zXCapabilities,
     zYouTubeCapabilities
 ]);
 
+/**
+ * A profile is one client or brand in your account. It owns the connections, posts and media assets you create for that client or brand.
+ */
 export const zProfile = z.object({
     id: z.string(),
     name: z.string(),
@@ -422,174 +452,20 @@ export const zProfile = z.object({
     updated_at: z.string().nullable()
 });
 
+/**
+ * Where a post stands in approval. `pending`: waiting for a decision. `approved`: approved, so it can publish. `rejected`: rejected, so it does not publish.
+ */
 export const zPostApprovalStatus = z.enum([
     'pending',
     'approved',
     'rejected'
 ]);
 
+/**
+ * An error on a variant: why it failed, or what did not complete on a variant that is published.
+ */
 export const zPostVariantError = z.object({
-    code: z.enum([
-        'unauthorized',
-        'forbidden',
-        'not_found',
-        'conflict',
-        'validation_failed',
-        'unknown_field',
-        'invalid_value',
-        'invalid_field',
-        'rate_limited',
-        'internal_error',
-        'idempotency_key_invalid',
-        'idempotency_key_reused',
-        'idempotency_request_in_progress',
-        'account_not_available',
-        'connection_reauth_required',
-        'connection_not_pending',
-        'not_implemented',
-        'connection_discovery_failed',
-        'tiktok_creator_info_unavailable',
-        'tiktok_analytics_unavailable',
-        'instagram_analytics_unavailable',
-        'facebook_analytics_unavailable',
-        'media_processing',
-        'media_in_use',
-        'media_unrecoverable',
-        'media_upload_init_failed',
-        'media_upload_incomplete',
-        'media_upload_invalid_parts',
-        'not_publishable',
-        'post_not_retryable',
-        'approval_not_required',
-        'invalid_connection',
-        'invalid_connection_platform',
-        'duplicate_connection',
-        'invalid_media',
-        'schedule_in_past',
-        'profile_scope_invalid',
-        'media_unprobeable',
-        'media_too_large',
-        'media_gif_unsupported',
-        'media_gif_too_many_frames',
-        'media_animation_unsupported',
-        'media_upload_abandoned',
-        'media_processing_failed',
-        'media_resolution_too_high',
-        'media_format_recompressed',
-        'media_resolution_downscaled',
-        'video_container_unsupported',
-        'video_codec_unsupported',
-        'video_audio_codec_unsupported',
-        'video_too_large',
-        'video_too_small',
-        'video_bitrate_too_high',
-        'video_dimensions_unsupported',
-        'video_dimensions_too_large',
-        'video_fps_unsupported',
-        'video_fps_too_low',
-        'video_aspect_unsupported',
-        'video_duration_too_short',
-        'video_duration_exceeds_max',
-        'video_transform_failed',
-        'media_fetch_failed',
-        'document_format_unsupported',
-        'document_too_large',
-        'document_too_many_pages',
-        'media_format_indeterminate',
-        'media_empty',
-        'media_format_unsupported',
-        'media_count_invalid',
-        'body_too_long',
-        'content_missing',
-        'content_conflict',
-        'content_incomplete',
-        'media_document_unsupported',
-        'media_document_not_alone',
-        'media_gif_not_alone',
-        'media_multiple_videos',
-        'media_photos_and_video',
-        'tag_limit_exceeded',
-        'reel_field_on_non_reel',
-        'field_placement_invalid',
-        'title_too_long',
-        'characters_not_allowed',
-        'media_not_ready',
-        'media_failed',
-        'media_unsupported',
-        'media_kind_mismatch',
-        'variant_unparseable',
-        'publishing_unavailable',
-        'x_duplicate_content',
-        'x_not_authorized',
-        'x_access_not_permitted',
-        'x_rate_limited',
-        'x_publish_failed',
-        'x_media_upload_failed',
-        'x_thread_incomplete',
-        'linkedin_duplicate_content',
-        'linkedin_auth_expired',
-        'linkedin_permission_denied',
-        'linkedin_rate_limited',
-        'linkedin_media_processing',
-        'linkedin_media_failed',
-        'linkedin_media_upload_failed',
-        'linkedin_publish_failed',
-        'instagram_media_processing',
-        'instagram_container_expired',
-        'instagram_container_failed',
-        'instagram_rate_limited',
-        'instagram_daily_limit_reached',
-        'instagram_aspect_ratio_unsupported',
-        'instagram_media_unsupported',
-        'instagram_not_authorized',
-        'instagram_publish_failed',
-        'instagram_comment_failed',
-        'facebook_video_processing',
-        'facebook_video_failed',
-        'facebook_rate_limited',
-        'facebook_duplicate_content',
-        'facebook_temporarily_blocked',
-        'facebook_not_authorized',
-        'facebook_publish_failed',
-        'facebook_comment_failed',
-        'tiktok_privacy_not_allowed',
-        'tiktok_interaction_not_allowed',
-        'tiktok_thumbnail_offset_invalid',
-        'tiktok_duration_exceeds_max',
-        'tiktok_media_processing',
-        'tiktok_not_authorized',
-        'tiktok_rate_limited',
-        'tiktok_spam_risk',
-        'tiktok_file_format_invalid',
-        'tiktok_duration_invalid',
-        'tiktok_frame_rate_invalid',
-        'tiktok_resolution_invalid',
-        'tiktok_media_pull_failed',
-        'tiktok_server_error',
-        'tiktok_publish_failed',
-        'youtube_long_upload_not_allowed',
-        'youtube_not_authorized',
-        'youtube_daily_limit_reached',
-        'youtube_upload_failed',
-        'youtube_invalid_metadata',
-        'youtube_upload_unconfirmed',
-        'youtube_video_rejected',
-        'youtube_processing_failed',
-        'youtube_thumbnail_failed',
-        'post_publish_failed',
-        'post_partially_published',
-        'connection_platform_mismatch',
-        'connection_required',
-        'connection_pending',
-        'connection_needs_reauth',
-        'publish_interrupted',
-        'publish_outcome_unknown',
-        'plan_limit_reached',
-        'billing_required',
-        'x_link_requires_paid_plan',
-        'analytics_not_supported',
-        'analytics_no_data'
-    ]),
+    code: zErrorCode,
     message: z.string(),
     source: zErrorSource.optional(),
     retry_at: z.iso.datetime({ offset: true }).optional(),
@@ -598,7 +474,7 @@ export const zPostVariantError = z.object({
 });
 
 /**
- * The live post on the platform (the platform is source of truth).
+ * The published post on the platform: its ID and its URL there.
  */
 export const zPostVariantResult = z.object({
     platform_post_id: z.string(),
@@ -607,7 +483,7 @@ export const zPostVariantResult = z.object({
 });
 
 /**
- * The platform’s own status for the published post, which can change after publish. Set on every YouTube video, and on a TikTok post that TikTok published before providing its post id; null otherwise.
+ * The platform’s own status for a published post, which can change after publishing. Every YouTube video has one. A TikTok post has one when TikTok published it before providing its ID. A variant you unpublished has one.
  */
 export const zPlatformStatus = z.object({
     state: z.enum([
@@ -615,21 +491,22 @@ export const zPlatformStatus = z.object({
         'ready',
         'rejected',
         'failed',
-        'removed'
+        'removed',
+        'unpublished'
     ]),
     reason: z.string().nullable(),
     updated_at: z.iso.datetime({ offset: true })
 });
 
 /**
- * LinkedIn member or Company Page post settings.
+ * The settings for a variant that publishes to LinkedIn.
  */
 export const zLinkedInPostSettings = z.object({
     visibility: z.enum(['PUBLIC', 'CONNECTIONS']).optional(),
     article: z.object({
         source: z.url(),
-        title: z.string().max(400).optional(),
-        description: z.string().max(4086).optional(),
+        title: z.string().max(399).optional(),
+        description: z.string().max(4085).optional(),
         thumbnail_media_id: z.string().optional()
     }).optional(),
     poll: z.object({
@@ -654,7 +531,7 @@ export const zLinkedInPostSettings = z.object({
 });
 
 /**
- * Facebook Page organic post settings.
+ * The settings for a variant that publishes to a Facebook Page.
  */
 export const zFacebookPagePostSettings = z.object({
     link: z.url().optional(),
@@ -663,7 +540,7 @@ export const zFacebookPagePostSettings = z.object({
 });
 
 /**
- * Instagram organic post settings (feed image/carousel + reels).
+ * The settings for a variant that publishes to Instagram as an image, a carousel or a reel.
  */
 export const zInstagramPostSettings = z.object({
     location_id: z.string().optional(),
@@ -677,11 +554,14 @@ export const zInstagramPostSettings = z.object({
     thumb_offset: z.int().gte(0).lte(9007199254740991).optional(),
     cover_url: z.url().optional(),
     audio_name: z.string().optional(),
+    trial_params: z.object({
+        graduation_strategy: z.enum(['MANUAL', 'SS_PERFORMANCE'])
+    }).optional(),
     first_comment: z.string().min(1).optional()
 });
 
 /**
- * YouTube video settings (videos and Shorts).
+ * The settings for a variant that publishes a video or a Short to YouTube.
  */
 export const zYouTubePostSettings = z.object({
     title: z.string().max(1000).optional(),
@@ -701,11 +581,39 @@ export const zYouTubePostSettings = z.object({
     public_stats_viewable: z.boolean().optional(),
     default_language: z.string().optional(),
     default_audio_language: z.string().optional(),
-    recording_date: z.iso.datetime({ offset: true }).optional()
+    recording_date: z.iso.datetime({ offset: true }).optional(),
+    first_comment: z.string().min(1).optional(),
+    playlist_ids: z.array(z.string().min(1)).min(1).max(50).optional(),
+    captions: z.array(z.object({
+        media_id: z.string(),
+        language: z.string(),
+        name: z.string().optional()
+    })).min(1).max(10).optional()
 });
 
 /**
- * How much of one platform limit a variant uses (`used`), counted the way the platform counts it, and the limit publishing applies to this variant (`max`). When `used` is over `max`, `issues` carries the matching error for this variant.
+ * A YouTube playlist is a list of videos on the YouTube channel of a connection.
+ */
+export const zYouTubePlaylist = z.object({
+    id: z.string(),
+    title: z.string(),
+    privacy_status: z.enum([
+        'public',
+        'unlisted',
+        'private'
+    ])
+});
+
+/**
+ * A YouTube category is a topic that YouTube files a video under, such as Music or Gaming.
+ */
+export const zYouTubeCategory = z.object({
+    id: z.string(),
+    title: z.string()
+});
+
+/**
+ * How much of one platform limit a variant uses. When `used` is over `max`, `issues` has the matching problem for the variant.
  */
 export const zUsageCounter = z.object({
     used: z.int().gte(0).lte(9007199254740991),
@@ -713,7 +621,7 @@ export const zUsageCounter = z.object({
 });
 
 /**
- * X limits. `body` is X’s weighted length: a link counts 23, an emoji or CJK character 2. Its `max` is the connected account’s limit (280, or 25,000 with X Premium), and 25,000 until a connected account is attached. `media` counts photos (up to 20) or a single video or GIF.
+ * X limits. `body` is X’s weighted length, in which a link counts as 23 characters and an emoji or a CJK character as 2. Its `max` is 280, or 25,000 for an X Premium account. It is 25,000 while the variant has no connection with a selected platform account. `media` counts images, at most 20, or one video or GIF.
  */
 export const zXPostUsage = z.object({
     body: zUsageCounter,
@@ -721,7 +629,7 @@ export const zXPostUsage = z.object({
 });
 
 /**
- * LinkedIn limits. `body` counts characters of the commentary (up to 3,000). `media` counts images (up to 20), or a single video or document.
+ * LinkedIn limits. `body` counts the characters of the text, at most 3,000. `media` counts images, at most 20, or one video or document.
  */
 export const zLinkedInPostUsage = z.object({
     body: zUsageCounter,
@@ -729,7 +637,7 @@ export const zLinkedInPostUsage = z.object({
 });
 
 /**
- * Facebook Page limits. `body` counts characters of the message (up to 63,206). `media` counts photos (up to 10), or a single video.
+ * Facebook Page limits. `body` counts the characters of the message, at most 63,206. `media` counts photos, at most 10, or one video.
  */
 export const zFacebookPagePostUsage = z.object({
     body: zUsageCounter,
@@ -737,7 +645,7 @@ export const zFacebookPagePostUsage = z.object({
 });
 
 /**
- * Instagram limits. `body` counts characters of the caption (up to 2,200), `hashtags` its #hashtags (up to 30), `mentions` its @mentions (up to 20), and `media` the photos and videos (up to 20).
+ * Instagram limits. `body` counts the characters of the caption, at most 2,200. `hashtags` counts its hashtags, at most 30, and `mentions` its @mentions, at most 20. `media` counts photos and videos, at most 20.
  */
 export const zInstagramPostUsage = z.object({
     body: zUsageCounter,
@@ -747,7 +655,7 @@ export const zInstagramPostUsage = z.object({
 });
 
 /**
- * TikTok limits. `body` counts characters of the caption: up to 2,200 on a video, 4,000 on a photo post and while the post’s shape is unknown. `mentions` counts its @mentions (up to 30). `media` counts photos (up to 35), or a single video.
+ * TikTok limits. `body` counts the characters of the caption, at most 2,200 on a video. The limit is 4,000 on a photo post, and while `post_type` is null. `mentions` counts its @mentions, at most 30. `media` counts photos, at most 35, or one video.
  */
 export const zTikTokPostUsage = z.object({
     body: zUsageCounter,
@@ -756,7 +664,7 @@ export const zTikTokPostUsage = z.object({
 });
 
 /**
- * YouTube limits. `title` counts characters (up to 100). `description` is the variant’s `body` in UTF-8 bytes (up to 5,000). `tags` counts the characters of all tags together as YouTube does: a tag that contains a space counts its surrounding quotes, and the commas between tags count (up to 500).
+ * YouTube limits. `title` counts the characters of `settings.title`, at most 100. `description` counts the characters of the variant’s `body`, at most 5,000. `tags` counts the characters of every tag together, at most 500, the way YouTube counts them. A tag that contains a space counts its surrounding quotes, and each comma between tags counts.
  */
 export const zYouTubePostUsage = z.object({
     title: zUsageCounter,
@@ -765,7 +673,7 @@ export const zYouTubePostUsage = z.object({
 });
 
 /**
- * Lifetime metrics for one TikTok post, as reported by TikTok. TikTok updates them 24–48 hours after the activity and stops updating a post 365 days after it was published. A metric TikTok did not report is null.
+ * The lifetime metrics of a TikTok post, as TikTok reports them. TikTok updates them 24 to 48 hours after the activity, and stops updating a post 365 days after it was published. A metric TikTok did not report is null.
  */
 export const zTikTokPostMetrics = z.object({
     platform: z.literal('tiktok'),
@@ -783,7 +691,7 @@ export const zTikTokPostMetrics = z.object({
 });
 
 /**
- * One UTC day of account activity.
+ * One UTC day of activity on a TikTok account. A metric TikTok did not report for the day is null.
  */
 export const zTikTokAccountDay = z.object({
     date: z.string(),
@@ -831,7 +739,7 @@ export const zInstagramPostMetrics = z.object({
 });
 
 /**
- * One day of Instagram account reach.
+ * One day of reach for an Instagram account. `reach` is null when Meta did not report it for the day.
  */
 export const zInstagramAccountDay = z.object({
     date: z.string(),
@@ -885,7 +793,7 @@ export const zFacebookPostMetrics = z.object({
 });
 
 /**
- * One day of Facebook Page activity.
+ * One day of activity on a Facebook Page. A metric Meta did not report for the day is null.
  */
 export const zFacebookPageDay = z.object({
     date: z.string(),
@@ -910,25 +818,115 @@ export const zFacebookPageMetrics = z.object({
 });
 
 /**
- * One variant’s metrics in its network’s own shape. Branch on `platform`.
+ * The live counts of the video on YouTube, current when Postrun read them. A count YouTube did not report is null.
+ */
+export const zYouTubeVideoStatistics = z.object({
+    view_count: z.number().nullable(),
+    like_count: z.number().nullable(),
+    comment_count: z.number().nullable()
+});
+
+/**
+ * The lifetime totals of the video from YouTube Analytics, through the last day YouTube has finished. YouTube Analytics finishes a day 48 to 72 hours after it ends, so the totals trail `statistics`. A metric YouTube did not report is null.
+ */
+export const zYouTubeVideoAnalytics = z.object({
+    views: z.number().nullable(),
+    engaged_views: z.number().nullable(),
+    estimated_minutes_watched: z.number().nullable(),
+    average_view_duration: z.number().nullable(),
+    average_view_percentage: z.number().nullable(),
+    likes: z.number().nullable(),
+    dislikes: z.number().nullable(),
+    comments: z.number().nullable(),
+    shares: z.number().nullable(),
+    subscribers_gained: z.number().nullable(),
+    subscribers_lost: z.number().nullable(),
+    videos_added_to_playlists: z.number().nullable()
+});
+
+/**
+ * The metrics of one YouTube video or Short, as YouTube reports them under its own names. `statistics` holds the live counts, and `analytics` the lifetime totals. YouTube Analytics finishes a day 48 to 72 hours after it ends.
+ */
+export const zYouTubePostMetrics = z.object({
+    platform: z.literal('youtube'),
+    statistics: zYouTubeVideoStatistics,
+    analytics: zYouTubeVideoAnalytics.nullable()
+});
+
+/**
+ * The live counts of the channel on YouTube, current when Postrun read them. A count YouTube did not report is null.
+ */
+export const zYouTubeChannelStatistics = z.object({
+    subscriber_count: z.number().nullable(),
+    view_count: z.number().nullable(),
+    video_count: z.number().nullable()
+});
+
+/**
+ * One Pacific-time day of channel activity. A metric YouTube did not report for the day is null.
+ */
+export const zYouTubeAccountDay = z.object({
+    date: z.string(),
+    views: z.number().nullable(),
+    engaged_views: z.number().nullable(),
+    estimated_minutes_watched: z.number().nullable(),
+    average_view_duration: z.number().nullable(),
+    likes: z.number().nullable(),
+    comments: z.number().nullable(),
+    shares: z.number().nullable(),
+    subscribers_gained: z.number().nullable(),
+    subscribers_lost: z.number().nullable()
+});
+
+/**
+ * One Pacific-time day of channel activity on one type of content. A metric YouTube did not report for the day is null.
+ */
+export const zYouTubeAccountContentTypeDay = z.object({
+    date: z.string(),
+    views: z.number().nullable(),
+    engaged_views: z.number().nullable(),
+    estimated_minutes_watched: z.number().nullable(),
+    average_view_duration: z.number().nullable(),
+    likes: z.number().nullable(),
+    comments: z.number().nullable(),
+    shares: z.number().nullable(),
+    subscribers_gained: z.number().nullable(),
+    subscribers_lost: z.number().nullable(),
+    content_type: z.string()
+});
+
+/**
+ * A YouTube channel’s live counts plus its daily activity from YouTube Analytics, in total and per content type, under YouTube’s own names. A metric YouTube did not report is null.
+ */
+export const zYouTubeAccountMetrics = z.object({
+    platform: z.literal('youtube'),
+    statistics: zYouTubeChannelStatistics,
+    daily: z.array(zYouTubeAccountDay),
+    daily_by_content_type: z.array(zYouTubeAccountContentTypeDay)
+});
+
+/**
+ * The metrics of one variant, in its platform’s own shape. Branch on `platform`.
  */
 export const zPostMetrics = z.union([
     zTikTokPostMetrics,
     zInstagramPostMetrics,
-    zFacebookPostMetrics
+    zFacebookPostMetrics,
+    zYouTubePostMetrics
 ]);
 
 /**
- * A connected account’s metrics in its network’s own shape. Branch on `platform`.
+ * The metrics of a connection’s platform account, in its platform’s own shape. Branch on `platform`.
  */
 export const zAccountMetrics = z.union([
     zTikTokAccountMetrics,
     zInstagramAccountMetrics,
-    zFacebookPageMetrics
+    zFacebookPageMetrics,
+    zYouTubeAccountMetrics
 ]);
 
 /**
- * A connected account’s metrics.
+ * Connection analytics are the metrics of the platform account a connection publishes to.
  */
 export const zConnectionAnalytics = z.object({
     object: z.literal('connection_analytics'),
@@ -938,23 +936,19 @@ export const zConnectionAnalytics = z.object({
 });
 
 /**
- * An external account reachable through a connection’s OAuth grant, offered for selection.
+ * A platform account that your user authorized for the connection. Choose it with `PATCH /v1/connections/{id}`.
  */
 export const zDiscoverableAccount = z.object({
     external_account_id: z.string(),
     name: z.string().nullable(),
     username: z.string().nullish(),
     avatar_url: z.string().nullish(),
-    profile_url: z.string().nullish(),
-    instagram: z.object({
-        external_account_id: z.string(),
-        name: z.string().nullable(),
-        username: z.string().nullish(),
-        avatar_url: z.string().nullish(),
-        profile_url: z.string().nullish()
-    }).nullish()
+    profile_url: z.string().nullish()
 });
 
+/**
+ * A connect session lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or pass the session to the embedded connect flow in `@postrun/react`.
+ */
 export const zConnectSession = z.object({
     hosted_connect_url: z.string(),
     connect_token: z.string(),
@@ -964,13 +958,204 @@ export const zConnectSession = z.object({
     expires_at: z.string()
 });
 
+/**
+ * Why a logged action failed: the error body of a failed request, or a summary of a failed publish.
+ */
+export const zRequestLogError = z.union([
+    z.object({
+        type: z.string(),
+        title: z.string(),
+        status: z.int().gte(-9007199254740991).lte(9007199254740991),
+        code: zErrorCode,
+        display_error: z.string(),
+        detail: z.string().optional(),
+        request_id: z.string().optional(),
+        source: zErrorSource.optional(),
+        errors: z.array(z.object({
+            field: z.string(),
+            code: zErrorCode,
+            detail: z.string(),
+            display_error: z.string(),
+            hint: z.string().optional(),
+            allowed: z.array(z.string()).optional(),
+            got: z.string().optional()
+        })).optional(),
+        post_ids: z.array(z.string()).optional()
+    }),
+    z.object({
+        code: zErrorCode,
+        message: z.string()
+    })
+]);
+
+/**
+ * A request log is the record of one API call, or of one publish that Postrun ran outside a request.
+ */
+export const zRequestLog = z.object({
+    id: z.string(),
+    source: z.enum([
+        'api',
+        'dashboard',
+        'mcp',
+        'scheduler'
+    ]),
+    action: z.string(),
+    status: z.enum([
+        'pending',
+        'success',
+        'error'
+    ]),
+    status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    platforms: z.array(z.enum([
+        'x',
+        'linkedin',
+        'facebook_page',
+        'instagram',
+        'tiktok',
+        'youtube'
+    ])),
+    request_method: z.string().nullable(),
+    request_path: z.string().nullable(),
+    request_body: z.unknown().nullish(),
+    response_body: z.unknown().nullish(),
+    error: zRequestLogError.nullable(),
+    outcome: z.object({
+        status: z.enum([
+            'draft',
+            'scheduled',
+            'publishing',
+            'partially_published',
+            'published',
+            'failed'
+        ]),
+        targets: z.array(z.object({
+            variant_id: z.string(),
+            connection_id: z.string().nullable(),
+            platform: z.enum([
+                'x',
+                'linkedin',
+                'facebook_page',
+                'instagram',
+                'tiktok',
+                'youtube'
+            ]),
+            status: z.enum([
+                'draft',
+                'scheduled',
+                'publishing',
+                'published',
+                'failed'
+            ]),
+            platform_post_id: z.string().nullable(),
+            permalink: z.string().nullable(),
+            published_at: z.string().nullable(),
+            error: zPostVariantError.nullable(),
+            warnings: z.array(zPostVariantError),
+            platform_status: zPlatformStatus.optional()
+        }))
+    }).nullable(),
+    external_id: z.string().nullable(),
+    idempotency_key: z.string().nullable(),
+    request_id: z.string().nullable(),
+    duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    profile_id: z.string().nullable(),
+    connection_id: z.string().nullable(),
+    api_key_id: z.string().nullable(),
+    token_id: z.string().nullable(),
+    created_at: z.string().nullable(),
+    updated_at: z.string().nullable()
+});
+
+/**
+ * A request log without its `request_body` and `response_body`, as `GET /v1/logs` lists it.
+ */
+export const zRequestLogSummary = z.object({
+    id: z.string(),
+    source: z.enum([
+        'api',
+        'dashboard',
+        'mcp',
+        'scheduler'
+    ]),
+    action: z.string(),
+    status: z.enum([
+        'pending',
+        'success',
+        'error'
+    ]),
+    status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    platforms: z.array(z.enum([
+        'x',
+        'linkedin',
+        'facebook_page',
+        'instagram',
+        'tiktok',
+        'youtube'
+    ])),
+    request_method: z.string().nullable(),
+    request_path: z.string().nullable(),
+    error: zRequestLogError.nullable(),
+    outcome: z.object({
+        status: z.enum([
+            'draft',
+            'scheduled',
+            'publishing',
+            'partially_published',
+            'published',
+            'failed'
+        ]),
+        targets: z.array(z.object({
+            variant_id: z.string(),
+            connection_id: z.string().nullable(),
+            platform: z.enum([
+                'x',
+                'linkedin',
+                'facebook_page',
+                'instagram',
+                'tiktok',
+                'youtube'
+            ]),
+            status: z.enum([
+                'draft',
+                'scheduled',
+                'publishing',
+                'published',
+                'failed'
+            ]),
+            platform_post_id: z.string().nullable(),
+            permalink: z.string().nullable(),
+            published_at: z.string().nullable(),
+            error: zPostVariantError.nullable(),
+            warnings: z.array(zPostVariantError),
+            platform_status: zPlatformStatus.optional()
+        }))
+    }).nullable(),
+    external_id: z.string().nullable(),
+    idempotency_key: z.string().nullable(),
+    request_id: z.string().nullable(),
+    duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    profile_id: z.string().nullable(),
+    connection_id: z.string().nullable(),
+    api_key_id: z.string().nullable(),
+    token_id: z.string().nullable(),
+    created_at: z.string().nullable(),
+    updated_at: z.string().nullable()
+});
+
+/**
+ * The type of file in a media asset. `image`: an image file other than a GIF. `video`: a video file. `gif`: a GIF. `document`: a PDF, Word or PowerPoint document. `caption`: an SRT or WebVTT caption file, which only YouTube publishes.
+ */
 export const zMediaKind = z.enum([
     'image',
     'video',
     'gif',
-    'document'
+    'document',
+    'caption'
 ]);
 
+/**
+ * The status of a media asset. `uploading`: Postrun is waiting for you to upload the file and complete the upload. `processing`: Postrun is downloading, checking or preparing the file. `ready`: Postrun has finished with the file, and `per_platform` has the result for each platform. `failed`: no platform can publish the media asset, and `error` says why.
+ */
 export const zMediaStatus = z.enum([
     'uploading',
     'processing',
@@ -978,6 +1163,9 @@ export const zMediaStatus = z.enum([
     'failed'
 ]);
 
+/**
+ * The step Postrun is on with the file. `queued`: Postrun is waiting for the upload to complete. `analyzing`: Postrun is downloading or checking the file. `transcoding`: Postrun is converting a video for its platforms. `done`: Postrun has finished with the file, and `status` has the result.
+ */
 export const zMediaStage = z.enum([
     'queued',
     'analyzing',
@@ -985,6 +1173,9 @@ export const zMediaStage = z.enum([
     'done'
 ]);
 
+/**
+ * A media asset is an image, video, GIF, document or caption file in a profile. Postrun prepares it for each of its target platforms, and a post variant refers to it by ID.
+ */
 export const zMedia = z.object({
     id: z.string(),
     object: z.literal('media'),
@@ -1030,7 +1221,8 @@ export const zMedia = z.object({
             'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
-            'document_too_many_pages'
+            'document_too_many_pages',
+            'media_caption_invalid'
         ]),
         message: z.string(),
         hint: z.string().optional(),
@@ -1066,6 +1258,9 @@ export const zMedia = z.object({
     updated_at: z.string()
 });
 
+/**
+ * A media asset in a variant: its position, its alt text for the variant, and the media asset itself.
+ */
 export const zPostVariantMedia = z.object({
     media_id: z.string(),
     position: z.int().gte(-9007199254740991).lte(9007199254740991),
@@ -1073,6 +1268,9 @@ export const zPostVariantMedia = z.object({
     media: zMedia
 });
 
+/**
+ * A platform that Postrun publishes to. `x`: X. `linkedin`: LinkedIn. `facebook_page`: a Facebook Page. `instagram`: Instagram. `tiktok`: TikTok. `youtube`: YouTube.
+ */
 export const zPostPlatform = z.enum([
     'x',
     'linkedin',
@@ -1083,7 +1281,7 @@ export const zPostPlatform = z.enum([
 ]);
 
 /**
- * One variant’s metrics. Exactly one of `metrics` and `error` is set: `error` explains why there are no metrics (`analytics_not_supported` or `analytics_no_data`).
+ * The metrics of one variant of a post. Exactly one of `metrics` and `error` is set.
  */
 export const zPostVariantAnalytics = z.object({
     variant_id: z.string(),
@@ -1099,7 +1297,7 @@ export const zPostVariantAnalytics = z.object({
 });
 
 /**
- * Metrics for each of a post’s variants.
+ * Post analytics are the metrics of each variant of a post.
  */
 export const zPostAnalytics = z.object({
     object: z.literal('post_analytics'),
@@ -1108,6 +1306,9 @@ export const zPostAnalytics = z.object({
     variants: z.array(zPostVariantAnalytics)
 });
 
+/**
+ * The type of post a variant makes, set by Postrun from the variant's media and `settings`. `text`: no media. `single_image`: one image or GIF, or one LinkedIn document. `multi_image`: two or more images on X, LinkedIn or Facebook. `video`: one video, published as an ordinary video. `reel`: one video, published as an Instagram or Facebook Reel. `carousel`: two or more items on Instagram or TikTok. `short`: one YouTube video that YouTube shows as a Short, because it is square or vertical and at most 3 minutes long.
+ */
 export const zPostType = z.enum([
     'text',
     'single_image',
@@ -1119,7 +1320,7 @@ export const zPostType = z.enum([
 ]);
 
 /**
- * One submitted variant: the post shape it derives and `usage`, how much of each of its platform’s limits it uses. Every limit over its `max` has a matching entry in `issues`, so a composer renders `used / max` and counts nothing itself.
+ * The check result for one submitted variant: the type of post it makes, and `usage`, how much of each platform limit it uses. Each limit whose `used` is over its `max` has a matching entry in `issues`. Show `used` and `max` in your composer instead of counting yourself.
  */
 export const zPostValidationVariant = z.union([
     z.object({
@@ -1160,6 +1361,9 @@ export const zPostValidationVariant = z.union([
     })
 ]);
 
+/**
+ * The combined status of the post’s variants, set by Postrun. `publishing`: at least one variant is publishing. `published`: every variant is published. `partially_published`: at least one variant is published and at least one is not. `scheduled`, `failed` or `draft`: no variant is publishing or published, and the value is the first of the three that any variant has.
+ */
 export const zPostStatus = z.enum([
     'draft',
     'scheduled',
@@ -1169,6 +1373,9 @@ export const zPostStatus = z.enum([
     'failed'
 ]);
 
+/**
+ * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`, or once the post is approved. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why.
+ */
 export const zPostVariantStatus = z.enum([
     'draft',
     'scheduled',
@@ -1178,7 +1385,7 @@ export const zPostVariantStatus = z.enum([
 ]);
 
 /**
- * Lifecycle status: `pending` (authorized, but no account chosen yet), `active` (an account is selected and its authorization works), or `needs_reauth` (the platform authorization stopped working; the user must reconnect).
+ * The status of the connection. `pending`: your user authorized the platform, and no platform account is chosen yet. `active`: a platform account is chosen and its authorization works. `needs_reauth`: the authorization for the platform account stopped working, and publishing through the connection fails.
  */
 export const zConnectionStatus = z.enum([
     'pending',
@@ -1186,6 +1393,9 @@ export const zConnectionStatus = z.enum([
     'needs_reauth'
 ]);
 
+/**
+ * A connection links a profile to one platform account, so the profile can publish there. Postrun reads the name, @handle, avatar and profile URL from the platform, so they can differ from a recent change made on the platform.
+ */
 export const zConnection = z.object({
     id: z.string(),
     profile_id: z.string(),
@@ -1209,6 +1419,9 @@ export const zConnection = z.object({
     capabilities: zConnectionCapabilities.nullable()
 });
 
+/**
+ * Who can view a TikTok photo post. `PUBLIC_TO_EVERYONE`: everyone, on or off TikTok. `MUTUAL_FOLLOW_FRIENDS`: the account's friends, the followers it follows back. `FOLLOWER_OF_CREATOR`: the followers of a private account. `SELF_ONLY`: only the account.
+ */
 export const zTikTokPrivacyLevel = z.enum([
     'PUBLIC_TO_EVERYONE',
     'MUTUAL_FOLLOW_FRIENDS',
@@ -1217,7 +1430,7 @@ export const zTikTokPrivacyLevel = z.enum([
 ]);
 
 /**
- * TikTok organic post settings (video and photo posts).
+ * The settings for a variant that publishes to TikTok as a video post or a photo post.
  */
 export const zTikTokPostSettings = z.object({
     privacy_level: zTikTokPrivacyLevel.optional(),
@@ -1234,7 +1447,7 @@ export const zTikTokPostSettings = z.object({
 });
 
 /**
- * A TikTok account's current publish options, as TikTok reports them. privacy_options are the audiences available for photo posts (videos are always published publicly). The interaction flags say which of Comment/Duet/Stitch the account allows (true = ALLOWED); an unavailable interaction can only be disabled on a post. max_video_duration_sec caps a video's length for this account.
+ * The publish options of a TikTok account, as TikTok reports them. They decide which TikTok settings a post to the account can use.
  */
 export const zTikTokCreatorInfo = z.object({
     creator: z.object({
@@ -1251,13 +1464,16 @@ export const zTikTokCreatorInfo = z.object({
     max_video_duration_sec: z.int().gte(-9007199254740991).lte(9007199254740991)
 });
 
+/**
+ * A media asset in a variant, with optional alt text for that variant.
+ */
 export const zPostVariantMediaInput = z.object({
     media_id: z.string(),
     alt_text_override: z.string().nullish()
 });
 
 /**
- * X (Twitter) organic post settings.
+ * The settings for a variant that publishes to X.
  */
 export const zXPostSettings = z.object({
     reply_settings: z.enum([
@@ -1267,7 +1483,6 @@ export const zXPostSettings = z.object({
         'subscribers',
         'verified'
     ]).optional(),
-    quote_tweet_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
     poll: z.object({
         options: z.array(z.string().min(1).max(25)).min(2).max(4),
         duration_minutes: z.int().gte(5).lte(10080),
@@ -1308,7 +1523,7 @@ export const zPostVariant = z.union([
         status: zPostVariantStatus,
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullable(),
+        warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         media: z.array(zPostVariantMedia)
     }),
@@ -1323,7 +1538,7 @@ export const zPostVariant = z.union([
         status: zPostVariantStatus,
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullable(),
+        warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         media: z.array(zPostVariantMedia),
         content_kind: z.enum([
@@ -1347,7 +1562,7 @@ export const zPostVariant = z.union([
         status: zPostVariantStatus,
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullable(),
+        warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         media: z.array(zPostVariantMedia)
     }),
@@ -1362,7 +1577,7 @@ export const zPostVariant = z.union([
         status: zPostVariantStatus,
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullable(),
+        warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         media: z.array(zPostVariantMedia),
         media_type: z.enum([
@@ -1382,7 +1597,7 @@ export const zPostVariant = z.union([
         status: zPostVariantStatus,
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullable(),
+        warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         media: z.array(zPostVariantMedia)
     }),
@@ -1397,12 +1612,15 @@ export const zPostVariant = z.union([
         status: zPostVariantStatus,
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
-        warning: zPostVariantError.nullable(),
+        warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         media: z.array(zPostVariantMedia)
     })
 ]);
 
+/**
+ * A post is content to publish for one profile. It has one or more variants, and each variant publishes to one platform account.
+ */
 export const zPost = z.object({
     id: z.string(),
     object: z.literal('post'),
@@ -1431,6 +1649,9 @@ export const zPost = z.object({
     updated_at: z.iso.datetime({ offset: true })
 });
 
+/**
+ * The post as the request left it. On a dry run, the post as the request would leave it.
+ */
 export const zPostWriteResult = z.object({
     id: z.string(),
     object: z.literal('post'),
@@ -1461,7 +1682,7 @@ export const zPostWriteResult = z.object({
 });
 
 /**
- * A single platform variant of a post: connection, platform, body, ordered media, and native typed settings. The post SHAPE (post_type, and LinkedIn content_kind / Instagram media_type) is DERIVED from the media — never sent.
+ * A variant is the version of a post for one platform account: its connection, text, media and platform `settings`. Postrun sets the type of post from the media, so you never send it.
  */
 export const zPostVariantInput = z.union([
     z.object({
@@ -1508,6 +1729,9 @@ export const zPostVariantInput = z.union([
     })
 ]);
 
+/**
+ * The post to create: its profile, its variants, and what to do with it.
+ */
 export const zCreatePostBody = z.object({
     profile_id: z.string(),
     publish: z.enum([
@@ -1529,7 +1753,163 @@ export const zCreatePostBody = z.object({
 });
 
 /**
- * Optional. A unique key (1–255 chars; a UUID is ideal) that makes this write safe to retry: the first request executes and its outcome is stored; an identical retry replays that exact outcome instead of re-executing. A retry with the same key but a different body returns 422; a retry while the first is still in flight returns 409. See https://docs.postrun.ai/idempotency.
+ * The same six metrics for a post on any platform, taken from its platform’s own metrics, so posts can be sorted and summed together. A metric the platform did not report is null.
+ */
+export const zPostMetricSummary = z.object({
+    views: z.number().nullable(),
+    reach: z.number().nullable(),
+    likes: z.number().nullable(),
+    comments: z.number().nullable(),
+    shares: z.number().nullable(),
+    saves: z.number().nullable()
+});
+
+/**
+ * A post metric snapshot is the metrics of a tracked post as Postrun read them at one point after the post was published.
+ */
+export const zPostMetricSnapshot = z.object({
+    object: z.literal('post_metric_snapshot'),
+    step_hours: z.int().gte(-9007199254740991).lte(9007199254740991),
+    captured_at: z.iso.datetime({ offset: true }),
+    summary: zPostMetricSummary,
+    metrics: zPostMetrics
+});
+
+/**
+ * An account metric day is one day of the platform account of a connection, in its platform’s own shape. Branch on `platform`.
+ */
+export const zAccountMetricDay = z.union([
+    z.object({
+        object: z.literal('account_metric_day'),
+        platform: z.literal('tiktok'),
+        date: z.iso.date(),
+        followers_count: z.number().nullable(),
+        metrics: z.object({
+            followers_count: z.number().nullable(),
+            daily_new_followers: z.number().nullable(),
+            daily_lost_followers: z.number().nullable(),
+            video_views: z.number().nullable(),
+            profile_views: z.number().nullable(),
+            likes: z.number().nullable(),
+            comments: z.number().nullable(),
+            shares: z.number().nullable()
+        }).nullable(),
+        captured_at: z.iso.datetime({ offset: true })
+    }),
+    z.object({
+        object: z.literal('account_metric_day'),
+        platform: z.literal('instagram'),
+        date: z.iso.date(),
+        followers_count: z.number().nullable(),
+        metrics: z.object({
+            reach: z.number().nullable()
+        }).nullable(),
+        captured_at: z.iso.datetime({ offset: true })
+    }),
+    z.object({
+        object: z.literal('account_metric_day'),
+        platform: z.literal('facebook_page'),
+        date: z.iso.date(),
+        followers_count: z.number().nullable(),
+        metrics: z.object({
+            page_media_view: z.number().nullable(),
+            page_total_media_view_unique: z.number().nullable(),
+            page_follows: z.number().nullable(),
+            page_daily_follows_unique: z.number().nullable(),
+            page_daily_unfollows_unique: z.number().nullable(),
+            page_post_engagements: z.number().nullable(),
+            page_views_total: z.number().nullable(),
+            page_video_views: z.number().nullable(),
+            page_total_actions: z.number().nullable()
+        }).nullable(),
+        captured_at: z.iso.datetime({ offset: true })
+    })
+]);
+
+/**
+ * A platform that Postrun reads analytics from. `tiktok`: TikTok. `instagram`: Instagram. `facebook_page`: a Facebook Page.
+ */
+export const zAnalyticsPlatform = z.enum([
+    'tiktok',
+    'instagram',
+    'facebook_page'
+]);
+
+/**
+ * Analytics daily totals are the latest metrics of tracked posts, summed by the UTC day each post was published.
+ */
+export const zAnalyticsDailyTotals = z.object({
+    object: z.literal('analytics_daily_totals'),
+    from: z.iso.date(),
+    to: z.iso.date(),
+    platforms: z.array(zAnalyticsPlatform),
+    data: z.array(z.object({
+        date: z.iso.date(),
+        posts: z.int().gte(-9007199254740991).lte(9007199254740991),
+        views: z.number().nullable(),
+        reach: z.number().nullable(),
+        likes: z.number().nullable(),
+        comments: z.number().nullable(),
+        shares: z.number().nullable(),
+        saves: z.number().nullable()
+    }))
+});
+
+/**
+ * Whether Postrun still reads the metrics of the post. `tracking`: Postrun reads the metrics at set points until 90 days after the post was published. `paused_reauth`: your user must reconnect the connection. Postrun reads the metrics again after the connection is reconnected. `gone`: the platform reported twice that the post was deleted or that the connection cannot see it. `done`: Postrun read the metrics for the last time, 90 days after the post was published.
+ */
+export const zTrackedPostState = z.enum([
+    'tracking',
+    'gone',
+    'done',
+    'paused_reauth'
+]);
+
+/**
+ * Where the post was made. `postrun`: a variant published it through Postrun. `external`: it was published on the platform without Postrun.
+ */
+export const zTrackedPostSource = z.enum(['postrun', 'external']);
+
+/**
+ * A tracked post is a post on TikTok, Instagram or a Facebook Page whose metrics Postrun reads at set points after it is published. It can be published through Postrun or not.
+ */
+export const zTrackedPost = z.object({
+    object: z.literal('tracked_post'),
+    id: z.string(),
+    source: zTrackedPostSource,
+    post_id: z.string().nullable(),
+    variant_id: z.string().nullable(),
+    profile_id: z.string(),
+    connection_id: z.string(),
+    platform: zPostPlatform,
+    platform_post_id: z.string(),
+    post_type: zPostType.nullable(),
+    permalink: z.string().nullable(),
+    published_at: z.iso.datetime({ offset: true }),
+    state: zTrackedPostState,
+    summary: zPostMetricSummary,
+    metrics: zPostMetrics.nullable(),
+    captured_at: z.iso.datetime({ offset: true }).nullable(),
+    next_capture_at: z.iso.datetime({ offset: true }).nullable(),
+    last_error: z.object({
+        code: z.enum([
+            'analytics_no_data',
+            'tiktok_analytics_unavailable',
+            'instagram_analytics_unavailable',
+            'facebook_analytics_unavailable'
+        ]),
+        message: z.string(),
+        retry_at: z.iso.datetime({ offset: true }).optional(),
+        display_error: z.string()
+    }).nullable()
+});
+
+/**
+ * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+ *
+ * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A `validation_failed` error or a retryable error stores nothing, so the same key runs the request again.
+ *
+ * The same key with a different method, path or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
  */
 export const zIdempotencyKey = z.string().min(1).max(255);
 
@@ -1545,7 +1925,7 @@ export const zProfilesListQuery = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zProfilesListResponse = z.object({
     object: z.literal('list'),
@@ -1572,7 +1952,7 @@ export const zProfilesCreateHeaders = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zProfilesCreateResponse = zProfile;
 
@@ -1581,7 +1961,7 @@ export const zProfilesDeletePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zProfilesDeleteResponse = z.object({
     id: z.string(),
@@ -1594,7 +1974,7 @@ export const zProfilesGetPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zProfilesGetResponse = zProfile;
 
@@ -1614,7 +1994,7 @@ export const zProfilesUpdatePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zProfilesUpdateResponse = zProfile;
 
@@ -1631,7 +2011,7 @@ export const zProfilesSetRequiresApprovalPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zProfilesSetRequiresApprovalResponse = zProfile;
 
@@ -1647,7 +2027,7 @@ export const zConnectionsListByProfileQuery = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsListByProfileResponse = z.object({
     object: z.literal('list'),
@@ -1667,7 +2047,7 @@ export const zConnectionsDeletePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsDeleteResponse = z.object({
     id: z.string(),
@@ -1680,7 +2060,7 @@ export const zConnectionsGetPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsGetResponse = zConnection;
 
@@ -1697,7 +2077,7 @@ export const zConnectionsSelectPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsSelectResponse = zConnection;
 
@@ -1706,7 +2086,7 @@ export const zConnectionsListAccountsPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsListAccountsResponse = z.object({
     object: z.literal('list'),
@@ -1734,7 +2114,7 @@ export const zConnectionsConnectPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsConnectResponse = zConnectSession;
 
@@ -1743,7 +2123,7 @@ export const zConnectionsGetAnalyticsPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zConnectionsGetAnalyticsResponse = zConnectionAnalytics;
 
@@ -1762,7 +2142,7 @@ export const zMediaListQuery = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaListResponse = z.object({
     object: z.literal('list'),
@@ -1774,7 +2154,7 @@ export const zMediaListResponse = z.object({
 });
 
 /**
- * Create a media asset — either via the signed direct upload target (omit source_url) or by importing from a public https source_url (we fetch + validate + transform + store). Size limits (same for direct upload and source_url): a video may be up to 4 GB; every other kind must be 1 GB or smaller. A file over its limit is rejected with `media_too_large`.
+ * The media asset to create.
  */
 export const zMediaCreateBody = z.object({
     profile_id: z.string(),
@@ -1795,7 +2175,7 @@ export const zMediaCreateHeaders = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaCreateResponse = z.object({
     id: z.string(),
@@ -1842,7 +2222,8 @@ export const zMediaCreateResponse = z.object({
             'media_processing_failed',
             'document_format_unsupported',
             'document_too_large',
-            'document_too_many_pages'
+            'document_too_many_pages',
+            'media_caption_invalid'
         ]),
         message: z.string(),
         hint: z.string().optional(),
@@ -1893,7 +2274,7 @@ export const zMediaDeletePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaDeleteResponse = z.object({
     id: z.string(),
@@ -1906,7 +2287,7 @@ export const zMediaGetPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaGetResponse = zMedia;
 
@@ -1930,7 +2311,7 @@ export const zMediaUpdatePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaUpdateResponse = zMedia;
 
@@ -1943,7 +2324,7 @@ export const zMediaSignPartPath = z.object({
 });
 
 /**
- * A presigned URL for one multipart part.
+ * A URL to upload one part of a file.
  */
 export const zMediaSignPartResponse = z.object({
     url: z.url()
@@ -1954,7 +2335,7 @@ export const zMediaListPartsPath = z.object({
 });
 
 /**
- * The parts already received for this upload (ascending). Skip re-uploading these to resume after a dropped connection.
+ * The parts of the file that Postrun has received for an upload.
  */
 export const zMediaListPartsResponse = z.object({
     parts: z.array(z.object({
@@ -1976,7 +2357,7 @@ export const zMediaCompletePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaCompleteResponse = zMedia;
 
@@ -1985,7 +2366,7 @@ export const zMediaAbortPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zMediaAbortResponse = zMedia;
 
@@ -2006,7 +2387,7 @@ export const zPostsListQuery = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsListResponse = z.object({
     object: z.literal('list'),
@@ -2024,7 +2405,7 @@ export const zPostsCreateHeaders = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsCreateResponse = zPostWriteResult;
 
@@ -2033,7 +2414,7 @@ export const zPostsDeletePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsDeleteResponse = z.object({
     id: z.string(),
@@ -2046,7 +2427,7 @@ export const zPostsGetPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsGetResponse = zPost;
 
@@ -2078,7 +2459,7 @@ export const zPostsUpdatePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsUpdateResponse = zPostWriteResult;
 
@@ -2095,9 +2476,69 @@ export const zPostsRetryPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsRetryResponse = zPostWriteResult;
+
+export const zPostsUnpublishBody = z.object({
+    dry_run: z.boolean().optional().default(false)
+});
+
+export const zPostsUnpublishHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsUnpublishPath = z.object({
+    id: z.string(),
+    variant_id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsUnpublishResponse = zPostWriteResult;
+
+export const zPostsEditVariantBody = z.object({
+    body: z.string().max(100000).optional(),
+    settings: z.object({
+        title: z.string().max(1000).optional(),
+        privacy_status: z.enum([
+            'public',
+            'unlisted',
+            'private'
+        ]).optional(),
+        self_declared_made_for_kids: z.boolean().optional(),
+        contains_synthetic_media: z.boolean().optional(),
+        tags: z.array(z.string().max(500)).max(500).optional(),
+        category_id: z.string().regex(/^[0-9]+$/).optional(),
+        thumbnail_media_id: z.string().optional(),
+        license: z.enum(['youtube', 'creativeCommon']).optional(),
+        embeddable: z.boolean().optional(),
+        public_stats_viewable: z.boolean().optional(),
+        default_language: z.string().optional(),
+        default_audio_language: z.string().optional(),
+        recording_date: z.iso.datetime({ offset: true }).optional(),
+        notify_subscribers: z.unknown().optional(),
+        first_comment: z.unknown().optional(),
+        playlist_ids: z.unknown().optional(),
+        captions: z.unknown().optional()
+    }).optional(),
+    dry_run: z.boolean().optional().default(false)
+});
+
+export const zPostsEditVariantHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsEditVariantPath = z.object({
+    id: z.string(),
+    variant_id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsEditVariantResponse = zPostWriteResult;
 
 export const zPostsApproveBody = z.object({
     dry_run: z.boolean().optional().default(false)
@@ -2112,7 +2553,7 @@ export const zPostsApprovePath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsApproveResponse = zPostWriteResult;
 
@@ -2129,7 +2570,7 @@ export const zPostsRejectPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsRejectResponse = zPostWriteResult;
 
@@ -2140,173 +2581,13 @@ export const zPostsValidateBody = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsValidateResponse = z.object({
     object: z.literal('validation'),
     publishable: z.boolean(),
     issues: z.array(z.object({
-        code: z.enum([
-            'unauthorized',
-            'forbidden',
-            'not_found',
-            'conflict',
-            'validation_failed',
-            'unknown_field',
-            'invalid_value',
-            'invalid_field',
-            'rate_limited',
-            'internal_error',
-            'idempotency_key_invalid',
-            'idempotency_key_reused',
-            'idempotency_request_in_progress',
-            'account_not_available',
-            'connection_reauth_required',
-            'connection_not_pending',
-            'not_implemented',
-            'connection_discovery_failed',
-            'tiktok_creator_info_unavailable',
-            'tiktok_analytics_unavailable',
-            'instagram_analytics_unavailable',
-            'facebook_analytics_unavailable',
-            'media_processing',
-            'media_in_use',
-            'media_unrecoverable',
-            'media_upload_init_failed',
-            'media_upload_incomplete',
-            'media_upload_invalid_parts',
-            'not_publishable',
-            'post_not_retryable',
-            'approval_not_required',
-            'invalid_connection',
-            'invalid_connection_platform',
-            'duplicate_connection',
-            'invalid_media',
-            'schedule_in_past',
-            'profile_scope_invalid',
-            'media_unprobeable',
-            'media_too_large',
-            'media_gif_unsupported',
-            'media_gif_too_many_frames',
-            'media_animation_unsupported',
-            'media_upload_abandoned',
-            'media_processing_failed',
-            'media_resolution_too_high',
-            'media_format_recompressed',
-            'media_resolution_downscaled',
-            'video_container_unsupported',
-            'video_codec_unsupported',
-            'video_audio_codec_unsupported',
-            'video_too_large',
-            'video_too_small',
-            'video_bitrate_too_high',
-            'video_dimensions_unsupported',
-            'video_dimensions_too_large',
-            'video_fps_unsupported',
-            'video_fps_too_low',
-            'video_aspect_unsupported',
-            'video_duration_too_short',
-            'video_duration_exceeds_max',
-            'video_transform_failed',
-            'media_fetch_failed',
-            'document_format_unsupported',
-            'document_too_large',
-            'document_too_many_pages',
-            'media_format_indeterminate',
-            'media_empty',
-            'media_format_unsupported',
-            'media_count_invalid',
-            'body_too_long',
-            'content_missing',
-            'content_conflict',
-            'content_incomplete',
-            'media_document_unsupported',
-            'media_document_not_alone',
-            'media_gif_not_alone',
-            'media_multiple_videos',
-            'media_photos_and_video',
-            'tag_limit_exceeded',
-            'reel_field_on_non_reel',
-            'field_placement_invalid',
-            'title_too_long',
-            'characters_not_allowed',
-            'media_not_ready',
-            'media_failed',
-            'media_unsupported',
-            'media_kind_mismatch',
-            'variant_unparseable',
-            'publishing_unavailable',
-            'x_duplicate_content',
-            'x_not_authorized',
-            'x_access_not_permitted',
-            'x_rate_limited',
-            'x_publish_failed',
-            'x_media_upload_failed',
-            'x_thread_incomplete',
-            'linkedin_duplicate_content',
-            'linkedin_auth_expired',
-            'linkedin_permission_denied',
-            'linkedin_rate_limited',
-            'linkedin_media_processing',
-            'linkedin_media_failed',
-            'linkedin_media_upload_failed',
-            'linkedin_publish_failed',
-            'instagram_media_processing',
-            'instagram_container_expired',
-            'instagram_container_failed',
-            'instagram_rate_limited',
-            'instagram_daily_limit_reached',
-            'instagram_aspect_ratio_unsupported',
-            'instagram_media_unsupported',
-            'instagram_not_authorized',
-            'instagram_publish_failed',
-            'instagram_comment_failed',
-            'facebook_video_processing',
-            'facebook_video_failed',
-            'facebook_rate_limited',
-            'facebook_duplicate_content',
-            'facebook_temporarily_blocked',
-            'facebook_not_authorized',
-            'facebook_publish_failed',
-            'facebook_comment_failed',
-            'tiktok_privacy_not_allowed',
-            'tiktok_interaction_not_allowed',
-            'tiktok_thumbnail_offset_invalid',
-            'tiktok_duration_exceeds_max',
-            'tiktok_media_processing',
-            'tiktok_not_authorized',
-            'tiktok_rate_limited',
-            'tiktok_spam_risk',
-            'tiktok_file_format_invalid',
-            'tiktok_duration_invalid',
-            'tiktok_frame_rate_invalid',
-            'tiktok_resolution_invalid',
-            'tiktok_media_pull_failed',
-            'tiktok_server_error',
-            'tiktok_publish_failed',
-            'youtube_long_upload_not_allowed',
-            'youtube_not_authorized',
-            'youtube_daily_limit_reached',
-            'youtube_upload_failed',
-            'youtube_invalid_metadata',
-            'youtube_upload_unconfirmed',
-            'youtube_video_rejected',
-            'youtube_processing_failed',
-            'youtube_thumbnail_failed',
-            'post_publish_failed',
-            'post_partially_published',
-            'connection_platform_mismatch',
-            'connection_required',
-            'connection_pending',
-            'connection_needs_reauth',
-            'publish_interrupted',
-            'publish_outcome_unknown',
-            'plan_limit_reached',
-            'billing_required',
-            'x_link_requires_paid_plan',
-            'analytics_not_supported',
-            'analytics_no_data'
-        ]),
+        code: zErrorCode,
         message: z.string(),
         hint: z.string().optional(),
         allowed: z.array(z.string()).optional(),
@@ -2326,7 +2607,7 @@ export const zPostsGetAnalyticsPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zPostsGetAnalyticsResponse = zPostAnalytics;
 
@@ -2335,9 +2616,75 @@ export const zTiktokCreatorInfoPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zTiktokCreatorInfoResponse = zTikTokCreatorInfo;
+
+export const zYoutubeListPlaylistsPath = z.object({
+    id: z.string()
+});
+
+export const zYoutubeListPlaylistsQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+});
+
+/**
+ * Successful response.
+ */
+export const zYoutubeListPlaylistsResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zYouTubePlaylist),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+export const zYoutubeCreatePlaylistBody = z.object({
+    title: z.string().min(1),
+    description: z.string().optional(),
+    privacy_status: z.enum([
+        'public',
+        'unlisted',
+        'private'
+    ])
+});
+
+export const zYoutubeCreatePlaylistHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zYoutubeCreatePlaylistPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zYoutubeCreatePlaylistResponse = zYouTubePlaylist;
+
+export const zYoutubeListCategoriesPath = z.object({
+    id: z.string()
+});
+
+export const zYoutubeListCategoriesQuery = z.object({
+    region: z.string().regex(/^[A-Z]{2}$/),
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+});
+
+/**
+ * Successful response.
+ */
+export const zYoutubeListCategoriesResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zYouTubeCategory),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
 
 export const zLogsListQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
@@ -2369,246 +2716,11 @@ export const zLogsListQuery = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zLogsListResponse = z.object({
     object: z.literal('list'),
-    data: z.array(z.object({
-        id: z.string(),
-        source: z.enum([
-            'api',
-            'dashboard',
-            'mcp',
-            'scheduler'
-        ]),
-        action: z.string(),
-        status: z.enum([
-            'pending',
-            'success',
-            'error'
-        ]),
-        status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
-        platform: z.enum([
-            'x',
-            'linkedin',
-            'facebook_page',
-            'instagram',
-            'tiktok',
-            'youtube'
-        ]).nullable(),
-        request_method: z.string().nullable(),
-        request_path: z.string().nullable(),
-        request_body: z.unknown().nullish(),
-        response_body: z.unknown().nullish(),
-        error: z.object({
-            code: z.enum([
-                'unauthorized',
-                'forbidden',
-                'not_found',
-                'conflict',
-                'validation_failed',
-                'unknown_field',
-                'invalid_value',
-                'invalid_field',
-                'rate_limited',
-                'internal_error',
-                'idempotency_key_invalid',
-                'idempotency_key_reused',
-                'idempotency_request_in_progress',
-                'account_not_available',
-                'connection_reauth_required',
-                'connection_not_pending',
-                'not_implemented',
-                'connection_discovery_failed',
-                'tiktok_creator_info_unavailable',
-                'tiktok_analytics_unavailable',
-                'instagram_analytics_unavailable',
-                'facebook_analytics_unavailable',
-                'media_processing',
-                'media_in_use',
-                'media_unrecoverable',
-                'media_upload_init_failed',
-                'media_upload_incomplete',
-                'media_upload_invalid_parts',
-                'not_publishable',
-                'post_not_retryable',
-                'approval_not_required',
-                'invalid_connection',
-                'invalid_connection_platform',
-                'duplicate_connection',
-                'invalid_media',
-                'schedule_in_past',
-                'profile_scope_invalid',
-                'media_unprobeable',
-                'media_too_large',
-                'media_gif_unsupported',
-                'media_gif_too_many_frames',
-                'media_animation_unsupported',
-                'media_upload_abandoned',
-                'media_processing_failed',
-                'media_resolution_too_high',
-                'media_format_recompressed',
-                'media_resolution_downscaled',
-                'video_container_unsupported',
-                'video_codec_unsupported',
-                'video_audio_codec_unsupported',
-                'video_too_large',
-                'video_too_small',
-                'video_bitrate_too_high',
-                'video_dimensions_unsupported',
-                'video_dimensions_too_large',
-                'video_fps_unsupported',
-                'video_fps_too_low',
-                'video_aspect_unsupported',
-                'video_duration_too_short',
-                'video_duration_exceeds_max',
-                'video_transform_failed',
-                'media_fetch_failed',
-                'document_format_unsupported',
-                'document_too_large',
-                'document_too_many_pages',
-                'media_format_indeterminate',
-                'media_empty',
-                'media_format_unsupported',
-                'media_count_invalid',
-                'body_too_long',
-                'content_missing',
-                'content_conflict',
-                'content_incomplete',
-                'media_document_unsupported',
-                'media_document_not_alone',
-                'media_gif_not_alone',
-                'media_multiple_videos',
-                'media_photos_and_video',
-                'tag_limit_exceeded',
-                'reel_field_on_non_reel',
-                'field_placement_invalid',
-                'title_too_long',
-                'characters_not_allowed',
-                'media_not_ready',
-                'media_failed',
-                'media_unsupported',
-                'media_kind_mismatch',
-                'variant_unparseable',
-                'publishing_unavailable',
-                'x_duplicate_content',
-                'x_not_authorized',
-                'x_access_not_permitted',
-                'x_rate_limited',
-                'x_publish_failed',
-                'x_media_upload_failed',
-                'x_thread_incomplete',
-                'linkedin_duplicate_content',
-                'linkedin_auth_expired',
-                'linkedin_permission_denied',
-                'linkedin_rate_limited',
-                'linkedin_media_processing',
-                'linkedin_media_failed',
-                'linkedin_media_upload_failed',
-                'linkedin_publish_failed',
-                'instagram_media_processing',
-                'instagram_container_expired',
-                'instagram_container_failed',
-                'instagram_rate_limited',
-                'instagram_daily_limit_reached',
-                'instagram_aspect_ratio_unsupported',
-                'instagram_media_unsupported',
-                'instagram_not_authorized',
-                'instagram_publish_failed',
-                'instagram_comment_failed',
-                'facebook_video_processing',
-                'facebook_video_failed',
-                'facebook_rate_limited',
-                'facebook_duplicate_content',
-                'facebook_temporarily_blocked',
-                'facebook_not_authorized',
-                'facebook_publish_failed',
-                'facebook_comment_failed',
-                'tiktok_privacy_not_allowed',
-                'tiktok_interaction_not_allowed',
-                'tiktok_thumbnail_offset_invalid',
-                'tiktok_duration_exceeds_max',
-                'tiktok_media_processing',
-                'tiktok_not_authorized',
-                'tiktok_rate_limited',
-                'tiktok_spam_risk',
-                'tiktok_file_format_invalid',
-                'tiktok_duration_invalid',
-                'tiktok_frame_rate_invalid',
-                'tiktok_resolution_invalid',
-                'tiktok_media_pull_failed',
-                'tiktok_server_error',
-                'tiktok_publish_failed',
-                'youtube_long_upload_not_allowed',
-                'youtube_not_authorized',
-                'youtube_daily_limit_reached',
-                'youtube_upload_failed',
-                'youtube_invalid_metadata',
-                'youtube_upload_unconfirmed',
-                'youtube_video_rejected',
-                'youtube_processing_failed',
-                'youtube_thumbnail_failed',
-                'post_publish_failed',
-                'post_partially_published',
-                'connection_platform_mismatch',
-                'connection_required',
-                'connection_pending',
-                'connection_needs_reauth',
-                'publish_interrupted',
-                'publish_outcome_unknown',
-                'plan_limit_reached',
-                'billing_required',
-                'x_link_requires_paid_plan',
-                'analytics_not_supported',
-                'analytics_no_data'
-            ]),
-            message: z.string()
-        }).nullable(),
-        outcome: z.object({
-            status: z.enum([
-                'draft',
-                'scheduled',
-                'publishing',
-                'partially_published',
-                'published',
-                'failed'
-            ]),
-            targets: z.array(z.object({
-                variant_id: z.string(),
-                connection_id: z.string().nullable(),
-                platform: z.enum([
-                    'x',
-                    'linkedin',
-                    'facebook_page',
-                    'instagram',
-                    'tiktok',
-                    'youtube'
-                ]),
-                status: z.enum([
-                    'draft',
-                    'scheduled',
-                    'publishing',
-                    'published',
-                    'failed'
-                ]),
-                platform_post_id: z.string().nullable(),
-                permalink: z.string().nullable(),
-                published_at: z.string().nullable(),
-                error: zPostVariantError.nullable(),
-                warning: zPostVariantError.optional(),
-                platform_status: zPlatformStatus.optional()
-            }))
-        }).nullable(),
-        external_id: z.string().nullable(),
-        idempotency_key: z.string().nullable(),
-        request_id: z.string().nullable(),
-        duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
-        profile_id: z.string().nullable(),
-        connection_id: z.string().nullable(),
-        api_key_id: z.string().nullable(),
-        created_at: z.string().nullable(),
-        updated_at: z.string().nullable()
-    })),
+    data: z.array(zRequestLogSummary),
     total: z.int().gte(-9007199254740991).lte(9007199254740991),
     limit: z.int().gte(-9007199254740991).lte(9007199254740991),
     offset: z.int().gte(-9007199254740991).lte(9007199254740991),
@@ -2620,244 +2732,9 @@ export const zLogsGetPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
-export const zLogsGetResponse = z.object({
-    id: z.string(),
-    source: z.enum([
-        'api',
-        'dashboard',
-        'mcp',
-        'scheduler'
-    ]),
-    action: z.string(),
-    status: z.enum([
-        'pending',
-        'success',
-        'error'
-    ]),
-    status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
-    platform: z.enum([
-        'x',
-        'linkedin',
-        'facebook_page',
-        'instagram',
-        'tiktok',
-        'youtube'
-    ]).nullable(),
-    request_method: z.string().nullable(),
-    request_path: z.string().nullable(),
-    request_body: z.unknown().nullish(),
-    response_body: z.unknown().nullish(),
-    error: z.object({
-        code: z.enum([
-            'unauthorized',
-            'forbidden',
-            'not_found',
-            'conflict',
-            'validation_failed',
-            'unknown_field',
-            'invalid_value',
-            'invalid_field',
-            'rate_limited',
-            'internal_error',
-            'idempotency_key_invalid',
-            'idempotency_key_reused',
-            'idempotency_request_in_progress',
-            'account_not_available',
-            'connection_reauth_required',
-            'connection_not_pending',
-            'not_implemented',
-            'connection_discovery_failed',
-            'tiktok_creator_info_unavailable',
-            'tiktok_analytics_unavailable',
-            'instagram_analytics_unavailable',
-            'facebook_analytics_unavailable',
-            'media_processing',
-            'media_in_use',
-            'media_unrecoverable',
-            'media_upload_init_failed',
-            'media_upload_incomplete',
-            'media_upload_invalid_parts',
-            'not_publishable',
-            'post_not_retryable',
-            'approval_not_required',
-            'invalid_connection',
-            'invalid_connection_platform',
-            'duplicate_connection',
-            'invalid_media',
-            'schedule_in_past',
-            'profile_scope_invalid',
-            'media_unprobeable',
-            'media_too_large',
-            'media_gif_unsupported',
-            'media_gif_too_many_frames',
-            'media_animation_unsupported',
-            'media_upload_abandoned',
-            'media_processing_failed',
-            'media_resolution_too_high',
-            'media_format_recompressed',
-            'media_resolution_downscaled',
-            'video_container_unsupported',
-            'video_codec_unsupported',
-            'video_audio_codec_unsupported',
-            'video_too_large',
-            'video_too_small',
-            'video_bitrate_too_high',
-            'video_dimensions_unsupported',
-            'video_dimensions_too_large',
-            'video_fps_unsupported',
-            'video_fps_too_low',
-            'video_aspect_unsupported',
-            'video_duration_too_short',
-            'video_duration_exceeds_max',
-            'video_transform_failed',
-            'media_fetch_failed',
-            'document_format_unsupported',
-            'document_too_large',
-            'document_too_many_pages',
-            'media_format_indeterminate',
-            'media_empty',
-            'media_format_unsupported',
-            'media_count_invalid',
-            'body_too_long',
-            'content_missing',
-            'content_conflict',
-            'content_incomplete',
-            'media_document_unsupported',
-            'media_document_not_alone',
-            'media_gif_not_alone',
-            'media_multiple_videos',
-            'media_photos_and_video',
-            'tag_limit_exceeded',
-            'reel_field_on_non_reel',
-            'field_placement_invalid',
-            'title_too_long',
-            'characters_not_allowed',
-            'media_not_ready',
-            'media_failed',
-            'media_unsupported',
-            'media_kind_mismatch',
-            'variant_unparseable',
-            'publishing_unavailable',
-            'x_duplicate_content',
-            'x_not_authorized',
-            'x_access_not_permitted',
-            'x_rate_limited',
-            'x_publish_failed',
-            'x_media_upload_failed',
-            'x_thread_incomplete',
-            'linkedin_duplicate_content',
-            'linkedin_auth_expired',
-            'linkedin_permission_denied',
-            'linkedin_rate_limited',
-            'linkedin_media_processing',
-            'linkedin_media_failed',
-            'linkedin_media_upload_failed',
-            'linkedin_publish_failed',
-            'instagram_media_processing',
-            'instagram_container_expired',
-            'instagram_container_failed',
-            'instagram_rate_limited',
-            'instagram_daily_limit_reached',
-            'instagram_aspect_ratio_unsupported',
-            'instagram_media_unsupported',
-            'instagram_not_authorized',
-            'instagram_publish_failed',
-            'instagram_comment_failed',
-            'facebook_video_processing',
-            'facebook_video_failed',
-            'facebook_rate_limited',
-            'facebook_duplicate_content',
-            'facebook_temporarily_blocked',
-            'facebook_not_authorized',
-            'facebook_publish_failed',
-            'facebook_comment_failed',
-            'tiktok_privacy_not_allowed',
-            'tiktok_interaction_not_allowed',
-            'tiktok_thumbnail_offset_invalid',
-            'tiktok_duration_exceeds_max',
-            'tiktok_media_processing',
-            'tiktok_not_authorized',
-            'tiktok_rate_limited',
-            'tiktok_spam_risk',
-            'tiktok_file_format_invalid',
-            'tiktok_duration_invalid',
-            'tiktok_frame_rate_invalid',
-            'tiktok_resolution_invalid',
-            'tiktok_media_pull_failed',
-            'tiktok_server_error',
-            'tiktok_publish_failed',
-            'youtube_long_upload_not_allowed',
-            'youtube_not_authorized',
-            'youtube_daily_limit_reached',
-            'youtube_upload_failed',
-            'youtube_invalid_metadata',
-            'youtube_upload_unconfirmed',
-            'youtube_video_rejected',
-            'youtube_processing_failed',
-            'youtube_thumbnail_failed',
-            'post_publish_failed',
-            'post_partially_published',
-            'connection_platform_mismatch',
-            'connection_required',
-            'connection_pending',
-            'connection_needs_reauth',
-            'publish_interrupted',
-            'publish_outcome_unknown',
-            'plan_limit_reached',
-            'billing_required',
-            'x_link_requires_paid_plan',
-            'analytics_not_supported',
-            'analytics_no_data'
-        ]),
-        message: z.string()
-    }).nullable(),
-    outcome: z.object({
-        status: z.enum([
-            'draft',
-            'scheduled',
-            'publishing',
-            'partially_published',
-            'published',
-            'failed'
-        ]),
-        targets: z.array(z.object({
-            variant_id: z.string(),
-            connection_id: z.string().nullable(),
-            platform: z.enum([
-                'x',
-                'linkedin',
-                'facebook_page',
-                'instagram',
-                'tiktok',
-                'youtube'
-            ]),
-            status: z.enum([
-                'draft',
-                'scheduled',
-                'publishing',
-                'published',
-                'failed'
-            ]),
-            platform_post_id: z.string().nullable(),
-            permalink: z.string().nullable(),
-            published_at: z.string().nullable(),
-            error: zPostVariantError.nullable(),
-            warning: zPostVariantError.optional(),
-            platform_status: zPlatformStatus.optional()
-        }))
-    }).nullable(),
-    external_id: z.string().nullable(),
-    idempotency_key: z.string().nullable(),
-    request_id: z.string().nullable(),
-    duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
-    profile_id: z.string().nullable(),
-    connection_id: z.string().nullable(),
-    api_key_id: z.string().nullable(),
-    created_at: z.string().nullable(),
-    updated_at: z.string().nullable()
-});
+export const zLogsGetResponse = zRequestLog;
 
 export const zWebhooksListEndpointsQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
@@ -2865,7 +2742,7 @@ export const zWebhooksListEndpointsQuery = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksListEndpointsResponse = z.object({
     object: z.literal('list'),
@@ -2908,7 +2785,7 @@ export const zWebhooksCreateEndpointHeaders = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksCreateEndpointResponse = z.object({
     id: z.string(),
@@ -2925,7 +2802,7 @@ export const zWebhooksDeleteEndpointPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksDeleteEndpointResponse = z.object({
     id: z.string(),
@@ -2938,7 +2815,7 @@ export const zWebhooksGetEndpointPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksGetEndpointResponse = z.object({
     id: z.string(),
@@ -2975,7 +2852,7 @@ export const zWebhooksUpdateEndpointPath = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksUpdateEndpointResponse = z.object({
     id: z.string(),
@@ -2988,14 +2865,14 @@ export const zWebhooksUpdateEndpointResponse = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksCreatePortalResponse = z.object({
     url: z.string()
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksListEventTypesResponse = z.array(z.object({
     name: z.string(),
@@ -3008,14 +2885,14 @@ export const zWebhooksPingBody = z.object({
 });
 
 /**
- * OK
+ * Successful response.
  */
 export const zWebhooksPingResponse = z.object({
     id: z.string()
 });
 
 /**
- * Mint a short-lived, profile-scoped frontend token. Called by your backend with a secret `pr_` key; the returned token is safe to hand to a browser.
+ * The profiles, scopes and lifetime of a new frontend token.
  */
 export const zTokensMintBody = z.object({
     profile_scope: z.union([
@@ -3050,9 +2927,106 @@ export const zTokensMintBody = z.object({
 });
 
 /**
- * OK
+ * A new frontend token and when it expires.
  */
 export const zTokensMintResponse = z.object({
+    id: z.string(),
     token: z.string(),
     expires_at: z.string()
+});
+
+export const zAnalyticsListPostsQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
+    profile_id: z.string().optional(),
+    connection_id: z.string().optional(),
+    platform: zAnalyticsPlatform.optional(),
+    source: zTrackedPostSource.optional(),
+    published_after: z.iso.datetime({ offset: true }).optional(),
+    published_before: z.iso.datetime({ offset: true }).optional(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])).optional(),
+    sort: z.enum([
+        'published_at',
+        'views',
+        'reach',
+        'likes',
+        'comments',
+        'shares',
+        'saves'
+    ]).optional().default('published_at'),
+    order: z.enum(['asc', 'desc']).optional().default('desc')
+});
+
+/**
+ * Successful response.
+ */
+export const zAnalyticsListPostsResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zTrackedPost),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+export const zAnalyticsListPostHistoryPath = z.object({
+    id: z.string()
+});
+
+export const zAnalyticsListPostHistoryQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
+});
+
+/**
+ * Successful response.
+ */
+export const zAnalyticsListPostHistoryResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zPostMetricSnapshot),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+export const zAnalyticsGetDailyQuery = z.object({
+    from: z.iso.date(),
+    to: z.iso.date(),
+    profile_id: z.string().optional(),
+    connection_id: z.string().optional(),
+    platform: zAnalyticsPlatform.optional(),
+    source: zTrackedPostSource.optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zAnalyticsGetDailyResponse = zAnalyticsDailyTotals;
+
+export const zAnalyticsListConnectionHistoryPath = z.object({
+    id: z.string()
+});
+
+export const zAnalyticsListConnectionHistoryQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
+    from: z.iso.date().optional(),
+    to: z.iso.date().optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zAnalyticsListConnectionHistoryResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zAccountMetricDay),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
 });

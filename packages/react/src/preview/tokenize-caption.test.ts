@@ -87,7 +87,7 @@ describe('tokenizeCaption', () => {
 
   it('names networks by the SDK’s platform values', () => {
     expectTypeOf<CaptionNetwork>().toEqualTypeOf<
-      Extract<PostPlatform, 'x' | 'linkedin' | 'instagram' | 'tiktok' | 'facebook_page'>
+      Extract<PostPlatform, 'x' | 'linkedin' | 'instagram' | 'tiktok' | 'facebook_page' | 'youtube'>
     >();
   });
 
@@ -108,7 +108,25 @@ describe('tokenizeCaption', () => {
     });
   });
 
-  it.each(['x', 'linkedin', 'instagram', 'tiktok', 'facebook_page'] as const)(
+  describe('youtube', () => {
+    it('links timestamps, links, hashtags and handles, as YouTube does in a description', () => {
+      expect(
+        highlighted('youtube', 'Chapters\n00:00 Intro\n1:02:30 Outro #launch by @acme.studio at https://acme.studio/x.'),
+      ).toEqual([
+        'link:00:00',
+        'link:1:02:30',
+        'hashtag:#launch',
+        'mention:@acme.studio',
+        'link:https://acme.studio/x',
+      ]);
+    });
+
+    it('leaves an aspect ratio and digits inside a word alone', () => {
+      expect(highlighted('youtube', 'Shot in 16:9 on v2:30b, take 12:345')).toEqual([]);
+    });
+  });
+
+  it.each(['x', 'linkedin', 'instagram', 'tiktok', 'facebook_page', 'youtube'] as const)(
     'gives back every character of the text, in order (%s)',
     (network) => {
       const text = 'Line one 🎉\n#tag. @a.b https://acme.com/x?y=(1). $ACME  end';

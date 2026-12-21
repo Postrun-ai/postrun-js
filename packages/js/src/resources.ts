@@ -106,7 +106,7 @@ type CreatePostBody = NonNullable<PostsCreateData['body']>;
 export type PostVariantInput = CreatePostBody['variants'][number];
 
 /** The X (Twitter) member of the write variant union — typed native settings
- * (`quote_tweet_id`, `reply`, `poll`, …). Narrowed from the contract, never
+ * (`reply`, `poll`, …). Narrowed from the contract, never
  * hand-declared. */
 export type XPostVariant = Extract<PostVariantInput, { platform: 'x' }>;
 

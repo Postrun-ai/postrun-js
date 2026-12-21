@@ -15,12 +15,14 @@ import { recordFetch, testWrapper } from './test-utils';
 // Mock the Nango frontend popup, but keep the REAL `AuthError` so the machine's
 // `instanceof AuthError` checks work. `authMock` is the in-page `nango.auth()`;
 // `nangoCtor` captures the `new Nango({ host, connectSessionToken })` args.
-const { authMock, nangoCtor } = vi.hoisted(() => {
+const { authMock, clearMock, nangoCtor } = vi.hoisted(() => {
   const authMock = vi.fn();
+  const clearMock = vi.fn();
   const nangoCtor = vi.fn((_opts: { host: string; connectSessionToken: string }) => ({
     auth: authMock,
+    clear: clearMock,
   }));
-  return { authMock, nangoCtor };
+  return { authMock, clearMock, nangoCtor };
 });
 
 vi.mock('@nangohq/frontend', async (importOriginal) => {
@@ -106,6 +108,7 @@ const listOf = (connection: unknown) => ({
 afterEach(() => {
   vi.unstubAllGlobals();
   authMock.mockReset();
+  clearMock.mockClear();
   nangoCtor.mockClear();
 });
 
@@ -233,9 +236,7 @@ test('useConnect: start() opens nango.auth() in-page (no redirect) → single-ac
     host: 'https://auth.postrun.ai',
     connectSessionToken: 'cst_1',
   });
-  expect(authMock).toHaveBeenCalledWith('twitter-v2', {
-    detectClosedAuthWindow: true,
-  });
+  expect(authMock).toHaveBeenCalledWith('twitter-v2');
   expect(onConnected).toHaveBeenCalledWith(ACTIVE);
   if (result.current.state.phase === 'active') {
     expect(result.current.state.connection).toEqual(ACTIVE);
@@ -282,7 +283,7 @@ test('useConnect: multi-account grant exposes the picker, then select() activate
   await waitFor(() => expect(result.current.state.phase).toBe('active'));
 });
 
-test('useConnect: closing the popup resolves to cancelled (not an error)', async () => {
+test('useConnect: a window_closed AuthError resolves to cancelled (not an error)', async () => {
   authMock.mockRejectedValue(new AuthError('closed', 'window_closed'));
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
@@ -299,6 +300,95 @@ test('useConnect: closing the popup resolves to cancelled (not an error)', async
   act(() => result.current.start());
 
   await waitFor(() => expect(result.current.state.phase).toBe('cancelled'));
+});
+
+test('useConnect: a popup that reports closed before the grant lands still connects', async () => {
+  // Nango's documented contract: with `detectClosedAuthWindow: true` it rejects
+  // `window_closed` as soon as the popup handle reports closed, which a
+  // `Cross-Origin-Opener-Policy` provider page (Google) does at once while the
+  // popup is still open. Without the option, the grant arrives over Nango's
+  // websocket when the user finishes.
+  authMock.mockImplementation(
+    (_key: string, options?: { detectClosedAuthWindow?: boolean }) =>
+      options?.detectClosedAuthWindow
+        ? Promise.reject(new AuthError('closed', 'window_closed'))
+        : new Promise((resolve) =>
+            setTimeout(
+              () => resolve({ providerConfigKey: 'youtube', connectionId: 'nango_1' }),
+              20,
+            ),
+          ),
+  );
+  stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: SESSION, status: 201 };
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/connections') &&
+      url.searchParams.get('grant_id') === 'nango_1'
+    )
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+
+  const onCancelled = vi.fn();
+  const onSuccess = vi.fn();
+  const { result } = renderHook(
+    () =>
+      useConnect({ profileId: 'prof_1', platform: 'youtube', onCancelled, onSuccess }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(onSuccess).toHaveBeenCalledTimes(1);
+  expect(onCancelled).not.toHaveBeenCalled();
+});
+
+test('useConnect: reset() while connecting cancels cleanly — closes the popup, back to idle, no callbacks', async () => {
+  let resolveAuth: (value: { providerConfigKey: string; connectionId: string }) => void =
+    () => {};
+  authMock.mockReturnValue(
+    new Promise((resolve) => {
+      resolveAuth = resolve;
+    }),
+  );
+  stubRoutes((method, pathname) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: SESSION, status: 201 };
+    if (method === 'GET' && pathname.endsWith('/connections'))
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+
+  const onSuccess = vi.fn();
+  const onError = vi.fn();
+  const onCancelled = vi.fn();
+  const { result } = renderHook(
+    () =>
+      useConnect({ profileId: 'prof_1', platform: 'x', onSuccess, onError, onCancelled }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  expect(result.current.state.phase).toBe('connecting');
+
+  act(() => result.current.reset());
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+  expect(clearMock).toHaveBeenCalledTimes(1);
+
+  await act(async () => {
+    resolveAuth({ providerConfigKey: 'twitter-v2', connectionId: 'nango_1' });
+    await new Promise((r) => setTimeout(r, 10));
+  });
+
+  expect(result.current.state.phase).toBe('idle');
+  expect(onSuccess).not.toHaveBeenCalled();
+  expect(onError).not.toHaveBeenCalled();
+  expect(onCancelled).not.toHaveBeenCalled();
 });
 
 test('useConnect: a re-entrant start() while a flow is running is a no-op (one popup)', async () => {
@@ -523,7 +613,7 @@ test('useConnect: onError fires with the typed reason on failure', async () => {
   await waitFor(() => expect(onError).toHaveBeenCalledWith('auth_failed'));
 });
 
-test('useConnect: onCancelled fires when the user closes the popup', async () => {
+test('useConnect: onCancelled fires on a window_closed AuthError', async () => {
   authMock.mockRejectedValue(new AuthError('closed', 'window_closed'));
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')

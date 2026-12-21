@@ -6,6 +6,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { MediaResource } from '@postrun/js';
 
 import { MediaPlaceholder } from '../MediaPlaceholder';
+import { PreviewHost } from '../PreviewHost';
 import { authorName } from '../author';
 import { createPreviewContext } from '../context';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
@@ -62,10 +63,16 @@ export interface LinkedInPreviewRootProps {
   theme?: LinkedInTheme;
   /** Relative time label shown in the header. Default "Now". */
   time?: string;
-  /** Class applied to the card — your hook for sizing, shadows, etc. */
+  /** Class on the element that holds the card: your hook for sizing and
+   * spacing. */
   className?: string;
-  /** Inline styles on the card — including `--pr-li-*` variable overrides. */
+  /** Inline styles on that element, including `--pr-li-*` variable
+   * overrides. */
   style?: CSSProperties;
+  /** Render inside a shadow root, so the page's CSS can't reach the card and
+   * the card's can't leak out. Default true. Set false when your own CSS must
+   * style parts you pass as children. */
+  isolated?: boolean;
   /** Drawn over each photo, video, document page and article thumbnail, placed
    * over the whole photo (pins, badges). */
   mediaOverlay?: MediaOverlay;
@@ -129,6 +136,7 @@ export function LinkedInPreviewRoot({
   mediaOverlay,
   onMediaClick,
   hideCounts = false,
+  isolated,
   children,
 }: LinkedInPreviewRootProps) {
   const resolved = useMemo(
@@ -174,23 +182,25 @@ export function LinkedInPreviewRoot({
 
   return (
     <LinkedInPreviewProvider value={data}>
-      <div className={className} style={{ ...cardStyle(theme), ...style }}>
-        {children}
-      </div>
+      <PreviewHost
+        isolated={isolated}
+        maxWidth={552}
+        className={className}
+        style={{ ...paletteVars(), ...style }}
+      >
+        <div style={cardStyle(theme)}>{children}</div>
+      </PreviewHost>
     </LinkedInPreviewProvider>
   );
 }
 
 function cardStyle(theme: LinkedInTheme): CSSProperties {
   return {
-    ...paletteVars(),
     colorScheme: colorSchemeFor(theme),
     background: varRef(LI_VAR.bg),
     color: varRef(LI_VAR.text),
     border: `1px solid ${varRef(LI_VAR.border)}`,
     borderRadius: 10,
-    width: '100%',
-    maxWidth: 552,
     boxSizing: 'border-box',
     overflow: 'hidden',
     fontFamily: FONT_STACK,

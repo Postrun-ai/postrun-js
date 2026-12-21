@@ -11,6 +11,7 @@ import {
 import { MdMusicNote, MdVerified } from 'react-icons/md';
 
 import { ExpandableText } from '../ExpandableText';
+import { PreviewHost } from '../PreviewHost';
 import { MediaFrame } from '../MediaFrame';
 import { MediaPlaceholder } from '../MediaPlaceholder';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
@@ -31,6 +32,10 @@ export interface ReelPreviewProps {
   onMediaClick?: MediaClick;
   className?: string;
   style?: CSSProperties;
+  /** Render inside a shadow root, so the page's CSS can't reach the card and
+   * the card's can't leak out. Default true. Set false when your own CSS must
+   * style parts you pass as children. */
+  isolated?: boolean;
 }
 
 /**
@@ -50,67 +55,70 @@ export function ReelPreview({
   onMediaClick,
   className,
   style,
+  isolated,
 }: ReelPreviewProps) {
   const first = media[0];
   const username = author.username;
 
   return (
-    <div className={className} style={{ ...cardStyle, ...style }}>
-      {first ? (
-        <MediaFrame
-          media={first}
-          frameAspect={REEL_ASPECT}
-          overlay={mediaOverlay}
-          onClick={onMediaClick}
-          style={coverStyle}
-        >
-          {first.kind === 'video' ? (
-            <video src={first.src} autoPlay muted loop playsInline style={coverStyle} />
-          ) : (
-            <img src={first.src} alt={first.alt ?? ''} style={coverStyle} />
-          )}
-        </MediaFrame>
-      ) : (
-        <MediaPlaceholder
-          label={pending ? 'Processing media…' : 'No media yet'}
-          color="rgba(255,255,255,0.55)"
-          background="transparent"
-          shimmer={pending}
-        />
-      )}
-      <div style={scrimStyle} />
-
-      <div style={infoStyle}>
-        <div style={authorRowStyle}>
-          {username ? (
-            <span style={{ fontWeight: 600, fontSize: 14 }}>{username}</span>
-          ) : null}
-          {author.verified ? (
-            <MdVerified size={13} aria-label="Verified" role="img" style={{ color: '#fff' }} />
-          ) : null}
-        </div>
-        {body ? (
-          <ExpandableText
-            text={body}
-            lines={2}
-            toggleColor="rgba(255,255,255,0.7)"
-            style={captionStyle}
+    <PreviewHost isolated={isolated} maxWidth={320} className={className} style={style}>
+      <div style={cardStyle}>
+        {first ? (
+          <MediaFrame
+            media={first}
+            frameAspect={REEL_ASPECT}
+            overlay={mediaOverlay}
+            onClick={onMediaClick}
+            style={coverStyle}
+          >
+            {first.kind === 'video' ? (
+              <video src={first.src} autoPlay muted loop playsInline style={coverStyle} />
+            ) : (
+              <img src={first.src} alt={first.alt ?? ''} style={coverStyle} />
+            )}
+          </MediaFrame>
+        ) : (
+          <MediaPlaceholder
+            label={pending ? 'Processing media…' : 'No media yet'}
+            color="rgba(255,255,255,0.55)"
+            background="transparent"
+            shimmer={pending}
           />
-        ) : null}
-        <div style={audioStyle}>
-          <MdMusicNote size={14} aria-hidden />
-          <span>{audioName ?? 'Original audio'}</span>
+        )}
+        <div style={scrimStyle} />
+
+        <div style={infoStyle}>
+          <div style={authorRowStyle}>
+            {username ? (
+              <span style={{ fontWeight: 600, fontSize: 14 }}>{username}</span>
+            ) : null}
+            {author.verified ? (
+              <MdVerified size={13} aria-label="Verified" role="img" style={{ color: '#fff' }} />
+            ) : null}
+          </div>
+          {body ? (
+            <ExpandableText
+              text={body}
+              lines={2}
+              toggleColor="rgba(255,255,255,0.7)"
+              style={captionStyle}
+            />
+          ) : null}
+          <div style={audioStyle}>
+            <MdMusicNote size={14} aria-hidden />
+            <span>{audioName ?? 'Original audio'}</span>
+          </div>
+        </div>
+
+        <div style={railStyle}>
+          <FiHeart size={26} aria-label="Like" role="img" />
+          <FiMessageCircle size={26} aria-label="Comment" role="img" />
+          <FiSend size={26} aria-label="Share" role="img" />
+          <FiBookmark size={26} aria-label="Save" role="img" />
+          <FiMoreHorizontal size={22} aria-hidden />
         </div>
       </div>
-
-      <div style={railStyle}>
-        <FiHeart size={26} aria-label="Like" role="img" />
-        <FiMessageCircle size={26} aria-label="Comment" role="img" />
-        <FiSend size={26} aria-label="Share" role="img" />
-        <FiBookmark size={26} aria-label="Save" role="img" />
-        <FiMoreHorizontal size={22} aria-hidden />
-      </div>
-    </div>
+    </PreviewHost>
   );
 }
 
@@ -118,8 +126,6 @@ const REEL_ASPECT = 9 / 16;
 
 const cardStyle: CSSProperties = {
   position: 'relative',
-  width: '100%',
-  maxWidth: 320,
   aspectRatio: REEL_ASPECT,
   borderRadius: 12,
   overflow: 'hidden',

@@ -3,7 +3,6 @@ import type {
   MediaDetails,
   MediaPhoto,
   MediaVideo,
-  QuotedTweet,
   Tweet,
   TweetUser,
   VideoInfo,
@@ -17,7 +16,7 @@ import { toReactTweetSrc } from './raw-media';
  * The minimal identity `toTweet` renders into the X card header — the display
  * `name`, the @handle `username`, the `avatar_url`, and the `verified` badge. The
  * component derives this from the SDK `Connection` (name/handle/avatar) plus the
- * caller's optional `verified` override; the quoted card supplies its own.
+ * caller's optional `verified` override.
  */
 export interface XAuthor {
   name: string;
@@ -35,18 +34,10 @@ export interface XAuthor {
  * metrics are honest zeros (a draft has no likes).
  */
 
-/** Quoted-card content with media already resolved. */
-export interface ResolvedQuotedTweet {
-  author: XAuthor;
-  body?: string;
-  media?: ReadyMedia[];
-}
-
 export interface ToTweetInput {
   variant: XPreviewVariant;
   author: XAuthor;
   media?: ReadyMedia[];
-  quotedTweet?: ResolvedQuotedTweet;
   /** The replied-to account's handle (our schema only stores the parent id). */
   replyToHandle?: string;
 }
@@ -165,51 +156,10 @@ function tweetScaffold(): Pick<
   };
 }
 
-function buildQuoted(
-  quote: ResolvedQuotedTweet | undefined,
-  quoteTweetId: string | undefined,
-): QuotedTweet | undefined {
-  if (quoteTweetId === undefined) {
-    return undefined;
-  }
-
-  const author = quote?.author ?? {
-    name: 'Quoted post',
-    username: '',
-    avatar_url: null,
-  };
-  const body = quote?.body ?? '';
-  const media = quote?.media ?? [];
-
-  return {
-    lang: 'en',
-    created_at: '',
-    display_text_range: [0, codepointLength(body)],
-    entities: extractEntities(body),
-    id_str: quoteTweetId,
-    text: body,
-    user: buildUser(author),
-    edit_control: {
-      edit_tweet_ids: [],
-      editable_until_msecs: '0',
-      is_edit_eligible: false,
-      edits_remaining: '0',
-    },
-    isEdited: false,
-    isStaleEdit: false,
-    reply_count: 0,
-    retweet_count: 0,
-    favorite_count: 0,
-    self_thread: { id_str: '' },
-    ...(media.length > 0 ? { mediaDetails: buildMediaDetails(media) } : {}),
-  };
-}
-
 export function toTweet(input: ToTweetInput): Tweet {
-  const { variant, author, media = [], quotedTweet, replyToHandle } = input;
+  const { variant, author, media = [], replyToHandle } = input;
   const text = variant.body ?? '';
   const mediaDetails = buildMediaDetails(media);
-  const quoted = buildQuoted(quotedTweet, variant.settings?.quote_tweet_id);
   const reply = variant.settings?.reply;
 
   return {
@@ -223,7 +173,6 @@ export function toTweet(input: ToTweetInput): Tweet {
     text,
     user: buildUser(author),
     ...(mediaDetails.length > 0 ? { mediaDetails } : {}),
-    ...(quoted ? { quoted_tweet: quoted } : {}),
     // Both the handle AND the parent id are needed: enrichTweet builds the
     // reply link as `…/${screen_name}/status/${status_id_str}`, so omitting the
     // id yields a `/status/undefined` href.

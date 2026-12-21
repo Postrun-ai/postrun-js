@@ -1,4 +1,5 @@
 import type { MediaResource, MediaTarget } from '@postrun/js';
+import { within } from '@testing-library/react';
 import { vi } from 'vitest';
 
 import type { PreviewConnection } from './types';
@@ -179,9 +180,36 @@ export function videoSized(
   });
 }
 
-/** The card element a render produced (its root), checked rather than cast. */
+/** The element a preview renders inside its shadow root, which `screen` and
+ * `container` queries never reach. `index` picks one of several previews. */
+export function previewBody(index = 0): HTMLElement {
+  const body = document.querySelectorAll('[data-pr-preview]')[index]?.shadowRoot?.firstElementChild;
+  if (!(body instanceof HTMLElement)) {
+    throw new Error('no preview rendered into a shadow root');
+  }
+  return body;
+}
+
+/** testing-library queries scoped to a preview's shadow root. */
+export function inPreview(index = 0) {
+  return within(previewBody(index));
+}
+
+/** The element a render produced: a preview's shadow host, which carries the
+ * customer's `className` and `style`. */
+export function hostOf(container: HTMLElement): HTMLElement {
+  const host = container.firstElementChild;
+  if (!(host instanceof HTMLElement)) {
+    throw new Error('the preview did not render an element');
+  }
+  return host;
+}
+
+/** The card element a render produced: the preview's own frame inside its
+ * shadow root, or the render's root when nothing is isolated. */
 export function cardOf(container: HTMLElement): HTMLElement {
-  const card = container.firstElementChild;
+  const host = container.firstElementChild;
+  const card = host?.shadowRoot ? host.shadowRoot.firstElementChild?.lastElementChild : host;
   if (!(card instanceof HTMLElement)) {
     throw new Error('the card did not render an element');
   }
@@ -190,7 +218,8 @@ export function cardOf(container: HTMLElement): HTMLElement {
 
 /** Every rendered overlay box, as numbers in percent of its frame. */
 export function overlayBoxes(): { left: number; top: number; width: number; height: number }[] {
-  return Array.from(document.querySelectorAll('[data-pr-media-overlay]'), (box) => {
+  const scope = document.querySelector('[data-pr-preview]')?.shadowRoot ?? document;
+  return Array.from(scope.querySelectorAll('[data-pr-media-overlay]'), (box) => {
     if (!(box instanceof HTMLElement)) {
       throw new Error('an overlay box that is not an element');
     }

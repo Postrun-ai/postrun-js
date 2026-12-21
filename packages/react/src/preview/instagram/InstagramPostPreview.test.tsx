@@ -1,15 +1,18 @@
 import type { InstagramPostVariant, PostVariant } from '@postrun/js';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import {
   cardOf,
+  hostOf,
   connection,
+  inPreview,
   overlayBoxes,
   photoSized,
+  previewBody,
+  processingMedia,
   readyMedia,
   readyVideo,
-  processingMedia,
 } from '../test-helpers';
 import { InstagramPostPreview } from './InstagramPostPreview';
 
@@ -84,21 +87,21 @@ describe('<InstagramPostPreview>', () => {
         verified
       />,
     );
-    expect(screen.getAllByText('acmestudio').length).toBeGreaterThan(0);
-    expect(screen.getByLabelText('Verified')).toBeDefined();
-    expect(screen.getByAltText('a cat')).toBeDefined();
-    expect(screen.getByText(/spring shoot/)).toBeDefined();
+    expect(inPreview().getAllByText('acmestudio').length).toBeGreaterThan(0);
+    expect(inPreview().getByLabelText('Verified')).toBeDefined();
+    expect(inPreview().getByAltText('a cat')).toBeDefined();
+    expect(inPreview().getByText(/spring shoot/)).toBeDefined();
   });
 
   it('renders the like/comment/share/save actions (no fabricated counts)', () => {
-    const { container } = render(
+    render(
       <InstagramPostPreview variant={igVariant()} connection={conn} media={image} />,
     );
-    expect(screen.getByLabelText('Like')).toBeDefined();
-    expect(screen.getByLabelText('Comment')).toBeDefined();
-    expect(screen.getByLabelText('Share')).toBeDefined();
-    expect(screen.getByLabelText('Save')).toBeDefined();
-    expect(container.textContent).not.toMatch(/\d+ likes/i);
+    expect(inPreview().getByLabelText('Like')).toBeDefined();
+    expect(inPreview().getByLabelText('Comment')).toBeDefined();
+    expect(inPreview().getByLabelText('Share')).toBeDefined();
+    expect(inPreview().getByLabelText('Save')).toBeDefined();
+    expect(previewBody().textContent).not.toMatch(/\d+ likes/i);
   });
 
   it('shows collaborators in the header when present', () => {
@@ -111,11 +114,11 @@ describe('<InstagramPostPreview>', () => {
         media={image}
       />,
     );
-    expect(screen.getByText(/janedev/)).toBeDefined();
+    expect(inPreview().getByText(/janedev/)).toBeDefined();
   });
 
   it('renders a carousel for multiple images', () => {
-    const { container } = render(
+    render(
       <InstagramPostPreview
         variant={igVariant({
           media: [{ media_id: 'm1' }, { media_id: 'm2' }],
@@ -124,23 +127,23 @@ describe('<InstagramPostPreview>', () => {
         media={[readyMedia('m1', 'instagram'), readyMedia('m2', 'instagram')]}
       />,
     );
-    expect(container.querySelectorAll('img').length).toBeGreaterThan(1);
+    expect(previewBody().querySelectorAll('img').length).toBeGreaterThan(1);
   });
 
   it('renders a FEED card (not a reel) for a single image — shape derived from the media', () => {
-    const { container } = render(
+    render(
       <InstagramPostPreview
         variant={igVariant()}
         connection={conn}
         media={image}
       />,
     );
-    expect(container.querySelector('video')).toBeNull();
-    expect(container.querySelector('img')).not.toBeNull();
+    expect(previewBody().querySelector('video')).toBeNull();
+    expect(previewBody().querySelector('img')).not.toBeNull();
   });
 
   it('renders a reel (vertical video + audio label)', () => {
-    const { container } = render(
+    render(
       <InstagramPostPreview
         variant={igVariant({
           body: 'behind the scenes',
@@ -151,8 +154,8 @@ describe('<InstagramPostPreview>', () => {
         media={[readyVideo('v1', 'instagram')]}
       />,
     );
-    expect(container.querySelector('video')).not.toBeNull();
-    expect(screen.getByText(/Original audio/)).toBeDefined();
+    expect(previewBody().querySelector('video')).not.toBeNull();
+    expect(inPreview().getByText(/Original audio/)).toBeDefined();
   });
 
   it('accepts a FETCHED (read-shape) variant with enriched media inline', () => {
@@ -167,7 +170,7 @@ describe('<InstagramPostPreview>', () => {
       status: 'draft',
       result: null,
       error: null,
-      warning: null,
+      warnings: [],
       platform_status: null,
       media: [
         {
@@ -180,13 +183,13 @@ describe('<InstagramPostPreview>', () => {
       settings: {},
     };
     // No `media` prop — the read variant carries its asset inline.
-    const { container } = render(
+    render(
       <InstagramPostPreview variant={fetched} connection={conn} />,
     );
-    expect(screen.getByText(/fetched instagram post/)).toBeDefined();
+    expect(inPreview().getByText(/fetched instagram post/)).toBeDefined();
     // The inline asset's instagram rendition renders (no "processing" tile).
     expect(
-      container.querySelector('img[src="https://cdn.test/m1.jpg"]'),
+      previewBody().querySelector('img[src="https://cdn.test/m1.jpg"]'),
     ).not.toBeNull();
   });
 
@@ -198,7 +201,7 @@ describe('<InstagramPostPreview>', () => {
         media={[]}
       />,
     );
-    expect(screen.getByText('No media yet')).toBeDefined();
+    expect(inPreview().getByText('No media yet')).toBeDefined();
   });
 
   it('shows a processing skeleton when the asset is still processing', () => {
@@ -209,7 +212,7 @@ describe('<InstagramPostPreview>', () => {
         media={[processingMedia('m1')]}
       />,
     );
-    expect(screen.getByText('Processing media…')).toBeDefined();
+    expect(inPreview().getByText('Processing media…')).toBeDefined();
   });
 
   it('pins the card to a stable width so empty and populated cards match (zero shift)', () => {
@@ -220,15 +223,15 @@ describe('<InstagramPostPreview>', () => {
         media={[]}
       />,
     );
-    const card = cardOf(container);
-    expect(card.style.width).toBe('100%');
-    expect(card.style.maxWidth).toBe('470px');
+    const host = hostOf(container);
+    expect(host.style.width).toBe('100%');
+    expect(host.style.maxWidth).toBe('470px');
   });
 
 
   describe('media overlay and click', () => {
     const overlay = (item: { id: string }) => <span data-testid="overlay">{item.id}</span>;
-    const overlaid = () => screen.getAllByTestId('overlay').map((el) => el.textContent);
+    const overlaid = () => inPreview().getAllByTestId('overlay').map((el) => el.textContent);
 
     function renderPost(ids: string[], media: Parameters<typeof InstagramPostPreview>[0]['media']) {
       const onMediaClick = vi.fn();
@@ -247,7 +250,7 @@ describe('<InstagramPostPreview>', () => {
     it('draws the overlay over a single photo and reports its click', () => {
       const onMediaClick = renderPost(['m1'], image);
       expect(overlaid()).toEqual(['m1']);
-      fireEvent.click(screen.getByRole('button', { name: 'a cat' }));
+      fireEvent.click(inPreview().getByRole('button', { name: 'a cat' }));
       expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'm1' }));
     });
 
@@ -255,7 +258,7 @@ describe('<InstagramPostPreview>', () => {
       const ids = ['m1', 'm2', 'm3'];
       const onMediaClick = renderPost(ids, ids.map((id) => readyMedia(id, 'instagram')));
       expect(overlaid()).toEqual(ids);
-      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[2]!);
+      fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[2]!);
       expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'm3' }));
     });
 
@@ -263,10 +266,10 @@ describe('<InstagramPostPreview>', () => {
       const onMediaClick = renderPost(['v1'], [readyVideo('v1', 'instagram')]);
       expect(overlaid()).toEqual(['v1']);
 
-      fireEvent.click(screen.getByText(/spring shoot/));
+      fireEvent.click(inPreview().getByText(/spring shoot/));
       expect(onMediaClick).not.toHaveBeenCalled();
 
-      fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+      fireEvent.click(inPreview().getByRole('button', { name: 'Video' }));
       expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'v1' }));
     });
   });
@@ -278,7 +281,7 @@ describe('<InstagramPostPreview>', () => {
       );
       const card = cardOf(container);
       expect(card.style.colorScheme).toBe('');
-      expect(card.style.getPropertyValue('--pr-ig-bg')).toContain('light-dark');
+      expect(hostOf(container).style.getPropertyValue('--pr-ig-bg')).toContain('light-dark');
     });
 
     it('keeps a reel dark whatever the host’s scheme', () => {
@@ -302,13 +305,13 @@ describe('<InstagramPostPreview>', () => {
         media={image}
       />,
     );
-    expect(screen.getByText('#oatlatte')).toBeDefined();
-    expect(screen.getByText('@acme.studio')).toBeDefined();
+    expect(inPreview().getByText('#oatlatte')).toBeDefined();
+    expect(inPreview().getByText('@acme.studio')).toBeDefined();
   });
 
   it('leaves a click on a feed video to its own controls', () => {
     const onMediaClick = vi.fn();
-    const { container } = render(
+    render(
       <InstagramPostPreview
         variant={igVariant({ media: [{ media_id: 'm1' }, { media_id: 'v1' }] })}
         connection={conn}
@@ -316,13 +319,13 @@ describe('<InstagramPostPreview>', () => {
         onMediaClick={onMediaClick}
       />,
     );
-    const video = container.querySelector('video');
+    const video = previewBody().querySelector('video');
     if (!video) {
       throw new Error('no video');
     }
     fireEvent.click(video);
     expect(onMediaClick).not.toHaveBeenCalled();
-    expect(container.querySelector('[role="button"]')).toBeNull();
+    expect(previewBody().querySelector('[role="button"]')).toBeNull();
   });
 
   describe('crops as it will publish (Q6)', () => {
@@ -345,7 +348,7 @@ describe('<InstagramPostPreview>', () => {
     }
 
     function frameAspects() {
-      return Array.from(document.querySelectorAll('[data-pr-media-overlay]'), (box) => {
+      return Array.from(previewBody().querySelectorAll('[data-pr-media-overlay]'), (box) => {
         const frame = box.parentElement?.closest('[style*="aspect-ratio"]');
         if (!(frame instanceof HTMLElement)) {
           throw new Error('an overlay outside a sized frame');

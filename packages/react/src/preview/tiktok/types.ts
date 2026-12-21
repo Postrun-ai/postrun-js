@@ -30,10 +30,14 @@ export interface TikTokPostPreviewProps {
   onMediaClick?: MediaClick;
   /** Show the rail's icons without TikTok's "‑‑‑" count placeholders. */
   hideCounts?: boolean;
-  /** Class applied to the phone frame — your hook for sizing. */
+  /** Class on the element that holds the phone frame: your hook for sizing. */
   className?: string;
-  /** Inline styles on the frame. */
+  /** Inline styles on that element. */
   style?: CSSProperties;
+  /** Render inside a shadow root, so the page's CSS can't reach the card and
+   * the card's can't leak out. Default true. Set false when your own CSS must
+   * style parts you pass as children. */
+  isolated?: boolean;
 }
 
 /** Props for `<TikTokPreviewRoot>`: the preview's props plus the parts to

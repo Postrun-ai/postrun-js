@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import { type PreviewTheme, colorSchemeFor } from '../theme';
+import type { PreviewTheme } from '../theme';
 
 /**
  * Facebook card theming, the same way every card themes: the palette is CSS
@@ -19,7 +19,7 @@ export const FB = {
   surface: 'var(--pr-fb-surface)',
 } as const;
 
-const PALETTE = {
+export const PALETTE = {
   '--pr-fb-bg': 'light-dark(#ffffff, #242526)',
   '--pr-fb-text': 'light-dark(#050505, #e4e6eb)',
   '--pr-fb-muted': 'light-dark(#65676b, #b0b3b8)',
@@ -27,10 +27,6 @@ const PALETTE = {
   '--pr-fb-link': 'light-dark(#0064d1, #4599ff)',
   '--pr-fb-surface': 'light-dark(#f0f2f5, #3a3b3c)',
 };
-
-export function themeStyle(theme: FacebookTheme): CSSProperties {
-  return { ...PALETTE, colorScheme: colorSchemeFor(theme) };
-}
 
 /** Media filling its cropping frame. */
 export const FILL: CSSProperties = {

@@ -160,52 +160,6 @@ describe('toTweet — media', () => {
   });
 });
 
-describe('toTweet — quote tweet', () => {
-  it('builds the quoted card from the quotedTweet content', () => {
-    const tweet = toTweet({
-      variant: xVariant({ settings: { quote_tweet_id: '123' } }),
-      author,
-      quotedTweet: {
-        author: { name: 'Quoted Co', username: 'quotedco', avatar_url: null },
-        body: 'original take',
-      },
-    });
-
-    expect(tweet.quoted_tweet?.text).toBe('original take');
-    expect(tweet.quoted_tweet?.user.name).toBe('Quoted Co');
-  });
-
-  it('gives the quoted card the quoted post’s id, so it opens that post', () => {
-    const tweet = toTweet({
-      variant: xVariant({ settings: { quote_tweet_id: '123' } }),
-      author,
-    });
-    expect(tweet.quoted_tweet?.id_str).toBe('123');
-  });
-
-  it('renders a placeholder quoted card when only the id is known', () => {
-    const tweet = toTweet({
-      variant: xVariant({ settings: { quote_tweet_id: '123' } }),
-      author,
-    });
-    expect(tweet.quoted_tweet).toBeDefined();
-  });
-
-  it('has no quoted card without a quote_tweet_id, even with quoted content', () => {
-    const tweet = toTweet({
-      variant: xVariant(),
-      author,
-      quotedTweet: { author: { name: 'Quoted Co', username: 'quotedco', avatar_url: null } },
-    });
-    expect(tweet.quoted_tweet).toBeUndefined();
-  });
-
-  it('has no quoted card when there is no quote', () => {
-    const tweet = toTweet({ variant: xVariant(), author });
-    expect(tweet.quoted_tweet).toBeUndefined();
-  });
-});
-
 describe('toTweet — reply context', () => {
   it('sets the reply screen name when a reply and handle are present', () => {
     const tweet = toTweet({

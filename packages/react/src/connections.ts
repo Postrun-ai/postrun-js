@@ -95,7 +95,9 @@ export interface UseConnectResult {
   prepare: () => void;
   /** When `phase` is `picking`, activate the connection with the chosen account. */
   select: (externalAccountId: string) => void;
-  /** Return to a fresh, ready state (re-mints the session) — e.g. a "try again". */
+  /** Return to a fresh, ready state (re-mints the session) — e.g. a "try again".
+   * While `connecting`, this is the Cancel: it closes the OAuth popup (when the
+   * browser still lets us reach it) and fires no outcome callback. */
   reset: () => void;
 }
 
@@ -147,6 +149,7 @@ export function useConnect({
   // suppressed — no `setState`/`onConnected` after unmount or a profile switch.
   const inFlightRef = useRef(false);
   const flowGenRef = useRef(0);
+  const closeAuthRef = useRef<(() => void) | null>(null);
   // A mint in flight (so `prepare()` is idempotent), and a generation bumped when
   // the held session goes stale (profile/platform/reset/unmount) so a late mint
   // can't apply its result onto a newer session.
@@ -172,6 +175,8 @@ export function useConnect({
   const abandonFlow = useCallback(() => {
     flowGenRef.current += 1;
     inFlightRef.current = false;
+    closeAuthRef.current?.();
+    closeAuthRef.current = null;
     const pick = pickRef.current;
     pickRef.current = null;
     pick?.reject(new Error('connect flow abandoned'));
@@ -267,9 +272,12 @@ export function useConnect({
           host: session.host,
           connectSessionToken: session.token,
         });
-        const result = await nango.auth(session.providerConfigKey, {
-          detectClosedAuthWindow: true,
-        });
+        closeAuthRef.current = () => nango.clear();
+        // No `detectClosedAuthWindow`: provider sign-in pages (Google's sends
+        // `Cross-Origin-Opener-Policy: same-origin`) cut the popup off from this
+        // page, so it reads as closed while still open
+        // (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy).
+        const result = await nango.auth(session.providerConfigKey);
         return result.connectionId;
       },
       chooseAccount: (accounts) =>
@@ -319,6 +327,7 @@ export function useConnect({
 
       inFlightRef.current = false;
       pickRef.current = null;
+      closeAuthRef.current = null;
 
       switch (outcome.status) {
         case 'active':

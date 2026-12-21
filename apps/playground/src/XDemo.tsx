@@ -57,7 +57,6 @@ export function XDemo() {
           connection={connection}
           media={sample.media}
           verified
-          quotedTweet={sample.quotedTweet}
           replyToHandle={sample.replyToHandle}
           theme={theme}
           style={{ width: 400 }}

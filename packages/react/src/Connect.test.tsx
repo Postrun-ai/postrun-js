@@ -10,6 +10,7 @@ const { authMock, nangoCtor } = vi.hoisted(() => {
   const nangoCtor = vi.fn(
     (_opts: { host: string; connectSessionToken: string }) => ({
       auth: authMock,
+      clear: vi.fn(),
     }),
   );
   return { authMock, nangoCtor };
@@ -105,9 +106,7 @@ test('<Connect> render-prop drives a single-account connect → onConnected', as
   await waitFor(() =>
     expect(screen.getByRole('button').textContent).toBe('Connected'),
   );
-  expect(authMock).toHaveBeenCalledWith('twitter-v2', {
-    detectClosedAuthWindow: true,
-  });
+  expect(authMock).toHaveBeenCalledWith('twitter-v2');
   expect(onConnected).toHaveBeenCalledWith(ACTIVE);
 });
 

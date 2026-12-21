@@ -2,6 +2,8 @@ import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 
+import { reactTweetClassNames } from '../../packages/react/react-tweet-css';
+
 // Alias the workspace packages to their SOURCE (not built dist) so editing a
 // component hot-reloads instantly — no `tsup` rebuild in the live loop.
 const srcOf = (rel: string) =>
@@ -17,5 +19,6 @@ export default defineConfig({
       '@preview': srcOf('../../packages/react/src/preview'),
     },
   },
+  optimizeDeps: { esbuildOptions: { plugins: [reactTweetClassNames] } },
   server: { port: 5180 },
 });

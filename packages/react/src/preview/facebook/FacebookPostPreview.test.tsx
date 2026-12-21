@@ -1,12 +1,15 @@
 import type { MediaResource } from '@postrun/js';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import type { MediaOverlay } from '../media-overlay';
 import {
+  cardOf,
   connection,
   fakeTextLayout,
+  inPreview,
   mediaAsset,
+  previewBody,
   processingMedia,
   readyMedia,
   readyVideo,
@@ -69,7 +72,7 @@ function renderPost(
 const pins: MediaOverlay = (media) => <span data-testid="pin">{media.id}</span>;
 
 function mediaFrames() {
-  return Array.from(document.querySelectorAll('img[src^="https://cdn.test/med_"]'), (img) => {
+  return Array.from(previewBody().querySelectorAll('img[src^="https://cdn.test/med_"]'), (img) => {
     if (!(img.parentElement instanceof HTMLElement)) {
       throw new Error('a photo outside its frame');
     }
@@ -128,15 +131,15 @@ describe('<FacebookPostPreview> photos', () => {
     [8, '+3'],
   ])('dims the fifth of %i photos with the hidden count', (count, label) => {
     renderPost(photos(count));
-    expect(screen.queryByText(/^\+\d+$/)?.textContent ?? null).toBe(label);
+    expect(inPreview().queryByText(/^\+\d+$/)?.textContent ?? null).toBe(label);
   });
 
   it('reports the clicked photo, and the first hidden photo for "+N"', () => {
     const onMediaClick = vi.fn<(media: ResolvedMedia) => void>();
     renderPost(photos(8), { onMediaClick });
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
-    fireEvent.click(screen.getByRole('button', { name: '3 more photos' }));
+    fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[1]!);
+    fireEvent.click(inPreview().getByRole('button', { name: '3 more photos' }));
 
     expect(onMediaClick.mock.calls.map(([media]) => media.id)).toEqual(['med_2', 'med_6']);
   });
@@ -145,14 +148,14 @@ describe('<FacebookPostPreview> photos', () => {
     const onMediaClick = vi.fn<(media: ResolvedMedia) => void>();
     renderPost(photos(2), { onMediaClick, mediaOverlay: pins });
 
-    fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+    fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[1]!);
 
     expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'med_2' }));
   });
 
   it('draws the overlay once on every visible photo, hidden ones excluded', () => {
     renderPost(photos(8), { mediaOverlay: pins });
-    expect(screen.getAllByTestId('pin').map((pin) => pin.textContent)).toEqual([
+    expect(inPreview().getAllByTestId('pin').map((pin) => pin.textContent)).toEqual([
       'med_1',
       'med_2',
       'med_3',
@@ -163,12 +166,12 @@ describe('<FacebookPostPreview> photos', () => {
 
   it('makes nothing clickable without onMediaClick', () => {
     renderPost(photos(6));
-    expect(screen.queryAllByRole('button', { name: /photo/ })).toHaveLength(0);
+    expect(inPreview().queryAllByRole('button', { name: /photo/ })).toHaveLength(0);
   });
 
   it('holds the media slot while the photos process', () => {
     renderPost([processingMedia('med_1')]);
-    expect(screen.getByText('Processing media…')).toBeDefined();
+    expect(inPreview().getByText('Processing media…')).toBeDefined();
   });
 });
 
@@ -176,7 +179,7 @@ describe('<FacebookPostPreview> video', () => {
   it('shows a landscape video as a cover with a play button and its length', () => {
     renderPost([landscapeVideo('vid_1')], { mediaOverlay: pins });
 
-    const video = document.querySelector('video');
+    const video = previewBody().querySelector('video');
     if (!video) {
       throw new Error('no video element');
     }
@@ -184,16 +187,16 @@ describe('<FacebookPostPreview> video', () => {
     Object.defineProperty(video, 'duration', { value: 84.6 });
     fireEvent.loadedMetadata(video);
 
-    expect(screen.getByText('1:24')).toBeDefined();
-    expect(screen.getByTestId('pin').textContent).toBe('vid_1');
-    expect(screen.queryByText('Reels')).toBeNull();
+    expect(inPreview().getByText('1:24')).toBeDefined();
+    expect(inPreview().getByTestId('pin').textContent).toBe('vid_1');
+    expect(inPreview().queryByText('Reels')).toBeNull();
   });
 
   it('reports a click on the video cover', () => {
     const onMediaClick = vi.fn<(media: ResolvedMedia) => void>();
     renderPost([landscapeVideo('vid_1')], { onMediaClick });
 
-    fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+    fireEvent.click(inPreview().getByRole('button', { name: 'Video' }));
 
     expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'vid_1' }));
   });
@@ -206,20 +209,20 @@ describe('<FacebookPostPreview> video', () => {
       { video_format: 'reel' },
     );
 
-    expect(screen.getByText('Reels')).toBeDefined();
-    expect(screen.getByTestId('pin').textContent).toBe('vid_1');
-    fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+    expect(inPreview().getByText('Reels')).toBeDefined();
+    expect(inPreview().getByTestId('pin').textContent).toBe('vid_1');
+    fireEvent.click(inPreview().getByRole('button', { name: 'Video' }));
     expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'vid_1' }));
   });
   it('shows a landscape video as a Reel when video_format is reel', () => {
     renderPost([landscapeVideo('vid_1')], {}, { video_format: 'reel' });
-    expect(screen.getByText('Reels')).toBeDefined();
+    expect(inPreview().getByText('Reels')).toBeDefined();
   });
 
   it('shows a vertical video as a feed video when video_format is video', () => {
     renderPost([readyVideo('vid_1', 'facebook_page')], {}, { video_format: 'video' });
-    expect(screen.queryByText('Reels')).toBeNull();
-    expect(document.querySelector('video')?.getAttribute('src')).toBe('https://cdn.test/vid_1.mp4');
+    expect(inPreview().queryByText('Reels')).toBeNull();
+    expect(previewBody().querySelector('video')?.getAttribute('src')).toBe('https://cdn.test/vid_1.mp4');
   });
 });
 
@@ -237,9 +240,9 @@ describe('<FacebookPostPreview> link card', () => {
         linkPreview={linkPreview}
       />,
     );
-    expect(screen.getByText('embercoffee.com')).toBeDefined();
-    expect(screen.getByText(linkPreview.title)).toBeDefined();
-    expect(screen.getByText(linkPreview.description)).toBeDefined();
+    expect(inPreview().getByText('embercoffee.com')).toBeDefined();
+    expect(inPreview().getByText(linkPreview.title)).toBeDefined();
+    expect(inPreview().getByText(linkPreview.description)).toBeDefined();
   });
 
   it('shows the photos and no link card when the post has both (Q8)', () => {
@@ -256,7 +259,7 @@ describe('<FacebookPostPreview> link card', () => {
       />,
     );
     expect(mediaFrames()).toHaveLength(2);
-    expect(screen.queryByText(linkPreview.title)).toBeNull();
+    expect(inPreview().queryByText(linkPreview.title)).toBeNull();
   });
 
   it('gives custom parts no link when the post has media (Q8)', () => {
@@ -277,7 +280,7 @@ describe('<FacebookPostPreview> link card', () => {
         <LinkProbe />
       </FacebookPreviewRoot>,
     );
-    expect(screen.getByText('no link')).toBeDefined();
+    expect(inPreview().getByText('no link')).toBeDefined();
   });
 });
 
@@ -287,10 +290,10 @@ describe('<FacebookPostPreview> caption and frame', () => {
     const body = 'Our first week in the new shop, in four photos. '.repeat(4).trim();
     render(<FacebookPostPreview variant={fbVariant({ body })} connection={conn} />);
 
-    fireEvent.click(screen.getByRole('button', { name: 'See more' }));
+    fireEvent.click(inPreview().getByRole('button', { name: 'See more' }));
 
-    expect(screen.getByText(body, { exact: false }).textContent).toContain(body);
-    expect(screen.getByRole('button', { name: 'See less' })).toBeDefined();
+    expect(inPreview().getByText(body, { exact: false }).textContent).toContain(body);
+    expect(inPreview().getByRole('button', { name: 'See less' })).toBeDefined();
   });
 
   it('shows a caption as text, never as markup', () => {
@@ -300,8 +303,8 @@ describe('<FacebookPostPreview> caption and frame', () => {
         connection={conn}
       />,
     );
-    expect(document.querySelector('img[src="x"]')).toBeNull();
-    expect(screen.getByText('#embercoffee')).toBeDefined();
+    expect(previewBody().querySelector('img[src="x"]')).toBeNull();
+    expect(inPreview().getByText('#embercoffee')).toBeDefined();
   });
 
   it('highlights the caption from tokenizeCaption: a bare domain stops before the full stop', () => {
@@ -312,7 +315,7 @@ describe('<FacebookPostPreview> caption and frame', () => {
       />,
     );
     const highlighted = Array.from(
-      document.querySelectorAll<HTMLElement>('span[style*="--pr-fb-link"]'),
+      previewBody().querySelectorAll<HTMLElement>('span[style*="--pr-fb-link"]'),
       (span) => span.textContent,
     );
     expect(highlighted).toEqual(['embercoffee.com/menu', '#embercoffee']);
@@ -320,7 +323,7 @@ describe('<FacebookPostPreview> caption and frame', () => {
 
   it('shows Like, Comment and Share, never with a count', () => {
     render(<FacebookPostPreview variant={fbVariant({ body: 'Hi' })} connection={conn} />);
-    const actions = screen.getByRole('group', { name: 'Post actions' });
+    const actions = inPreview().getByRole('group', { name: 'Post actions' });
     expect(actions.textContent).toBe('LikeCommentShare');
     expect(within(actions).queryByText(/\d/)).toBeNull();
   });
@@ -334,12 +337,11 @@ describe('<FacebookPostPreview> caption and frame', () => {
     const { container } = render(
       <FacebookPostPreview variant={fbVariant({ body: 'Hi' })} connection={conn} theme={theme} />,
     );
-    const card = container.firstElementChild;
-    expect(card instanceof HTMLElement && card.style.colorScheme).toBe(colorScheme);
+    expect(cardOf(container).style.colorScheme).toBe(colorScheme);
   });
 
   it("prompts for a post when there's nothing to show yet", () => {
     render(<FacebookPostPreview variant={fbVariant()} connection={conn} />);
-    expect(screen.getByText("What's on your mind?")).toBeDefined();
+    expect(inPreview().getByText("What's on your mind?")).toBeDefined();
   });
 });

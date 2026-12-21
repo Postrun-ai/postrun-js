@@ -87,12 +87,28 @@ export type {
   TikTokCaptionFieldProps,
   TikTokTheme,
 } from './tiktok';
+export {
+  YouTubePostPreview,
+  YouTubePreviewRoot,
+  YouTubePreviewContent,
+  YouTubePreviewHeader,
+  YouTubePreviewActions,
+  YouTubePreviewBody,
+  useYouTubePreview,
+  YouTubeUploadNotice,
+} from './youtube';
+export type {
+  YouTubePostPreviewProps,
+  YouTubePreviewRootProps,
+  YouTubePreviewData,
+  YouTubeUploadNoticeProps,
+  YouTubeTheme,
+} from './youtube';
 export { isReadyMedia } from './types';
 export type {
   PreviewConnection,
   ResolvedMedia,
   ReadyMedia,
-  XPreviewQuotedTweet,
   PreviewMediaKind,
   ReadPostVariant,
   XPreviewVariant,
@@ -100,6 +116,7 @@ export type {
   TikTokPreviewVariant,
   InstagramPreviewVariant,
   FacebookPreviewVariant,
+  YouTubePreviewVariant,
 } from './types';
 export {
   FacebookPostPreview,

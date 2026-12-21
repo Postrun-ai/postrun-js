@@ -5,6 +5,7 @@ import { InstagramDemo } from './InstagramDemo';
 import { LinkedInDemo } from './LinkedInDemo';
 import { TikTokDemo } from './TikTokDemo';
 import { XDemo } from './XDemo';
+import { YouTubeDemo } from './YouTubeDemo';
 
 const NETWORKS = [
   { key: 'tiktok', label: 'TikTok', Demo: TikTokDemo },
@@ -13,6 +14,7 @@ const NETWORKS = [
   { key: 'instagram', label: 'Instagram', Demo: InstagramDemo },
   { key: 'facebook', label: 'Facebook', Demo: FacebookDemo },
   { key: 'xlink', label: 'X link card', Demo: XLinkCardDemo },
+  { key: 'youtube', label: 'YouTube', Demo: YouTubeDemo },
 ] as const;
 
 type Network = (typeof NETWORKS)[number]['key'];

@@ -5,6 +5,7 @@ import type { CSSProperties, ReactNode } from 'react';
 
 import type { MediaResource } from '@postrun/js';
 
+import { PreviewHost } from '../PreviewHost';
 import { createPreviewContext } from '../context';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
@@ -61,6 +62,10 @@ export interface InstagramPreviewRootProps {
   hideCounts?: boolean;
   className?: string;
   style?: CSSProperties;
+  /** Render inside a shadow root, so the page's CSS can't reach the card and
+   * the card's can't leak out. Default true. Set false when your own CSS must
+   * style parts you pass as children. */
+  isolated?: boolean;
   /** Drawn over each photo, carousel slide or reel video, placed over the whole
    * photo (pins, badges). */
   mediaOverlay?: MediaOverlay;
@@ -130,30 +135,35 @@ function usePreviewData({
 }
 
 interface FeedFrameProps
-  extends Pick<InstagramPreviewRootProps, 'theme' | 'className' | 'style' | 'children'> {
+  extends Pick<
+    InstagramPreviewRootProps,
+    'theme' | 'className' | 'style' | 'isolated' | 'children'
+  > {
   data: InstagramPreviewData;
 }
 
-function FeedFrame({ data, theme = 'auto', className, style, children }: FeedFrameProps) {
+function FeedFrame({ data, theme = 'auto', className, style, isolated, children }: FeedFrameProps) {
   return (
     <InstagramPreviewProvider value={data}>
-      <div className={className} style={{ ...cardStyle(theme), ...style }}>
-        {children}
-      </div>
+      <PreviewHost
+        isolated={isolated}
+        maxWidth={470}
+        className={className}
+        style={{ ...paletteVars(), ...style }}
+      >
+        <div style={cardStyle(theme)}>{children}</div>
+      </PreviewHost>
     </InstagramPreviewProvider>
   );
 }
 
 function cardStyle(theme: InstagramTheme): CSSProperties {
   return {
-    ...paletteVars(),
     colorScheme: colorSchemeFor(theme),
     background: varRef(IG_VAR.bg),
     color: varRef(IG_VAR.text),
     border: `1px solid ${varRef(IG_VAR.border)}`,
     borderRadius: 8,
-    width: '100%',
-    maxWidth: 470,
     boxSizing: 'border-box',
     overflow: 'hidden',
     fontFamily:
@@ -234,6 +244,7 @@ function InstagramPostPreviewImpl({
         onMediaClick={onMediaClick}
         className={frame.className}
         style={frame.style}
+        isolated={frame.isolated}
       />
     );
   }

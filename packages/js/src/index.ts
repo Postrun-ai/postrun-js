@@ -98,18 +98,24 @@ export type { XPoll } from './x';
 // Analytics presentation: which metrics apply to a post type, their labels and
 // units, an account's headline numbers and its trend series.
 export {
+  accountMetricNote,
   accountMetricRows,
+  accountMetricSkeleton,
   accountTrend,
   formatMetric,
   hasAnalytics,
   hasPostAnalytics,
   postMetricRows,
+  postMetricSections,
+  postMetricSkeleton,
 } from './analytics';
 export type {
   AnalyticsPlatform,
   MetricFormat,
   MetricPoint,
   MetricRow,
+  MetricSection,
+  MetricSeries,
   MetricValue,
 } from './analytics';
 
@@ -146,6 +152,31 @@ export type {
   TikTokBrandKind,
   AudiencePrivacyChoice,
 } from './tiktok-options';
+
+export {
+  defaultYouTubeOptions,
+  youtubeMissingFields,
+  youtubeOptionsReady,
+  youtubeSettings,
+  youtubeOptionsFromSettings,
+  addYouTubeTags,
+  YOUTUBE_TERMS_URL,
+  YOUTUBE_MOBILE_TERMS_URL,
+  YOUTUBE_UPLOAD_NOTICE,
+  YOUTUBE_PRIVACY_OPTIONS,
+  YOUTUBE_MADE_FOR_KIDS_OPTIONS,
+  YOUTUBE_MADE_FOR_KIDS_NOTICE,
+  YOUTUBE_MADE_FOR_KIDS_HELP_URL,
+  YOUTUBE_LICENSE_OPTIONS,
+  YOUTUBE_DEFAULTS,
+} from './youtube-options';
+export type {
+  YouTubeOptionsValue,
+  YouTubePrivacyStatus,
+  YouTubeLicense,
+  YouTubeRequiredField,
+  YouTubeMissingField,
+} from './youtube-options';
 
 export {
   buildCreatePost,

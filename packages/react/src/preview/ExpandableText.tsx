@@ -19,6 +19,7 @@ export function ExpandableText({
   render = (shown) => shown,
   lines = 2,
   toggleColor,
+  toggleWeight = TOGGLE_WEIGHT,
   moreLabel = 'more',
   lessLabel = 'less',
   style,
@@ -28,6 +29,7 @@ export function ExpandableText({
   lines?: number;
   /** Color of the "more"/"less" toggle. Defaults to inheriting the text color. */
   toggleColor?: string;
+  toggleWeight?: number;
   moreLabel?: string;
   lessLabel?: string;
   style?: CSSProperties;
@@ -53,7 +55,7 @@ export function ExpandableText({
     }
     const { copy } = markup.current;
     const measure = () => {
-      const next = findFold(text, fitsIn(el, copy, { length: text.length, lines, moreLabel }));
+      const next = findFold(text, fitsIn(el, copy, { length: text.length, lines, moreLabel, toggleWeight }));
       setFold((prev) => (prev?.text === text && prev.end === next ? prev : { text, end: next }));
     };
     measure();
@@ -65,14 +67,14 @@ export function ExpandableText({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [text, lines, moreLabel, expanded]);
+  }, [text, lines, moreLabel, toggleWeight, expanded]);
 
   const toggle = (label: string) => (
     <button
       type="button"
       aria-expanded={expanded}
       onClick={() => setExpanded(!expanded)}
-      style={{ ...toggleStyle, color: toggleColor ?? 'inherit' }}
+      style={{ ...toggleStyle, fontWeight: toggleWeight, color: toggleColor ?? 'inherit' }}
     >
       {label}
     </button>
@@ -147,7 +149,12 @@ export function findFold(text: string, fits: (end: number) => boolean): number {
 function fitsIn(
   el: HTMLElement,
   copy: DocumentFragment,
-  { length, lines, moreLabel }: { length: number; lines: number; moreLabel: string },
+  {
+    length,
+    lines,
+    moreLabel,
+    toggleWeight,
+  }: { length: number; lines: number; moreLabel: string; toggleWeight: number },
 ) {
   return (end: number) => {
     const probe = document.createElement('div');
@@ -159,7 +166,7 @@ function fitsIn(
       const maxHeight = (lines + 0.5) * probe.offsetHeight;
       probe.replaceChildren(
         ...(end < length
-          ? [firstChars(copy, end), ELLIPSIS, moreReplica(moreLabel)]
+          ? [firstChars(copy, end), ELLIPSIS, moreReplica(moreLabel, toggleWeight)]
           : [copy.cloneNode(true)]),
       );
       return probe.offsetHeight <= maxHeight;
@@ -189,9 +196,9 @@ function firstChars(markup: DocumentFragment, count: number): Node {
 }
 
 /** Same width as the real "more" button: same text, same weight, inherited font. */
-function moreReplica(label: string): HTMLElement {
+function moreReplica(label: string, weight: number): HTMLElement {
   const replica = document.createElement('span');
-  replica.style.fontWeight = String(TOGGLE_WEIGHT);
+  replica.style.fontWeight = String(weight);
   replica.textContent = label;
   return replica;
 }
@@ -219,6 +226,5 @@ const toggleStyle: CSSProperties = {
   border: 0,
   background: 'transparent',
   font: 'inherit',
-  fontWeight: TOGGLE_WEIGHT,
   cursor: 'pointer',
 };

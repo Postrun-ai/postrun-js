@@ -1,5 +1,5 @@
 import type { TikTokCreatorInfo } from '@postrun/js';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -9,7 +9,11 @@ import {
   XPostPreview,
   type ReadPostVariant,
 } from '../index';
-import { connection, readyMedia } from './test-helpers';
+import {
+  connection,
+  inPreview,
+  readyMedia,
+} from './test-helpers';
 
 // These cases are type tests as much as render tests: `pnpm typecheck` covers
 // this file, and each variant below used to be rejected by the preview props.
@@ -46,7 +50,7 @@ describe('a preview variant needs only what the preview reads', () => {
     ],
   ])('%s renders without connection_id or required settings', (_, preview) => {
     render(preview);
-    expect(screen.getByText(new RegExp(BODY))).toBeDefined();
+    expect(inPreview().getByText(new RegExp(BODY))).toBeDefined();
   });
 
   it('renders a fetched variant with new draft media spread in', () => {
@@ -61,7 +65,7 @@ describe('a preview variant needs only what the preview reads', () => {
       status: 'draft',
       result: null,
       error: null,
-      warning: null,
+      warnings: [],
       platform_status: null,
       media: [],
       settings: { visibility: 'PUBLIC' },
@@ -73,6 +77,6 @@ describe('a preview variant needs only what the preview reads', () => {
         media={[readyMedia('m2', 'linkedin', { alt_text: 'new photo' })]}
       />,
     );
-    expect(screen.getByAltText('new photo')).toBeDefined();
+    expect(inPreview().getByAltText('new photo')).toBeDefined();
   });
 });

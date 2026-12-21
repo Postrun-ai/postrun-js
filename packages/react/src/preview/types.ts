@@ -43,6 +43,11 @@ export type LinkedInPreviewVariant = PreviewVariant<'linkedin'>;
 export type TikTokPreviewVariant = PreviewVariant<'tiktok'>;
 export type InstagramPreviewVariant = PreviewVariant<'instagram'>;
 export type FacebookPreviewVariant = PreviewVariant<'facebook_page'>;
+/** A fetched YouTube variant also carries its server-derived `post_type`, which
+ * picks the Short or the long-form layout. */
+export type YouTubePreviewVariant = PreviewVariant<'youtube'> & {
+  post_type?: PostVariant['post_type'];
+};
 
 /**
  * The author a preview header renders. It is DERIVED from the SDK `Connection`
@@ -105,17 +110,3 @@ export function isReadyMedia(item: ResolvedMedia): item is ReadyMedia {
   return item.state === 'ready';
 }
 
-/**
- * Content for the nested quoted card. Supplied separately because our schema
- * carries only an opaque `quote_tweet_id` (no quoted text/author/media).
- */
-export interface XPreviewQuotedTweet {
-  /** The quoted account's display name. */
-  name: string;
-  /** The quoted account's @handle. */
-  username?: string | null;
-  /** The quoted account's avatar URL. */
-  avatar_url?: string | null;
-  body?: string;
-  media?: ResolvedMedia[];
-}

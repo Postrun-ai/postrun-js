@@ -3,11 +3,13 @@ import type {
   TikTokCreatorInfo,
   TikTokPostVariant,
 } from '@postrun/js';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
 import {
   cardOf,
+  inPreview,
+  previewBody,
   processingMedia,
   readyMedia,
   readyVideo,
@@ -89,9 +91,9 @@ describe('<TikTokPostPreview>', () => {
     render(
       <TikTokPostPreview variant={ttVariant()} creatorInfo={creatorInfo} media={videoMedia} />,
     );
-    expect(screen.getByText('acmestudio')).toBeDefined();
-    expect(screen.getByText(/spring shoot/)).toBeDefined();
-    expect(screen.getByText(/Original sound - Acme Studio/)).toBeDefined();
+    expect(inPreview().getByText('acmestudio')).toBeDefined();
+    expect(inPreview().getByText(/spring shoot/)).toBeDefined();
+    expect(inPreview().getByText(/Original sound - Acme Studio/)).toBeDefined();
   });
 
   it('shows dashes for counts (never fabricated numbers)', () => {
@@ -99,33 +101,33 @@ describe('<TikTokPostPreview>', () => {
       <TikTokPostPreview variant={ttVariant()} creatorInfo={creatorInfo} media={videoMedia} />,
     );
     // like / comment / bookmark / share
-    expect(screen.getAllByText('‑‑‑')).toHaveLength(4);
+    expect(inPreview().getAllByText('‑‑‑')).toHaveLength(4);
   });
 
   it('renders a <video> for a video post', () => {
-    const { container } = render(
+    render(
       <TikTokPostPreview variant={ttVariant()} creatorInfo={creatorInfo} media={videoMedia} />,
     );
-    expect(container.querySelector('video')).not.toBeNull();
+    expect(previewBody().querySelector('video')).not.toBeNull();
   });
 
   it('renders an image carousel for a photo post', () => {
-    const { container } = render(
+    render(
       <TikTokPostPreview
         variant={ttVariant({ media: [{ media_id: 'a' }, { media_id: 'b' }] })}
         creatorInfo={creatorInfo}
         media={photoMedia}
       />,
     );
-    expect(container.querySelector('video')).toBeNull();
-    expect(container.querySelectorAll('img').length).toBeGreaterThan(0);
+    expect(previewBody().querySelector('video')).toBeNull();
+    expect(previewBody().querySelectorAll('img').length).toBeGreaterThan(0);
   });
 
   it('shows the AIGC label only when is_ai_generated is set', () => {
     const { rerender } = render(
       <TikTokPostPreview variant={ttVariant()} creatorInfo={creatorInfo} media={videoMedia} />,
     );
-    expect(screen.queryByText('Creator labeled as AI-generated')).toBeNull();
+    expect(inPreview().queryByText('Creator labeled as AI-generated')).toBeNull();
 
     rerender(
       <TikTokPostPreview
@@ -134,7 +136,7 @@ describe('<TikTokPostPreview>', () => {
         media={videoMedia}
       />,
     );
-    expect(screen.getByText('Creator labeled as AI-generated')).toBeDefined();
+    expect(inPreview().getByText('Creator labeled as AI-generated')).toBeDefined();
   });
 
   it('shows the commercial label from the disclosure toggles', () => {
@@ -145,7 +147,7 @@ describe('<TikTokPostPreview>', () => {
         media={videoMedia}
       />,
     );
-    expect(screen.getByText('Promotional content')).toBeDefined();
+    expect(inPreview().getByText('Promotional content')).toBeDefined();
 
     rerender(
       <TikTokPostPreview
@@ -154,7 +156,7 @@ describe('<TikTokPostPreview>', () => {
         media={videoMedia}
       />,
     );
-    expect(screen.getByText('Paid partnership')).toBeDefined();
+    expect(inPreview().getByText('Paid partnership')).toBeDefined();
   });
 
   it('shows a processing skeleton when the asset is still processing', () => {
@@ -165,7 +167,7 @@ describe('<TikTokPostPreview>', () => {
         media={[processingMedia('med_1')]}
       />,
     );
-    expect(screen.getByText('Processing media…')).toBeDefined();
+    expect(inPreview().getByText('Processing media…')).toBeDefined();
   });
 
   it('shows the empty state when there is no media', () => {
@@ -176,7 +178,7 @@ describe('<TikTokPostPreview>', () => {
         media={[]}
       />,
     );
-    expect(screen.getByText('No media yet')).toBeDefined();
+    expect(inPreview().getByText('No media yet')).toBeDefined();
   });
 
   it('accepts a FETCHED (read-shape) variant straight from the API', () => {
@@ -190,7 +192,7 @@ describe('<TikTokPostPreview>', () => {
       status: 'draft',
       result: null,
       error: null,
-      warning: null,
+      warnings: [],
       platform_status: null,
       media: [
         {
@@ -204,12 +206,12 @@ describe('<TikTokPostPreview>', () => {
     };
     // No `media` prop — the read variant carries its asset inline.
     render(<TikTokPostPreview variant={fetched} creatorInfo={creatorInfo} />);
-    expect(screen.getByText(/fetched tiktok post/)).toBeDefined();
+    expect(inPreview().getByText(/fetched tiktok post/)).toBeDefined();
   });
 
   describe('media overlay and click', () => {
     const overlay = (item: { id: string }) => <span data-testid="overlay">{item.id}</span>;
-    const overlaid = () => screen.getAllByTestId('overlay').map((el) => el.textContent);
+    const overlaid = () => inPreview().getAllByTestId('overlay').map((el) => el.textContent);
 
     function renderPost(ids: string[], media: typeof photoMedia) {
       const onMediaClick = vi.fn();
@@ -229,24 +231,24 @@ describe('<TikTokPostPreview>', () => {
       const onMediaClick = renderPost(['med_1'], videoMedia);
       expect(overlaid()).toEqual(['med_1']);
 
-      fireEvent.click(screen.getByText(/spring shoot/));
+      fireEvent.click(inPreview().getByText(/spring shoot/));
       expect(onMediaClick).not.toHaveBeenCalled();
 
-      fireEvent.click(screen.getByRole('button', { name: 'Video' }));
+      fireEvent.click(inPreview().getByRole('button', { name: 'Video' }));
       expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'med_1' }));
     });
 
     it('draws the overlay on every photo and reports the clicked one', () => {
       const onMediaClick = renderPost(['a', 'b'], photoMedia);
       expect(overlaid()).toEqual(['a', 'b']);
-      fireEvent.click(screen.getAllByRole('button', { name: 'Photo' })[1]!);
+      fireEvent.click(inPreview().getAllByRole('button', { name: 'Photo' })[1]!);
       expect(onMediaClick).toHaveBeenCalledWith(expect.objectContaining({ id: 'b' }));
     });
   });
 
   describe('hideCounts and theme', () => {
     it('shows the rail’s icons without counts or dashes with hideCounts', () => {
-      const { container } = render(
+      render(
         <TikTokPostPreview
           variant={ttVariant()}
           creatorInfo={creatorInfo}
@@ -254,8 +256,8 @@ describe('<TikTokPostPreview>', () => {
           hideCounts
         />,
       );
-      expect(screen.queryAllByText('‑‑‑')).toHaveLength(0);
-      expect(container.querySelectorAll('svg').length).toBeGreaterThanOrEqual(4);
+      expect(inPreview().queryAllByText('‑‑‑')).toHaveLength(0);
+      expect(previewBody().querySelectorAll('svg').length).toBeGreaterThanOrEqual(4);
     });
 
     it('stays dark whatever the host’s scheme', () => {
@@ -274,7 +276,7 @@ describe('<TikTokPostPreview>', () => {
         media={videoMedia}
       />,
     );
-    expect(screen.getByText('#oatlatte')).toBeDefined();
-    expect(screen.getByText('@acme.studio')).toBeDefined();
+    expect(inPreview().getByText('#oatlatte')).toBeDefined();
+    expect(inPreview().getByText('@acme.studio')).toBeDefined();
   });
 });

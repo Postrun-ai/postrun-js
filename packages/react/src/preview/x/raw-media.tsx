@@ -50,14 +50,10 @@ export function twitterMediaUrl(src: string): string {
 
 /** Build the transformed-src → raw-src lookup for a set of resolved media (image
  * src and any video poster). */
-export function rawSrcLookup(
-  ...lists: readonly (readonly ReadyMedia[])[]
-): Map<string, string> {
+export function rawSrcLookup(media: readonly ReadyMedia[]): Map<string, string> {
   const map = new Map<string, string>();
-  for (const list of lists) {
-    for (const item of list) {
-      map.set(twitterMediaUrl(toReactTweetSrc(item.src)), item.src);
-    }
+  for (const item of media) {
+    map.set(twitterMediaUrl(toReactTweetSrc(item.src)), item.src);
   }
   return map;
 }

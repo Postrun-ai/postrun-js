@@ -74,8 +74,16 @@ export function useInfiniteList<TItem>(args: {
   return {
     items: query.data?.pages.flatMap((page) => page.data) ?? [],
     total: query.data?.pages[0]?.total ?? 0,
+    // By default `fetchNextPage` cancels a refetch in progress, which would
+    // drop the fresher pages it was about to bring.
     loadMore: () => {
-      void query.fetchNextPage();
+      const now = queryClient.getQueryState(args.queryKey);
+      const refetching =
+        now?.fetchStatus === 'fetching' && !now.fetchMeta?.fetchMore;
+      const settled = refetching
+        ? query.refetch({ cancelRefetch: false })
+        : Promise.resolve();
+      void settled.then(() => query.fetchNextPage({ cancelRefetch: false }));
     },
     hasMore: query.hasNextPage,
     isLoading: query.isLoading,

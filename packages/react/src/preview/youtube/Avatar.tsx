@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 
+import { useAvatarSrc } from '../avatar-src';
+
 export function Avatar({
   url,
   name,
@@ -11,6 +13,7 @@ export function Avatar({
   size: number;
   radius?: number | string;
 }) {
+  const { src, onError } = useAvatarSrc(url);
   const style: CSSProperties = {
     width: size,
     height: size,
@@ -19,8 +22,8 @@ export function Avatar({
     flexShrink: 0,
     display: 'block',
   };
-  if (url) {
-    return <img src={url} alt="" style={style} />;
+  if (src) {
+    return <img src={src} alt="" onError={onError} style={style} />;
   }
   return (
     <span

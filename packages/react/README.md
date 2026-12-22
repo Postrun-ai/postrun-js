@@ -43,9 +43,10 @@ calls `getToken` to supply it. The secret key never touches the browser.
 `useCreatePost` · `useUpdatePost` · `useDeletePost`
 
 Lists paginate with the `*Infinite` hooks — a clean append-style surface
-(`{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`). The calendar
-and post hooks poll live while a post is publishing and stop the moment it
-settles, so a scheduled post visibly transitions with no manual refetch.
+(`{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`). The
+calendar, post and `usePostsInfinite` hooks poll live while a post is publishing
+and stop the moment it settles, so a scheduled post visibly transitions with no
+manual refetch.
 
 Composite, opinionated UI (a post composer, a calendar grid) is **deliberately
 not shipped** — that's your product and your taste. Build it from the hooks above.

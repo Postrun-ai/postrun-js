@@ -39,6 +39,7 @@ import { useConnections } from './connections';
 import { usePostrun } from './context';
 import { useInfiniteList } from './infinite-list';
 import { postKeys } from './keys';
+import { useLivePosts } from './live-posts';
 
 /**
  * A post's status as it appears on the RESPONSE (not the list `status` filter) —
@@ -96,12 +97,19 @@ export function usePosts(query?: ListPostsQuery) {
  * `pageSize` defaults to 20. Filters are the same as `usePosts` minus paging,
  * which the hook owns. Shares list-cache invalidation with the other post hooks,
  * so a create/update/delete refreshes it automatically.
+ *
+ * It is live by default: while a matching post is publishing, and from the
+ * moment a scheduled one is due, it checks every 5s and refetches when a post
+ * moves. A post joins or leaves a `status`-filtered list as its status changes.
+ * It also refetches when the window regains focus. Pass `{ live: false }` to
+ * opt out.
  */
 export function usePostsInfinite(
   filters?: Omit<ListPostsQuery, 'limit' | 'offset'>,
-  options?: { pageSize?: number },
+  options?: { pageSize?: number } & LiveOptions,
 ) {
   const { client } = usePostrun();
+  useLivePosts(filters, options?.live !== false);
   return useInfiniteList<Post>({
     queryKey: postKeys.infinite(filters),
     limit: options?.pageSize,

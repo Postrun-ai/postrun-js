@@ -2,6 +2,9 @@ import type { CSSProperties } from 'react';
 import { LuEllipsis } from 'react-icons/lu';
 import { type EnrichedTweet, type TwitterComponents, Verified } from 'react-tweet';
 
+import { useAvatarSrc } from '../avatar-src';
+import { PLACEHOLDER_AVATAR } from './to-tweet';
+
 const AVATAR_SIZE = 40;
 
 /** The feed's avatar column: a 40px round photo the post sits beside. */
@@ -12,15 +15,20 @@ export function XAvatar({
   tweet: EnrichedTweet;
   components: TwitterComponents;
 }) {
-  const Avatar = components.AvatarImg ?? 'img';
+  const { src, onError } = useAvatarSrc(tweet.user.profile_image_url_https);
+  const photo = {
+    src: src ?? PLACEHOLDER_AVATAR,
+    alt: tweet.user.name,
+    width: AVATAR_SIZE,
+    height: AVATAR_SIZE,
+  };
   return (
     <div style={AVATAR}>
-      <Avatar
-        src={tweet.user.profile_image_url_https}
-        alt={tweet.user.name}
-        width={AVATAR_SIZE}
-        height={AVATAR_SIZE}
-      />
+      {components.AvatarImg ? (
+        <components.AvatarImg {...photo} />
+      ) : (
+        <img {...photo} onError={onError} />
+      )}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react';
 import { FiMoreHorizontal } from 'react-icons/fi';
 import { MdVerified } from 'react-icons/md';
 
+import { useAvatarSrc } from '../avatar-src';
 import { IG_VAR, varRef } from './theme';
 
 /** The Instagram header's identity view-model — `username`/`avatar_url` derive
@@ -35,10 +36,12 @@ export function Header({
   author: InstagramAuthor;
   collaborators: readonly string[];
 }) {
+  const avatar = useAvatarSrc(author.avatar_url);
   return (
     <div style={rowStyle}>
       <img
-        src={author.avatar_url ?? PLACEHOLDER_AVATAR}
+        src={avatar.src ?? PLACEHOLDER_AVATAR}
+        onError={avatar.onError}
         alt=""
         width={32}
         height={32}

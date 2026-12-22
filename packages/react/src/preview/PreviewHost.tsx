@@ -1,10 +1,11 @@
 'use client';
 
 import type { CSSProperties, ReactNode } from 'react';
-import root from 'react-shadow';
+import { createProxy } from 'react-shadow';
 
-// react-shadow types its hosts as an index signature, so `root.div` reads as possibly undefined.
-const ShadowDiv = root.div ?? missingHost();
+// Named import on purpose: react-shadow is CommonJS in Node, where its default import is the whole module.
+// Its types are an index signature, so `div` reads as possibly undefined.
+const ShadowDiv = createProxy({}, 'core', ({ children }) => children).div ?? missingHost();
 
 function missingHost(): never {
   throw new Error('react-shadow did not provide a div host');

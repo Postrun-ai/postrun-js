@@ -2,6 +2,7 @@ import type { LinkedInPostVariant } from '@postrun/js';
 import { FiGlobe, FiUsers } from 'react-icons/fi';
 import { LuBadgeCheck } from 'react-icons/lu';
 
+import { useAvatarSrc } from '../avatar-src';
 import { LI_VAR, varRef } from './theme';
 
 /** The LinkedIn header's identity view-model — `name`/`avatar_url` derive from
@@ -40,10 +41,12 @@ export interface HeaderProps {
 }
 
 export function Header({ author, visibility, time = 'Now' }: HeaderProps) {
+  const avatar = useAvatarSrc(author.avatar_url);
   return (
     <div style={{ display: 'flex', gap: 8, padding: '12px 16px 0' }}>
       <img
-        src={author.avatar_url ?? PLACEHOLDER_AVATAR}
+        src={avatar.src ?? PLACEHOLDER_AVATAR}
+        onError={avatar.onError}
         alt=""
         width={48}
         height={48}

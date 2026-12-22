@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { LuEllipsis, LuGlobe } from 'react-icons/lu';
 
+import { useAvatarSrc } from '../avatar-src';
 import { useFacebookPreview } from './context';
 import { FB } from './theme';
 
@@ -12,9 +13,11 @@ const PLACEHOLDER_AVATAR =
   );
 
 export function Avatar({ src, size }: { src?: string | null; size: number }) {
+  const avatar = useAvatarSrc(src);
   return (
     <img
-      src={src ?? PLACEHOLDER_AVATAR}
+      src={avatar.src ?? PLACEHOLDER_AVATAR}
+      onError={avatar.onError}
       alt=""
       width={size}
       height={size}

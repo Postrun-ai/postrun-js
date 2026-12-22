@@ -68,7 +68,7 @@ describe('usePostsInfinite', () => {
   it('appends pages on loadMore, page by page, until exhausted', async () => {
     const calls = pagedFetch(['p1', 'p2', 'p3']);
     const { result } = renderHook(
-      () => usePostsInfinite(undefined, { pageSize: 1 }),
+      () => usePostsInfinite(undefined, { pageSize: 1, live: false }),
       { wrapper: testWrapper() },
     );
 
@@ -93,9 +93,10 @@ describe('usePostsInfinite', () => {
 
   it('loadMore is a no-op once hasMore is false', async () => {
     const calls = pagedFetch(['only']);
-    const { result } = renderHook(() => usePostsInfinite(), {
-      wrapper: testWrapper(),
-    });
+    const { result } = renderHook(
+      () => usePostsInfinite(undefined, { live: false }),
+      { wrapper: testWrapper() },
+    );
 
     await waitFor(() => expect(result.current.hasMore).toBe(false));
     act(() => result.current.loadMore());
@@ -106,7 +107,11 @@ describe('usePostsInfinite', () => {
   it('forwards filters and page size to the request', async () => {
     const calls = pagedFetch(['p1']);
     renderHook(
-      () => usePostsInfinite({ profile_id: 'prof_1', status: ['scheduled'] }, { pageSize: 5 }),
+      () =>
+        usePostsInfinite(
+          { profile_id: 'prof_1', status: ['scheduled'] },
+          { pageSize: 5, live: false },
+        ),
       { wrapper: testWrapper() },
     );
 

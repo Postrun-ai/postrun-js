@@ -1,5 +1,20 @@
 # @postrun/react
 
+## 6.2.0
+
+### Minor Changes
+
+- `usePostsInfinite` is now live. While a post it covers is publishing, and from the moment a scheduled one is due, it checks every 5 seconds and refetches the list when a post moves, so a post changes status, or joins and leaves a `status`-filtered list, with no manual refetch. It asks for the posts in flight only, one request however many pages are loaded, and nothing while no post is in flight or the tab is hidden. It also refetches when the window regains focus. Pass `{ live: false }` for the old behavior.
+
+  `loadMore()` on every `*Infinite` hook no longer cancels a refetch in progress. It waits for it, then loads the next page.
+
+### Patch Changes
+
+- A profile picture that fails to load no longer shows the browser's broken-image icon in the post previews. Each preview falls back to the placeholder it shows for an account with no picture. If you pass your own `components.AvatarImg` to the X preview, it still handles its own load errors.
+- Importing `@postrun/react` in plain Node ESM no longer throws `react-shadow did not provide a div host`.
+- `YouTubePostPreview` uses the full width of the card: Subscribe sits at the right edge, the action buttons share the row, and the spacing is even.
+  - @postrun/js@6.2.0
+
 ## 6.1.0
 
 ### Minor Changes

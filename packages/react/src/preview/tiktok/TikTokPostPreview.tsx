@@ -6,6 +6,7 @@ import type { CSSProperties, ReactNode } from 'react';
 import type { TikTokCreatorInfo } from '@postrun/js';
 
 import { PreviewHost } from '../PreviewHost';
+import { useAvatarSrc } from '../avatar-src';
 import { createPreviewContext } from '../context';
 import type { MediaClick, MediaOverlay } from '../media-overlay';
 import { resolveVariantMedia } from '../media-resolver';
@@ -205,8 +206,9 @@ function RailAction({ icon, count }: { icon: ReactNode; count?: string }) {
 }
 
 function Avatar({ url, name }: { url: string | null; name: string }) {
-  if (url) {
-    return <img src={url} alt={name} style={avatarStyle} />;
+  const { src, onError } = useAvatarSrc(url);
+  if (src) {
+    return <img src={src} alt={name} onError={onError} style={avatarStyle} />;
   }
   return (
     <div style={{ ...avatarStyle, ...avatarFallbackStyle }}>
@@ -217,9 +219,10 @@ function Avatar({ url, name }: { url: string | null; name: string }) {
 
 /** The spinning music disc at the bottom of the rail (avatar inside a vinyl). */
 function Disc({ url }: { url: string | null }) {
+  const { src, onError } = useAvatarSrc(url);
   return (
     <div style={discStyle}>
-      {url ? <img src={url} alt="" style={discImgStyle} /> : null}
+      {src ? <img src={src} alt="" onError={onError} style={discImgStyle} /> : null}
     </div>
   );
 }

@@ -44,7 +44,7 @@ export interface ToTweetInput {
 
 /** Neutral placeholder avatar (a grey circle) for when no avatar is supplied —
  * keeps the header from showing a broken image. */
-const PLACEHOLDER_AVATAR =
+export const PLACEHOLDER_AVATAR =
   'data:image/svg+xml;utf8,' +
   encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48">' +

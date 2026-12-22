@@ -301,20 +301,22 @@ export function YouTubePreviewActions() {
         </span>
       </div>
       <div aria-hidden style={actionRowStyle}>
-        <span style={{ ...actionStyle, width: 56, borderRadius: '20px 0 0 20px' }}>
-          <LikeIcon />
-          <span style={likeDividerStyle} />
+        <span style={ratingStyle}>
+          <span style={actionStyle}>
+            <LikeIcon />
+            <span style={likeDividerStyle} />
+          </span>
+          <span style={actionStyle}>
+            <DislikeIcon />
+          </span>
         </span>
-        <span style={{ ...actionStyle, width: 56, borderRadius: '0 20px 20px 0' }}>
-          <DislikeIcon />
-        </span>
-        <span style={{ ...actionStyle, marginLeft: 8 }}>
+        <span style={{ ...actionStyle, borderRadius: 20 }}>
           <ShareIcon />
         </span>
-        <span style={{ ...actionStyle, marginLeft: 8 }}>
+        <span style={{ ...actionStyle, borderRadius: 20 }}>
           <SaveIcon />
         </span>
-        <span style={{ ...actionStyle, marginLeft: 8 }}>
+        <span style={{ ...actionStyle, borderRadius: 20 }}>
           <MoreIcon />
         </span>
       </div>
@@ -453,7 +455,7 @@ const statusPillStyle: CSSProperties = {
 };
 
 const titleStyle: CSSProperties = {
-  margin: `12px ${SIDE}px 0`,
+  margin: `16px ${SIDE}px 0`,
   fontSize: 18,
   lineHeight: '24px',
   fontWeight: 600,
@@ -479,16 +481,17 @@ const channelRowStyle: CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   height: 42,
-  margin: `8px ${SIDE}px 0`,
+  margin: `12px ${SIDE}px 0`,
   minWidth: 0,
 };
 
 const channelTextStyle: CSSProperties = {
   display: 'flex',
   flexDirection: 'column',
+  flex: 1,
   minWidth: 0,
   marginLeft: 12,
-  marginRight: 24,
+  marginRight: 16,
 };
 
 const ellipsis: CSSProperties = {
@@ -526,18 +529,23 @@ const subscribeStyle: CSSProperties = {
 
 const actionRowStyle: CSSProperties = {
   display: 'flex',
-  height: 36,
-  margin: `12px ${SIDE}px 0`,
+  gap: 8,
+  margin: `16px ${SIDE}px 0`,
+};
+
+const ratingStyle: CSSProperties = {
+  display: 'flex',
+  flex: 2,
+  borderRadius: 20,
+  overflow: 'hidden',
 };
 
 const actionStyle: CSSProperties = {
   position: 'relative',
   display: 'grid',
   placeItems: 'center',
-  flexShrink: 0,
-  width: 40,
+  flex: 1,
   height: 40,
-  borderRadius: 20,
   background: varRef(YT_VAR.chip),
 };
 
@@ -551,7 +559,7 @@ const likeDividerStyle: CSSProperties = {
 };
 
 const descriptionStyle: CSSProperties = {
-  margin: `12px ${SIDE}px 0`,
+  margin: `16px ${SIDE}px 0`,
   padding: 12,
   borderRadius: 12,
   background: varRef(YT_VAR.chip),

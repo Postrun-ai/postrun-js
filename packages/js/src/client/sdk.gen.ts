@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, PostsApproveData, PostsApproveErrors, PostsApproveResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRejectData, PostsRejectErrors, PostsRejectResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalErrors, ProfilesSetRequiresApprovalResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensMintData, TokensMintErrors, TokensMintResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, PostsApproveData, PostsApproveErrors, PostsApproveResponses, PostsCreateCommentData, PostsCreateCommentErrors, PostsCreateCommentResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteCommentData, PostsDeleteCommentErrors, PostsDeleteCommentResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListCommentsData, PostsListCommentsErrors, PostsListCommentsResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRejectData, PostsRejectErrors, PostsRejectResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateCommentData, PostsUpdateCommentErrors, PostsUpdateCommentResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalErrors, ProfilesSetRequiresApprovalResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensMintData, TokensMintErrors, TokensMintResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -725,7 +725,7 @@ export const postsRetry = <ThrowOnError extends boolean = true>(options: Options
  *
  * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
  *
- * YouTube variants can be unpublished. A variant on another platform returns `not_implemented`.
+ * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A variant on another platform returns `not_implemented`.
  *
  * Unpublishing is safe to send again. When the variant is already unpublished, or its `platform_status.state` is `removed`, the response is the post unchanged.
  */
@@ -752,11 +752,13 @@ export const postsUnpublish = <ThrowOnError extends boolean = true>(options: Opt
  *
  * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
  *
- * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun.
+ * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
  *
- * YouTube variants can be edited. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * YouTube and Facebook Page variants can be edited. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
  *
- * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem. `settings.notify_subscribers`, `settings.first_comment`, `settings.playlist_ids` and `settings.captions` cannot change after the video is published.
+ * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The variant’s `media` cannot change on either platform.
+ *
+ * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
  *
  * The variant’s `body` and `settings` take the values you send. If YouTube does not set a new thumbnail, the rest of the edit still applies, and the variant’s `warnings` has an entry with the code `youtube_thumbnail_failed`.
  *
@@ -904,6 +906,112 @@ export const postsGetAnalytics = <ThrowOnError extends boolean = true>(options: 
         }],
     url: '/posts/{id}/analytics',
     ...options
+});
+
+/**
+ * List the comments on a variant
+ *
+ * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:read`.
+ *
+ * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
+ *
+ * A page can hold fewer comments than `limit`, or none, while `has_more` is true. Instagram returns at most 50 comments a page.
+ *
+ * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ */
+export const postsListComments = <ThrowOnError extends boolean = true>(options: Options<PostsListCommentsData, ThrowOnError>): RequestResult<PostsListCommentsResponses, PostsListCommentsErrors, ThrowOnError> => (options.client ?? client).get<PostsListCommentsResponses, PostsListCommentsErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comments',
+    ...options
+});
+
+/**
+ * Comment on a variant
+ *
+ * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ *
+ * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
+ *
+ * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ *
+ * Comments do not count as publishes. If the platform does not confirm the comment, the error is `comment_failed`. List the comments before you send the request again, because the comment may exist.
+ */
+export const postsCreateComment = <ThrowOnError extends boolean = true>(options: Options<PostsCreateCommentData, ThrowOnError>): RequestResult<PostsCreateCommentResponses, PostsCreateCommentErrors, ThrowOnError> => (options.client ?? client).post<PostsCreateCommentResponses, PostsCreateCommentErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comments',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a comment
+ *
+ * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:delete`.
+ *
+ * Deletes a comment from the published post of a variant. Postrun cannot restore a deleted comment. Only a comment whose `supported_actions` has `delete` can be deleted.
+ *
+ * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
+ */
+export const postsDeleteComment = <ThrowOnError extends boolean = true>(options: Options<PostsDeleteCommentData, ThrowOnError>): RequestResult<PostsDeleteCommentResponses, PostsDeleteCommentErrors, ThrowOnError> => (options.client ?? client).delete<PostsDeleteCommentResponses, PostsDeleteCommentErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comments/{comment_id}',
+    ...options
+});
+
+/**
+ * Update a comment
+ *
+ * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ *
+ * Changes the text of a comment, hides it from the public, or shows it again. Send `text`, `hidden` or both.
+ *
+ * `text` can change only on a comment on Facebook that the variant’s own Facebook Page wrote. Instagram cannot change the text of a comment. `hidden` works on both platforms. The comment’s `supported_actions` says whether its `text` can change and whether it can be hidden.
+ *
+ * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
+ */
+export const postsUpdateComment = <ThrowOnError extends boolean = true>(options: Options<PostsUpdateCommentData, ThrowOnError>): RequestResult<PostsUpdateCommentResponses, PostsUpdateCommentErrors, ThrowOnError> => (options.client ?? client).patch<PostsUpdateCommentResponses, PostsUpdateCommentErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comments/{comment_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**

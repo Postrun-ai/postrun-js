@@ -1,4 +1,9 @@
-import { hashKey, useMutation, useQuery } from '@tanstack/react-query';
+import {
+  hashKey,
+  type QueryClient,
+  useMutation,
+  useQuery,
+} from '@tanstack/react-query';
 
 import { useCallback } from 'react';
 
@@ -9,13 +14,16 @@ import {
   isPublished as derivePublished,
   postsCreate,
   postsDelete,
+  postsEditVariant,
   postsGet,
   postsList,
+  postsUnpublish,
   postsUpdate,
   postsValidate,
 } from '@postrun/js';
 import type {
   ComposePostInput,
+  EditPostVariantInput,
   ListPostsQuery,
   Post,
   PostValidation,
@@ -40,6 +48,7 @@ import { usePostrun } from './context';
 import { useInfiniteList } from './infinite-list';
 import { postKeys } from './keys';
 import { useLivePosts } from './live-posts';
+import { useRequestKey } from './request-key';
 
 /**
  * A post's status as it appears on the RESPONSE (not the list `status` filter) —
@@ -357,6 +366,81 @@ export function useUpdatePost(postId: string) {
         queryClient.invalidateQueries({ queryKey: postKeys.lists() });
         queryClient.setQueryData(postKeys.detail(postId), result);
       },
+    },
+    queryClient,
+  );
+}
+
+/** Shows the post a variant write returned. After a failure the post is read
+ * again, because the platform may have applied a write whose response was lost. */
+function variantWriteCallbacks(queryClient: QueryClient, postId: string) {
+  const queryKey = postKeys.detail(postId);
+
+  return {
+    onSuccess: async (post: Post) => {
+      await queryClient.cancelQueries({ queryKey });
+      queryClient.setQueryData(queryKey, post);
+      void queryClient.invalidateQueries({ queryKey: postKeys.lists() });
+    },
+    onError: () => {
+      void queryClient.invalidateQueries({ queryKey });
+    },
+  };
+}
+
+/**
+ * Change a published variant of a post on its platform, such as a YouTube
+ * video's title, description or visibility (`PATCH
+ * /v1/posts/{id}/variants/{variant_id}`). Check `supported_actions` includes
+ * `edit` first.
+ *
+ * Call `mutate` again with the same input to retry safely: a try that got no
+ * final answer is retried with the same `Idempotency-Key`. On success the
+ * returned post replaces the cached post and the lists refresh. On an error the
+ * cached post is read again.
+ */
+export function useEditPostVariant(postId: string) {
+  const { client, queryClient } = usePostrun();
+  const send = useRequestKey();
+  return useMutation(
+    {
+      mutationFn: (input: { variantId: string; body: EditPostVariantInput }) =>
+        send([postId, input], async (key) => {
+          const { data } = await postsEditVariant({
+            client,
+            path: { id: postId, variant_id: input.variantId },
+            headers: { 'Idempotency-Key': key },
+            body: input.body,
+          });
+          return data;
+        }),
+      ...variantWriteCallbacks(queryClient, postId),
+    },
+    queryClient,
+  );
+}
+
+/**
+ * Delete a published variant of a post from its platform, by variant id
+ * (`POST /v1/posts/{id}/variants/{variant_id}/unpublish`). Postrun keeps the
+ * post and the variant. Check `supported_actions` includes `unpublish` first.
+ * Retries and the cached post work as in {@link useEditPostVariant}.
+ */
+export function useUnpublishPostVariant(postId: string) {
+  const { client, queryClient } = usePostrun();
+  const send = useRequestKey();
+  return useMutation(
+    {
+      mutationFn: (variantId: string) =>
+        send([postId, variantId], async (key) => {
+          const { data } = await postsUnpublish({
+            client,
+            path: { id: postId, variant_id: variantId },
+            headers: { 'Idempotency-Key': key },
+          });
+          return data;
+        }),
+      ...variantWriteCallbacks(queryClient, postId),
     },
     queryClient,
   );

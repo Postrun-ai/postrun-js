@@ -60,8 +60,8 @@ export interface MetricSection {
   /** The few numbers to read first and show largest, such as views and reach.
    * Empty when the section has none, as while `rows` is `null`. */
   headline: MetricRow[];
-  /** The section's other metrics, in display order. `null` while the network
-   * is still processing them. */
+  /** The section's other metrics, in display order. `null` until the network
+   * has them. */
   rows: MetricRow[] | null;
 }
 
@@ -312,7 +312,7 @@ export function postMetricSections(
         metrics.analytics === null
           ? {
               ...YOUTUBE_TOTALS,
-              note: 'YouTube is still processing this video. Watch time, engaged views and more appear 48–72 hours after the end of the day it went live.',
+              note: 'Watch time, engaged views and more arrive 48–72 hours after the end of the day the video went live.',
               headline: [],
               rows: null,
             }

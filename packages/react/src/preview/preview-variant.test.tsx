@@ -66,6 +66,7 @@ describe('a preview variant needs only what the preview reads', () => {
       result: null,
       error: null,
       warnings: [],
+      supported_actions: [],
       platform_status: null,
       media: [],
       settings: { visibility: 'PUBLIC' },

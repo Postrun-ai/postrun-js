@@ -140,6 +140,18 @@ test('discovery not_implemented (out-of-band binding) is connected_pending', asy
   expect(outcome).toEqual({ status: 'connected_pending' });
 });
 
+test('a grant without every permission surfaces reauth_required', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      discoverAccounts: async () => {
+        throw postrunError(409, 'connection_reauth_required');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'error', reason: 'reauth_required' });
+});
+
 test('no reachable accounts leaves the connection pending', async () => {
   const chooseAccount = vi.fn(async () => 'acc_1');
   const outcome = await runEmbeddedConnect(

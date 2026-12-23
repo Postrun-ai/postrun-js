@@ -13,6 +13,7 @@ import type {
   MediaListResponse,
   MediaUpdateData,
   PostsCreateData,
+  PostsEditVariantData,
   PostsGetResponse,
   PostsListData,
   PostsListResponse,
@@ -205,6 +206,10 @@ export type CreatePostInput = CreatePostBody;
 
 /** The update-post request body — what `buildUpdatePost` produces. */
 export type UpdatePostInput = NonNullable<PostsUpdateData['body']>;
+
+/** Request body to change a published variant on its platform
+ * (`PATCH /v1/posts/{id}/variants/{variant_id}`). Send only what changes. */
+export type EditPostVariantInput = NonNullable<PostsEditVariantData['body']>;
 
 /**
  * The validate-post request body — the composition subset of the create body

@@ -56,6 +56,7 @@ export type {
   PostStatus,
   CreatePostInput,
   UpdatePostInput,
+  EditPostVariantInput,
   ValidatePostInput,
   PostValidation,
   ValidationIssue,
@@ -80,6 +81,9 @@ export type {
 } from './resources';
 
 export { isPublished, failedVariants } from './resources';
+
+export { variantPhase } from './variant-phase';
+export type { PostVariantPhase } from './variant-phase';
 
 export { UploadError, uploadFile } from './upload';
 export type { UploadFileOptions, MultipartSession } from './upload';
@@ -177,6 +181,19 @@ export type {
   YouTubeRequiredField,
   YouTubeMissingField,
 } from './youtube-options';
+
+export {
+  youtubeVideoDetails,
+  youtubeVideoEdit,
+  youtubeVideoProblems,
+  YOUTUBE_TITLE_MAX_LENGTH,
+  YOUTUBE_DESCRIPTION_MAX_LENGTH,
+} from './youtube-edit';
+export type {
+  YouTubeVideoDetails,
+  YouTubeVideoField,
+  YouTubeVideoProblems,
+} from './youtube-edit';
 
 export {
   buildCreatePost,

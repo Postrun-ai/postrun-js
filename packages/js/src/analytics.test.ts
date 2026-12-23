@@ -169,7 +169,7 @@ describe('postMetricSections', () => {
     ]);
   });
 
-  it('says YouTube is still processing a video whose Analytics totals are null', () => {
+  it('says when the Analytics totals of a video arrive while they are null', () => {
     const [live, analytics] = postMetricSections(
       { ...YOUTUBE_VIDEO, analytics: null },
       'short',
@@ -179,7 +179,7 @@ describe('postMetricSections', () => {
     expect(analytics).toEqual({
       key: 'analytics',
       title: 'YouTube Analytics',
-      note: 'YouTube is still processing this video. Watch time, engaged views and more appear 48–72 hours after the end of the day it went live.',
+      note: 'Watch time, engaged views and more arrive 48–72 hours after the end of the day the video went live.',
       headline: [],
       rows: null,
     });

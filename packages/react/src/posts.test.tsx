@@ -7,8 +7,10 @@ import {
   useCalendar,
   useCreatePost,
   useDeletePost,
+  useEditPostVariant,
   usePost,
   usePosts,
+  useUnpublishPostVariant,
   useUpdatePost,
   useValidatePost,
 } from './posts';
@@ -566,6 +568,266 @@ test('useDeletePost deletes a post by id', async () => {
 
   expect(calls[0]!.method).toBe('DELETE');
   expect(new URL(calls[0]!.url).pathname).toMatch(/\/posts\/post_1$/);
+});
+
+// --- Changing a published variant -------------------------------------------
+
+/** Answers each request by route, so a post's detail, its list and a write can
+ * share one render. */
+function routeFetch(write: unknown) {
+  const calls: Request[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request: Request) => {
+      calls.push(request);
+      const path = new URL(request.url).pathname;
+      const body =
+        request.method !== 'GET'
+          ? write
+          : path.endsWith('/posts')
+            ? LIST
+            : POST;
+      return new Response(JSON.stringify(body), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    }),
+  );
+  return calls;
+}
+
+const listReads = (calls: Request[]) =>
+  calls.filter(
+    (call) => call.method === 'GET' && new URL(call.url).pathname.endsWith('/posts'),
+  ).length;
+
+test('useEditPostVariant PATCHes the variant and shows the returned post', async () => {
+  const edited = { ...POST, status: 'published', updated_at: '2026-06-21T00:00:00Z' };
+  const calls = routeFetch(edited);
+  const { result } = renderHook(
+    () => ({
+      post: usePost('post_1', { live: false }),
+      list: usePosts(),
+      edit: useEditPostVariant('post_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.list.isSuccess).toBe(true));
+  await waitFor(() => expect(result.current.post.isSuccess).toBe(true));
+
+  await act(async () => {
+    await result.current.edit.mutateAsync({
+      variantId: 'var_1',
+      body: { settings: { title: 'New title' } },
+    });
+  });
+
+  const patch = calls.find((call) => call.method === 'PATCH')!;
+  expect(new URL(patch.url).pathname).toMatch(/\/posts\/post_1\/variants\/var_1$/);
+  expect(await patch.json()).toEqual({ settings: { title: 'New title' } });
+  expect(patch.headers.get('Idempotency-Key')).toBeTruthy();
+  await waitFor(() => expect(result.current.post.data).toEqual(edited));
+  await waitFor(() => expect(listReads(calls)).toBe(2));
+});
+
+test('useUnpublishPostVariant POSTs unpublish and shows the returned post', async () => {
+  const unpublished = { ...POST, status: 'published', updated_at: '2026-06-21T00:00:00Z' };
+  const calls = routeFetch(unpublished);
+  const { result } = renderHook(
+    () => ({
+      post: usePost('post_1', { live: false }),
+      list: usePosts(),
+      unpublish: useUnpublishPostVariant('post_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.list.isSuccess).toBe(true));
+  await waitFor(() => expect(result.current.post.isSuccess).toBe(true));
+
+  await act(async () => {
+    await result.current.unpublish.mutateAsync('var_1');
+  });
+
+  const post = calls.find((call) => call.method === 'POST')!;
+  expect(new URL(post.url).pathname).toMatch(
+    /\/posts\/post_1\/variants\/var_1\/unpublish$/,
+  );
+  expect(post.headers.get('Idempotency-Key')).toBeTruthy();
+  await waitFor(() => expect(result.current.post.data).toEqual(unpublished));
+  await waitFor(() => expect(listReads(calls)).toBe(2));
+});
+
+test('each answered variant write is followed by a new Idempotency-Key', async () => {
+  const calls = routeFetch(POST);
+  const { result } = renderHook(
+    () => ({
+      edit: useEditPostVariant('post_1'),
+      unpublish: useUnpublishPostVariant('post_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+
+  await act(async () => {
+    await result.current.edit.mutateAsync({ variantId: 'var_1', body: { body: 'a' } });
+    await result.current.edit.mutateAsync({ variantId: 'var_1', body: { body: 'a' } });
+    await result.current.unpublish.mutateAsync('var_1');
+    await result.current.unpublish.mutateAsync('var_1');
+  });
+
+  const keys = calls.map((call) => call.headers.get('Idempotency-Key'));
+  expect(keys).toHaveLength(4);
+  expect(new Set(keys).size).toBe(4);
+});
+
+const problem = (status: number, code: string) =>
+  new Response(JSON.stringify({ status, code }), {
+    status,
+    headers: { 'content-type': 'application/problem+json' },
+  });
+
+const ok = (body: unknown) =>
+  new Response(JSON.stringify(body), {
+    status: 200,
+    headers: { 'content-type': 'application/json' },
+  });
+
+/** Answers writes in turn, and every read with whatever `server.post` is now. */
+function scriptWrites(...answers: (() => Response)[]) {
+  const server = { post: POST as Record<string, unknown> };
+  const keys: (string | null)[] = [];
+  let reads: () => Promise<Response> = async () => ok(server.post);
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request: Request) => {
+      if (request.method === 'GET') return reads();
+      keys.push(request.headers.get('Idempotency-Key'));
+      return answers.shift()!();
+    }),
+  );
+  return {
+    server,
+    keys,
+    answerReads: (answer: () => Promise<Response>) => {
+      reads = answer;
+    },
+  };
+}
+
+function lost(): never {
+  throw new TypeError('Failed to fetch');
+}
+
+const TITLE_EDIT = {
+  variantId: 'var_1',
+  body: { settings: { title: 'New title' } },
+};
+
+test.each([
+  ['the response was lost', lost],
+  ['Postrun failed', () => problem(502, 'edit_failed')],
+  ['it is rate limited', () => problem(429, 'rate_limited')],
+  [
+    'the first is still running',
+    () => problem(409, 'idempotency_request_in_progress'),
+  ],
+])('retrying an edit when %s is the same request', async (_, first) => {
+  const { keys } = scriptWrites(first, () => ok(POST));
+  const { result } = renderHook(() => useEditPostVariant('post_1'), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    await result.current.mutateAsync(TITLE_EDIT).catch(() => undefined);
+    await result.current.mutateAsync(TITLE_EDIT);
+  });
+
+  expect(keys[0]).toBeTruthy();
+  expect(keys[1]).toBe(keys[0]);
+});
+
+test('an edit after a refusal, or with other changes, is a new request', async () => {
+  const { keys } = scriptWrites(
+    () => problem(422, 'validation_failed'),
+    lost,
+    () => ok(POST),
+  );
+  const { result } = renderHook(() => useEditPostVariant('post_1'), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    await result.current.mutateAsync(TITLE_EDIT).catch(() => undefined);
+    await result.current.mutateAsync(TITLE_EDIT).catch(() => undefined);
+    await result.current.mutateAsync({
+      variantId: 'var_1',
+      body: { settings: { title: 'Newer title' } },
+    });
+  });
+
+  expect(new Set(keys).size).toBe(3);
+});
+
+test('retrying an unpublish whose response was lost is the same request', async () => {
+  const { keys } = scriptWrites(lost, () => ok(POST));
+  const { result } = renderHook(() => useUnpublishPostVariant('post_1'), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    await result.current.mutateAsync('var_1').catch(() => undefined);
+    await result.current.mutateAsync('var_1');
+  });
+
+  expect(keys[1]).toBe(keys[0]);
+});
+
+test('a write that applied but lost its response still shows on the post', async () => {
+  const applied = { ...POST, updated_at: '2026-06-21T00:00:00Z' };
+  const world = scriptWrites(() => {
+    world.server.post = applied;
+    return lost();
+  });
+  const { result } = renderHook(
+    () => ({
+      post: usePost('post_1', { live: false }),
+      edit: useEditPostVariant('post_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.post.isSuccess).toBe(true));
+
+  await act(async () => {
+    await result.current.edit.mutateAsync(TITLE_EDIT).catch(() => undefined);
+  });
+
+  await waitFor(() => expect(result.current.post.data).toEqual(applied));
+});
+
+test('a read that started before an edit never replaces the edited post', async () => {
+  const edited = { ...POST, updated_at: '2026-06-21T00:00:00Z' };
+  const world = scriptWrites(() => ok(edited));
+  const { result } = renderHook(
+    () => ({
+      post: usePost('post_1', { live: false }),
+      edit: useEditPostVariant('post_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.post.isSuccess).toBe(true));
+
+  let answerLate = () => {};
+  world.answerReads(
+    () => new Promise((resolve) => (answerLate = () => resolve(ok(POST)))),
+  );
+  await act(async () => {
+    const read = result.current.post.refetch();
+    await result.current.edit.mutateAsync(TITLE_EDIT);
+    answerLate();
+    await read;
+    await new Promise((resolve) => setTimeout(resolve, 20));
+  });
+
+  expect(result.current.post.data).toEqual(edited);
 });
 
 // --- Live-status polling -----------------------------------------------------

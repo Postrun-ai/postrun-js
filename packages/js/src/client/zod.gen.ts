@@ -49,6 +49,8 @@ export const zErrorCode = z.enum([
     'youtube_analytics_unavailable',
     'youtube_playlists_unavailable',
     'youtube_categories_unavailable',
+    'comments_unavailable',
+    'comment_failed',
     'media_processing',
     'media_in_use',
     'media_unrecoverable',
@@ -160,6 +162,11 @@ export const zErrorCode = z.enum([
     'facebook_publish_rejected',
     'facebook_media_fetch_failed',
     'facebook_comment_failed',
+    'facebook_reel_duration_too_short',
+    'facebook_reel_duration_exceeds_max',
+    'facebook_reel_duration_unsupported',
+    'facebook_reel_dimensions_unsupported',
+    'facebook_reel_aspect_unsupported',
     'tiktok_privacy_not_allowed',
     'tiktok_interaction_not_allowed',
     'tiktok_thumbnail_offset_invalid',
@@ -561,47 +568,22 @@ export const zInstagramPostSettings = z.object({
 });
 
 /**
- * The settings for a variant that publishes a video or a Short to YouTube.
+ * A caption track is a file of timed text that YouTube shows over the video in one language.
  */
-export const zYouTubePostSettings = z.object({
-    title: z.string().max(1000).optional(),
-    privacy_status: z.enum([
-        'public',
-        'unlisted',
-        'private'
-    ]).optional(),
-    self_declared_made_for_kids: z.boolean().optional(),
-    contains_synthetic_media: z.boolean().optional(),
-    tags: z.array(z.string().max(500)).max(500).optional(),
-    category_id: z.string().regex(/^[0-9]+$/).optional(),
-    thumbnail_media_id: z.string().optional(),
-    notify_subscribers: z.boolean().optional(),
-    license: z.enum(['youtube', 'creativeCommon']).optional(),
-    embeddable: z.boolean().optional(),
-    public_stats_viewable: z.boolean().optional(),
-    default_language: z.string().optional(),
-    default_audio_language: z.string().optional(),
-    recording_date: z.iso.datetime({ offset: true }).optional(),
-    first_comment: z.string().min(1).optional(),
-    playlist_ids: z.array(z.string().min(1)).min(1).max(50).optional(),
-    captions: z.array(z.object({
-        media_id: z.string(),
-        language: z.string(),
-        name: z.string().optional()
-    })).min(1).max(10).optional()
+export const zYouTubeCaptionTrack = z.object({
+    media_id: z.string(),
+    language: z.string(),
+    name: z.string().optional()
 });
 
 /**
- * A YouTube playlist is a list of videos on the YouTube channel of a connection.
+ * The result of a request to delete a comment.
  */
-export const zYouTubePlaylist = z.object({
+export const zDeletedComment = z.object({
+    object: z.literal('comment'),
     id: z.string(),
-    title: z.string(),
-    privacy_status: z.enum([
-        'public',
-        'unlisted',
-        'private'
-    ])
+    deleted: z.boolean(),
+    dry_run: z.boolean()
 });
 
 /**
@@ -1385,6 +1367,76 @@ export const zPostVariantStatus = z.enum([
 ]);
 
 /**
+ * An action on the published post of a variant. `edit`: change the post with `PATCH /v1/posts/{id}/variants/{variant_id}`. `unpublish`: delete the post from its platform with `POST /v1/posts/{id}/variants/{variant_id}/unpublish`. `comment`: list the comments on the post, or write one, with `/v1/posts/{id}/variants/{variant_id}/comments`.
+ */
+export const zPostVariantAction = z.enum([
+    'edit',
+    'unpublish',
+    'comment'
+]);
+
+/**
+ * An action on a comment. `reply`: reply to the comment, by creating a comment with its ID as `parent_id`. `edit`: change the `text` of the comment. `hide`: hide the comment from the public, by setting `hidden` to true. Showing a hidden comment again is always supported, so it is not an action in this list. `delete`: delete the comment.
+ */
+export const zCommentAction = z.enum([
+    'reply',
+    'edit',
+    'hide',
+    'delete'
+]);
+
+/**
+ * A comment on a published post, or a reply to a comment.
+ */
+export const zPostComment = z.object({
+    object: z.literal('comment'),
+    id: z.string(),
+    parent_id: z.string().nullable(),
+    text: z.string(),
+    author: z.object({
+        id: z.string(),
+        name: z.string().nullable(),
+        username: z.string().nullable()
+    }).nullable(),
+    like_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    reply_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    hidden: z.boolean().nullable(),
+    supported_actions: z.array(zCommentAction),
+    created_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * A page of comments.
+ */
+export const zPostCommentList = z.object({
+    object: z.literal('list'),
+    data: z.array(zPostComment),
+    has_more: z.boolean(),
+    next_cursor: z.string().nullable()
+});
+
+/**
+ * The comment as the request left it. On a dry run, the comment as the request would leave it. A new comment then has the placeholder ID `dryrun` and a null `author`.
+ */
+export const zCommentWriteResult = z.object({
+    object: z.literal('comment'),
+    id: z.string(),
+    parent_id: z.string().nullable(),
+    text: z.string(),
+    author: z.object({
+        id: z.string(),
+        name: z.string().nullable(),
+        username: z.string().nullable()
+    }).nullable(),
+    like_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    reply_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
+    hidden: z.boolean().nullable(),
+    supported_actions: z.array(zCommentAction),
+    created_at: z.iso.datetime({ offset: true }),
+    dry_run: z.boolean()
+});
+
+/**
  * The status of the connection. `pending`: your user authorized the platform, and no platform account is chosen yet. `active`: a platform account is chosen and its authorization works. `needs_reauth`: the authorization for the platform account stopped working, and publishing through the connection fails.
  */
 export const zConnectionStatus = z.enum([
@@ -1465,6 +1517,52 @@ export const zTikTokCreatorInfo = z.object({
 });
 
 /**
+ * Who can see a YouTube video or playlist. `public`: anyone. `unlisted`: anyone with the link. `private`: only the channel owner and the people they choose.
+ */
+export const zYouTubePrivacyStatus = z.enum([
+    'public',
+    'unlisted',
+    'private'
+]);
+
+/**
+ * A YouTube playlist is a list of videos on the YouTube channel of a connection.
+ */
+export const zYouTubePlaylist = z.object({
+    id: z.string(),
+    title: z.string(),
+    privacy_status: zYouTubePrivacyStatus
+});
+
+/**
+ * The license of a YouTube video. `youtube`: the standard YouTube license. `creativeCommon`: a Creative Commons license.
+ */
+export const zYouTubeLicense = z.enum(['youtube', 'creativeCommon']);
+
+/**
+ * The settings for a variant that publishes a video or a Short to YouTube.
+ */
+export const zYouTubePostSettings = z.object({
+    title: z.string().max(1000).optional(),
+    privacy_status: zYouTubePrivacyStatus.optional(),
+    self_declared_made_for_kids: z.boolean().optional(),
+    contains_synthetic_media: z.boolean().optional(),
+    tags: z.array(z.string().max(500)).max(500).optional(),
+    category_id: z.string().regex(/^[0-9]+$/).optional(),
+    thumbnail_media_id: z.string().optional(),
+    notify_subscribers: z.boolean().optional(),
+    license: zYouTubeLicense.optional(),
+    embeddable: z.boolean().optional(),
+    public_stats_viewable: z.boolean().optional(),
+    default_language: z.string().optional(),
+    default_audio_language: z.string().optional(),
+    recording_date: z.iso.datetime({ offset: true }).optional(),
+    first_comment: z.string().min(1).optional(),
+    playlist_ids: z.array(z.string().min(1)).min(1).max(50).optional(),
+    captions: z.array(zYouTubeCaptionTrack).min(1).max(10).optional()
+});
+
+/**
  * A media asset in a variant, with optional alt text for that variant.
  */
 export const zPostVariantMediaInput = z.object({
@@ -1525,6 +1623,7 @@ export const zPostVariant = z.union([
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
+        supported_actions: z.array(zPostVariantAction),
         media: z.array(zPostVariantMedia)
     }),
     z.object({
@@ -1540,6 +1639,7 @@ export const zPostVariant = z.union([
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
+        supported_actions: z.array(zPostVariantAction),
         media: z.array(zPostVariantMedia),
         content_kind: z.enum([
             'text',
@@ -1564,6 +1664,7 @@ export const zPostVariant = z.union([
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
+        supported_actions: z.array(zPostVariantAction),
         media: z.array(zPostVariantMedia)
     }),
     z.object({
@@ -1579,6 +1680,7 @@ export const zPostVariant = z.union([
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
+        supported_actions: z.array(zPostVariantAction),
         media: z.array(zPostVariantMedia),
         media_type: z.enum([
             'IMAGE',
@@ -1599,6 +1701,7 @@ export const zPostVariant = z.union([
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
+        supported_actions: z.array(zPostVariantAction),
         media: z.array(zPostVariantMedia)
     }),
     z.object({
@@ -1614,6 +1717,7 @@ export const zPostVariant = z.union([
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
+        supported_actions: z.array(zPostVariantAction),
         media: z.array(zPostVariantMedia)
     })
 ]);
@@ -1856,7 +1960,7 @@ export const zAnalyticsDailyTotals = z.object({
 });
 
 /**
- * Whether Postrun still reads the metrics of the post. `tracking`: Postrun reads the metrics at set points until 90 days after the post was published. `paused_reauth`: your user must reconnect the connection. Postrun reads the metrics again after the connection is reconnected. `gone`: the platform reported twice that the post was deleted or that the connection cannot see it. `done`: Postrun read the metrics for the last time, 90 days after the post was published.
+ * Whether Postrun still reads the metrics of the post. `tracking`: Postrun reads the metrics at set points until 90 days after the post was published. `paused_reauth`: your user must reconnect the connection. Postrun reads the metrics again after the connection is reconnected. `gone`: you deleted the post with `POST /v1/posts/{id}/variants/{variant_id}/unpublish`, or the platform reported twice that the post was deleted or that the connection cannot see it. `done`: Postrun read the metrics for the last time, 90 days after the post was published.
  */
 export const zTrackedPostState = z.enum([
     'tracking',
@@ -1885,6 +1989,7 @@ export const zTrackedPost = z.object({
     platform_post_id: z.string(),
     post_type: zPostType.nullable(),
     permalink: z.string().nullable(),
+    body: z.string().nullable(),
     published_at: z.iso.datetime({ offset: true }),
     state: zTrackedPostState,
     summary: zPostMetricSummary,
@@ -1907,9 +2012,9 @@ export const zTrackedPost = z.object({
 /**
  * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
  *
- * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A `validation_failed` error or a retryable error stores nothing, so the same key runs the request again.
+ * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
  *
- * The same key with a different method, path or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+ * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
  */
 export const zIdempotencyKey = z.string().min(1).max(255);
 
@@ -2502,17 +2607,13 @@ export const zPostsEditVariantBody = z.object({
     body: z.string().max(100000).optional(),
     settings: z.object({
         title: z.string().max(1000).optional(),
-        privacy_status: z.enum([
-            'public',
-            'unlisted',
-            'private'
-        ]).optional(),
+        privacy_status: zYouTubePrivacyStatus.optional(),
         self_declared_made_for_kids: z.boolean().optional(),
         contains_synthetic_media: z.boolean().optional(),
         tags: z.array(z.string().max(500)).max(500).optional(),
         category_id: z.string().regex(/^[0-9]+$/).optional(),
         thumbnail_media_id: z.string().optional(),
-        license: z.enum(['youtube', 'creativeCommon']).optional(),
+        license: zYouTubeLicense.optional(),
         embeddable: z.boolean().optional(),
         public_stats_viewable: z.boolean().optional(),
         default_language: z.string().optional(),
@@ -2521,7 +2622,9 @@ export const zPostsEditVariantBody = z.object({
         notify_subscribers: z.unknown().optional(),
         first_comment: z.unknown().optional(),
         playlist_ids: z.unknown().optional(),
-        captions: z.unknown().optional()
+        captions: z.unknown().optional(),
+        link: z.unknown().optional(),
+        video_format: z.unknown().optional()
     }).optional(),
     dry_run: z.boolean().optional().default(false)
 });
@@ -2611,6 +2714,82 @@ export const zPostsGetAnalyticsPath = z.object({
  */
 export const zPostsGetAnalyticsResponse = zPostAnalytics;
 
+export const zPostsListCommentsPath = z.object({
+    id: z.string(),
+    variant_id: z.string()
+});
+
+export const zPostsListCommentsQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    cursor: z.string().min(1).optional(),
+    parent_id: z.string().regex(/^\d+(_\d+)?$/).optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsListCommentsResponse = zPostCommentList;
+
+export const zPostsCreateCommentBody = z.object({
+    text: z.string().min(1),
+    parent_id: z.string().regex(/^\d+(_\d+)?$/).optional(),
+    dry_run: z.boolean().optional().default(false)
+});
+
+export const zPostsCreateCommentHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsCreateCommentPath = z.object({
+    id: z.string(),
+    variant_id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsCreateCommentResponse = zCommentWriteResult;
+
+export const zPostsDeleteCommentHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsDeleteCommentPath = z.object({
+    id: z.string(),
+    variant_id: z.string(),
+    comment_id: z.string().regex(/^\d+(_\d+)?$/)
+});
+
+export const zPostsDeleteCommentQuery = z.object({
+    dry_run: z.boolean().optional().default(false)
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsDeleteCommentResponse = zDeletedComment;
+
+export const zPostsUpdateCommentBody = z.object({
+    text: z.string().min(1).optional(),
+    hidden: z.boolean().optional(),
+    dry_run: z.boolean().optional().default(false)
+});
+
+export const zPostsUpdateCommentHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsUpdateCommentPath = z.object({
+    id: z.string(),
+    variant_id: z.string(),
+    comment_id: z.string().regex(/^\d+(_\d+)?$/)
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsUpdateCommentResponse = zCommentWriteResult;
+
 export const zTiktokCreatorInfoPath = z.object({
     id: z.string()
 });
@@ -2644,11 +2823,7 @@ export const zYoutubeListPlaylistsResponse = z.object({
 export const zYoutubeCreatePlaylistBody = z.object({
     title: z.string().min(1),
     description: z.string().optional(),
-    privacy_status: z.enum([
-        'public',
-        'unlisted',
-        'private'
-    ])
+    privacy_status: zYouTubePrivacyStatus
 });
 
 export const zYoutubeCreatePlaylistHeaders = z.object({

@@ -40,7 +40,9 @@ calls `getToken` to supply it. The secret key never touches the browser.
 `useMedia` · `useUpdateMedia` · `useDeleteMedia`
 
 **Posts** — `usePosts` · `usePostsInfinite` · `useCalendar` · `usePost` ·
-`useCreatePost` · `useUpdatePost` · `useDeletePost`
+`useCreatePost` · `useUpdatePost` · `useDeletePost` ·
+`useEditPostVariant` · `useUnpublishPostVariant` (change or delete a published
+variant on its platform)
 
 Lists paginate with the `*Infinite` hooks — a clean append-style surface
 (`{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`). The

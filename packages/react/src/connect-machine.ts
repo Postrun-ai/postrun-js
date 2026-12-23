@@ -150,7 +150,7 @@ async function awaitGrantedConnection(
 
 /** Bind a granted PENDING connection: discover → pick → select. Discovery
  * `not_implemented` (the platform binds out-of-band) or no reachable accounts →
- * `connected_pending`; a reauth-required select → `reauth_required`; any other
+ * `connected_pending`; a reauth-required discovery or select → `reauth_required`; any other
  * select failure → `select_failed`. Never throws a `PostrunError`. */
 async function bindPendingConnection(
   deps: ConnectMachineDeps,
@@ -163,6 +163,13 @@ async function bindPendingConnection(
   } catch (error) {
     if (error instanceof PostrunError && error.code === 'not_implemented') {
       return PENDING;
+    }
+
+    if (
+      error instanceof PostrunError &&
+      error.code === 'connection_reauth_required'
+    ) {
+      return failed('reauth_required');
     }
 
     throw error;

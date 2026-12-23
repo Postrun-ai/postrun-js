@@ -6,7 +6,8 @@
  *   profiles     useProfiles · useProfilesInfinite · useProfile · useCreate/Update/DeleteProfile
  *   connections  useConnect · useConnections · useConnection · useDiscoverableAccounts · useSelectAccount · useDisconnect
  *   media        useMediaUpload · useMedia · useMediaList · useMediaInfinite · useUpdateMedia · useDeleteMedia
- *   posts        usePosts · usePostsInfinite · useCalendar · usePost · useCreate/Update/DeletePost
+ *   posts        usePosts · usePostsInfinite · useCalendar · usePost · useCreate/Update/DeletePost ·
+ *                useEditPostVariant · useUnpublishPostVariant
  *
  * `*Infinite` hooks paginate (load-more); calendar/post hooks poll live while a
  * post is publishing. Composite UI (composer, calendar grid) is yours to build.
@@ -70,6 +71,8 @@ export {
   useCreatePost,
   useValidatePost,
   useUpdatePost,
+  useEditPostVariant,
+  useUnpublishPostVariant,
   useDeletePost,
 } from './posts';
 export type { CalendarFilters, CheckedValidation, LiveOptions } from './posts';

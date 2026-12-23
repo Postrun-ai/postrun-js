@@ -171,6 +171,7 @@ describe('<InstagramPostPreview>', () => {
       result: null,
       error: null,
       warnings: [],
+      supported_actions: [],
       platform_status: null,
       media: [
         {

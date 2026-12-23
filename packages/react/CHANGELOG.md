@@ -1,5 +1,27 @@
 # @postrun/react
 
+## 6.4.0
+
+### Minor Changes
+
+- 51faa59: Comments on a published Facebook Page or Instagram post.
+
+  - `useComments({ postId, variantId }, { parentId })` lists a post's comments, or the replies to one of them, with `loadMore()`.
+  - `useCreateComment`, `useUpdateComment` and `useDeleteComment` write, reply to, edit, hide, show and delete comments. Retrying the same create or delete after a lost response reuses its `Idempotency-Key`, so it never runs twice. The result goes in the cached lists with no refetch. After an error the comments are read again.
+  - `isOwnComment(platform, comment)` says whether the connected account wrote a comment.
+  - `commentKeys` is the query-key factory for the cached comments.
+
+- 43f539b: The profile, connection and TikTok creator info hooks now read through the generated TanStack Query options, so they share one cache with `profilesListOptions`, `connectionsGetOptions` and the rest.
+
+  - `profileKeys`, `connectionKeys` and `tiktokKeys` are gone. Use the generated keys, such as `profilesListQueryKey({ client })`, with the `client` from `usePostrun()`.
+  - `usePostrunQuery` types `error` as `Error`, which is what the client throws. It was typed as the response body.
+  - These hooks cancel their request when the last component that uses it unmounts.
+
+### Patch Changes
+
+- Updated dependencies [43f539b]
+  - @postrun/js@6.4.0
+
 ## 6.3.0
 
 ### Minor Changes

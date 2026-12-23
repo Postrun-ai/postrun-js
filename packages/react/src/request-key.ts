@@ -7,8 +7,10 @@ import { PostrunError } from '@postrun/js';
 const ANSWERED_BEFORE_THE_KEY = [401, 403, 404, 429];
 
 function isFinalRefusal(error: unknown): boolean {
+  if (!(error instanceof PostrunError)) return false;
+  // The API replays this 502 for its key: only a new key tries again.
+  if (error.code === 'comment_failed') return true;
   return (
-    error instanceof PostrunError &&
     error.status >= 400 &&
     error.status < 500 &&
     !ANSWERED_BEFORE_THE_KEY.includes(error.status) &&

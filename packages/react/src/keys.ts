@@ -47,6 +47,21 @@ export const postKeys = {
   detail: (id: string) => [...postKeys.details(), id] as const,
 };
 
+/** The published post variant whose comments a hook reads or writes. */
+export interface CommentsTarget {
+  postId: string;
+  variantId: string;
+}
+
+/** Query-key factory for comments (each list keyed by the comment it replies to). */
+export const commentKeys = {
+  all: [ROOT, 'comments'] as const,
+  variant: ({ postId, variantId }: CommentsTarget) =>
+    [...commentKeys.all, postId, variantId] as const,
+  list: (target: CommentsTarget, parentId?: string | null) =>
+    [...commentKeys.variant(target), parentId ?? null] as const,
+};
+
 /** Query-key factory for media assets (list filtered by query; detail by id). */
 export const mediaKeys = {
   all: [ROOT, 'media'] as const,

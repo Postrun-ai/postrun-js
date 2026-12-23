@@ -15,6 +15,7 @@ import type {
   CreateMediaResult,
   ListMediaQuery,
   MediaResource,
+  MediaStatus,
   MediaTarget,
   Metadata,
   PostrunClient,
@@ -25,12 +26,7 @@ import { usePostrun } from './context';
 import { useInfiniteList } from './infinite-list';
 import { mediaKeys } from './keys';
 
-export type MediaUploadStatus =
-  | 'idle'
-  | 'uploading'
-  | 'processing'
-  | 'ready'
-  | 'failed';
+export type MediaUploadStatus = 'idle' | MediaStatus;
 
 export interface MediaUploadOptions {
   /** Profile that owns the asset. */

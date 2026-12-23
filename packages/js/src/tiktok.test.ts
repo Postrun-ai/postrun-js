@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { TikTokPrivacyLevel } from './resources';
+import type { TikTokPrivacyLevel } from './client/types.gen';
 import { tiktokPrivacyLabel } from './tiktok';
 
 /**

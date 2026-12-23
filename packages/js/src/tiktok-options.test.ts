@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { MediaResource, TikTokCreatorInfo } from './resources';
+import type { TikTokCreatorInfo } from './client/types.gen';
+import type { MediaResource } from './resources';
 import {
   TIKTOK_BRANDED_CONTENT_PRIVATE_DISABLED_REASON,
   audiencePrivacyOptions,

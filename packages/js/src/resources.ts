@@ -1,7 +1,5 @@
 import type {
   ConnectionsConnectData,
-  ConnectionsConnectResponse,
-  ConnectionsGetResponse,
   ConnectionsListAccountsResponse,
   ConnectionsListByProfileData,
   ConnectionsListByProfileResponse,
@@ -12,20 +10,21 @@ import type {
   MediaListData,
   MediaListResponse,
   MediaUpdateData,
+  Post,
+  PostPlatform,
   PostsCreateData,
   PostsEditVariantData,
-  PostsGetResponse,
   PostsListData,
   PostsListResponse,
   PostsUpdateData,
   PostsValidateData,
   PostsValidateResponse,
+  PostVariant,
+  PostVariantInput,
   ProfilesCreateData,
-  ProfilesGetResponse,
   ProfilesListData,
   ProfilesListResponse,
   ProfilesUpdateData,
-  TiktokCreatorInfoResponse,
 } from './client/types.gen';
 
 /**
@@ -34,9 +33,6 @@ import type {
  * hand-declared — there is exactly one definition of each, sourced from the
  * contract, so `pnpm generate` keeps them in lockstep with the live API.
  */
-
-/** A profile — a client/brand workspace. */
-export type Profile = ProfilesGetResponse;
 
 /** A page of profiles (the list envelope). */
 export type ProfileList = ProfilesListResponse;
@@ -50,9 +46,6 @@ export type CreateProfileInput = NonNullable<ProfilesCreateData['body']>;
 /** Request body to update a profile (send only what changes). */
 export type UpdateProfileInput = NonNullable<ProfilesUpdateData['body']>;
 
-/** A connected social/ads account on a profile. */
-export type Connection = ConnectionsGetResponse;
-
 /** A page of a profile's connections. */
 export type ConnectionList = ConnectionsListByProfileResponse;
 
@@ -61,12 +54,6 @@ export type ListConnectionsQuery = NonNullable<
   ConnectionsListByProfileData['query']
 >;
 
-/** A connection's lifecycle status — `pending` / `active` / `needs_reauth`. */
-export type ConnectionStatus = NonNullable<ListConnectionsQuery['status']>;
-
-/** The session returned when starting a connect (OAuth) flow. */
-export type ConnectSession = ConnectionsConnectResponse;
-
 /** A platform a connection can start an OAuth connect flow for. */
 export type ConnectablePlatform =
   NonNullable<ConnectionsConnectData['body']>['platform'];
@@ -74,37 +61,11 @@ export type ConnectablePlatform =
 /** Accounts discoverable on a pending connection, for the selection step. */
 export type DiscoverableAccountList = ConnectionsListAccountsResponse;
 
-/**
- * A TikTok creator's live publish options for a connection — the data TikTok's
- * publishing UI renders: `creator` (nickname + avatar), the `privacy_options` to
- * offer for PHOTO posts (with NO default — videos publish publicly), the
- * positive `interaction` (allowed) flags for Comment/Duet/Stitch toggles, and
- * `max_video_duration_sec`. Derived from the contract, never hand-declared.
- */
-export type TikTokCreatorInfo = TiktokCreatorInfoResponse;
-
-/**
- * One TikTok privacy level — a member of the closed audience union
- * (`PUBLIC_TO_EVERYONE` / `MUTUAL_FOLLOW_FRIENDS` / `FOLLOWER_OF_CREATOR` /
- * `SELF_ONLY`). The per-account ALLOWED subset is `TikTokCreatorInfo.privacy_options`;
- * this is one value from it (what you bind a dropdown option to). Derived from
- * the contract, never hand-declared; render it with {@link tiktokPrivacyLabel}.
- */
-export type TikTokPrivacyLevel = TikTokCreatorInfo['privacy_options'][number];
-
 /** Request body to select an account on a pending connection. */
 export type SelectAccountInput = NonNullable<ConnectionsSelectData['body']>;
 
 /** The create/update post body, derived from the contract. */
 type CreatePostBody = NonNullable<PostsCreateData['body']>;
-
-/**
- * One channel's variant on WRITE — the per-platform discriminated-union member
- * with fully typed native `settings`. Preferred over the read resource's variant
- * for anything that inspects settings (on read, `settings` is an opaque record);
- * it is also the compose-time shape, which is exactly what a live preview renders.
- */
-export type PostVariantInput = CreatePostBody['variants'][number];
 
 /** The X (Twitter) member of the write variant union — typed native settings
  * (`reply`, `poll`, …). Narrowed from the contract, never
@@ -150,26 +111,6 @@ export type YouTubePostVariant = Extract<
   { platform: 'youtube' }
 >;
 
-/** A post — its variants, schedule, and derived status (the read resource). */
-export type Post = PostsGetResponse;
-
-/**
- * One per-platform variant on a RETURNED post (the read resource): its own
- * `status`, a typed `error` ({@link PostVariantError}) when it failed, and a
- * `result` (platform id + permalink) when it published. Derived from the post
- * resource, never hand-declared. (For inspecting compose-time native `settings`,
- * prefer {@link PostVariantInput}; on read `settings` is opaque.)
- */
-export type PostVariant = Post['variants'][number];
-
-/**
- * A variant's typed publish failure — `{ code, message }`. The `code` is the
- * adapter's own minted reason (`x_access_not_permitted`, `linkedin_auth_expired`,
- * …); it stays a `string` because adapter codes are minted outside the API's
- * closed registry. Derived from the variant, never hand-declared.
- */
-export type PostVariantError = NonNullable<PostVariant['error']>;
-
 /**
  * Did the post fully publish? `true` ONLY when the rollup `status` is
  * `'published'` — `partially_published` and `failed` are NOT success. The single
@@ -193,13 +134,6 @@ export type PostList = PostsListResponse;
 
 /** Query parameters for listing posts (filters + pagination). */
 export type ListPostsQuery = NonNullable<PostsListData['query']>;
-
-/**
- * A post's derived rollup status — the values accepted by the list `status`
- * filter (draft / scheduled / publishing / partially_published / published /
- * failed). Sourced from the generated query contract, never hand-listed.
- */
-export type PostStatus = NonNullable<ListPostsQuery['status']>[number];
 
 /** The full create-post request body — what `buildCreatePost` produces. */
 export type CreatePostInput = CreatePostBody;
@@ -234,18 +168,6 @@ export type PostValidation = PostsValidateResponse;
  */
 export type ValidationIssue = PostValidation['issues'][number];
 
-/** A posting platform — the variant discriminator (x / linkedin / …). */
-export type PostPlatform = PostVariantInput['platform'];
-
-/**
- * The post shape (`text` / `single_image` / `multi_image` / `video` / `reel` /
- * `carousel`) — DERIVED server-side from the attached media, never sent on write.
- * It surfaces on the READ variant (`PostVariant.post_type`, null while
- * undetermined); this strips that null to the concrete union. Derived from the
- * contract, never hand-listed.
- */
-export type PostType = NonNullable<PostVariant['post_type']>;
-
 /** The native `settings` shape for a given platform (typed per channel). */
 export type SettingsFor<P extends PostPlatform> = Extract<
   PostVariantInput,
@@ -260,14 +182,6 @@ export type PostMetadata = NonNullable<CreatePostBody['metadata']>;
 
 /** A media asset (image/video/gif/document) with its per-platform renditions. */
 export type MediaResource = MediaGetResponse;
-
-/**
- * A media asset's kind (image / video / gif / document), from the contract. The
- * resource's `kind` is nullable only in the transient pre-detection `uploading`
- * window; this is the concrete family, so it strips that null — what you pass to
- * create/upload and switch over on a settled asset.
- */
-export type MediaKind = NonNullable<MediaResource['kind']>;
 
 /** A media render target — one of the post platforms. */
 export type MediaTarget = NonNullable<
@@ -288,12 +202,6 @@ export type MediaList = MediaListResponse;
 
 /** Query parameters for listing media (filters + pagination). */
 export type ListMediaQuery = NonNullable<MediaListData['query']>;
-
-/**
- * A media asset's lifecycle state — the values the list `status` filter accepts
- * (uploading / processing / ready / failed). From the contract, never hand-listed.
- */
-export type MediaStatus = NonNullable<ListMediaQuery['status']>;
 
 /**
  * Customer metadata — a flat scalar map (`string | number | boolean`; ≤50 keys,

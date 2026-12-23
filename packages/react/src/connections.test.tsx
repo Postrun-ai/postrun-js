@@ -910,3 +910,82 @@ test('useDisconnect deletes a connection by id', async () => {
   expect(calls[0]!.method).toBe('DELETE');
   expect(new URL(calls[0]!.url).pathname).toMatch(/\/connections\/conn_1$/);
 });
+
+/** The distinct reads in `calls`, as `path?query`. */
+const readsOf = (calls: readonly Request[]) =>
+  [
+    ...new Set(
+      calls
+        .filter(({ method }) => method === 'GET')
+        .map(({ url }) => url.replace(/^.*\/v1/, '')),
+    ),
+  ].sort();
+
+test('selecting an account refreshes every connection list, the connection and its accounts', async () => {
+  const calls = recordFetch(CONN_LIST);
+  const { result } = renderHook(
+    () => ({
+      reads: [
+        useConnections('prof_1'),
+        useConnections('prof_1', { status: 'active' }),
+        useConnections('prof_2'),
+        useConnection('conn_1'),
+        useDiscoverableAccounts('conn_1'),
+        useConnection('conn_2'),
+      ],
+      select: useSelectAccount(),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() =>
+    expect(result.current.reads.every(({ isSuccess }) => isSuccess)).toBe(true),
+  );
+  calls.length = 0;
+
+  await act(() =>
+    result.current.select.mutateAsync({
+      id: 'conn_1',
+      external_account_id: 'acc_1',
+    }),
+  );
+
+  await waitFor(() =>
+    expect(readsOf(calls)).toEqual([
+      '/connections/conn_1',
+      '/connections/conn_1/accounts',
+      '/profiles/prof_1/connections',
+      '/profiles/prof_1/connections?status=active',
+      '/profiles/prof_2/connections',
+    ]),
+  );
+});
+
+test('disconnecting refreshes every connection list and forgets the connection', async () => {
+  const calls = recordFetch(CONN_LIST);
+  const wrapper = testWrapper();
+  const { result } = renderHook(
+    () => ({
+      reads: [
+        useConnections('prof_1', { status: 'active' }),
+        useConnections('prof_2'),
+      ],
+      disconnect: useDisconnect(),
+    }),
+    { wrapper },
+  );
+  const opened = renderHook(() => useConnection('conn_1'), { wrapper });
+  await waitFor(() => expect(opened.result.current.isSuccess).toBe(true));
+  opened.unmount();
+  calls.length = 0;
+
+  await act(() => result.current.disconnect.mutateAsync('conn_1'));
+
+  await waitFor(() =>
+    expect(readsOf(calls)).toEqual([
+      '/profiles/prof_1/connections?status=active',
+      '/profiles/prof_2/connections',
+    ]),
+  );
+  const reopened = renderHook(() => useConnection('conn_1'), { wrapper });
+  expect(reopened.result.current.data).toBeUndefined();
+});

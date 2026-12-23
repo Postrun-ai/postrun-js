@@ -1,4 +1,4 @@
-import type { TikTokPrivacyLevel } from './resources';
+import type { TikTokPrivacyLevel } from './client/types.gen';
 
 /**
  * Map a TikTok privacy level to a short, human label for the composer's privacy

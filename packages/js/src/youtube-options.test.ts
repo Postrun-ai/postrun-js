@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Post } from './resources';
+import type { Post } from './client/types.gen';
 import {
   addYouTubeTags,
   defaultYouTubeOptions,

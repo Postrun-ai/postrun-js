@@ -1,5 +1,9 @@
-import type { YouTubePostSettings } from './client/types.gen';
-import type { Post } from './resources';
+import type {
+  Post,
+  YouTubeLicense,
+  YouTubePostSettings,
+  YouTubePrivacyStatus,
+} from './client/types.gen';
 
 /**
  * The YouTube composer's publish-options model. It is the contract's
@@ -9,14 +13,6 @@ import type { Post } from './resources';
  * they stay `undefined` until the user picks them.
  */
 export type YouTubeOptionsValue = YouTubePostSettings;
-
-/** Who can watch the video: `public`, `unlisted` or `private`. */
-export type YouTubePrivacyStatus = NonNullable<
-  YouTubePostSettings['privacy_status']
->;
-
-/** The video's license: `youtube` (standard) or `creativeCommon`. */
-export type YouTubeLicense = NonNullable<YouTubePostSettings['license']>;
 
 /** A setting YouTube requires the user to choose before the video can upload. */
 export type YouTubeRequiredField =

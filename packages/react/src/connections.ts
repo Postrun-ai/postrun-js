@@ -1,11 +1,10 @@
 import Nango from '@nangohq/frontend';
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   connectionsConnect,
   connectionsDelete,
-  connectionsGet,
   connectionsListAccounts,
   connectionsListByProfile,
   connectionsSelect,
@@ -13,18 +12,34 @@ import {
 import type {
   ConnectablePlatform,
   Connection,
+  ConnectionStatus,
+  DiscoverableAccount,
   SelectAccountInput,
 } from '@postrun/js';
+import {
+  connectionsGetOptions,
+  connectionsGetQueryKey,
+  connectionsListAccountsOptions,
+  connectionsListAccountsQueryKey,
+  connectionsListByProfileOptions,
+} from '@postrun/js/query';
 
 import {
   type ConnectErrorReason,
   type ConnectOutcome,
-  type DiscoverableAccount,
   runEmbeddedConnect,
 } from './connect-machine';
 import { usePostrun } from './context';
-import { connectionKeys } from './keys';
-import type { ConnectionsFilter } from './keys';
+import { usePostrunQuery } from './query';
+
+/** Narrows a profile's connection list by lifecycle status. */
+export interface ConnectionsFilter {
+  status?: ConnectionStatus;
+}
+
+/** Matches every profile's lists. The generated key helper needs a profile id,
+ * and a write by connection id has none. */
+const EVERY_CONNECTION_LIST = [{ _id: 'connectionsListByProfile' }];
 
 /** Poll cadence for reading back the connection a grant created (the row is
  * written out-of-band by the Nango auth webhook). Mirrors the hosted runner. */
@@ -334,7 +349,7 @@ export function useConnect({
           setState({ phase: 'active', connection: outcome.connection });
           // The new connection exists — refetch any connections list so the host
           // sees it without wiring its own refetch.
-          void queryClient.invalidateQueries({ queryKey: connectionKeys.lists() });
+          void queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
           onConnectedRef.current?.(outcome.connection);
           onSuccessRef.current?.();
           return;
@@ -343,7 +358,7 @@ export function useConnect({
           // The grant landed; the row is written by the webhook (maybe not yet).
           // Refetch the list ONCE so it shows as soon as it's there; the host can
           // refetch again from its own layer if it's still pending.
-          void queryClient.invalidateQueries({ queryKey: connectionKeys.lists() });
+          void queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
           onSuccessRef.current?.();
           return;
         case 'cancelled':
@@ -381,50 +396,30 @@ export function useConnect({
  * e.g. `{ status: 'active' }` to show only the accounts ready to publish to.
  */
 export function useConnections(profileId: string, filter?: ConnectionsFilter) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: connectionKeys.list(profileId, filter),
-      queryFn: async () =>
-        (
-          await connectionsListByProfile({
-            client,
-            path: { id: profileId },
-            query: filter,
-          })
-        ).data,
-      enabled: Boolean(profileId),
-    },
-    queryClient,
-  );
+  return usePostrunQuery((client) => ({
+    ...connectionsListByProfileOptions({
+      client,
+      path: { id: profileId },
+      query: filter,
+    }),
+    enabled: Boolean(profileId),
+  }));
 }
 
 /** Retrieve a single connection by id. */
 export function useConnection(id: string) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: connectionKeys.detail(id),
-      queryFn: async () =>
-        (await connectionsGet({ client, path: { id } })).data,
-      enabled: Boolean(id),
-    },
-    queryClient,
-  );
+  return usePostrunQuery((client) => ({
+    ...connectionsGetOptions({ client, path: { id } }),
+    enabled: Boolean(id),
+  }));
 }
 
 /** List the accounts discoverable on a pending connection (for selection). */
 export function useDiscoverableAccounts(id: string) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: connectionKeys.accounts(id),
-      queryFn: async () =>
-        (await connectionsListAccounts({ client, path: { id } })).data,
-      enabled: Boolean(id),
-    },
-    queryClient,
-  );
+  return usePostrunQuery((client) => ({
+    ...connectionsListAccountsOptions({ client, path: { id } }),
+    enabled: Boolean(id),
+  }));
 }
 
 /** Select an account on a pending connection, activating it. */
@@ -435,9 +430,13 @@ export function useSelectAccount() {
       mutationFn: async ({ id, ...body }: { id: string } & SelectAccountInput) =>
         (await connectionsSelect({ client, path: { id }, body })).data,
       onSuccess: (_result, { id }) => {
-        queryClient.invalidateQueries({ queryKey: connectionKeys.lists() });
-        queryClient.invalidateQueries({ queryKey: connectionKeys.detail(id) });
-        queryClient.invalidateQueries({ queryKey: connectionKeys.accounts(id) });
+        queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
+        queryClient.invalidateQueries({
+          queryKey: connectionsGetQueryKey({ client, path: { id } }),
+        });
+        queryClient.invalidateQueries({
+          queryKey: connectionsListAccountsQueryKey({ client, path: { id } }),
+        });
       },
     },
     queryClient,
@@ -452,8 +451,10 @@ export function useDisconnect() {
       mutationFn: async (id: string) =>
         (await connectionsDelete({ client, path: { id } })).data,
       onSuccess: (_result, id) => {
-        queryClient.invalidateQueries({ queryKey: connectionKeys.lists() });
-        queryClient.removeQueries({ queryKey: connectionKeys.detail(id) });
+        queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
+        queryClient.removeQueries({
+          queryKey: connectionsGetQueryKey({ client, path: { id } }),
+        });
       },
     },
     queryClient,

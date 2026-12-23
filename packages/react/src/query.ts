@@ -29,14 +29,15 @@ import { usePostrun } from './context';
  */
 export function usePostrunQuery<
   TQueryFnData,
-  TError,
   TData,
   TQueryKey extends QueryKey,
 >(
+  // Hey API types the error as the response body, but the client throws a
+  // `PostrunError`, so the generated error type is dropped here.
   optionsFactory: (
     client: PostrunClient,
-  ) => UseQueryOptions<TQueryFnData, TError, TData, TQueryKey>,
-): UseQueryResult<TData, TError> {
+  ) => UseQueryOptions<TQueryFnData, any, TData, TQueryKey>,
+): UseQueryResult<TData, Error> {
   const { client, queryClient } = usePostrun();
 
   return useQuery(optionsFactory(client), queryClient);

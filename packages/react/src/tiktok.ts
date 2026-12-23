@@ -1,10 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
-
-import { tiktokCreatorInfo } from '@postrun/js';
 import type { TikTokCreatorInfo } from '@postrun/js';
+import { tiktokCreatorInfoOptions } from '@postrun/js/query';
 
-import { usePostrun } from './context';
-import { tiktokKeys } from './keys';
+import { usePostrunQuery } from './query';
 
 export type { TikTokCreatorInfo };
 
@@ -24,17 +21,8 @@ export type { TikTokCreatorInfo };
  * result — read `data` (the creator info), `isLoading`, and `error`.
  */
 export function useTikTokCreatorInfo(connectionId: string | null) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      // `connectionId ?? ''` only ever keys the cache when the query is enabled
-      // (a non-null id), so the empty fallback is never used to fetch.
-      queryKey: tiktokKeys.creatorInfo(connectionId ?? ''),
-      queryFn: async () =>
-        (await tiktokCreatorInfo({ client, path: { id: connectionId ?? '' } }))
-          .data,
-      enabled: connectionId !== null,
-    },
-    queryClient,
-  );
+  return usePostrunQuery((client) => ({
+    ...tiktokCreatorInfoOptions({ client, path: { id: connectionId ?? '' } }),
+    enabled: connectionId !== null,
+  }));
 }

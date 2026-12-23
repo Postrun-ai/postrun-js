@@ -1,36 +1,7 @@
-import type {
-  ConnectionStatus,
-  ListMediaQuery,
-  ListPostsQuery,
-  ListProfilesQuery,
-} from '@postrun/js';
-
-/** The connection-list filter that keys the cache (lifecycle status). */
-export interface ConnectionsFilter {
-  status?: ConnectionStatus;
-}
+import type { ListMediaQuery, ListPostsQuery } from '@postrun/js';
 
 /** Root namespace so our cache never collides with the host app's own queries. */
 const ROOT = 'postrun';
-
-/**
- * Query-key factory for profiles. Hierarchical so a mutation can invalidate at
- * the right granularity: `lists()` after a create, `detail(id)` after an update.
- */
-export const profileKeys = {
-  all: [ROOT, 'profiles'] as const,
-  lists: () => [...profileKeys.all, 'list'] as const,
-  list: (query?: ListProfilesQuery) =>
-    [...profileKeys.lists(), query ?? {}] as const,
-  // Nested under lists() so a create/update/delete invalidating lists() also
-  // refreshes the infinite cache; distinct tail so the two cache shapes (a
-  // single Page vs accumulated pages) never collide on one key. The filter omits
-  // limit/offset — the infinite hook owns pagination, so they never key the cache.
-  infinite: (query?: Omit<ListProfilesQuery, 'limit' | 'offset'>) =>
-    [...profileKeys.lists(), 'infinite', query ?? {}] as const,
-  details: () => [...profileKeys.all, 'detail'] as const,
-  detail: (id: string) => [...profileKeys.details(), id] as const,
-};
 
 /** Query-key factory for posts (list filtered by query; detail by id). */
 export const postKeys = {
@@ -75,22 +46,4 @@ export const mediaKeys = {
     [...mediaKeys.lists(), 'infinite', query ?? {}] as const,
   details: () => [...mediaKeys.all, 'detail'] as const,
   detail: (id: string) => [...mediaKeys.details(), id] as const,
-};
-
-/** Query-key factory for connections (lists keyed by owning profile). */
-export const connectionKeys = {
-  all: [ROOT, 'connections'] as const,
-  lists: () => [...connectionKeys.all, 'list'] as const,
-  list: (profileId: string, filter?: ConnectionsFilter) =>
-    [...connectionKeys.lists(), profileId, filter ?? {}] as const,
-  details: () => [...connectionKeys.all, 'detail'] as const,
-  detail: (id: string) => [...connectionKeys.details(), id] as const,
-  accounts: (id: string) => [...connectionKeys.all, 'accounts', id] as const,
-};
-
-/** Query-key factory for TikTok reads (creator info keyed by connection id). */
-export const tiktokKeys = {
-  all: [ROOT, 'tiktok'] as const,
-  creatorInfo: (connectionId: string) =>
-    [...tiktokKeys.all, 'creator-info', connectionId] as const,
 };

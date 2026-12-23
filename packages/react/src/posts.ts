@@ -26,6 +26,7 @@ import type {
   EditPostVariantInput,
   ListPostsQuery,
   Post,
+  PostStatus,
   PostValidation,
   UpdatePostInput,
   ValidatePostInput,
@@ -51,14 +52,6 @@ import { useLivePosts } from './live-posts';
 import { useRequestKey } from './request-key';
 
 /**
- * A post's status as it appears on the RESPONSE (not the list `status` filter) —
- * the value a live poll actually inspects. Sourced from `Post['status']` so the
- * predicate below is type-correct against `query.state.data?.status`, and a
- * future contract change to the status set surfaces at compile time here.
- */
-type PostResponseStatus = Post['status'];
-
-/**
  * Statuses that are still moving on their own and warrant polling: `scheduled`
  * (fires at its time with no user action → must be caught transitioning) and
  * `publishing` (mid-flight by definition). Everything else is terminal and stops
@@ -68,12 +61,12 @@ type PostResponseStatus = Post['status'];
  * means any future status defaults to "terminal/stop" — the safe, no-runaway
  * default.
  */
-const IN_FLIGHT: ReadonlySet<PostResponseStatus> = new Set([
+const IN_FLIGHT: ReadonlySet<PostStatus> = new Set([
   'scheduled',
   'publishing',
 ]);
 
-const isLivePostStatus = (status: PostResponseStatus): boolean =>
+const isLivePostStatus = (status: PostStatus): boolean =>
   IN_FLIGHT.has(status);
 
 /** Per-hook live-poll control: live is on by default; `{ live: false }` opts out. */

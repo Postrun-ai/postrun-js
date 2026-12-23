@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PostVariant, PostVariantError } from './resources';
+import type { PostVariant, PostVariantError } from './client/types.gen';
 import { type PostVariantPhase, variantPhase } from './variant-phase';
 
 type State = NonNullable<PostVariant['platform_status']>['state'];

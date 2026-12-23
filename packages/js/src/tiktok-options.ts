@@ -1,10 +1,9 @@
 import type {
-  MediaResource,
   Post,
-  SettingsFor,
   TikTokCreatorInfo,
-} from './resources';
-import { type TikTokPrivacyLevel } from './resources';
+  TikTokPrivacyLevel,
+} from './client/types.gen';
+import type { MediaResource, SettingsFor } from './resources';
 import { tiktokPrivacyLabel } from './tiktok';
 
 /**

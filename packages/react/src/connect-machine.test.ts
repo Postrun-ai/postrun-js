@@ -2,11 +2,10 @@ import { AuthError } from '@nangohq/frontend';
 import { expect, test, vi } from 'vitest';
 
 import { PostrunError } from '@postrun/js';
-import type { Connection } from '@postrun/js';
+import type { Connection, DiscoverableAccount } from '@postrun/js';
 
 import {
   type ConnectMachineDeps,
-  type DiscoverableAccount,
   runEmbeddedConnect,
 } from './connect-machine';
 

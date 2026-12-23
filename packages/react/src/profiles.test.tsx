@@ -11,6 +11,7 @@ import {
   useDeleteProfile,
   useProfile,
   useProfiles,
+  useProfilesInfinite,
   useUpdateProfile,
 } from './profiles';
 
@@ -179,4 +180,52 @@ test('creating a profile invalidates and refetches the list', async () => {
   await waitFor(() =>
     expect(calls.length).toBeGreaterThan(afterInitialLoad + 1),
   );
+});
+
+test('updating a profile refreshes filtered and load-more lists, and only that profile', async () => {
+  const calls = recordFetch(LIST);
+  const { result } = renderHook(
+    () => ({
+      filtered: useProfiles({ external_id: 'ext_1' }),
+      infinite: useProfilesInfinite({ external_id: 'ext_2' }),
+      updated: useProfile('prof_1'),
+      other: useProfile('prof_2'),
+      update: useUpdateProfile(),
+    }),
+    { wrapper: wrapper() },
+  );
+  await waitFor(() => expect(calls).toHaveLength(4));
+  await waitFor(() => expect(result.current.other.isSuccess).toBe(true));
+  calls.length = 0;
+
+  await act(() =>
+    result.current.update.mutateAsync({ id: 'prof_1', name: 'Renamed' }),
+  );
+
+  await waitFor(() =>
+    expect(
+      calls
+        .filter(({ method }) => method === 'GET')
+        .map(({ url }) => url.replace(/^.*\/v1/, ''))
+        .sort(),
+    ).toEqual([
+      '/profiles/prof_1',
+      '/profiles?external_id=ext_1',
+      '/profiles?external_id=ext_2&limit=20&offset=0',
+    ]),
+  );
+});
+
+test('deleting a profile forgets it', async () => {
+  recordFetch(PROFILE);
+  const shared = wrapper();
+  const opened = renderHook(() => useProfile('prof_1'), { wrapper: shared });
+  await waitFor(() => expect(opened.result.current.isSuccess).toBe(true));
+  opened.unmount();
+
+  const { result } = renderHook(() => useDeleteProfile(), { wrapper: shared });
+  await act(() => result.current.mutateAsync('prof_1'));
+
+  const reopened = renderHook(() => useProfile('prof_1'), { wrapper: shared });
+  expect(reopened.result.current.data).toBeUndefined();
 });

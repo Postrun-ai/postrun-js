@@ -5,6 +5,8 @@ import type {
   InstagramAccountMetrics,
   InstagramPostMetrics,
   PostMetrics,
+  PostPlatform,
+  PostType,
   PostVariantStatus,
   TikTokAccountMetrics,
   TikTokPostMetrics,
@@ -13,10 +15,6 @@ import type {
   YouTubeVideoAnalytics,
   YouTubeVideoStatistics,
 } from './client/types.gen';
-// From `./resources`, which re-declares these names: importing the generated
-// ones too gives the d.ts bundle two symbols under one exported name, and
-// @postrun/react's inferred hook types then fail TS2742.
-import type { PostPlatform, PostType } from './resources';
 
 /**
  * Presentation helpers for the analytics reads (`postsGetAnalytics`,

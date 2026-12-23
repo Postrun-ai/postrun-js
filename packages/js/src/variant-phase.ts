@@ -1,4 +1,4 @@
-import type { PostVariant, PostVariantError } from './resources';
+import type { PostVariant, PostVariantError } from './client/types.gen';
 
 /**
  * Where a variant is in its life, from its `status` and its platform's own

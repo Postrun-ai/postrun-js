@@ -39,15 +39,11 @@ export type {
   UseConnectParams,
   UseConnectResult,
   ConnectState,
+  ConnectionsFilter,
 } from './connections';
-export type {
-  ConnectErrorReason,
-  ConnectOutcome,
-  DiscoverableAccount,
-} from './connect-machine';
+export type { ConnectErrorReason, ConnectOutcome } from './connect-machine';
 export { Connect } from './Connect';
 export type { ConnectProps, ConnectRenderApi } from './Connect';
-export type { ConnectionsFilter } from './keys';
 export {
   useMediaUpload,
   useMedia,
@@ -88,6 +84,7 @@ export type { CommentsTarget } from './keys';
 export { useTikTokCreatorInfo } from './tiktok';
 export type { TikTokCreatorInfo } from './tiktok';
 export type {
+  DiscoverableAccount,
   MediaResource,
   PostValidation,
   PostValidationVariant,
@@ -110,12 +107,9 @@ export * from './query';
 // module into a runtime copy that Turbopack/webpack can't see ("export doesn't exist").
 export * from '@postrun/js/query';
 export {
-  profileKeys,
-  connectionKeys,
   mediaKeys,
   postKeys,
   commentKeys,
-  tiktokKeys,
 } from './keys';
 
 export {

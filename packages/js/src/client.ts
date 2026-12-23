@@ -1,5 +1,6 @@
 import { createClient, createConfig } from './client/client';
 import type { Client } from './client/client';
+import { createQuerySerializer } from './client/client/utils.gen';
 import { PostrunError, PostrunNetworkError } from './errors';
 import { createTokenCache } from './token-cache';
 import type { TokenCache } from './token-cache';
@@ -75,50 +76,24 @@ function createRetryingFetch(tokenCache: TokenCache): typeof fetch {
   };
 }
 
-/** Append `key=value` (URL-encoded) for one scalar to the running parts list. */
-function appendScalar(parts: string[], key: string, value: unknown): void {
-  parts.push(
-    `${encodeURIComponent(key)}=${encodeURIComponent(String(value))}`,
-  );
-}
+const serializeParams = createQuerySerializer<Record<string, unknown>>();
 
 /**
- * Serialize the query string for every Postrun request, by value shape:
- *
- *  - **Array** (e.g. `status`) → repeated params (`status=a&status=b`), the
- *    OpenAPI `form`/`explode` form the API parses into a `.in(...)` filter. A
- *    JSON-encoded array would fail the array-of-enum validation.
- *  - **Object** (e.g. `metadata`) → one URL-encoded JSON blob, because the API's
- *    schema runs a `JSON.parse` preprocess on it; bracket form would mean the
- *    server never sees a `metadata` key and silently drops the filter.
- *  - **Scalar** → the value as-is.
- *
- * A per-call `querySerializer` in the generated SDK would override this; the
- * `parser.patch` in `openapi-ts.config.ts` keeps Hey API from emitting one for
- * the JSON-encoded params.
+ * Hey API's query serializer, except that an object param (`metadata`) goes out
+ * as one JSON value: the API JSON-parses it, and Hey API can only write
+ * `metadata[key]=value`.
  */
 function serializeQuery(query: Record<string, unknown>): string {
-  const parts: string[] = [];
-
-  for (const [key, value] of Object.entries(query)) {
-    if (value === undefined || value === null) {
-      continue;
-    }
-
-    if (Array.isArray(value)) {
-      for (const item of value) {
-        if (item !== undefined && item !== null) {
-          appendScalar(parts, key, item);
-        }
-      }
-    } else if (typeof value === 'object') {
-      appendScalar(parts, key, JSON.stringify(value));
-    } else {
-      appendScalar(parts, key, value);
-    }
-  }
-
-  return parts.join('&');
+  return serializeParams(
+    Object.fromEntries(
+      Object.entries(query).map(([name, value]) => [
+        name,
+        value !== null && typeof value === 'object' && !Array.isArray(value)
+          ? JSON.stringify(value)
+          : value,
+      ]),
+    ),
+  );
 }
 
 /**

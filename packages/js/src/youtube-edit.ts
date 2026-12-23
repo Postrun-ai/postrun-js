@@ -1,5 +1,5 @@
-import type { EditPostVariantInput, PostVariant } from './resources';
-import type { YouTubePrivacyStatus } from './youtube-options';
+import type { PostVariant, YouTubePrivacyStatus } from './client/types.gen';
+import type { EditPostVariantInput } from './resources';
 
 /** The most characters YouTube allows in a video title. */
 export const YOUTUBE_TITLE_MAX_LENGTH = 100;

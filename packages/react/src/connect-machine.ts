@@ -2,7 +2,7 @@ import { AuthError } from '@nangohq/frontend';
 import pWaitFor, { TimeoutError } from 'p-wait-for';
 
 import { PostrunError } from '@postrun/js';
-import type { Connection, DiscoverableAccountList } from '@postrun/js';
+import type { Connection, DiscoverableAccount } from '@postrun/js';
 
 /**
  * The pure orchestration behind the embedded (no-redirect) connect flow. It is
@@ -21,9 +21,6 @@ import type { Connection, DiscoverableAccountList } from '@postrun/js';
  * INJECTED, so the whole machine unit-tests without a DOM, a network, or a real
  * `nango.auth()`. The hook (`useConnect`) wires the real seams onto it.
  */
-
-/** One account offered for selection — the element type of the accounts list. */
-export type DiscoverableAccount = DiscoverableAccountList['data'][number];
 
 /** Why a connect attempt ended in `error` — actionable reasons for the host. */
 export type ConnectErrorReason =

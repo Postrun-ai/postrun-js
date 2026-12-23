@@ -1,10 +1,13 @@
 import type {
   Connection,
+  PostPlatform,
+  PostVariantInput,
+} from './client/types.gen';
+import { zPostPlatform } from './client/zod.gen';
+import type {
   CreatePostInput,
   MediaResource,
   PostMetadata,
-  PostPlatform,
-  PostVariantInput,
   PublishMode,
   SettingsFor,
   UpdatePostInput,
@@ -183,15 +186,13 @@ const PLATFORM_HANDLERS: { [P in PostPlatform]: PlatformHandler<P> } = {
   youtube: youtubeHandler,
 };
 
+/** Every posting platform. */
+export const POST_PLATFORMS: PostPlatform[] = zPostPlatform.options;
+
 /** Narrow any platform string to a posting platform. */
 export function isPostPlatform(value: string): value is PostPlatform {
-  return Object.prototype.hasOwnProperty.call(PLATFORM_HANDLERS, value);
+  return zPostPlatform.safeParse(value).success;
 }
-
-/** Posting platforms — the single source, derived from the handler registry
- *  (the `.filter` type-guard narrows `string[]` → `PostPlatform[]`, cast-free). */
-export const POST_PLATFORMS: PostPlatform[] =
-  Object.keys(PLATFORM_HANDLERS).filter(isPostPlatform);
 
 /* -------------------------------- assembly -------------------------------- */
 
@@ -257,9 +258,6 @@ function buildVariants(
   channels: Channels,
   connections: readonly ConnectionRef[],
 ): PostVariantInput[] {
-  // Driven by POST_PLATFORMS (derived from the exhaustive PLATFORM_HANDLERS), so a
-  // new platform added to the registry is dispatched here automatically — no
-  // hand-maintained per-platform branch to forget (the gap that once dropped TikTok).
   const variants = POST_PLATFORMS.flatMap((platform) => {
     const variant = collectChannel(platform, channels, content, connections);
     return variant ? [variant] : [];

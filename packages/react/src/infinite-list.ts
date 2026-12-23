@@ -1,5 +1,9 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
-import type { QueryKey } from '@tanstack/react-query';
+import type {
+  QueryClient,
+  QueryKey,
+  UseInfiniteQueryResult,
+} from '@tanstack/react-query';
 
 import { usePostrun } from './context';
 
@@ -74,17 +78,7 @@ export function useInfiniteList<TItem>(args: {
   return {
     items: query.data?.pages.flatMap((page) => page.data) ?? [],
     total: query.data?.pages[0]?.total ?? 0,
-    // By default `fetchNextPage` cancels a refetch in progress, which would
-    // drop the fresher pages it was about to bring.
-    loadMore: () => {
-      const now = queryClient.getQueryState(args.queryKey);
-      const refetching =
-        now?.fetchStatus === 'fetching' && !now.fetchMeta?.fetchMore;
-      const settled = refetching
-        ? query.refetch({ cancelRefetch: false })
-        : Promise.resolve();
-      void settled.then(() => query.fetchNextPage({ cancelRefetch: false }));
-    },
+    loadMore: () => loadNextPage(queryClient, args.queryKey, query),
     hasMore: query.hasNextPage,
     isLoading: query.isLoading,
     isLoadingMore: query.isFetchingNextPage,
@@ -93,4 +87,20 @@ export function useInfiniteList<TItem>(args: {
       void query.refetch();
     },
   };
+}
+
+export function loadNextPage(
+  queryClient: QueryClient,
+  queryKey: QueryKey,
+  query: Pick<UseInfiniteQueryResult, 'refetch' | 'fetchNextPage'>,
+): void {
+  // By default `fetchNextPage` cancels a refetch in progress, which would
+  // drop the fresher pages it was about to bring.
+  const now = queryClient.getQueryState(queryKey);
+  const refetching =
+    now?.fetchStatus === 'fetching' && !now.fetchMeta?.fetchMore;
+  const settled = refetching
+    ? query.refetch({ cancelRefetch: false })
+    : Promise.resolve();
+  void settled.then(() => query.fetchNextPage({ cancelRefetch: false }));
 }

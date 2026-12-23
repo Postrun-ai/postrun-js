@@ -8,6 +8,7 @@
  *   media        useMediaUpload · useMedia · useMediaList · useMediaInfinite · useUpdateMedia · useDeleteMedia
  *   posts        usePosts · usePostsInfinite · useCalendar · usePost · useCreate/Update/DeletePost ·
  *                useEditPostVariant · useUnpublishPostVariant
+ *   comments     useComments · useCreate/Update/DeleteComment
  *
  * `*Infinite` hooks paginate (load-more); calendar/post hooks poll live while a
  * post is publishing. Composite UI (composer, calendar grid) is yours to build.
@@ -76,6 +77,14 @@ export {
   useDeletePost,
 } from './posts';
 export type { CalendarFilters, CheckedValidation, LiveOptions } from './posts';
+export {
+  useComments,
+  useCreateComment,
+  useUpdateComment,
+  useDeleteComment,
+  isOwnComment,
+} from './comments';
+export type { CommentsTarget } from './keys';
 export { useTikTokCreatorInfo } from './tiktok';
 export type { TikTokCreatorInfo } from './tiktok';
 export type {
@@ -105,6 +114,7 @@ export {
   connectionKeys,
   mediaKeys,
   postKeys,
+  commentKeys,
   tiktokKeys,
 } from './keys';
 

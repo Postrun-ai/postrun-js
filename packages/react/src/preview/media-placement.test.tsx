@@ -31,6 +31,7 @@ const TALL_IN = {
   ownShape: [0, 0, 100, 100],
   '1:1': [0, -25, 100, 150],
   '4:5': [0, -10, 100, 120],
+  '3:4': [0, -6.25, 100, 112.5],
   '3:2': [0, -62.5, 100, 225],
   '4:3': [0, -50, 100, 200],
   '1.91:1': [0, -93.25, 100, 286.5],
@@ -76,7 +77,7 @@ function expectPlacement(card: ReactElement, frames: Frame[]) {
 
 describe('overlay placement of a 2:3 photo', () => {
   it.each([
-    [1, ['ownShape']],
+    [1, ['3:4']],
     [2, ['8:9', '8:9']],
     [3, ['8:9', '16:9', '16:9']],
     [4, ['16:9', '16:9', '16:9', '16:9']],
@@ -94,7 +95,7 @@ describe('overlay placement of a 2:3 photo', () => {
   });
 
   it.each([
-    [1, ['ownShape']],
+    [1, ['4:5']],
     [2, ['mosaic half tile', 'mosaic half tile']],
     [3, ['1:1', '1:1', '1:1']],
     [4, ['ownShape', '1:1', '1:1', '1:1']],

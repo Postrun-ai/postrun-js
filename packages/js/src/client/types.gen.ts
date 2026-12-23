@@ -9,9 +9,9 @@ export type ClientOptions = {
  */
 export type ErrorSource = {
     /**
-     * The platform that returned the error. `x`: X. `linkedin`: LinkedIn. `instagram`: Instagram. `facebook`: Facebook. `tiktok`: TikTok. `youtube`: YouTube.
+     * The platform that returned the error. `x`: X. `linkedin`: LinkedIn. `facebook_page`: a Facebook Page. `instagram`: Instagram. `tiktok`: TikTok. `youtube`: YouTube.
      */
-    platform: 'x' | 'linkedin' | 'instagram' | 'facebook' | 'tiktok' | 'youtube';
+    platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
     /**
      * The platform's own error code, for debugging. Branch on `code`, not on this value.
      */
@@ -33,7 +33,38 @@ export type ErrorSource = {
 /**
  * An error code. Branch on this value. Each code has a reference page at `https://docs.postrun.ai/errors/<code>`.
  */
-export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+
+/**
+ * A field error is one problem with one field of a request. An error response lists field errors in `errors`, and a validation lists them in `issues`.
+ */
+export type FieldError = {
+    /**
+     * The path of the field in the request body, with its parts joined by dots, such as `variants.0.body` for the `body` of the first variant. An empty string means the whole request body.
+     */
+    field: string;
+    code: ErrorCode;
+    /**
+     * What is wrong with the field, for a developer.
+     */
+    detail: string;
+    /**
+     * A short sentence about the field that you can show your user as it is.
+     */
+    display_error: string;
+    /**
+     * What to change so that the request succeeds.
+     */
+    hint?: string;
+    /**
+     * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
+     */
+    allowed?: Array<string>;
+    /**
+     * What the request sent, with its unit, such as `281 characters`.
+     */
+    got?: string;
+};
 
 /**
  * A media asset is an image, video, GIF, document or caption file in a profile. Postrun prepares it for each of its target platforms, and a post variant refers to it by ID.
@@ -147,7 +178,7 @@ export type Media = {
         x?: MediaPlatformEntry;
         linkedin?: MediaPlatformEntry;
         facebook_page?: MediaFacebookPageEntry;
-        instagram?: MediaPlatformEntry;
+        instagram?: MediaInstagramEntry;
         tiktok?: MediaPlatformEntry;
         youtube?: MediaPlatformEntry;
     };
@@ -256,7 +287,7 @@ export type MediaPlatformEntry = {
 };
 
 /**
- * The result of preparing a media asset for a Facebook Page. A video can also have a separate rendition for a Reel, in `reel`.
+ * The result of preparing a media asset for a Facebook Page. A video can also have a separate rendition for a Reel or a story, in `reel`.
  */
 export type MediaFacebookPageEntry = {
     /**
@@ -338,9 +369,97 @@ export type MediaFacebookPageEntry = {
         display_error: string;
     }>;
     /**
-     * The rendition that a Facebook Reel publishes, for a variant whose `settings.video_format` is `reel`. Present when the video breaks a Reel rule that an ordinary Page video does not have, such as Facebook’s minimum of 24 frames per second for a Reel. Absent when a Reel publishes the same file as a Page video.
+     * The rendition that a Facebook Reel publishes, and that a Facebook story publishes unless it failed. Present when the video breaks a Reel rule that an ordinary Page video does not have, such as Facebook’s minimum of 24 frames per second for a Reel. Absent when a Reel publishes the same file as a Page video. A story publishes the Page file when this copy is absent or failed.
      */
     reel?: MediaPlatformEntry;
+};
+
+/**
+ * The result of preparing a media asset for Instagram. A video can also have a separate rendition for a story, in `story`.
+ */
+export type MediaInstagramEntry = {
+    /**
+     * Whether this platform can publish the media asset. `processing`: Postrun is still preparing the media asset for this platform. `ready`: the platform can publish the media asset. `failed`: the platform cannot publish the media asset, and `errors` says why.
+     */
+    status: 'processing' | 'ready' | 'failed';
+    /**
+     * The public URL of the rendition for this platform. null unless `status` is `ready`.
+     */
+    url: string | null;
+    /**
+     * The width of the rendition in pixels. null unless `status` is `ready`, for a document or a caption file, and when Postrun could not read the file.
+     */
+    width: number | null;
+    /**
+     * The height of the rendition in pixels. null unless `status` is `ready`, for a document or a caption file, and when Postrun could not read the file.
+     */
+    height: number | null;
+    /**
+     * The size of the rendition, in bytes. null unless `status` is `ready`.
+     */
+    bytes: number | null;
+    /**
+     * Findings that do not stop this platform from publishing the media asset, such as a change Postrun made to fit the platform’s rules. When `raw` is true, also each platform rule that the original file breaks.
+     */
+    warnings: Array<{
+        /**
+         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
+         */
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
+        /**
+         * What is wrong with the file, for a developer. Its text can change, so never parse it.
+         */
+        message: string;
+        /**
+         * What to change so that the file is accepted.
+         */
+        hint?: string;
+        /**
+         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
+         */
+        allowed?: Array<string>;
+        /**
+         * What the file has, with its unit, such as `12.4 MB`.
+         */
+        got?: string;
+        /**
+         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
+         */
+        display_error: string;
+    }>;
+    /**
+     * Why this platform cannot publish the media asset. Empty unless `status` is `failed`.
+     */
+    errors: Array<{
+        /**
+         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
+         */
+        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
+        /**
+         * What is wrong with the file, for a developer. Its text can change, so never parse it.
+         */
+        message: string;
+        /**
+         * What to change so that the file is accepted.
+         */
+        hint?: string;
+        /**
+         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
+         */
+        allowed?: Array<string>;
+        /**
+         * What the file has, with its unit, such as `12.4 MB`.
+         */
+        got?: string;
+        /**
+         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
+         */
+        display_error: string;
+    }>;
+    /**
+     * The rendition that an Instagram story publishes. Instagram limits a story video to 100 MB, so `story` is present when Postrun makes a smaller file for the story. Absent when a story publishes the same file as other Instagram posts.
+     */
+    story?: MediaPlatformEntry;
 };
 
 /**
@@ -351,6 +470,10 @@ export type Connection = {
      * The ID of the connection.
      */
     id: string;
+    /**
+     * The type of the object, always `connection`.
+     */
+    object: 'connection';
     /**
      * The ID of the profile that owns the connection.
      */
@@ -385,13 +508,13 @@ export type Connection = {
      */
     reauth_at: string | null;
     /**
-     * When the connection was created, as an ISO 8601 timestamp. Never null.
+     * When the connection was created, as an ISO 8601 timestamp.
      */
-    created_at: string | null;
+    created_at: string;
     /**
-     * When the connection last changed, as an ISO 8601 timestamp. Never null.
+     * When the connection last changed, as an ISO 8601 timestamp.
      */
-    updated_at: string | null;
+    updated_at: string;
     /**
      * What the platform account can publish, for an X account or a YouTube channel. null when the connection is not `active`, when its platform has no limits that depend on the account, or when YouTube cannot report them at the time of the request.
      */
@@ -452,6 +575,10 @@ export type Profile = {
      */
     id: string;
     /**
+     * The type of the object, always `profile`.
+     */
+    object: 'profile';
+    /**
      * The display name of the profile.
      */
     name: string;
@@ -474,13 +601,13 @@ export type Profile = {
      */
     requires_approval: boolean;
     /**
-     * When the profile was created, as an ISO 8601 timestamp. Never null.
+     * When the profile was created, as an ISO 8601 timestamp.
      */
-    created_at: string | null;
+    created_at: string;
     /**
-     * When the profile last changed, as an ISO 8601 timestamp. Never null.
+     * When the profile last changed, as an ISO 8601 timestamp.
      */
-    updated_at: string | null;
+    updated_at: string;
 };
 
 /**
@@ -664,7 +791,7 @@ export type PostVariant = {
      */
     platform_status: PlatformStatus | null;
     /**
-     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
+     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. A story has no `comment`, `edit` or `unpublish`. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
      */
     supported_actions: Array<PostVariantAction>;
     /**
@@ -715,17 +842,13 @@ export type PostVariant = {
      */
     platform_status: PlatformStatus | null;
     /**
-     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
+     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. A story has no `comment`, `edit` or `unpublish`. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
      */
     supported_actions: Array<PostVariantAction>;
     /**
      * The media assets of the variant, in the order the platform shows them.
      */
     media: Array<PostVariantMedia>;
-    /**
-     * The kind of LinkedIn post, set by Postrun from the media and `settings`. `text`: text only. `single_image`: one image. `multi_image`: two or more images. `video`: one video. `document`: one document. `article`: a link to an article, from `settings.article`. `poll`: a poll, from `settings.poll`. null when `post_type` is null.
-     */
-    content_kind: 'text' | 'single_image' | 'video' | 'multi_image' | 'document' | 'article' | 'poll' | null;
 } | {
     /**
      * The platform the variant publishes to.
@@ -770,7 +893,7 @@ export type PostVariant = {
      */
     platform_status: PlatformStatus | null;
     /**
-     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
+     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. A story has no `comment`, `edit` or `unpublish`. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
      */
     supported_actions: Array<PostVariantAction>;
     /**
@@ -821,17 +944,13 @@ export type PostVariant = {
      */
     platform_status: PlatformStatus | null;
     /**
-     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
+     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. A story has no `comment`, `edit` or `unpublish`. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
      */
     supported_actions: Array<PostVariantAction>;
     /**
      * The media assets of the variant, in the order the platform shows them.
      */
     media: Array<PostVariantMedia>;
-    /**
-     * The Instagram media type, set by Postrun from the media. `IMAGE`: one image. `CAROUSEL`: two or more images or videos. `REELS`: one video, published as a reel. null when `post_type` is null.
-     */
-    media_type: 'IMAGE' | 'CAROUSEL' | 'REELS' | null;
 } | {
     /**
      * The platform the variant publishes to.
@@ -876,7 +995,7 @@ export type PostVariant = {
      */
     platform_status: PlatformStatus | null;
     /**
-     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
+     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. A story has no `comment`, `edit` or `unpublish`. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
      */
     supported_actions: Array<PostVariantAction>;
     /**
@@ -927,7 +1046,7 @@ export type PostVariant = {
      */
     platform_status: PlatformStatus | null;
     /**
-     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
+     * What you can ask Postrun to do with the published post of the variant now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. A story has no `comment`, `edit` or `unpublish`. Empty when the platform has no supported action, when the variant is not `published`, when `platform_status.state` is `unpublished` or `removed`, when `result` is null, and when `connection_id` is null. A connection whose `status` is `needs_reauth` removes no action, but the request returns `connection_reauth_required` until your user reconnects it.
      */
     supported_actions: Array<PostVariantAction>;
     /**
@@ -965,7 +1084,7 @@ export type PostVariantError = {
  */
 export type PostVariantResult = {
     /**
-     * The ID of the post on the platform. While TikTok has not provided a post’s ID, and `platform_status.state` is `processing`, this is TikTok’s ID for the upload instead.
+     * The ID of the post on the platform. Until TikTok provides a post’s ID, this is TikTok’s ID for the upload instead.
      */
     platform_post_id: string;
     /**
@@ -998,19 +1117,19 @@ export type PostVariantMedia = {
 };
 
 /**
- * The platform’s own status for a published post, which can change after publishing. Every YouTube video has one. A TikTok post has one when TikTok published it before providing its ID. A variant you unpublished has one.
+ * The platform’s own status for a published post, which can change after publishing. Every YouTube video has one. A TikTok post has one when TikTok confirmed it, or provided its ID, after publishing. A variant you unpublished has one.
  */
 export type PlatformStatus = {
     /**
-     * The platform’s status for the post. `processing`: the platform accepted the post and is still processing it. A YouTube video is not watchable yet, or a TikTok post is live but TikTok has not provided its ID. `ready`: processed, and visible as its privacy setting allows. `rejected`: the platform rejected the post, for example as a duplicate or for a copyright claim, and the variant is `failed`. `failed`: the platform could not process the post, and the variant is `failed`. `removed`: the post no longer exists on the platform, and Postrun did not remove it. `unpublished`: Postrun deleted the post from the platform when you unpublished the variant. The variant stays `published` and keeps its `result`.
+     * The platform’s status for the post. `processing`: the platform accepted the post and is still processing it. A YouTube video is not watchable yet, or TikTok has not confirmed the post. `ready`: processed, and visible as its privacy setting allows. `rejected`: the platform rejected the post, for example as a duplicate or for a copyright claim, and the variant is `failed`. `failed`: the platform could not process the post, and the variant is `failed`. `removed`: the post no longer exists on the platform, and Postrun did not remove it. `unpublished`: Postrun deleted the post from the platform when you unpublished the variant. The variant stays `published` and keeps its `result`. `unknown`: the post was still `processing` when Postrun stopped checking it, so Postrun does not know whether the platform finished processing it. The variant stays `published`. Check the post on the platform.
      */
-    state: 'processing' | 'ready' | 'rejected' | 'failed' | 'removed' | 'unpublished';
+    state: 'processing' | 'ready' | 'rejected' | 'failed' | 'removed' | 'unpublished' | 'unknown';
     /**
      * The platform’s own reason for `rejected` or `failed`, in its words, for example `duplicate` or `codec` on YouTube. null for every other `state`.
      */
     reason: string | null;
     /**
-     * When Postrun last saw `state` change, as an ISO 8601 timestamp.
+     * When Postrun last saw `state` change or TikTok provide the post’s ID, as an ISO 8601 timestamp.
      */
     updated_at: string;
 };
@@ -1035,10 +1154,6 @@ export type XPostSettings = {
          * How long the poll stays open, in minutes. X allows 5 to 10,080 minutes, which is 7 days.
          */
         duration_minutes: number;
-        /**
-         * X accepts this field and ignores it. Set `reply_settings` on the settings instead. `following`, `mentionedUsers`, `subscribers` and `verified` are the values X accepts.
-         */
-        reply_settings?: 'following' | 'mentionedUsers' | 'subscribers' | 'verified';
     };
     /**
      * Makes the post a reply to another X post.
@@ -1052,10 +1167,6 @@ export type XPostSettings = {
          * The IDs of X users to leave out of the reply thread.
          */
         exclude_reply_user_ids?: Array<string>;
-        /**
-         * X accepts this field and ignores it.
-         */
-        auto_populate_reply_metadata?: boolean;
     };
     /**
      * The ID of the X Community to publish the post in.
@@ -1179,6 +1290,7 @@ export type LinkedInPostSettings = {
  * The settings for a variant that publishes to a Facebook Page.
  */
 export type FacebookPagePostSettings = {
+    placement?: PostPlacement;
     /**
      * A URL that Facebook shows as a link preview. Only a text post can have a `link`. A text post needs a `body`, a `link`, or both.
      */
@@ -1188,21 +1300,34 @@ export type FacebookPagePostSettings = {
      */
     first_comment?: string;
     /**
-     * How Facebook publishes the video. `reel`: as a Facebook Reel, 3 to 90 seconds long, with an aspect ratio from 9:16 to 16:9 and at least 540 pixels on the short side. `video`: as an ordinary Page video, 1 second to 40 minutes long and at most 2 GB, in any aspect ratio. A draft can omit `video_format`. Scheduling or publishing a post with a video requires it. A post without a video cannot have it.
+     * If true, Facebook labels the post "AI info". On a post without a video, Postrun adds the label right after the post publishes. If Facebook refuses the label, the post stays published without it. A photo story cannot be labelled, so it cannot have `is_ai_generated: true`. A video story can.
+     */
+    is_ai_generated?: boolean;
+    /**
+     * How Facebook publishes the video. `reel`: as a Facebook Reel, 3 to 90 seconds long, with an aspect ratio from 9:16 to 16:9 and at least 540 pixels on the short side. `video`: as an ordinary Page video, 1 second to 40 minutes long and at most 2 GB, in any aspect ratio. A draft can omit `video_format`. Scheduling or publishing a feed post with a video requires it. A story, and a post without a video, cannot have it.
      */
     video_format?: 'reel' | 'video';
+    /**
+     * A headline for the video, separate from the caption in `body`. Facebook shows it with the video, for example in the Page's video tab and in search. Only on a feed post with a video. It cannot change after the post is published.
+     */
+    title?: string;
+    /**
+     * The ID of the image media asset to use as the video cover in place of the frame Facebook picks. Facebook accepts a JPEG or PNG image of at most 10 MB. If Postrun cannot use the image, nothing is published, and the variant fails with `facebook_cover_fetch_failed` or `facebook_cover_unsupported`. Only on a feed post with a video. It cannot change after the post is published.
+     */
+    cover_media_id?: string;
 };
 
 /**
- * The settings for a variant that publishes to Instagram as an image, a carousel or a reel.
+ * The settings for a variant that publishes to Instagram as an image, a carousel, a reel or a story.
  */
 export type InstagramPostSettings = {
+    placement?: PostPlacement;
     /**
      * The ID of the Facebook Page for the location to tag the post with.
      */
     location_id?: string;
     /**
-     * The Instagram accounts to tag on an image or a reel. On a carousel, Postrun tags them on every image.
+     * The Instagram accounts to tag on an image, a reel or a story. On a carousel, Postrun tags them on every image.
      */
     user_tags?: Array<{
         /**
@@ -1219,7 +1344,7 @@ export type InstagramPostSettings = {
         y: number;
     }>;
     /**
-     * The usernames of the Instagram accounts to add as collaborators, at most 3.
+     * The usernames of the Instagram accounts to add as collaborators, at most 3. Postrun removes a leading `@` from a username, then keeps only the first of any username that repeats, ignoring letter case. The limit of 3 counts the usernames that remain.
      */
     collaborators?: Array<string>;
     /**
@@ -1227,13 +1352,13 @@ export type InstagramPostSettings = {
      */
     share_to_feed?: boolean;
     /**
-     * The frame to use as the reel cover, as an offset in milliseconds from the start. Omit it to use the first frame. Instagram ignores it when `cover_url` is set. Only on a reel.
+     * The frame to use as the reel cover, as an offset in milliseconds from the start. Omit it to use the first frame. Instagram ignores it when `cover_media_id` is set. Only on a reel.
      */
     thumb_offset?: number;
     /**
-     * The public URL of a JPEG image to use as the reel cover. Instagram allows at most 8 MB and crops an image that is not 9:16 to its middle 9:16. Only on a reel.
+     * The ID of the image media asset to use as the reel cover. Instagram crops an image that is not 9:16 to its middle 9:16. Only on a reel.
      */
-    cover_url?: string;
+    cover_media_id?: string;
     /**
      * The name of the reel's original audio. Instagram lets an account rename the audio only once. Only on a reel.
      */
@@ -1247,6 +1372,10 @@ export type InstagramPostSettings = {
          */
         graduation_strategy: 'MANUAL' | 'SS_PERFORMANCE';
     };
+    /**
+     * If true, Instagram labels the post "AI info".
+     */
+    is_ai_generated?: boolean;
     /**
      * A comment that Postrun posts on the published post right after it publishes. If the comment fails, the post stays published, and the variant's `warnings` has an entry with the code `instagram_comment_failed`.
      */
@@ -1281,6 +1410,10 @@ export type TikTokPostSettings = {
      * The position of the cover image in the variant's `media`, counting from 0. It must point at one of the images. Omit it to use the first image. Only on a photo post.
      */
     photo_cover_index?: number;
+    /**
+     * The title of the photo post, 1 to 90 characters. TikTok counts length in UTF-16 code units, so most emoji count as 2 characters. Omit it to publish without a title. Only on a photo post.
+     */
+    title?: string;
     /**
      * If true, TikTok adds recommended music to the photo post. Only on a photo post.
      */
@@ -1758,7 +1891,7 @@ export type LinkedInPostUsage = {
 };
 
 /**
- * Facebook Page limits. `body` counts the characters of the message, at most 63,206. `media` counts photos, at most 10, or one video.
+ * Facebook Page limits. `body` counts the characters of the message, at most 63,206. `media` counts photos, at most 10, or one video. A story takes exactly one photo or video.
  */
 export type FacebookPagePostUsage = {
     body: UsageCounter;
@@ -1766,7 +1899,7 @@ export type FacebookPagePostUsage = {
 };
 
 /**
- * Instagram limits. `body` counts the characters of the caption, at most 2,200. `hashtags` counts its hashtags, at most 30, and `mentions` its @mentions, at most 20. `media` counts photos and videos, at most 20.
+ * Instagram limits. `body` counts the characters of the caption, at most 2,200. `hashtags` counts its hashtags, at most 30, and `mentions` its @mentions, at most 20. `media` counts photos and videos, at most 20, or exactly one on a story.
  */
 export type InstagramPostUsage = {
     body: UsageCounter;
@@ -1837,9 +1970,9 @@ export type PostVariantAnalytics = {
      */
     error: {
         /**
-         * Why the variant has no metrics. `analytics_not_supported`: the platform has no metrics for this variant. `analytics_no_data`: the variant is not published, or the platform has no metrics to report for it.
+         * Why the variant has no metrics. `analytics_not_supported`: the platform has no metrics for this variant. `analytics_no_data`: the variant is not published, or the platform has no metrics to report for it. `connection_reauth_required`: the variant’s connection must be reconnected. `tiktok_analytics_unavailable`, `instagram_analytics_unavailable`, `facebook_analytics_unavailable` and `youtube_analytics_unavailable`: the platform did not return the metrics, so read them again later.
          */
-        code: 'analytics_not_supported' | 'analytics_no_data';
+        code: 'analytics_not_supported' | 'analytics_no_data' | 'connection_reauth_required' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable';
         /**
          * What went wrong, in English, for a developer. Show your user `display_error` instead.
          */
@@ -2162,7 +2295,7 @@ export type InstagramAccountDay = {
 };
 
 /**
- * Lifetime metrics for one Facebook Page post or Reel, as reported by Meta under Meta’s own names. Text, photo and album posts report different metrics from Reels: a field that does not apply is null, and its description says which reports it. Meta reports no reach for Reels. A metric Meta did not report is null.
+ * Lifetime metrics for one Facebook Page post, Reel or video, as reported by Meta under the names of its post and Reel metrics. Text, photo and album posts, Reels and Page videos each report different metrics: a field that does not apply is null, and its description says which reports it. Meta reports no reach for Reels or Page videos. A metric Meta did not report is null.
  */
 export type FacebookPostMetrics = {
     /**
@@ -2178,7 +2311,7 @@ export type FacebookPostMetrics = {
      */
     post_total_media_view_unique: number | null;
     /**
-     * Reactions by type, keyed by Meta’s reaction type, for example `like` and `love`. `like` includes care reactions. Text, photo and album posts only.
+     * Reactions by type, keyed by Meta’s reaction type, for example `like` and `love`. On a text, photo or album post, `like` includes care reactions. Text, photo and album posts and Page videos only.
      */
     post_reactions_by_type_total: {
         [key: string]: number;
@@ -2214,7 +2347,7 @@ export type FacebookPostMetrics = {
      */
     fb_reels_replay_count: number | null;
     /**
-     * Average watch time per play, in milliseconds. Reels only.
+     * Average watch time, in milliseconds. On a Reel it is per play, replays included. Reels and Page videos only.
      */
     post_video_avg_time_watched: number | null;
     /**
@@ -2528,7 +2661,7 @@ export type PostMetrics = TikTokPostMetrics | InstagramPostMetrics | FacebookPos
 export type AccountMetrics = TikTokAccountMetrics | InstagramAccountMetrics | FacebookPageMetrics | YouTubeAccountMetrics;
 
 /**
- * A platform account that your user authorized for the connection. Choose it with `PATCH /v1/connections/{id}`.
+ * A platform account that your user authorized for the connection. Choose it with `PATCH /v1/connections/{id}` when `selection.status` is `selectable`.
  */
 export type DiscoverableAccount = {
     /**
@@ -2551,6 +2684,26 @@ export type DiscoverableAccount = {
      * The URL of the platform account's public profile. null or absent when the platform does not share one.
      */
     profile_url?: string | null;
+    selection: AccountSelection;
+};
+
+/**
+ * Whether you can choose the platform account. `selectable`: send its `external_account_id` to `PATCH /v1/connections/{id}`. `not_selectable`: `PATCH /v1/connections/{id}` refuses it with the error code in `reason`. Show the platform account to your user as unavailable.
+ */
+export type AccountSelection = {
+    /**
+     * Always `selectable`.
+     */
+    status: 'selectable';
+} | {
+    /**
+     * Always `not_selectable`.
+     */
+    status: 'not_selectable';
+    /**
+     * Why you cannot choose the platform account. `facebook_page_content_access_missing`: the Facebook account that your user connected cannot create content on the Page.
+     */
+    reason: 'facebook_page_content_access_missing';
 };
 
 /**
@@ -2583,6 +2736,30 @@ export type ConnectSession = {
     expires_at: string;
 };
 
+export type WebhookEventTypeList = {
+    /**
+     * Always the string `list`.
+     */
+    object: 'list';
+    /**
+     * Every event type a webhook endpoint can receive.
+     */
+    data: Array<{
+        /**
+         * The event type, as it appears in an event’s `type`.
+         */
+        name: string;
+        /**
+         * The group the event type belongs to, for display.
+         */
+        group: string;
+        /**
+         * When Postrun sends the event, what the payload holds and what to do next.
+         */
+        description: string;
+    }>;
+};
+
 /**
  * A request log is the record of one API call, or of one publish that Postrun ran outside a request.
  */
@@ -2592,17 +2769,21 @@ export type RequestLog = {
      */
     id: string;
     /**
-     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `dashboard` and `mcp` are reserved, and no request log has them.
+     * The type of the object, always `request_log`.
      */
-    source: 'api' | 'dashboard' | 'mcp' | 'scheduler';
+    object: 'request_log';
+    /**
+     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `mcp` is reserved, and no request log has it.
+     */
+    source: 'api' | 'mcp' | 'scheduler';
     /**
      * What was done, as `<resource>.<operation>`, for example `posts.create`. `posts.publish` is a publish that Postrun ran outside a request.
      */
     action: string;
     /**
-     * The outcome of the action. `success`: the action succeeded. `error`: the request failed, or the post the action published is `failed` or `partially_published`. `pending` is reserved, and no request log has it.
+     * The outcome of the action. `success`: the action succeeded. `error`: the request failed, or the post the action published is `failed` or `partially_published`.
      */
-    status: 'pending' | 'success' | 'error';
+    status: 'success' | 'error';
     /**
      * The HTTP status code of the response. null when `source` is `scheduler`.
      */
@@ -2628,7 +2809,7 @@ export type RequestLog = {
      */
     response_body?: unknown | null;
     /**
-     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.targets[].error`.
+     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.variants[].error`.
      */
     error: RequestLogError | null;
     /**
@@ -2642,7 +2823,7 @@ export type RequestLog = {
         /**
          * The result of each variant of the post.
          */
-        targets: Array<{
+        variants: Array<{
             /**
              * The ID of the variant.
              */
@@ -2680,15 +2861,15 @@ export type RequestLog = {
              */
             warnings: Array<PostVariantError>;
             /**
-             * The platform’s own status for the published post. Absent when the variant has none.
+             * The platform’s own status for the published post. null when the variant has none.
              */
-            platform_status?: PlatformStatus;
+            platform_status: PlatformStatus | null;
         }>;
     } | null;
     /**
      * The ID of the post the action created or changed. Set when `outcome` is set. null otherwise.
      */
-    external_id: string | null;
+    post_id: string | null;
     /**
      * The `Idempotency-Key` header of the request. null when the request had none.
      */
@@ -2718,13 +2899,13 @@ export type RequestLog = {
      */
     token_id: string | null;
     /**
-     * When the action was logged, as an ISO 8601 timestamp. Never null.
+     * When the action was logged, as an ISO 8601 timestamp.
      */
-    created_at: string | null;
+    created_at: string;
     /**
-     * When the request log last changed, as an ISO 8601 timestamp. Never null.
+     * When the request log last changed, as an ISO 8601 timestamp.
      */
-    updated_at: string | null;
+    updated_at: string;
 };
 
 /**
@@ -2760,33 +2941,7 @@ export type RequestLogError = {
     /**
      * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
      */
-    errors?: Array<{
-        /**
-         * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-         */
-        field: string;
-        code: ErrorCode;
-        /**
-         * What is wrong with the field, for a developer.
-         */
-        detail: string;
-        /**
-         * A short sentence about the field that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What to change so that the request succeeds.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the request sent, with its unit, such as `281 characters`.
-         */
-        got?: string;
-    }>;
+    errors?: Array<FieldError>;
     /**
      * The IDs of the posts that use the media asset, whatever their status. Present only on `media_in_use`. Delete each post, or remove the media asset from it, then delete the media asset again.
      */
@@ -2808,17 +2963,21 @@ export type RequestLogSummary = {
      */
     id: string;
     /**
-     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `dashboard` and `mcp` are reserved, and no request log has them.
+     * The type of the object, always `request_log`.
      */
-    source: 'api' | 'dashboard' | 'mcp' | 'scheduler';
+    object: 'request_log';
+    /**
+     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `mcp` is reserved, and no request log has it.
+     */
+    source: 'api' | 'mcp' | 'scheduler';
     /**
      * What was done, as `<resource>.<operation>`, for example `posts.create`. `posts.publish` is a publish that Postrun ran outside a request.
      */
     action: string;
     /**
-     * The outcome of the action. `success`: the action succeeded. `error`: the request failed, or the post the action published is `failed` or `partially_published`. `pending` is reserved, and no request log has it.
+     * The outcome of the action. `success`: the action succeeded. `error`: the request failed, or the post the action published is `failed` or `partially_published`.
      */
-    status: 'pending' | 'success' | 'error';
+    status: 'success' | 'error';
     /**
      * The HTTP status code of the response. null when `source` is `scheduler`.
      */
@@ -2836,7 +2995,7 @@ export type RequestLogSummary = {
      */
     request_path: string | null;
     /**
-     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.targets[].error`.
+     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.variants[].error`.
      */
     error: RequestLogError | null;
     /**
@@ -2850,7 +3009,7 @@ export type RequestLogSummary = {
         /**
          * The result of each variant of the post.
          */
-        targets: Array<{
+        variants: Array<{
             /**
              * The ID of the variant.
              */
@@ -2888,15 +3047,15 @@ export type RequestLogSummary = {
              */
             warnings: Array<PostVariantError>;
             /**
-             * The platform’s own status for the published post. Absent when the variant has none.
+             * The platform’s own status for the published post. null when the variant has none.
              */
-            platform_status?: PlatformStatus;
+            platform_status: PlatformStatus | null;
         }>;
     } | null;
     /**
      * The ID of the post the action created or changed. Set when `outcome` is set. null otherwise.
      */
-    external_id: string | null;
+    post_id: string | null;
     /**
      * The `Idempotency-Key` header of the request. null when the request had none.
      */
@@ -2926,13 +3085,13 @@ export type RequestLogSummary = {
      */
     token_id: string | null;
     /**
-     * When the action was logged, as an ISO 8601 timestamp. Never null.
+     * When the action was logged, as an ISO 8601 timestamp.
      */
-    created_at: string | null;
+    created_at: string;
     /**
-     * When the request log last changed, as an ISO 8601 timestamp. Never null.
+     * When the request log last changed, as an ISO 8601 timestamp.
      */
-    updated_at: string | null;
+    updated_at: string;
 };
 
 /**
@@ -2956,9 +3115,14 @@ export type MediaStage = 'queued' | 'analyzing' | 'transcoding' | 'done';
 export type PostPlatform = 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
 
 /**
- * The type of post a variant makes, set by Postrun from the variant's media and `settings`. `text`: no media. `single_image`: one image or GIF, or one LinkedIn document. `multi_image`: two or more images on X, LinkedIn or Facebook. `video`: one video, published as an ordinary video. `reel`: one video, published as an Instagram or Facebook Reel. `carousel`: two or more items on Instagram or TikTok. `short`: one YouTube video that YouTube shows as a Short, because it is square or vertical and at most 3 minutes long.
+ * The type of post a variant makes, set by Postrun from the variant's media and `settings`. `text`: no media. `single_image`: one image or GIF. `multi_image`: two or more images on X, LinkedIn or Facebook. `video`: one video, published as an ordinary video. `reel`: one video, published as an Instagram or Facebook Reel. `carousel`: two or more items on Instagram or TikTok. `short`: one YouTube video that YouTube shows as a Short, because it is square or vertical and at most 3 minutes long. `story`: one image or video, published as an Instagram or Facebook story because `settings.placement` is `story`. `document`: one LinkedIn document. `article`: a LinkedIn link to an article, from `settings.article`. `poll`: a LinkedIn poll, from `settings.poll`.
  */
-export type PostType = 'text' | 'single_image' | 'multi_image' | 'video' | 'reel' | 'carousel' | 'short';
+export type PostType = 'text' | 'single_image' | 'multi_image' | 'video' | 'reel' | 'carousel' | 'short' | 'story' | 'document' | 'article' | 'poll';
+
+/**
+ * Where an Instagram or Facebook Page variant publishes. `feed`: as a post in the feed, or as a reel. `story`: as a story, from exactly one image or video, with no `body`, `first_comment` or alt text. Omit `placement` to publish to the feed.
+ */
+export type PostPlacement = 'feed' | 'story';
 
 /**
  * The combined status of the post’s variants, set by Postrun. `publishing`: at least one variant is publishing. `published`: every variant is published. `partially_published`: at least one variant is published and at least one is not. `scheduled`, `failed` or `draft`: no variant is publishing or published, and the value is the first of the three that any variant has.
@@ -3169,6 +3333,13 @@ export type CreatePostBody = {
      * The variants of the post, one for each platform account to publish to.
      */
     variants: Array<PostVariantInput>;
+};
+
+/**
+ * Changes to the stored metadata. A key you send is set to its value, a key you send with null is removed, and a key you leave out is kept. An empty object changes nothing. A value is a string of at most 500 characters, a number, a boolean or null, and a key is at most 40 characters. After the change, the metadata must have at most 50 keys and be at most 16 KiB as JSON. Do not base permissions on metadata: a frontend token with a write scope can change it.
+ */
+export type MetadataPatch = {
+    [key: string]: string | number | boolean | null;
 };
 
 /**
@@ -3609,33 +3780,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -3673,33 +3818,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -3737,33 +3856,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -3801,33 +3894,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -3865,33 +3932,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -3929,33 +3970,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -3993,33 +4008,7 @@ export type ProfilesListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -4132,33 +4121,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4196,33 +4159,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4260,33 +4197,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4324,33 +4235,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4388,33 +4273,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4452,33 +4311,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4516,33 +4349,7 @@ export type ProfilesCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -4559,6 +4366,16 @@ export type ProfilesCreateResponse = ProfilesCreateResponses[keyof ProfilesCreat
 
 export type ProfilesDeleteData = {
     body?: never;
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * The ID of the profile.
@@ -4606,33 +4423,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4670,33 +4461,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4734,33 +4499,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4798,33 +4537,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4862,33 +4575,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4926,33 +4613,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -4990,33 +4651,7 @@ export type ProfilesDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -5093,33 +4728,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5157,33 +4766,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5221,33 +4804,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5285,33 +4842,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5349,33 +4880,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5413,33 +4918,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5477,33 +4956,7 @@ export type ProfilesGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -5529,15 +4982,20 @@ export type ProfilesUpdateData = {
          */
         description?: string | null;
         /**
-         * Your new ID for the profile, unique in your account. It can be changed but not cleared. Only a secret key, or a frontend token whose `profile_scope` is `all`, can set it.
+         * Your new ID for the profile, unique in your account. Send null to clear it. Only a secret key, or a frontend token whose `profile_scope` is `all`, can set or clear it.
          */
-        external_id?: string;
+        external_id?: string | null;
+        metadata?: MetadataPatch;
+    };
+    headers?: {
         /**
-         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it. Replaces the stored metadata, so a key you leave out is removed.
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
          */
-        metadata?: {
-            [key: string]: string | number | boolean;
-        };
+        'Idempotency-Key'?: string;
     };
     path: {
         /**
@@ -5586,33 +5044,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5650,33 +5082,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5714,33 +5120,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5778,33 +5158,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5842,33 +5196,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5906,33 +5234,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -5970,33 +5272,7 @@ export type ProfilesUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -6075,33 +5351,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6139,33 +5389,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6203,33 +5427,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6267,33 +5465,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6331,33 +5503,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6395,33 +5541,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6459,33 +5579,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -6566,33 +5660,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6630,33 +5698,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6694,33 +5736,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6758,33 +5774,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6822,33 +5812,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6886,33 +5850,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -6950,33 +5888,7 @@ export type ConnectionsListByProfileErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -7075,33 +5987,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7139,33 +6025,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7203,33 +6063,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7267,33 +6101,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7331,33 +6139,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7395,33 +6177,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7459,33 +6215,7 @@ export type ConnectionsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -7562,33 +6292,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7626,33 +6330,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7690,33 +6368,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7754,33 +6406,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7818,33 +6444,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7882,33 +6482,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -7946,33 +6520,7 @@ export type ConnectionsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -8051,33 +6599,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8115,33 +6637,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8179,33 +6675,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8243,33 +6713,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8307,33 +6751,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8354,7 +6772,7 @@ export type ConnectionsSelectErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'idempotency_key_reused' | 'account_not_available' | 'validation_failed';
+        code: 'idempotency_key_reused' | 'account_not_available' | 'facebook_page_content_access_missing' | 'validation_failed';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -8371,33 +6789,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8435,33 +6827,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8499,33 +6865,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8563,33 +6903,7 @@ export type ConnectionsSelectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -8653,33 +6967,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8717,33 +7005,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8781,33 +7043,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8845,33 +7081,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8909,33 +7119,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -8973,33 +7157,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9037,33 +7195,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9101,33 +7233,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9165,33 +7271,7 @@ export type ConnectionsListAccountsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -9207,7 +7287,7 @@ export type ConnectionsListAccountsResponses = {
          */
         object: 'list';
         /**
-         * The platform accounts you can choose. A platform account that another connection of this profile already uses is left out.
+         * The platform accounts that your user authorized. `selection` says whether you can choose each one. A platform account that another connection of this profile already uses is left out.
          */
         data: Array<DiscoverableAccount>;
     };
@@ -9283,33 +7363,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9347,33 +7401,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9411,33 +7439,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9475,33 +7477,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9539,33 +7515,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9603,33 +7553,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9667,33 +7591,7 @@ export type ConnectionsConnectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -9707,6 +7605,313 @@ export type ConnectionsConnectResponses = {
 };
 
 export type ConnectionsConnectResponse = ConnectionsConnectResponses[keyof ConnectionsConnectResponses];
+
+export type ConnectionsReconnectData = {
+    body?: {
+        /**
+         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
+         */
+        return_url?: string;
+    };
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        /**
+         * The ID of the connection.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/connections/{id}/reconnect';
+};
+
+export type ConnectionsReconnectErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type ConnectionsReconnectError = ConnectionsReconnectErrors[keyof ConnectionsReconnectErrors];
+
+export type ConnectionsReconnectResponses = {
+    /**
+     * Successful response.
+     */
+    201: ConnectSession;
+};
+
+export type ConnectionsReconnectResponse = ConnectionsReconnectResponses[keyof ConnectionsReconnectResponses];
 
 export type ConnectionsGetAnalyticsData = {
     body?: never;
@@ -9757,33 +7962,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9821,33 +8000,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9885,33 +8038,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -9949,33 +8076,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10013,33 +8114,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10077,33 +8152,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10141,33 +8190,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10205,33 +8228,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10269,33 +8266,7 @@ export type ConnectionsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -10385,33 +8356,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10449,33 +8394,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10513,33 +8432,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10577,33 +8470,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10641,33 +8508,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10705,33 +8546,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10769,33 +8584,7 @@ export type MediaListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -10853,7 +8642,7 @@ export type MediaCreateData = {
          */
         targets?: Array<PostPlatform>;
         /**
-         * If true, Postrun publishes the original file unchanged. Postrun still checks the file against the rules of each platform in `targets`, and reports each broken rule in that platform’s `warnings`. Every platform is `ready` once the media asset is `ready`, and the platform decides whether to accept the file. If false, Postrun converts the file where a platform requires it.
+         * If true, Postrun publishes the original file unchanged. Postrun still checks the file against the rules of each platform in `targets`, and reports each broken rule in that platform’s `warnings`. Every platform is `ready` once the media asset is `ready`, and the platform decides whether to accept the file. A rule for one type of post, such as the length of a story or a Facebook reel, still stops a post when it is scheduled or published. If false, Postrun converts the file where a platform requires it.
          */
         raw?: boolean;
         /**
@@ -10923,33 +8712,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -10987,33 +8750,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11051,33 +8788,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11115,33 +8826,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11179,33 +8864,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11243,33 +8902,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11307,33 +8940,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11371,33 +8978,7 @@ export type MediaCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -11516,7 +9097,7 @@ export type MediaCreateResponses = {
             x?: MediaPlatformEntry;
             linkedin?: MediaPlatformEntry;
             facebook_page?: MediaFacebookPageEntry;
-            instagram?: MediaPlatformEntry;
+            instagram?: MediaInstagramEntry;
             tiktok?: MediaPlatformEntry;
             youtube?: MediaPlatformEntry;
         };
@@ -11623,33 +9204,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11687,33 +9242,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11751,33 +9280,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11815,33 +9318,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -11879,33 +9356,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
         /**
          * The IDs of the posts that use the media asset, whatever their status. Present only on `media_in_use`. Delete each post, or remove the media asset from it, then delete the media asset again.
          */
@@ -11947,33 +9398,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12011,33 +9436,7 @@ export type MediaDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -12114,33 +9513,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12178,33 +9551,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12242,33 +9589,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12306,33 +9627,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12370,33 +9665,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12434,33 +9703,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12498,33 +9741,7 @@ export type MediaGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -12549,12 +9766,7 @@ export type MediaUpdateData = {
          * Your own ID for the media asset, unique within its profile. Send null to remove it.
          */
         external_id?: string | null;
-        /**
-         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it.
-         */
-        metadata?: {
-            [key: string]: string | number | boolean;
-        };
+        metadata?: MetadataPatch;
         /**
          * Platforms to add to the media asset’s targets. A platform that is already a target keeps its result. You cannot remove a target.
          *
@@ -12621,33 +9833,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12685,33 +9871,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12749,33 +9909,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12813,33 +9947,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12877,33 +9985,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -12941,33 +10023,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13005,33 +10061,7 @@ export type MediaUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -13100,33 +10130,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13164,33 +10168,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13228,33 +10206,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13292,33 +10244,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13356,33 +10282,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13420,33 +10320,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13484,33 +10358,7 @@ export type MediaSignPartErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -13579,33 +10427,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13643,33 +10465,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13707,33 +10503,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13771,33 +10541,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13835,33 +10579,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13899,33 +10617,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -13963,33 +10655,7 @@ export type MediaListPartsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -14038,6 +10704,16 @@ export type MediaCompleteData = {
             etag: string;
         }>;
     };
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * The ID of the media asset.
@@ -14085,33 +10761,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14149,33 +10799,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14213,33 +10837,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14277,33 +10875,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14341,33 +10913,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14405,33 +10951,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14469,33 +10989,7 @@ export type MediaCompleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -14512,6 +11006,16 @@ export type MediaCompleteResponse = MediaCompleteResponses[keyof MediaCompleteRe
 
 export type MediaAbortData = {
     body?: never;
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * The ID of the media asset.
@@ -14559,33 +11063,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14623,33 +11101,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14687,33 +11139,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14751,33 +11177,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14815,33 +11215,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14879,33 +11253,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -14943,33 +11291,7 @@ export type MediaAbortErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -15026,6 +11348,30 @@ export type PostsListData = {
          * Returns only the posts whose `status` is one of these values. Repeat the parameter to send more than one, for example `?status=scheduled&status=failed`.
          */
         status?: Array<PostStatus>;
+        /**
+         * Returns only the posts whose `approval_status` is one of these values. A post whose `approval_status` is null never matches. Repeat the parameter to send more than one, for example `?approval_status=pending&approval_status=rejected`.
+         */
+        approval_status?: Array<PostApprovalStatus>;
+        /**
+         * Returns only the posts that have at least one variant on one of these platforms. Repeat the parameter to send more than one, for example `?platform=x&platform=linkedin`.
+         */
+        platform?: Array<PostPlatform>;
+        /**
+         * Returns only the posts that have at least one variant that publishes through this connection.
+         */
+        connection_id?: string;
+        /**
+         * Returns only the posts whose `tags` contain this exact value. The match is case-sensitive.
+         */
+        tag?: string;
+        /**
+         * The field to sort by. `created_at`: when the post was created. `schedule_at`: when the post is scheduled to publish. A post with no `schedule_at` comes last in either order. `updated_at`: when the post or any of its variants last changed, which is the time that `updated_after` filters on. That time can be later than the post’s `updated_at`.
+         */
+        sort?: 'created_at' | 'schedule_at' | 'updated_at';
+        /**
+         * The sort direction. `asc`: oldest first. `desc`: newest first.
+         */
+        order?: 'asc' | 'desc';
     };
     url: '/posts';
 };
@@ -15067,33 +11413,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15131,33 +11451,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15195,33 +11489,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15259,33 +11527,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15323,33 +11565,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15387,33 +11603,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15451,33 +11641,7 @@ export type PostsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -15571,33 +11735,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15635,33 +11773,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15699,33 +11811,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15763,33 +11849,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15827,33 +11887,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15891,33 +11925,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -15955,33 +11963,7 @@ export type PostsCreateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -15998,6 +11980,16 @@ export type PostsCreateResponse = PostsCreateResponses[keyof PostsCreateResponse
 
 export type PostsDeleteData = {
     body?: never;
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * The ID of the post.
@@ -16045,33 +12037,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16109,33 +12075,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16173,33 +12113,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16237,33 +12151,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16301,33 +12189,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16365,33 +12227,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16429,33 +12265,7 @@ export type PostsDeleteErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -16532,33 +12342,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16596,33 +12380,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16660,33 +12418,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16724,33 +12456,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16788,33 +12494,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16852,33 +12532,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -16916,33 +12570,7 @@ export type PostsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -16971,12 +12599,7 @@ export type PostsUpdateData = {
          * Your own ID for the post, unique within the profile. Send null to clear it.
          */
         external_id?: string | null;
-        /**
-         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it. Replaces the stored metadata, so a key you leave out is removed.
-         */
-        metadata?: {
-            [key: string]: string | number | boolean;
-        };
+        metadata?: MetadataPatch;
         /**
          * Labels for your own use. Replaces the stored list.
          */
@@ -17051,33 +12674,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17115,33 +12712,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17179,33 +12750,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17243,33 +12788,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17307,33 +12826,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17371,33 +12864,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17435,33 +12902,7 @@ export type PostsUpdateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -17540,33 +12981,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17604,33 +13019,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17668,33 +13057,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17732,33 +13095,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17796,33 +13133,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17860,33 +13171,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -17924,33 +13209,7 @@ export type PostsRetryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -18033,33 +13292,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18097,33 +13330,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18161,33 +13368,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18225,33 +13406,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18289,33 +13444,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18353,33 +13482,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18417,33 +13520,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18481,33 +13558,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18545,33 +13596,7 @@ export type PostsUnpublishErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -18593,7 +13618,7 @@ export type PostsEditVariantData = {
          */
         body?: string;
         /**
-         * The YouTube settings to change. A setting you omit keeps its current value on YouTube. On a Facebook Page variant no setting can change, so omit `settings` and send `body`.
+         * The YouTube settings to change. A setting you omit keeps its current value on YouTube. No other setting can change after the post is published. On a Facebook Page variant no setting can change, so omit `settings` and send `body`.
          */
         settings?: {
             /**
@@ -18648,30 +13673,6 @@ export type PostsEditVariantData = {
              * When the video was recorded, as an ISO 8601 timestamp with `Z` or a UTC offset, such as `2026-06-16T14:32:08Z`.
              */
             recording_date?: string;
-            /**
-             * Cannot change after the post is published.
-             */
-            notify_subscribers?: unknown;
-            /**
-             * Cannot change after the post is published.
-             */
-            first_comment?: unknown;
-            /**
-             * Cannot change after the post is published.
-             */
-            playlist_ids?: unknown;
-            /**
-             * Cannot change after the post is published.
-             */
-            captions?: unknown;
-            /**
-             * Cannot change after the post is published.
-             */
-            link?: unknown;
-            /**
-             * Cannot change after the post is published.
-             */
-            video_format?: unknown;
         };
         /**
          * If true, checks the edit and returns the post as the edit would leave it. Nothing changes on the platform and nothing is saved.
@@ -18739,33 +13740,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18803,33 +13778,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18867,33 +13816,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18931,33 +13854,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -18995,33 +13892,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19059,33 +13930,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19123,33 +13968,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19187,33 +14006,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19251,33 +14044,7 @@ export type PostsEditVariantErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -19356,33 +14123,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19420,33 +14161,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19484,33 +14199,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19548,33 +14237,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19612,33 +14275,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19676,33 +14313,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19740,33 +14351,7 @@ export type PostsApproveErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -19845,33 +14430,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19909,33 +14468,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -19973,33 +14506,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20037,33 +14544,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20101,33 +14582,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20165,33 +14620,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20229,33 +14658,7 @@ export type PostsRejectErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -20281,9 +14684,13 @@ export type PostsValidateData = {
          */
         variants: Array<PostVariantInput>;
         /**
-         * When the post would publish. `now`: checks the post for publishing immediately. `schedule`: checks it for publishing later. A connection that needs reconnecting is a problem only for `now`, because your user can reconnect it before the scheduled time.
+         * When the post would publish. `now`: checks the post for publishing immediately. `schedule`: checks it for publishing at `schedule_at`. A connection that needs reconnecting is a problem only for `now`, because your user can reconnect it before the scheduled time.
          */
         publish?: 'now' | 'schedule';
+        /**
+         * When the post would publish, as an ISO 8601 timestamp with `Z` or a UTC offset. Required when `publish` is `schedule`, and not accepted when `publish` is `now`. A time less than 1 minute in the future adds a `schedule_in_past` entry to `issues`.
+         */
+        schedule_at?: string;
     };
     path?: never;
     query?: never;
@@ -20327,33 +14734,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20391,33 +14772,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20455,33 +14810,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20519,33 +14848,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20583,33 +14886,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20647,33 +14924,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20711,33 +14962,7 @@ export type PostsValidateErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -20759,46 +14984,7 @@ export type PostsValidateResponses = {
         /**
          * Each problem that stops the post from publishing. Empty when the post is ready.
          */
-        issues: Array<{
-            code: ErrorCode;
-            /**
-             * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
-             */
-            message: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-            source?: ErrorSource;
-            /**
-             * When the platform's limit behind this error resets, as an ISO 8601 timestamp. A retry can succeed after this time. Present only when the platform reports its reset time.
-             */
-            retry_at?: string;
-            /**
-             * The position of the variant with the problem in `variants`, counting from 0.
-             */
-            variant_index: number;
-            /**
-             * The path to the value with the problem, inside the variant, for example `["settings", "title"]`.
-             */
-            path: Array<string | number>;
-            /**
-             * The platform of the variant with the problem.
-             */
-            platform?: PostPlatform;
-            /**
-             * A short message about the problem that you can show your user as it is.
-             */
-            display_error: string;
-        }>;
+        issues: Array<FieldError>;
         /**
          * One entry for each submitted variant, in the same order.
          */
@@ -20857,33 +15043,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20921,33 +15081,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -20985,33 +15119,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21049,33 +15157,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21096,7 +15178,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'connection_reauth_required';
+        code: 'conflict' | 'idempotency_request_in_progress';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -21113,33 +15195,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21177,33 +15233,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21241,97 +15271,7 @@ export type PostsGetAnalyticsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
-    };
-    /**
-     * An error response in the RFC 9457 problem format.
-     */
-    502: {
-        /**
-         * The URL of the reference page for `code`.
-         */
-        type: string;
-        /**
-         * A short summary of the error. It is the same for every error with this `code`.
-         */
-        title: string;
-        /**
-         * The HTTP status code of the response.
-         */
-        status: number;
-        /**
-         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
-         */
-        code: 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable';
-        /**
-         * A short sentence that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
-         */
-        detail?: string;
-        /**
-         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
-         */
-        request_id?: string;
-        source?: ErrorSource;
-        /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
-         */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -21412,33 +15352,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21476,33 +15390,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21540,33 +15428,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21604,33 +15466,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21668,33 +15504,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21732,33 +15542,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21796,33 +15580,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21860,33 +15618,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -21924,33 +15656,7 @@ export type PostsListCommentsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -22041,33 +15747,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22105,33 +15785,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22169,33 +15823,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22233,33 +15861,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22297,33 +15899,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22361,33 +15937,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22425,33 +15975,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22489,33 +16013,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22553,33 +16051,7 @@ export type PostsCreateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -22666,33 +16138,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22730,33 +16176,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22794,33 +16214,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22858,33 +16252,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22922,33 +16290,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -22986,33 +16328,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23050,33 +16366,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23114,33 +16404,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23178,33 +16442,7 @@ export type PostsDeleteCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -23299,33 +16537,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23363,33 +16575,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23427,33 +16613,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23491,33 +16651,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23555,33 +16689,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23619,33 +16727,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23683,33 +16765,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23747,33 +16803,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23811,33 +16841,7 @@ export type PostsUpdateCommentErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -23901,33 +16905,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -23965,33 +16943,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24029,33 +16981,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24093,33 +17019,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24157,33 +17057,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24221,33 +17095,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24285,33 +17133,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24349,33 +17171,7 @@ export type TiktokCreatorInfoErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -24448,33 +17244,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24512,33 +17282,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24576,33 +17320,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24640,33 +17358,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24704,33 +17396,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24768,33 +17434,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24832,33 +17472,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -24896,33 +17510,7 @@ export type YoutubeListPlaylistsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -25031,33 +17619,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25095,33 +17657,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25159,33 +17695,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25223,33 +17733,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25287,33 +17771,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25351,33 +17809,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25415,33 +17847,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25479,33 +17885,7 @@ export type YoutubeCreatePlaylistErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -25582,33 +17962,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25646,33 +18000,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25710,33 +18038,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25774,33 +18076,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25838,33 +18114,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25902,33 +18152,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -25966,33 +18190,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26030,33 +18228,7 @@ export type YoutubeListCategoriesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -26121,13 +18293,13 @@ export type LogsListData = {
          */
         platform?: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
         /**
-         * Returns only request logs with this `status`. `success`: the action succeeded. `error`: the action failed. `pending`: matches no request log.
+         * Returns only request logs with this `status`. `success`: the action succeeded. `error`: the action failed.
          */
-        status?: 'pending' | 'success' | 'error';
+        status?: 'success' | 'error';
         /**
-         * Returns only request logs with this `source`. `api`: calls to the API. `scheduler`: publishes Postrun ran outside a request. `dashboard` and `mcp`: match no request log.
+         * Returns only request logs with this `source`. `api`: calls to the API. `scheduler`: publishes Postrun ran outside a request. `mcp`: matches no request log.
          */
-        source?: 'api' | 'dashboard' | 'mcp' | 'scheduler';
+        source?: 'api' | 'mcp' | 'scheduler';
         /**
          * Returns only request logs whose `action` equals this value, for example `posts.create`.
          */
@@ -26181,33 +18353,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26245,33 +18391,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26309,33 +18429,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26373,33 +18467,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26437,33 +18505,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26501,33 +18543,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26565,33 +18581,7 @@ export type LogsListErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -26680,33 +18670,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26744,33 +18708,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26808,33 +18746,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26872,33 +18784,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -26936,33 +18822,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27000,33 +18860,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27064,33 +18898,7 @@ export type LogsGetErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -27158,33 +18966,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27222,33 +19004,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27286,33 +19042,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27350,33 +19080,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27414,33 +19118,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27478,33 +19156,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27542,33 +19194,7 @@ export type WebhooksListEndpointsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -27591,6 +19217,10 @@ export type WebhooksListEndpointsResponses = {
              * The ID of the webhook endpoint.
              */
             id: string;
+            /**
+             * The type of the object, always `webhook_endpoint`.
+             */
+            object: 'webhook_endpoint';
             /**
              * The URL Postrun sends events to.
              */
@@ -27704,33 +19334,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27768,33 +19372,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27832,33 +19410,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27896,33 +19448,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -27960,33 +19486,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28024,33 +19524,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28088,33 +19562,7 @@ export type WebhooksCreateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -28129,6 +19577,10 @@ export type WebhooksCreateEndpointResponses = {
          * The ID of the webhook endpoint.
          */
         id: string;
+        /**
+         * The type of the object, always `webhook_endpoint`.
+         */
+        object: 'webhook_endpoint';
         /**
          * The URL Postrun sends events to.
          */
@@ -28160,6 +19612,16 @@ export type WebhooksCreateEndpointResponse = WebhooksCreateEndpointResponses[key
 
 export type WebhooksDeleteEndpointData = {
     body?: never;
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * The ID of the webhook endpoint.
@@ -28207,33 +19669,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28271,33 +19707,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28335,33 +19745,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28399,33 +19783,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28463,33 +19821,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28527,33 +19859,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28591,33 +19897,7 @@ export type WebhooksDeleteEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -28694,33 +19974,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28758,33 +20012,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28822,33 +20050,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28886,33 +20088,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -28950,33 +20126,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29014,33 +20164,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29078,33 +20202,7 @@ export type WebhooksGetEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -29119,6 +20217,10 @@ export type WebhooksGetEndpointResponses = {
          * The ID of the webhook endpoint.
          */
         id: string;
+        /**
+         * The type of the object, always `webhook_endpoint`.
+         */
+        object: 'webhook_endpoint';
         /**
          * The URL Postrun sends events to.
          */
@@ -29167,6 +20269,16 @@ export type WebhooksUpdateEndpointData = {
          */
         event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
     };
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
     path: {
         /**
          * The ID of the webhook endpoint.
@@ -29214,33 +20326,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29278,33 +20364,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29342,33 +20402,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29406,33 +20440,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29470,33 +20478,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29534,33 +20516,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29598,33 +20554,7 @@ export type WebhooksUpdateEndpointErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -29639,6 +20569,10 @@ export type WebhooksUpdateEndpointResponses = {
          * The ID of the webhook endpoint.
          */
         id: string;
+        /**
+         * The type of the object, always `webhook_endpoint`.
+         */
+        object: 'webhook_endpoint';
         /**
          * The URL Postrun sends events to.
          */
@@ -29712,33 +20646,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29776,33 +20684,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29840,33 +20722,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29904,33 +20760,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -29968,33 +20798,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30032,33 +20836,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30096,33 +20874,7 @@ export type WebhooksCreatePortalErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -30186,33 +20938,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30250,33 +20976,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30314,33 +21014,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30378,33 +21052,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30442,33 +21090,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30506,33 +21128,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30570,33 +21166,7 @@ export type WebhooksListEventTypesErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -30606,20 +21176,7 @@ export type WebhooksListEventTypesResponses = {
     /**
      * Successful response.
      */
-    200: Array<{
-        /**
-         * The event type, as it appears in an event’s `type`.
-         */
-        name: string;
-        /**
-         * The group the event type belongs to, for display.
-         */
-        group: string;
-        /**
-         * When Postrun sends the event, what the payload holds and what to do next.
-         */
-        description: string;
-    }>;
+    200: WebhookEventTypeList;
 };
 
 export type WebhooksListEventTypesResponse = WebhooksListEventTypesResponses[keyof WebhooksListEventTypesResponses];
@@ -30630,6 +21187,16 @@ export type WebhooksPingData = {
          * Text that Postrun returns in the payload of the test event.
          */
         message?: string;
+    };
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
     };
     path?: never;
     query?: never;
@@ -30673,33 +21240,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30737,33 +21278,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30801,33 +21316,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30865,33 +21354,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30929,33 +21392,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -30993,33 +21430,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31057,33 +21468,7 @@ export type WebhooksPingErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -31186,33 +21571,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31250,33 +21609,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31314,33 +21647,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31378,33 +21685,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31442,33 +21723,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31506,33 +21761,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31570,33 +21799,7 @@ export type TokensMintErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -31715,33 +21918,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31779,33 +21956,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31843,33 +21994,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31907,33 +22032,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -31971,33 +22070,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32035,33 +22108,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32099,33 +22146,7 @@ export type AnalyticsListPostsErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -32223,33 +22244,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32287,33 +22282,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32351,33 +22320,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32415,33 +22358,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32479,33 +22396,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32543,33 +22434,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32607,33 +22472,7 @@ export type AnalyticsListPostHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -32742,33 +22581,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32806,33 +22619,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32870,33 +22657,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32934,33 +22695,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -32998,33 +22733,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33062,33 +22771,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33126,33 +22809,7 @@ export type AnalyticsGetDailyErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 
@@ -33233,33 +22890,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33297,33 +22928,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33361,33 +22966,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33425,33 +23004,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33489,33 +23042,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33553,33 +23080,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
     /**
      * An error response in the RFC 9457 problem format.
@@ -33617,33 +23118,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         /**
          * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
-        errors?: Array<{
-            /**
-             * The path of the field, with its parts joined by dots, such as `variants.0.body`. An empty string means the whole request body.
-             */
-            field: string;
-            code: ErrorCode;
-            /**
-             * What is wrong with the field, for a developer.
-             */
-            detail: string;
-            /**
-             * A short sentence about the field that you can show your user as it is.
-             */
-            display_error: string;
-            /**
-             * What to change so that the request succeeds.
-             */
-            hint?: string;
-            /**
-             * What the platform or Postrun accepts, each value with its unit, such as `280 characters`.
-             */
-            allowed?: Array<string>;
-            /**
-             * What the request sent, with its unit, such as `281 characters`.
-             */
-            got?: string;
-        }>;
+        errors?: Array<FieldError>;
     };
 };
 

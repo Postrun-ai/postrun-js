@@ -11,6 +11,7 @@ import {
 
 const PENDING_CONN: Connection = {
   id: 'conn_1',
+  object: 'connection',
   profile_id: 'prof_1',
   platform: 'x',
   status: 'pending',
@@ -20,8 +21,8 @@ const PENDING_CONN: Connection = {
   avatar_url: null,
   profile_url: null,
   reauth_at: null,
-  created_at: null,
-  updated_at: null,
+  created_at: '2026-12-01T00:00:00Z',
+  updated_at: '2026-12-01T00:00:00Z',
   capabilities: null,
 };
 
@@ -35,6 +36,7 @@ const ACTIVE_CONN: Connection = {
 const ACCOUNT: DiscoverableAccount = {
   external_account_id: 'acc_1',
   name: 'Acme',
+  selection: { status: 'selectable' },
 };
 
 /** Default deps = the happy single-account path; override per test. */
@@ -125,6 +127,18 @@ test('a slow webhook (row never appears) resolves to connected_pending', async (
     makeDeps({ listByGrantId: async () => [] }),
   );
   expect(outcome).toEqual({ status: 'connected_pending' });
+});
+
+test('a reconnect whose grant never lands on the connection is account_not_available', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({ listByGrantId: async () => [], reconnecting: true }),
+  );
+  expect(outcome).toEqual({ status: 'error', reason: 'account_not_available' });
+});
+
+test('a reconnect of the same account resolves the connection active', async () => {
+  const outcome = await runEmbeddedConnect(makeDeps({ reconnecting: true }));
+  expect(outcome).toEqual({ status: 'active', connection: ACTIVE_CONN });
 });
 
 test('discovery not_implemented (out-of-band binding) is connected_pending', async () => {

@@ -15,6 +15,10 @@ const MAX_GRID = 4;
 /** to-tweet's fallback size when an asset's dimensions are unknown (3:2). */
 const UNKNOWN_ASPECT = 3 / 2;
 
+/** X crops a taller photo to 3:4 in the feed:
+ * https://www.macrumors.com/2021/05/05/twitter-larger-image-previews-ios/ */
+const TALLEST_PHOTO = 3 / 4;
+
 export interface XMediaProps {
   media: readonly ReadyMedia[];
   overlay?: MediaOverlay;
@@ -23,9 +27,9 @@ export interface XMediaProps {
 
 /**
  * X's media, without react-tweet's links to the post's x.com page (a draft has
- * none): one item at its own shape, else a 16:9 box split into two halves, a
- * tall cell beside two, or four quarters; five or more photos are a sideways
- * row of cards.
+ * none): one item at its own shape (a photo no taller than 3:4), else a 16:9 box
+ * split into two halves, a tall cell beside two, or four quarters; five or more
+ * photos are a sideways row of cards.
  */
 export function XMedia({ media, overlay, onClick }: XMediaProps) {
   const [first] = media;
@@ -38,7 +42,8 @@ export function XMedia({ media, overlay, onClick }: XMediaProps) {
   }
 
   if (media.length === 1) {
-    const aspect = naturalAspect(first) ?? UNKNOWN_ASPECT;
+    const natural = naturalAspect(first) ?? UNKNOWN_ASPECT;
+    const aspect = first.kind === 'image' ? Math.max(natural, TALLEST_PHOTO) : natural;
     return (
       <div style={ROUNDED}>
         <MediaFrame

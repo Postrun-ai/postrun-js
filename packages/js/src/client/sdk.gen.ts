@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, PostsApproveData, PostsApproveErrors, PostsApproveResponses, PostsCreateCommentData, PostsCreateCommentErrors, PostsCreateCommentResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteCommentData, PostsDeleteCommentErrors, PostsDeleteCommentResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListCommentsData, PostsListCommentsErrors, PostsListCommentsResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRejectData, PostsRejectErrors, PostsRejectResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateCommentData, PostsUpdateCommentErrors, PostsUpdateCommentResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalErrors, ProfilesSetRequiresApprovalResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensMintData, TokensMintErrors, TokensMintResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsReconnectData, ConnectionsReconnectErrors, ConnectionsReconnectResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, PostsApproveData, PostsApproveErrors, PostsApproveResponses, PostsCreateCommentData, PostsCreateCommentErrors, PostsCreateCommentResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteCommentData, PostsDeleteCommentErrors, PostsDeleteCommentResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListCommentsData, PostsListCommentsErrors, PostsListCommentsResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRejectData, PostsRejectErrors, PostsRejectResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateCommentData, PostsUpdateCommentErrors, PostsUpdateCommentResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalErrors, ProfilesSetRequiresApprovalResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensMintData, TokensMintErrors, TokensMintResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -184,7 +184,7 @@ export const connectionsListByProfile = <ThrowOnError extends boolean = true>(op
  *
  * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:delete`.
  *
- * Deletes a connection, even when variants are scheduled to publish through it.
+ * Deletes a connection, even when variants are scheduled to publish through it. To fix a connection whose `status` is `needs_reauth`, reconnect it with `POST /v1/connections/{id}/reconnect`, which keeps the connection and its scheduled variants.
  *
  * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
  *
@@ -280,7 +280,7 @@ export const connectionsListAccounts = <ThrowOnError extends boolean = true>(opt
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
- * Connecting a platform account that the profile already has creates no second connection.
+ * Connecting a platform account that the profile already has creates no second connection. When Postrun can tell which platform account your user authorized, the existing connection takes the new authorization and keeps its ID, and the hosted connect page returns that ID.
  */
 export const connectionsConnect = <ThrowOnError extends boolean = true>(options: Options<ConnectionsConnectData, ThrowOnError>): RequestResult<ConnectionsConnectResponses, ConnectionsConnectErrors, ThrowOnError> => (options.client ?? client).post<ConnectionsConnectResponses, ConnectionsConnectErrors, ThrowOnError>({
     security: [{
@@ -293,6 +293,37 @@ export const connectionsConnect = <ThrowOnError extends boolean = true>(options:
             type: 'http'
         }],
     url: '/profiles/{id}/connect',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Reconnect a connection
+ *
+ * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:write`.
+ *
+ * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect session, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or pass the session to the embedded connect flow in `@postrun/react`.
+ *
+ * Use it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.
+ *
+ * Your user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the hosted connect page returns `status` `error` with `reason` `account_not_available`.
+ *
+ * A `pending` connection takes the new authorization and stays `pending`. The hosted connect page then asks your user to choose its platform account.
+ */
+export const connectionsReconnect = <ThrowOnError extends boolean = true>(options: Options<ConnectionsReconnectData, ThrowOnError>): RequestResult<ConnectionsReconnectResponses, ConnectionsReconnectErrors, ThrowOnError> => (options.client ?? client).post<ConnectionsReconnectResponses, ConnectionsReconnectErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/connections/{id}/reconnect',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -430,7 +461,7 @@ export const mediaGet = <ThrowOnError extends boolean = true>(options: Options<M
  *
  * Updates a media asset. Send only the fields to change, and at least one field. A field you omit keeps its value.
  *
- * `metadata` replaces the stored metadata, so a key you leave out is removed.
+ * `metadata` changes only the keys you send. A key sent as null is removed.
  *
  * If Postrun refuses the new `targets`, nothing in the request is saved.
  */
@@ -561,7 +592,7 @@ export const mediaAbort = <ThrowOnError extends boolean = true>(options: Options
  *
  * **Authentication.** A secret key, or a frontend token that grants `posts:read`. A frontend token gets results only from the profiles it covers.
  *
- * Returns the posts in your account, newest first. A post must match every filter you send.
+ * Returns the posts in your account, newest first unless you send `sort`. A post must match every filter you send.
  */
 export const postsList = <ThrowOnError extends boolean = true>(options?: Options<PostsListData, ThrowOnError>): RequestResult<PostsListResponses, PostsListErrors, ThrowOnError> => (options?.client ?? client).get<PostsListResponses, PostsListErrors, ThrowOnError>({
     security: [{
@@ -725,7 +756,7 @@ export const postsRetry = <ThrowOnError extends boolean = true>(options: Options
  *
  * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
  *
- * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A variant on another platform returns `not_implemented`.
+ * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A story, and a variant on another platform, return `not_implemented`.
  *
  * Unpublishing is safe to send again. When the variant is already unpublished, or its `platform_status.state` is `removed`, the response is the post unchanged.
  */
@@ -754,7 +785,7 @@ export const postsUnpublish = <ThrowOnError extends boolean = true>(options: Opt
  *
  * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
  *
- * YouTube and Facebook Page variants can be edited. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. The variant must be `published`, and its post must still be on the platform.
  *
  * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The variant’s `media` cannot change on either platform.
  *
@@ -855,9 +886,9 @@ export const postsReject = <ThrowOnError extends boolean = true>(options: Option
  *
  * **Authentication.** A secret key, or a frontend token that covers the profile and grants `posts:read`.
  *
- * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish`. Nothing is saved.
+ * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish` and `schedule_at`. Nothing is saved.
  *
- * The response lists each problem in `issues`. `variants` reports how much of each platform limit every variant uses, for a composer to show.
+ * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. `variants` reports how much of each platform limit every variant uses, for a composer to show.
  *
  * The request fails, instead of returning `issues`, when a variant’s connection or media asset is not in the profile, when its connection is on another platform, or when two variants use the same connection.
  */
@@ -886,13 +917,13 @@ export const postsValidate = <ThrowOnError extends boolean = true>(options: Opti
  *
  * Returns the lifetime metrics of each variant of a post. TikTok, Instagram, Facebook Page and YouTube variants have metrics.
  *
- * A variant without metrics has an `error`. `analytics_not_supported`: the variant’s platform has no post metrics, or the variant is a Facebook Page video that is not a Reel.
+ * A variant without metrics has an `error`, and the other variants still return theirs. `analytics_not_supported`: the variant’s platform has no post metrics, the variant is a Facebook Page video that is not a Reel, or the variant is a story.
  *
  * `analytics_no_data`: the variant is not published, its connection was deleted, or the post was deleted or made private on the platform. It is also returned when the TikTok account has not turned on analytics in the TikTok app, or the platform has not reported the post yet.
  *
- * TikTok updates metrics 24 to 48 hours after the activity. Meta can take up to 48 hours to report a new post. YouTube returns the live counts of a video at once. YouTube Analytics finishes a day 48 to 72 hours after it ends, so the YouTube Analytics totals of a video are null until its first day is finished.
+ * `connection_reauth_required`: the variant’s connection must be reconnected. `tiktok_analytics_unavailable`, `instagram_analytics_unavailable`, `facebook_analytics_unavailable` and `youtube_analytics_unavailable`: the platform did not return the variant’s metrics, so read them again later.
  *
- * If the connection of any variant must be reconnected, the request fails with `connection_reauth_required`.
+ * TikTok updates metrics 24 to 48 hours after the activity. Meta can take up to 48 hours to report a new post. YouTube returns the live counts of a video at once. YouTube Analytics finishes a day 48 to 72 hours after it ends, so the YouTube Analytics totals of a video are null until its first day is finished.
  */
 export const postsGetAnalytics = <ThrowOnError extends boolean = true>(options: Options<PostsGetAnalyticsData, ThrowOnError>): RequestResult<PostsGetAnalyticsResponses, PostsGetAnalyticsErrors, ThrowOnError> => (options.client ?? client).get<PostsGetAnalyticsResponses, PostsGetAnalyticsErrors, ThrowOnError>({
     security: [{

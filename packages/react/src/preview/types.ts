@@ -12,8 +12,8 @@ import type { VariantMediaRef } from './media-resolver';
  * A platform's FETCHED (read) variant — one member of a stored `Post`'s
  * `variants`, as returned by `usePost`/`usePosts`/the calendar. A typed
  * discriminated union carrying the typed `settings`/`body`, the read-only
- * `id`/`status`/`result`/`error`, the server-DERIVED post shape (`post_type`, and
- * the LinkedIn `content_kind` / Instagram `media_type`), AND the enriched
+ * `id`/`status`/`result`/`error`, the server-DERIVED post shape (`post_type`),
+ * AND the enriched
  * `media[].media` (the full `MediaResource` inline) — so a fetched post previews
  * with no extra fetch.
  */

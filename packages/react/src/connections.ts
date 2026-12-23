@@ -5,12 +5,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   connectionsConnect,
   connectionsDelete,
+  connectionsReconnect,
   connectionsListAccounts,
   connectionsListByProfile,
   connectionsSelect,
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
+  ConnectSession,
   Connection,
   ConnectionStatus,
   DiscoverableAccount,
@@ -116,6 +118,22 @@ export interface UseConnectResult {
   reset: () => void;
 }
 
+/** Reconnect an existing connection: the same flow as {@link useConnect}, for
+ * the connection's own platform. */
+export interface UseReconnectParams extends Omit<UseConnectParams, 'platform'> {
+  /** The connection to authorize again, typically one whose `status` is
+   * `needs_reauth`. */
+  connectionId: string;
+}
+
+interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
+  /** Changes when the session must be minted again (the platform, or the
+   * connection being reconnected). */
+  readonly sessionKey: string;
+  readonly openSession: () => Promise<{ data?: ConnectSession }>;
+  readonly reconnecting: boolean;
+}
+
 interface HeldSession {
   readonly token: string;
   readonly providerConfigKey: string;
@@ -138,14 +156,56 @@ interface HeldSession {
  * (a plain link to `hosted_connect_url`); this hook never redirects.
  */
 export function useConnect({
-  profileId,
   platform,
+  ...params
+}: UseConnectParams): UseConnectResult {
+  const { client } = usePostrun();
+  return useConnectFlow({
+    ...params,
+    sessionKey: platform,
+    reconnecting: false,
+    openSession: () =>
+      connectionsConnect({
+        client,
+        path: { id: params.profileId },
+        body: { platform },
+      }),
+  });
+}
+
+/**
+ * Reconnect a connection in-app (`POST /v1/connections/{id}/reconnect`), so
+ * your user can authorize its platform account again. It keeps the connection's
+ * id and its scheduled variants. Same `{ state, start, prepare, select, reset }`
+ * and callbacks as {@link useConnect}. If your user authorizes a different
+ * platform account, the connection does not change and the flow ends in `error`
+ * with `reason` `account_not_available`.
+ */
+export function useReconnect({
+  connectionId,
+  ...params
+}: UseReconnectParams): UseConnectResult {
+  const { client } = usePostrun();
+  return useConnectFlow({
+    ...params,
+    sessionKey: connectionId,
+    reconnecting: true,
+    openSession: () =>
+      connectionsReconnect({ client, path: { id: connectionId } }),
+  });
+}
+
+function useConnectFlow({
+  profileId,
+  sessionKey,
+  openSession,
+  reconnecting,
   onConnected,
   onSuccess,
   onError,
   onCancelled,
   prepareOnMount = true,
-}: UseConnectParams): UseConnectResult {
+}: ConnectFlowParams): UseConnectResult {
   const { client, queryClient } = usePostrun();
   const [state, setState] = useState<ConnectState>({ phase: 'preparing' });
   const [remintNonce, setRemintNonce] = useState(0);
@@ -177,7 +237,9 @@ export function useConnect({
   const onSuccessRef = useRef(onSuccess);
   const onErrorRef = useRef(onError);
   const onCancelledRef = useRef(onCancelled);
+  const openSessionRef = useRef(openSession);
   useEffect(() => {
+    openSessionRef.current = openSession;
     onConnectedRef.current = onConnected;
     onSuccessRef.current = onSuccess;
     onErrorRef.current = onError;
@@ -216,7 +278,7 @@ export function useConnect({
       onErrorRef.current?.('prepare_failed');
     };
 
-    connectionsConnect({ client, path: { id: profileId }, body: { platform } })
+    openSessionRef.current()
       .then(({ data }) => {
         if (prepareGenRef.current !== gen) return;
         if (!data) {
@@ -235,7 +297,7 @@ export function useConnect({
         if (prepareGenRef.current !== gen) return;
         failPrepare();
       });
-  }, [client, profileId, platform]);
+  }, [client, profileId, sessionKey]);
 
   // On mount and on every profile/platform/reset change: invalidate the held
   // session + any in-flight mint + any running flow, then (when `prepareOnMount`)
@@ -253,7 +315,7 @@ export function useConnect({
       prepareGenRef.current += 1; // a late mint must not apply after teardown
       abandonFlow();
     };
-  }, [profileId, platform, remintNonce, prepareOnMount, prepare, abandonFlow]);
+  }, [profileId, sessionKey, remintNonce, prepareOnMount, prepare, abandonFlow]);
 
   const start = useCallback(() => {
     const session = sessionRef.current;
@@ -335,6 +397,7 @@ export function useConnect({
       },
       pollIntervalMs: POLL_INTERVAL_MS,
       pollTimeoutMs: POLL_TIMEOUT_MS,
+      reconnecting,
     }).then((outcome: ConnectOutcome) => {
       // Abandoned (reset / unmount / profile switch): a newer flow owns the
       // state and `pickRef` — leave both untouched and fire nothing.
@@ -371,7 +434,7 @@ export function useConnect({
           return;
       }
     });
-  }, [client, profileId, prepare, queryClient]);
+  }, [client, profileId, prepare, queryClient, reconnecting]);
 
   const select = useCallback((externalAccountId: string) => {
     const pick = pickRef.current;

@@ -4,7 +4,7 @@
  * Wrap once with <PostrunProvider> (+ usePostrun()); the hooks do the data
  * fetching, caching, and orchestration:
  *   profiles     useProfiles · useProfilesInfinite · useProfile · useCreate/Update/DeleteProfile
- *   connections  useConnect · useConnections · useConnection · useDiscoverableAccounts · useSelectAccount · useDisconnect
+ *   connections  useConnect · useReconnect · useConnections · useConnection · useDiscoverableAccounts · useSelectAccount · useDisconnect
  *   media        useMediaUpload · useMedia · useMediaList · useMediaInfinite · useUpdateMedia · useDeleteMedia
  *   posts        usePosts · usePostsInfinite · useCalendar · usePost · useCreate/Update/DeletePost ·
  *                useEditPostVariant · useUnpublishPostVariant
@@ -29,6 +29,7 @@ export {
 } from './profiles';
 export {
   useConnect,
+  useReconnect,
   useConnections,
   useConnection,
   useDiscoverableAccounts,
@@ -38,6 +39,7 @@ export {
 export type {
   UseConnectParams,
   UseConnectResult,
+  UseReconnectParams,
   ConnectState,
   ConnectionsFilter,
 } from './connections';

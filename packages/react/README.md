@@ -32,7 +32,8 @@ calls `getToken` to supply it. The secret key never touches the browser.
 **Profiles** — `useProfiles` · `useProfilesInfinite` · `useProfile` ·
 `useCreateProfile` · `useUpdateProfile` · `useDeleteProfile`
 
-**Connections** — `useConnect` (embedded one-click OAuth) · `Connect` (drop-in) ·
+**Connections** — `useConnect` (embedded one-click OAuth) · `useReconnect`
+(authorize a `needs_reauth` connection again, keeping its id) · `Connect` (drop-in) ·
 `useConnections` · `useConnection` · `useDiscoverableAccounts` ·
 `useSelectAccount` · `useDisconnect`
 

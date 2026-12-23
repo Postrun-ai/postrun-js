@@ -7,6 +7,7 @@ import type {
 } from '@postrun/js';
 import {
   brandedContentDeclared,
+  parseFieldPath,
   tiktokOptionsReady,
   TIKTOK_PROCESSING_NOTICE,
 } from '@postrun/js';
@@ -89,8 +90,9 @@ export function TikTokPublishPanel({
   const accepted =
     current &&
     entry !== undefined &&
-    verdict?.issues.every((issue) => issue.variant_index !== entry.index) ===
-      true;
+    verdict?.issues.every(
+      (issue) => parseFieldPath(issue.field).variantIndex !== entry.index,
+    ) === true;
   const ready = accepted && tiktokOptionsReady(options, isVideo);
 
   return (

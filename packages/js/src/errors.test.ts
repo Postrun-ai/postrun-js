@@ -12,8 +12,18 @@ const sampleProblem = {
   detail: 'One or more fields are invalid.',
   request_id: 'req_abc123',
   errors: [
-    { field: 'variants.0.platform', code: 'invalid_value', detail: 'Unknown platform.' },
-    { field: 'profile_id', code: 'invalid_type', detail: 'Expected string.' },
+    {
+      field: 'variants.0.platform',
+      code: 'invalid_value',
+      detail: 'Unknown platform.',
+      display_error: 'Choose a supported platform.',
+    },
+    {
+      field: 'profile_id',
+      code: 'invalid_field',
+      detail: 'Expected string.',
+      display_error: 'Choose a profile.',
+    },
   ],
 };
 
@@ -58,6 +68,19 @@ test('PostrunError tolerates the RFC `instance` as the request id', () => {
   });
 
   expect(error.request_id).toBe('req_from_instance');
+});
+
+test('PostrunError keeps the field errors it can type when one has an unknown code', () => {
+  const error = new PostrunError(422, {
+    ...sampleProblem,
+    errors: [
+      { field: 'limit', code: 'from_a_newer_api', detail: 'x', display_error: 'x' },
+      sampleProblem.errors[0],
+    ],
+  });
+
+  expect(error.code).toBe('validation_failed');
+  expect(error.fieldErrors).toEqual([sampleProblem.errors[0]]);
 });
 
 test('PostrunError defaults fieldErrors to an empty array when absent', () => {

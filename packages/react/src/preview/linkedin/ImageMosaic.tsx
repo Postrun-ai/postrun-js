@@ -6,9 +6,10 @@ import type { ReadyMedia } from '../types';
 
 /**
  * LinkedIn's photo layouts (help article 100983), edge to edge with 2px gutters:
- * one photo uncropped; two side by side; from three on the first photo leads. A
- * landscape first photo spans the top with the rest in a row below it; a
- * portrait or square one takes the left column with the rest stacked beside it.
+ * one photo kept between 4:5 and 3:1; two side by side; from three on the first
+ * photo leads. A landscape first photo spans the top with the rest in a row
+ * below it; a portrait or square one takes the left column with the rest stacked
+ * beside it.
  * Four tiles at most, the last dimmed with "+N" for the photos it hides.
  */
 
@@ -19,7 +20,8 @@ const PAIR_ASPECT = 552 / 272;
 
 /** A first photo at least this wide goes on top; a narrower one on the left. */
 const TOP_FROM_ASPECT = 4 / 3;
-const WIDEST_TOP = 3;
+const WIDEST = 3;
+const TALLEST_SINGLE = 4 / 5;
 const SIZELESS_TOP = 3 / 2;
 
 interface Tile {
@@ -46,7 +48,7 @@ function sideBySide(): Layout {
 }
 
 function firstOnTop(firstAspect: number, rest: number): Layout {
-  const aspect = Math.min(Math.max(firstAspect, TOP_FROM_ASPECT), WIDEST_TOP);
+  const aspect = Math.min(Math.max(firstAspect, TOP_FROM_ASPECT), WIDEST);
   return {
     grid: { ...GRID, gridTemplateColumns: `repeat(${rest}, 1fr)` },
     tiles: [
@@ -104,15 +106,20 @@ export function ImageMosaic({ media, overlay, onClick }: ImageMosaicProps) {
   }
 
   if (media.length === 1) {
-    // The natural aspect ratio, when known, sets the row's height before the
-    // pixels load (zero layout shift), and the image is shown uncropped.
-    const aspect = naturalAspect(only);
+    const natural = naturalAspect(only);
+    const aspect = natural && Math.min(Math.max(natural, TALLEST_SINGLE), WIDEST);
     return (
       <MediaFrame media={only} frameAspect={aspect ?? 1} overlay={overlay} onClick={onClick}>
         <img
           src={only.src}
           alt={only.alt ?? ''}
-          style={{ width: '100%', height: 'auto', display: 'block', aspectRatio: aspect }}
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            aspectRatio: aspect,
+            objectFit: 'cover',
+          }}
         />
       </MediaFrame>
     );

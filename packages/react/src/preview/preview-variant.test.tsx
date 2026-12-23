@@ -57,7 +57,6 @@ describe('a preview variant needs only what the preview reads', () => {
     const fetched: ReadPostVariant<'linkedin'> = {
       platform: 'linkedin',
       post_type: 'text',
-      content_kind: 'text',
       id: 'pv_li1',
       object: 'post_variant',
       connection_id: null,

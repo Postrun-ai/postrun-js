@@ -8,7 +8,7 @@ import type { ReadyMedia } from '../types';
 import { LI_VAR, varRef } from './theme';
 
 /**
- * A LinkedIn article share card (`content_kind: 'article'`) — the link unit
+ * A LinkedIn article share card (`post_type: 'article'`) — the link unit
  * LinkedIn renders below the commentary: an optional thumbnail, then a panel with
  * the source domain (muted), the headline (bold), and the optional description.
  * Driven straight from `settings.article`; the thumbnail pixels (resolved from

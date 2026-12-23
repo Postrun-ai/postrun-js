@@ -7,7 +7,7 @@
 >
 > The two non-negotiable goals of a preview: (1) it looks like the real platform
 > on sight, and (2) when a network's API approval is gated on the publishing UX
-> (TikTok is; Meta/YouTube screencasts effectively are), it is **compliant** —
+> (TikTok is), it is **compliant** —
 > nothing the audit can flag.
 
 ---
@@ -200,7 +200,7 @@ verbatim strings) lives in `@postrun/js/<network>-options.ts` — the single sou
 
 **Networks status:** X + LinkedIn previews shipped (feed-card only, no Required
 UX). TikTok = full preview + Required-UX panel. Instagram / Facebook previews
-shipped (Meta review screencast). YouTube = Shorts player + watch-page preview
+shipped. YouTube = Shorts player + watch-page preview
 (adapted from `@gobrand/social-previews`, MIT: the notice is in `youtube/NOTICE`
 and on each ported file), `YouTubeUploadNotice` (API ToS §9.1, verbatim, beside the upload button) and the
 required-choice logic in `@postrun/js/youtube-options` (title, visibility and

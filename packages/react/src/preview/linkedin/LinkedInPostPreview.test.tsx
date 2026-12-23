@@ -146,7 +146,6 @@ describe('<LinkedInPostPreview>', () => {
     const fetched: Extract<PostVariant, { platform: 'linkedin' }> = {
       platform: 'linkedin',
       post_type: 'text',
-      content_kind: 'text',
       id: 'pv_li1',
       object: 'post_variant',
       connection_id: 'conn_1',

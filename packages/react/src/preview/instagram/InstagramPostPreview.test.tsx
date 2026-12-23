@@ -162,7 +162,6 @@ describe('<InstagramPostPreview>', () => {
     const fetched: Extract<PostVariant, { platform: 'instagram' }> = {
       platform: 'instagram',
       post_type: 'single_image',
-      media_type: 'IMAGE',
       id: 'pv_ig1',
       object: 'post_variant',
       connection_id: 'conn_1',

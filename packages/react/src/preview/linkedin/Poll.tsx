@@ -5,7 +5,7 @@ import type { CSSProperties } from 'react';
 import { LI_VAR, varRef } from './theme';
 
 /**
- * A LinkedIn poll (`content_kind: 'poll'`) — the question, the 2–4 option rows
+ * A LinkedIn poll (`post_type: 'poll'`) — the question, the 2–4 option rows
  * (rendered as the pre-vote outlined buttons LinkedIn shows), and the footer
  * ("0 votes • <duration>"). A fresh poll has no votes, so we never fabricate
  * counts. Driven straight from `settings.poll`.

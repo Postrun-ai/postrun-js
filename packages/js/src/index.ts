@@ -67,6 +67,9 @@ export type {
 
 export { isPublished, failedVariants } from './resources';
 
+export { parseFieldPath } from './field-path';
+export type { FieldPath } from './field-path';
+
 export { variantPhase } from './variant-phase';
 export type { PostVariantPhase } from './variant-phase';
 

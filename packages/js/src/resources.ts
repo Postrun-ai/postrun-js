@@ -4,6 +4,7 @@ import type {
   ConnectionsListByProfileData,
   ConnectionsListByProfileResponse,
   ConnectionsSelectData,
+  FieldError,
   MediaCreateData,
   MediaCreateResponse,
   MediaGetResponse,
@@ -73,9 +74,9 @@ type CreatePostBody = NonNullable<PostsCreateData['body']>;
 export type XPostVariant = Extract<PostVariantInput, { platform: 'x' }>;
 
 /** The LinkedIn member of the write variant union — typed native settings
- * (`visibility`, `article`, `poll`, `document`, `mentions`). The `content_kind`
- * shape is server-DERIVED and read-only (see {@link PostVariant}). Narrowed from
- * the contract, never hand-declared. */
+ * (`visibility`, `article`, `poll`, `document`, `mentions`). The variant's
+ * `post_type` is server-DERIVED (see {@link PostVariant}). Narrowed from the
+ * contract, never hand-declared. */
 export type LinkedInPostVariant = Extract<
   PostVariantInput,
   { platform: 'linkedin' }
@@ -93,8 +94,8 @@ export type TikTokPostVariant = Extract<
 
 /** The Instagram member of the write variant union — typed native settings
  * (`collaborators`, `user_tags`, `location_id`, and the reel-only
- * `share_to_feed`/`audio_name`/`cover_url`/`thumb_offset`). The `media_type` shape
- * is server-DERIVED and read-only (see {@link PostVariant}). Narrowed from the
+ * `share_to_feed`/`audio_name`/`cover_media_id`/`thumb_offset`). The variant's
+ * `post_type` is server-DERIVED (see {@link PostVariant}). Narrowed from the
  * contract, never hand-declared — the compose-time shape an IG preview renders. */
 export type InstagramPostVariant = Extract<
   PostVariantInput,
@@ -147,8 +148,9 @@ export type EditPostVariantInput = NonNullable<PostsEditVariantData['body']>;
 
 /**
  * The validate-post request body — the composition subset of the create body
- * (`profile_id` + `variants`) and the `publish` mode the verdict is for (`now`
- * or `schedule`, never `draft`). Derived from the contract.
+ * (`profile_id` + `variants`), the `publish` mode the verdict is for (`now` or
+ * `schedule`, never `draft`) and, for `schedule`, the required `schedule_at`.
+ * Derived from the contract.
  */
 export type ValidatePostInput = NonNullable<PostsValidateData['body']>;
 
@@ -162,11 +164,13 @@ export type ValidatePostInput = NonNullable<PostsValidateData['body']>;
 export type PostValidation = PostsValidateResponse;
 
 /**
- * One typed, per-variant problem in a `PostValidation` — a closed-registry
- * `code`, a human `message`, the `variant_index` + `path` it applies to, and the
- * optional `hint`/`allowed`/`got` the rule produced. Narrowed from the contract.
+ * One problem in a `PostValidation`: the same `FieldError` shape as a 422's
+ * `errors[]` item — a closed-registry `code`, the dotted `field` it applies to
+ * (`variants.0.settings.title`, or `schedule_at` for the post), a developer
+ * `detail`, an end-user `display_error`, and the optional `hint`/`allowed`/`got`.
+ * Split `field` with `parseFieldPath`.
  */
-export type ValidationIssue = PostValidation['issues'][number];
+export type ValidationIssue = FieldError;
 
 /** The native `settings` shape for a given platform (typed per channel). */
 export type SettingsFor<P extends PostPlatform> = Extract<

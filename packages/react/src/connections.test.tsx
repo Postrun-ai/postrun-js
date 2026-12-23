@@ -8,6 +8,7 @@ import {
   useConnections,
   useDisconnect,
   useDiscoverableAccounts,
+  useReconnect,
   useSelectAccount,
 } from './connections';
 import { recordFetch, testWrapper } from './test-utils';
@@ -67,12 +68,13 @@ function stubRoutes(
 
 const CONNECTION = {
   id: 'conn_1',
+  object: 'connection',
   profile_id: 'prof_1',
   platform: 'x',
   external_account_id: null,
   external_account_name: null,
-  created_at: null,
-  updated_at: null,
+  created_at: '2026-12-01T00:00:00Z',
+  updated_at: '2026-12-01T00:00:00Z',
 };
 
 const ACTIVE = {
@@ -92,7 +94,13 @@ const CONN_LIST = {
 
 const ACCOUNTS = {
   object: 'list',
-  data: [{ external_account_id: 'acc_1', name: 'Acme' }],
+  data: [
+    {
+      external_account_id: 'acc_1',
+      name: 'Acme',
+      selection: { status: 'selectable' },
+    },
+  ],
 };
 
 /** A connections list filtered to the grant's row (the poll's response). */
@@ -241,6 +249,40 @@ test('useConnect: start() opens nango.auth() in-page (no redirect) → single-ac
   if (result.current.state.phase === 'active') {
     expect(result.current.state.connection).toEqual(ACTIVE);
   }
+});
+
+test('useReconnect mints its session from the connection and resolves it active', async () => {
+  authMock.mockResolvedValue({
+    providerConfigKey: 'twitter-v2',
+    connectionId: 'nango_2',
+  });
+  const calls = stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/connections/conn_1/reconnect'))
+      return { body: SESSION, status: 201 };
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/profiles/prof_1/connections') &&
+      url.searchParams.get('grant_id') === 'nango_2'
+    )
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+
+  const onConnected = vi.fn();
+  const { result } = renderHook(
+    () =>
+      useReconnect({ profileId: 'prof_1', connectionId: 'conn_1', onConnected }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(onConnected).toHaveBeenCalledWith(ACTIVE);
+  expect(calls.some((call) => call.url.endsWith('/profiles/prof_1/connect'))).toBe(
+    false,
+  );
 });
 
 test('useConnect: multi-account grant exposes the picker, then select() activates', async () => {

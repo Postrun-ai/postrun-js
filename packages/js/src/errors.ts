@@ -1,7 +1,7 @@
 import * as z from 'zod';
 
-import { zErrorCode } from './client/zod.gen';
-import type { ErrorCode } from './client/types.gen';
+import { zErrorCode, zFieldError } from './client/zod.gen';
+import type { ErrorCode, FieldError } from './client/types.gen';
 
 /**
  * The closed set of machine-readable Postrun error codes — DERIVED from the
@@ -34,13 +34,14 @@ const ProblemSchema = z.object({
   // `request_id`. Tolerate both, preferring `request_id`.
   request_id: z.string().optional(),
   instance: z.string().optional(),
+  // Parsed item by item, so an item with a code this SDK version does not know
+  // drops out alone instead of failing the whole body.
   errors: z
-    .array(
-      z.object({
-        field: z.string(),
-        code: z.string(),
-        detail: z.string(),
-        display_error: z.string().optional(),
+    .array(z.unknown())
+    .transform((items) =>
+      items.flatMap((item) => {
+        const parsed = zFieldError.safeParse(item);
+        return parsed.success ? [parsed.data] : [];
       }),
     )
     .optional(),
@@ -48,8 +49,9 @@ const ProblemSchema = z.object({
 
 export type PostrunProblem = z.infer<typeof ProblemSchema>;
 
-/** One invalid field on a validation (422) failure. */
-export type PostrunFieldError = NonNullable<PostrunProblem['errors']>[number];
+/** One invalid field on a validation (422) failure — the contract's `FieldError`,
+ * the same shape as a `POST /v1/posts/validate` issue. */
+export type PostrunFieldError = FieldError;
 
 /** A typed error thrown by the client on a failed request. */
 export class PostrunError extends Error {

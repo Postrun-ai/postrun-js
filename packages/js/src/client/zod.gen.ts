@@ -9,8 +9,8 @@ export const zErrorSource = z.object({
     platform: z.enum([
         'x',
         'linkedin',
+        'facebook_page',
         'instagram',
-        'facebook',
         'tiktok',
         'youtube'
     ]),
@@ -38,6 +38,7 @@ export const zErrorCode = z.enum([
     'idempotency_key_reused',
     'idempotency_request_in_progress',
     'account_not_available',
+    'facebook_page_content_access_missing',
     'connection_reauth_required',
     'connection_not_pending',
     'not_implemented',
@@ -141,12 +142,15 @@ export const zErrorCode = z.enum([
     'instagram_media_processing',
     'instagram_container_expired',
     'instagram_container_failed',
+    'instagram_media_fetch_failed',
     'instagram_rate_limited',
     'instagram_activity_restricted',
+    'instagram_account_restricted',
     'instagram_daily_limit_reached',
     'instagram_trial_reel_limit_reached',
     'instagram_trial_reels_unavailable',
     'instagram_aspect_ratio_unsupported',
+    'instagram_thumb_offset_invalid',
     'instagram_media_unsupported',
     'instagram_not_authorized',
     'instagram_publish_failed',
@@ -157,16 +161,22 @@ export const zErrorCode = z.enum([
     'facebook_rate_limited',
     'facebook_duplicate_content',
     'facebook_temporarily_blocked',
+    'facebook_account_restricted',
+    'facebook_page_role_missing',
     'facebook_not_authorized',
     'facebook_publish_failed',
     'facebook_publish_rejected',
     'facebook_media_fetch_failed',
+    'facebook_media_unsupported',
+    'facebook_cover_fetch_failed',
+    'facebook_cover_unsupported',
     'facebook_comment_failed',
     'facebook_reel_duration_too_short',
     'facebook_reel_duration_exceeds_max',
     'facebook_reel_duration_unsupported',
     'facebook_reel_dimensions_unsupported',
     'facebook_reel_aspect_unsupported',
+    'facebook_reel_frame_rate_unsupported',
     'tiktok_privacy_not_allowed',
     'tiktok_interaction_not_allowed',
     'tiktok_thumbnail_offset_invalid',
@@ -182,6 +192,7 @@ export const zErrorCode = z.enum([
     'tiktok_media_pull_failed',
     'tiktok_server_error',
     'tiktok_publish_failed',
+    'tiktok_publish_rejected',
     'youtube_long_upload_not_allowed',
     'youtube_playlist_not_found',
     'youtube_category_not_found',
@@ -210,6 +221,19 @@ export const zErrorCode = z.enum([
     'analytics_not_supported',
     'analytics_no_data'
 ]);
+
+/**
+ * A field error is one problem with one field of a request. An error response lists field errors in `errors`, and a validation lists them in `issues`.
+ */
+export const zFieldError = z.object({
+    field: z.string(),
+    code: zErrorCode,
+    detail: z.string(),
+    display_error: z.string(),
+    hint: z.string().optional(),
+    allowed: z.array(z.string()).optional(),
+    got: z.string().optional()
+});
 
 /**
  * The result of preparing a media asset for one platform: whether the platform can publish it, and the rendition it publishes.
@@ -311,7 +335,7 @@ export const zMediaPlatformEntry = z.object({
 });
 
 /**
- * The result of preparing a media asset for a Facebook Page. A video can also have a separate rendition for a Reel, in `reel`.
+ * The result of preparing a media asset for a Facebook Page. A video can also have a separate rendition for a Reel or a story, in `reel`.
  */
 export const zMediaFacebookPageEntry = z.object({
     status: z.enum([
@@ -411,6 +435,106 @@ export const zMediaFacebookPageEntry = z.object({
 });
 
 /**
+ * The result of preparing a media asset for Instagram. A video can also have a separate rendition for a story, in `story`.
+ */
+export const zMediaInstagramEntry = z.object({
+    status: z.enum([
+        'processing',
+        'ready',
+        'failed'
+    ]),
+    url: z.string().nullable(),
+    width: z.int().gt(0).lte(9007199254740991).nullable(),
+    height: z.int().gt(0).lte(9007199254740991).nullable(),
+    bytes: z.int().gte(0).lte(9007199254740991).nullable(),
+    warnings: z.array(z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages',
+            'media_caption_invalid'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    })),
+    errors: z.array(z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages',
+            'media_caption_invalid'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    })),
+    story: zMediaPlatformEntry.optional()
+});
+
+/**
  * What the X account can publish. Postrun reads the account's X subscription when the connection is created. A later change to the subscription does not change these values.
  */
 export const zXCapabilities = z.object({
@@ -446,6 +570,7 @@ export const zConnectionCapabilities = z.union([
  */
 export const zProfile = z.object({
     id: z.string(),
+    object: z.literal('profile'),
     name: z.string(),
     description: z.string().nullable(),
     external_id: z.string().nullable(),
@@ -455,8 +580,8 @@ export const zProfile = z.object({
         z.boolean()
     ])),
     requires_approval: z.boolean(),
-    created_at: z.string().nullable(),
-    updated_at: z.string().nullable()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
 });
 
 /**
@@ -490,7 +615,7 @@ export const zPostVariantResult = z.object({
 });
 
 /**
- * The platform’s own status for a published post, which can change after publishing. Every YouTube video has one. A TikTok post has one when TikTok published it before providing its ID. A variant you unpublished has one.
+ * The platform’s own status for a published post, which can change after publishing. Every YouTube video has one. A TikTok post has one when TikTok confirmed it, or provided its ID, after publishing. A variant you unpublished has one.
  */
 export const zPlatformStatus = z.object({
     state: z.enum([
@@ -499,7 +624,8 @@ export const zPlatformStatus = z.object({
         'rejected',
         'failed',
         'removed',
-        'unpublished'
+        'unpublished',
+        'unknown'
     ]),
     reason: z.string().nullable(),
     updated_at: z.iso.datetime({ offset: true })
@@ -535,36 +661,6 @@ export const zLinkedInPostSettings = z.object({
         name: z.string().min(1),
         urn: z.string().regex(/^urn:li:(person|organization):/)
     })).optional()
-});
-
-/**
- * The settings for a variant that publishes to a Facebook Page.
- */
-export const zFacebookPagePostSettings = z.object({
-    link: z.url().optional(),
-    first_comment: z.string().min(1).optional(),
-    video_format: z.enum(['reel', 'video']).optional()
-});
-
-/**
- * The settings for a variant that publishes to Instagram as an image, a carousel or a reel.
- */
-export const zInstagramPostSettings = z.object({
-    location_id: z.string().optional(),
-    user_tags: z.array(z.object({
-        username: z.string().min(1),
-        x: z.number().gte(0).lte(1),
-        y: z.number().gte(0).lte(1)
-    })).optional(),
-    collaborators: z.array(z.string().min(1)).max(3).optional(),
-    share_to_feed: z.boolean().optional(),
-    thumb_offset: z.int().gte(0).lte(9007199254740991).optional(),
-    cover_url: z.url().optional(),
-    audio_name: z.string().optional(),
-    trial_params: z.object({
-        graduation_strategy: z.enum(['MANUAL', 'SS_PERFORMANCE'])
-    }).optional(),
-    first_comment: z.string().min(1).optional()
 });
 
 /**
@@ -619,7 +715,7 @@ export const zLinkedInPostUsage = z.object({
 });
 
 /**
- * Facebook Page limits. `body` counts the characters of the message, at most 63,206. `media` counts photos, at most 10, or one video.
+ * Facebook Page limits. `body` counts the characters of the message, at most 63,206. `media` counts photos, at most 10, or one video. A story takes exactly one photo or video.
  */
 export const zFacebookPagePostUsage = z.object({
     body: zUsageCounter,
@@ -627,7 +723,7 @@ export const zFacebookPagePostUsage = z.object({
 });
 
 /**
- * Instagram limits. `body` counts the characters of the caption, at most 2,200. `hashtags` counts its hashtags, at most 30, and `mentions` its @mentions, at most 20. `media` counts photos and videos, at most 20.
+ * Instagram limits. `body` counts the characters of the caption, at most 2,200. `hashtags` counts its hashtags, at most 30, and `mentions` its @mentions, at most 20. `media` counts photos and videos, at most 20, or exactly one on a story.
  */
 export const zInstagramPostUsage = z.object({
     body: zUsageCounter,
@@ -754,7 +850,7 @@ export const zInstagramAccountMetrics = z.object({
 });
 
 /**
- * Lifetime metrics for one Facebook Page post or Reel, as reported by Meta under Meta’s own names. Text, photo and album posts report different metrics from Reels: a field that does not apply is null, and its description says which reports it. Meta reports no reach for Reels. A metric Meta did not report is null.
+ * Lifetime metrics for one Facebook Page post, Reel or video, as reported by Meta under the names of its post and Reel metrics. Text, photo and album posts, Reels and Page videos each report different metrics: a field that does not apply is null, and its description says which reports it. Meta reports no reach for Reels or Page videos. A metric Meta did not report is null.
  */
 export const zFacebookPostMetrics = z.object({
     platform: z.literal('facebook_page'),
@@ -918,14 +1014,28 @@ export const zConnectionAnalytics = z.object({
 });
 
 /**
- * A platform account that your user authorized for the connection. Choose it with `PATCH /v1/connections/{id}`.
+ * Whether you can choose the platform account. `selectable`: send its `external_account_id` to `PATCH /v1/connections/{id}`. `not_selectable`: `PATCH /v1/connections/{id}` refuses it with the error code in `reason`. Show the platform account to your user as unavailable.
+ */
+export const zAccountSelection = z.union([
+    z.object({
+        status: z.literal('selectable')
+    }),
+    z.object({
+        status: z.literal('not_selectable'),
+        reason: z.enum(['facebook_page_content_access_missing'])
+    })
+]);
+
+/**
+ * A platform account that your user authorized for the connection. Choose it with `PATCH /v1/connections/{id}` when `selection.status` is `selectable`.
  */
 export const zDiscoverableAccount = z.object({
     external_account_id: z.string(),
     name: z.string().nullable(),
     username: z.string().nullish(),
     avatar_url: z.string().nullish(),
-    profile_url: z.string().nullish()
+    profile_url: z.string().nullish(),
+    selection: zAccountSelection
 });
 
 /**
@@ -937,7 +1047,16 @@ export const zConnectSession = z.object({
     connect_session_token: z.string(),
     provider_config_key: z.string(),
     connect_host: z.string(),
-    expires_at: z.string()
+    expires_at: z.iso.datetime({ offset: true })
+});
+
+export const zWebhookEventTypeList = z.object({
+    object: z.literal('list'),
+    data: z.array(z.object({
+        name: z.string(),
+        group: z.string(),
+        description: z.string()
+    }))
 });
 
 /**
@@ -953,15 +1072,7 @@ export const zRequestLogError = z.union([
         detail: z.string().optional(),
         request_id: z.string().optional(),
         source: zErrorSource.optional(),
-        errors: z.array(z.object({
-            field: z.string(),
-            code: zErrorCode,
-            detail: z.string(),
-            display_error: z.string(),
-            hint: z.string().optional(),
-            allowed: z.array(z.string()).optional(),
-            got: z.string().optional()
-        })).optional(),
+        errors: z.array(zFieldError).optional(),
         post_ids: z.array(z.string()).optional()
     }),
     z.object({
@@ -975,18 +1086,14 @@ export const zRequestLogError = z.union([
  */
 export const zRequestLog = z.object({
     id: z.string(),
+    object: z.literal('request_log'),
     source: z.enum([
         'api',
-        'dashboard',
         'mcp',
         'scheduler'
     ]),
     action: z.string(),
-    status: z.enum([
-        'pending',
-        'success',
-        'error'
-    ]),
+    status: z.enum(['success', 'error']),
     status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
     platforms: z.array(z.enum([
         'x',
@@ -1010,7 +1117,7 @@ export const zRequestLog = z.object({
             'published',
             'failed'
         ]),
-        targets: z.array(z.object({
+        variants: z.array(z.object({
             variant_id: z.string(),
             connection_id: z.string().nullable(),
             platform: z.enum([
@@ -1030,13 +1137,13 @@ export const zRequestLog = z.object({
             ]),
             platform_post_id: z.string().nullable(),
             permalink: z.string().nullable(),
-            published_at: z.string().nullable(),
+            published_at: z.iso.datetime({ offset: true }).nullable(),
             error: zPostVariantError.nullable(),
             warnings: z.array(zPostVariantError),
-            platform_status: zPlatformStatus.optional()
+            platform_status: zPlatformStatus.nullable()
         }))
     }).nullable(),
-    external_id: z.string().nullable(),
+    post_id: z.string().nullable(),
     idempotency_key: z.string().nullable(),
     request_id: z.string().nullable(),
     duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
@@ -1044,8 +1151,8 @@ export const zRequestLog = z.object({
     connection_id: z.string().nullable(),
     api_key_id: z.string().nullable(),
     token_id: z.string().nullable(),
-    created_at: z.string().nullable(),
-    updated_at: z.string().nullable()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
 });
 
 /**
@@ -1053,18 +1160,14 @@ export const zRequestLog = z.object({
  */
 export const zRequestLogSummary = z.object({
     id: z.string(),
+    object: z.literal('request_log'),
     source: z.enum([
         'api',
-        'dashboard',
         'mcp',
         'scheduler'
     ]),
     action: z.string(),
-    status: z.enum([
-        'pending',
-        'success',
-        'error'
-    ]),
+    status: z.enum(['success', 'error']),
     status_code: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
     platforms: z.array(z.enum([
         'x',
@@ -1086,7 +1189,7 @@ export const zRequestLogSummary = z.object({
             'published',
             'failed'
         ]),
-        targets: z.array(z.object({
+        variants: z.array(z.object({
             variant_id: z.string(),
             connection_id: z.string().nullable(),
             platform: z.enum([
@@ -1106,13 +1209,13 @@ export const zRequestLogSummary = z.object({
             ]),
             platform_post_id: z.string().nullable(),
             permalink: z.string().nullable(),
-            published_at: z.string().nullable(),
+            published_at: z.iso.datetime({ offset: true }).nullable(),
             error: zPostVariantError.nullable(),
             warnings: z.array(zPostVariantError),
-            platform_status: zPlatformStatus.optional()
+            platform_status: zPlatformStatus.nullable()
         }))
     }).nullable(),
-    external_id: z.string().nullable(),
+    post_id: z.string().nullable(),
     idempotency_key: z.string().nullable(),
     request_id: z.string().nullable(),
     duration_ms: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
@@ -1120,8 +1223,8 @@ export const zRequestLogSummary = z.object({
     connection_id: z.string().nullable(),
     api_key_id: z.string().nullable(),
     token_id: z.string().nullable(),
-    created_at: z.string().nullable(),
-    updated_at: z.string().nullable()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
 });
 
 /**
@@ -1226,7 +1329,7 @@ export const zMedia = z.object({
         x: zMediaPlatformEntry.optional(),
         linkedin: zMediaPlatformEntry.optional(),
         facebook_page: zMediaFacebookPageEntry.optional(),
-        instagram: zMediaPlatformEntry.optional(),
+        instagram: zMediaInstagramEntry.optional(),
         tiktok: zMediaPlatformEntry.optional(),
         youtube: zMediaPlatformEntry.optional()
     }),
@@ -1236,8 +1339,8 @@ export const zMedia = z.object({
         z.number(),
         z.boolean()
     ])),
-    created_at: z.string(),
-    updated_at: z.string()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
 });
 
 /**
@@ -1271,7 +1374,15 @@ export const zPostVariantAnalytics = z.object({
     platform: zPostPlatform,
     metrics: zPostMetrics.nullable(),
     error: z.object({
-        code: z.enum(['analytics_not_supported', 'analytics_no_data']),
+        code: z.enum([
+            'analytics_not_supported',
+            'analytics_no_data',
+            'connection_reauth_required',
+            'tiktok_analytics_unavailable',
+            'instagram_analytics_unavailable',
+            'facebook_analytics_unavailable',
+            'youtube_analytics_unavailable'
+        ]),
         message: z.string(),
         retry_at: z.iso.datetime({ offset: true }).optional(),
         display_error: z.string()
@@ -1289,7 +1400,7 @@ export const zPostAnalytics = z.object({
 });
 
 /**
- * The type of post a variant makes, set by Postrun from the variant's media and `settings`. `text`: no media. `single_image`: one image or GIF, or one LinkedIn document. `multi_image`: two or more images on X, LinkedIn or Facebook. `video`: one video, published as an ordinary video. `reel`: one video, published as an Instagram or Facebook Reel. `carousel`: two or more items on Instagram or TikTok. `short`: one YouTube video that YouTube shows as a Short, because it is square or vertical and at most 3 minutes long.
+ * The type of post a variant makes, set by Postrun from the variant's media and `settings`. `text`: no media. `single_image`: one image or GIF. `multi_image`: two or more images on X, LinkedIn or Facebook. `video`: one video, published as an ordinary video. `reel`: one video, published as an Instagram or Facebook Reel. `carousel`: two or more items on Instagram or TikTok. `short`: one YouTube video that YouTube shows as a Short, because it is square or vertical and at most 3 minutes long. `story`: one image or video, published as an Instagram or Facebook story because `settings.placement` is `story`. `document`: one LinkedIn document. `article`: a LinkedIn link to an article, from `settings.article`. `poll`: a LinkedIn poll, from `settings.poll`.
  */
 export const zPostType = z.enum([
     'text',
@@ -1298,7 +1409,11 @@ export const zPostType = z.enum([
     'video',
     'reel',
     'carousel',
-    'short'
+    'short',
+    'story',
+    'document',
+    'article',
+    'poll'
 ]);
 
 /**
@@ -1342,6 +1457,47 @@ export const zPostValidationVariant = z.union([
         usage: zYouTubePostUsage
     })
 ]);
+
+/**
+ * Where an Instagram or Facebook Page variant publishes. `feed`: as a post in the feed, or as a reel. `story`: as a story, from exactly one image or video, with no `body`, `first_comment` or alt text. Omit `placement` to publish to the feed.
+ */
+export const zPostPlacement = z.enum(['feed', 'story']);
+
+/**
+ * The settings for a variant that publishes to a Facebook Page.
+ */
+export const zFacebookPagePostSettings = z.object({
+    placement: zPostPlacement.optional(),
+    link: z.url().optional(),
+    first_comment: z.string().min(1).optional(),
+    is_ai_generated: z.boolean().optional(),
+    video_format: z.enum(['reel', 'video']).optional(),
+    title: z.string().min(1).optional(),
+    cover_media_id: z.string().optional()
+});
+
+/**
+ * The settings for a variant that publishes to Instagram as an image, a carousel, a reel or a story.
+ */
+export const zInstagramPostSettings = z.object({
+    placement: zPostPlacement.optional(),
+    location_id: z.string().optional(),
+    user_tags: z.array(z.object({
+        username: z.string().min(1),
+        x: z.number().gte(0).lte(1),
+        y: z.number().gte(0).lte(1)
+    })).optional(),
+    collaborators: z.array(z.string().min(1)).max(3).optional(),
+    share_to_feed: z.boolean().optional(),
+    thumb_offset: z.int().gte(0).lte(9007199254740991).optional(),
+    cover_media_id: z.string().optional(),
+    audio_name: z.string().optional(),
+    trial_params: z.object({
+        graduation_strategy: z.enum(['MANUAL', 'SS_PERFORMANCE'])
+    }).optional(),
+    is_ai_generated: z.boolean().optional(),
+    first_comment: z.string().min(1).optional()
+});
 
 /**
  * The combined status of the post’s variants, set by Postrun. `publishing`: at least one variant is publishing. `published`: every variant is published. `partially_published`: at least one variant is published and at least one is not. `scheduled`, `failed` or `draft`: no variant is publishing or published, and the value is the first of the three that any variant has.
@@ -1450,6 +1606,7 @@ export const zConnectionStatus = z.enum([
  */
 export const zConnection = z.object({
     id: z.string(),
+    object: z.literal('connection'),
     profile_id: z.string(),
     platform: z.enum([
         'x',
@@ -1465,9 +1622,9 @@ export const zConnection = z.object({
     username: z.string().nullable(),
     avatar_url: z.string().nullable(),
     profile_url: z.string().nullable(),
-    reauth_at: z.string().nullable(),
-    created_at: z.string().nullable(),
-    updated_at: z.string().nullable(),
+    reauth_at: z.iso.datetime({ offset: true }).nullable(),
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true }),
     capabilities: zConnectionCapabilities.nullable()
 });
 
@@ -1491,6 +1648,7 @@ export const zTikTokPostSettings = z.object({
     disable_stitch: z.boolean().optional(),
     thumbnail_offset: z.int().gte(0).lte(9007199254740991).optional(),
     photo_cover_index: z.int().gte(0).lte(9007199254740991).optional(),
+    title: z.string().min(1).max(90).optional(),
     auto_add_music: z.boolean().optional(),
     is_branded_content: z.boolean().optional(),
     is_brand_organic: z.boolean().optional(),
@@ -1567,7 +1725,7 @@ export const zYouTubePostSettings = z.object({
  */
 export const zPostVariantMediaInput = z.object({
     media_id: z.string(),
-    alt_text_override: z.string().nullish()
+    alt_text_override: z.string().max(1000).nullish()
 });
 
 /**
@@ -1583,18 +1741,11 @@ export const zXPostSettings = z.object({
     ]).optional(),
     poll: z.object({
         options: z.array(z.string().min(1).max(25)).min(2).max(4),
-        duration_minutes: z.int().gte(5).lte(10080),
-        reply_settings: z.enum([
-            'following',
-            'mentionedUsers',
-            'subscribers',
-            'verified'
-        ]).optional()
+        duration_minutes: z.int().gte(5).lte(10080)
     }).optional(),
     reply: z.object({
         in_reply_to_tweet_id: z.string().regex(/^[0-9]{1,19}$/),
-        exclude_reply_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).optional(),
-        auto_populate_reply_metadata: z.boolean().optional()
+        exclude_reply_user_ids: z.array(z.string().regex(/^[0-9]{1,19}$/)).optional()
     }).optional(),
     community_id: z.string().regex(/^[0-9]{1,19}$/).optional(),
     for_super_followers_only: z.boolean().optional(),
@@ -1640,16 +1791,7 @@ export const zPostVariant = z.union([
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         supported_actions: z.array(zPostVariantAction),
-        media: z.array(zPostVariantMedia),
-        content_kind: z.enum([
-            'text',
-            'single_image',
-            'video',
-            'multi_image',
-            'document',
-            'article',
-            'poll'
-        ]).nullable()
+        media: z.array(zPostVariantMedia)
     }),
     z.object({
         platform: z.literal('facebook_page'),
@@ -1681,12 +1823,7 @@ export const zPostVariant = z.union([
         warnings: z.array(zPostVariantError),
         platform_status: zPlatformStatus.nullable(),
         supported_actions: z.array(zPostVariantAction),
-        media: z.array(zPostVariantMedia),
-        media_type: z.enum([
-            'IMAGE',
-            'CAROUSEL',
-            'REELS'
-        ]).nullable()
+        media: z.array(zPostVariantMedia)
     }),
     z.object({
         platform: z.literal('tiktok'),
@@ -1855,6 +1992,15 @@ export const zCreatePostBody = z.object({
     dry_run: z.boolean().optional().default(false),
     variants: z.array(zPostVariantInput).min(1)
 });
+
+/**
+ * Changes to the stored metadata. A key you send is set to its value, a key you send with null is removed, and a key you leave out is kept. An empty object changes nothing. A value is a string of at most 500 characters, a number, a boolean or null, and a key is at most 40 characters. After the change, the metadata must have at most 50 keys and be at most 16 KiB as JSON. Do not base permissions on metadata: a frontend token with a write scope can change it.
+ */
+export const zMetadataPatch = z.record(z.string(), z.union([
+    z.string().max(500),
+    z.number(),
+    z.boolean()
+]).nullable());
 
 /**
  * The same six metrics for a post on any platform, taken from its platform’s own metrics, so posts can be sorted and summed together. A metric the platform did not report is null.
@@ -2061,6 +2207,10 @@ export const zProfilesCreateHeaders = z.object({
  */
 export const zProfilesCreateResponse = zProfile;
 
+export const zProfilesDeleteHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
 export const zProfilesDeletePath = z.object({
     id: z.string()
 });
@@ -2086,12 +2236,12 @@ export const zProfilesGetResponse = zProfile;
 export const zProfilesUpdateBody = z.object({
     name: z.string().min(1).max(255).optional(),
     description: z.string().max(280).nullish(),
-    external_id: z.string().min(1).max(255).optional(),
-    metadata: z.record(z.string(), z.union([
-        z.string().max(500),
-        z.number(),
-        z.boolean()
-    ])).optional()
+    external_id: z.string().min(1).max(255).nullish(),
+    metadata: zMetadataPatch.optional()
+});
+
+export const zProfilesUpdateHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
 });
 
 export const zProfilesUpdatePath = z.object({
@@ -2223,6 +2373,23 @@ export const zConnectionsConnectPath = z.object({
  */
 export const zConnectionsConnectResponse = zConnectSession;
 
+export const zConnectionsReconnectBody = z.object({
+    return_url: z.url().max(2048).optional()
+});
+
+export const zConnectionsReconnectHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zConnectionsReconnectPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zConnectionsReconnectResponse = zConnectSession;
+
 export const zConnectionsGetAnalyticsPath = z.object({
     id: z.string()
 });
@@ -2350,7 +2517,7 @@ export const zMediaCreateResponse = z.object({
         x: zMediaPlatformEntry.optional(),
         linkedin: zMediaPlatformEntry.optional(),
         facebook_page: zMediaFacebookPageEntry.optional(),
-        instagram: zMediaPlatformEntry.optional(),
+        instagram: zMediaInstagramEntry.optional(),
         tiktok: zMediaPlatformEntry.optional(),
         youtube: zMediaPlatformEntry.optional()
     }),
@@ -2360,13 +2527,13 @@ export const zMediaCreateResponse = z.object({
         z.number(),
         z.boolean()
     ])),
-    created_at: z.string(),
-    updated_at: z.string(),
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true }),
     upload: z.object({
         upload_id: z.string(),
         key: z.string(),
         part_size: z.int().gt(0).lte(9007199254740991),
-        expires_at: z.string()
+        expires_at: z.iso.datetime({ offset: true })
     }).nullable()
 });
 
@@ -2399,11 +2566,7 @@ export const zMediaGetResponse = zMedia;
 export const zMediaUpdateBody = z.object({
     alt_text: z.string().max(1000).nullish(),
     external_id: z.string().min(1).max(255).nullish(),
-    metadata: z.record(z.string(), z.union([
-        z.string().max(500),
-        z.number(),
-        z.boolean()
-    ])).optional(),
+    metadata: zMetadataPatch.optional(),
     targets: z.array(zPostPlatform).min(1).optional()
 });
 
@@ -2457,6 +2620,10 @@ export const zMediaCompleteBody = z.object({
     })).min(1)
 });
 
+export const zMediaCompleteHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
 export const zMediaCompletePath = z.object({
     id: z.string()
 });
@@ -2465,6 +2632,10 @@ export const zMediaCompletePath = z.object({
  * Successful response.
  */
 export const zMediaCompleteResponse = zMedia;
+
+export const zMediaAbortHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
 
 export const zMediaAbortPath = z.object({
     id: z.string()
@@ -2488,7 +2659,17 @@ export const zPostsListQuery = z.object({
     scheduled_after: z.iso.datetime({ offset: true }).optional(),
     scheduled_before: z.iso.datetime({ offset: true }).optional(),
     updated_after: z.iso.datetime({ offset: true }).optional(),
-    status: z.array(zPostStatus).optional()
+    status: z.array(zPostStatus).optional(),
+    approval_status: z.array(zPostApprovalStatus).optional(),
+    platform: z.array(zPostPlatform).optional(),
+    connection_id: z.string().optional(),
+    tag: z.string().optional(),
+    sort: z.enum([
+        'created_at',
+        'schedule_at',
+        'updated_at'
+    ]).optional().default('created_at'),
+    order: z.enum(['asc', 'desc']).optional().default('desc')
 });
 
 /**
@@ -2513,6 +2694,10 @@ export const zPostsCreateHeaders = z.object({
  * Successful response.
  */
 export const zPostsCreateResponse = zPostWriteResult;
+
+export const zPostsDeleteHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
 
 export const zPostsDeletePath = z.object({
     id: z.string()
@@ -2544,11 +2729,7 @@ export const zPostsUpdateBody = z.object({
     ]).optional(),
     schedule_at: z.iso.datetime({ offset: true }).optional(),
     external_id: z.string().min(1).max(255).nullish(),
-    metadata: z.record(z.string(), z.union([
-        z.string().max(500),
-        z.number(),
-        z.boolean()
-    ])).optional(),
+    metadata: zMetadataPatch.optional(),
     tags: z.array(z.string()).optional(),
     notes: z.string().nullish(),
     dry_run: z.boolean().optional().default(false),
@@ -2618,13 +2799,7 @@ export const zPostsEditVariantBody = z.object({
         public_stats_viewable: z.boolean().optional(),
         default_language: z.string().optional(),
         default_audio_language: z.string().optional(),
-        recording_date: z.iso.datetime({ offset: true }).optional(),
-        notify_subscribers: z.unknown().optional(),
-        first_comment: z.unknown().optional(),
-        playlist_ids: z.unknown().optional(),
-        captions: z.unknown().optional(),
-        link: z.unknown().optional(),
-        video_format: z.unknown().optional()
+        recording_date: z.iso.datetime({ offset: true }).optional()
     }).optional(),
     dry_run: z.boolean().optional().default(false)
 });
@@ -2680,7 +2855,8 @@ export const zPostsRejectResponse = zPostWriteResult;
 export const zPostsValidateBody = z.object({
     profile_id: z.string(),
     variants: z.array(zPostVariantInput).min(1),
-    publish: z.enum(['now', 'schedule']).optional().default('now')
+    publish: z.enum(['now', 'schedule']).optional().default('now'),
+    schedule_at: z.iso.datetime({ offset: true }).optional()
 });
 
 /**
@@ -2689,19 +2865,7 @@ export const zPostsValidateBody = z.object({
 export const zPostsValidateResponse = z.object({
     object: z.literal('validation'),
     publishable: z.boolean(),
-    issues: z.array(z.object({
-        code: zErrorCode,
-        message: z.string(),
-        hint: z.string().optional(),
-        allowed: z.array(z.string()).optional(),
-        got: z.string().optional(),
-        source: zErrorSource.optional(),
-        retry_at: z.iso.datetime({ offset: true }).optional(),
-        variant_index: z.int().gte(-9007199254740991).lte(9007199254740991),
-        path: z.array(z.union([z.string(), z.number()])),
-        platform: zPostPlatform.optional(),
-        display_error: z.string()
-    })),
+    issues: z.array(zFieldError),
     variants: z.array(zPostValidationVariant)
 });
 
@@ -2874,14 +3038,9 @@ export const zLogsListQuery = z.object({
         'tiktok',
         'youtube'
     ]).optional(),
-    status: z.enum([
-        'pending',
-        'success',
-        'error'
-    ]).optional(),
+    status: z.enum(['success', 'error']).optional(),
     source: z.enum([
         'api',
-        'dashboard',
         'mcp',
         'scheduler'
     ]).optional(),
@@ -2923,12 +3082,13 @@ export const zWebhooksListEndpointsResponse = z.object({
     object: z.literal('list'),
     data: z.array(z.object({
         id: z.string(),
+        object: z.literal('webhook_endpoint'),
         url: z.string(),
         description: z.string(),
         event_types: z.array(z.string()),
         disabled: z.boolean(),
-        created_at: z.string(),
-        updated_at: z.string()
+        created_at: z.iso.datetime({ offset: true }),
+        updated_at: z.iso.datetime({ offset: true })
     })),
     total: z.int().gte(-9007199254740991).lte(9007199254740991),
     limit: z.int().gte(-9007199254740991).lte(9007199254740991),
@@ -2964,12 +3124,17 @@ export const zWebhooksCreateEndpointHeaders = z.object({
  */
 export const zWebhooksCreateEndpointResponse = z.object({
     id: z.string(),
+    object: z.literal('webhook_endpoint'),
     url: z.string(),
     description: z.string(),
     event_types: z.array(z.string()),
     disabled: z.boolean(),
-    created_at: z.string(),
-    updated_at: z.string()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
+});
+
+export const zWebhooksDeleteEndpointHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
 });
 
 export const zWebhooksDeleteEndpointPath = z.object({
@@ -2994,12 +3159,13 @@ export const zWebhooksGetEndpointPath = z.object({
  */
 export const zWebhooksGetEndpointResponse = z.object({
     id: z.string(),
+    object: z.literal('webhook_endpoint'),
     url: z.string(),
     description: z.string(),
     event_types: z.array(z.string()),
     disabled: z.boolean(),
-    created_at: z.string(),
-    updated_at: z.string()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
 });
 
 export const zWebhooksUpdateEndpointBody = z.object({
@@ -3022,6 +3188,10 @@ export const zWebhooksUpdateEndpointBody = z.object({
     ])).optional()
 });
 
+export const zWebhooksUpdateEndpointHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
 export const zWebhooksUpdateEndpointPath = z.object({
     id: z.string()
 });
@@ -3031,12 +3201,13 @@ export const zWebhooksUpdateEndpointPath = z.object({
  */
 export const zWebhooksUpdateEndpointResponse = z.object({
     id: z.string(),
+    object: z.literal('webhook_endpoint'),
     url: z.string(),
     description: z.string(),
     event_types: z.array(z.string()),
     disabled: z.boolean(),
-    created_at: z.string(),
-    updated_at: z.string()
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true })
 });
 
 /**
@@ -3049,14 +3220,14 @@ export const zWebhooksCreatePortalResponse = z.object({
 /**
  * Successful response.
  */
-export const zWebhooksListEventTypesResponse = z.array(z.object({
-    name: z.string(),
-    group: z.string(),
-    description: z.string()
-}));
+export const zWebhooksListEventTypesResponse = zWebhookEventTypeList;
 
 export const zWebhooksPingBody = z.object({
     message: z.string().max(255).optional().default('Hello from Postrun')
+});
+
+export const zWebhooksPingHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
 });
 
 /**
@@ -3107,7 +3278,7 @@ export const zTokensMintBody = z.object({
 export const zTokensMintResponse = z.object({
     id: z.string(),
     token: z.string(),
-    expires_at: z.string()
+    expires_at: z.iso.datetime({ offset: true })
 });
 
 export const zAnalyticsListPostsQuery = z.object({

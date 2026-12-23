@@ -16,8 +16,8 @@ import type {
 /* --------------------------------- types --------------------------------- */
 
 /**
- * A media attachment — just the uploaded asset's id. The post SHAPE (`post_type`
- * and the LinkedIn `content_kind` / Instagram `media_type`) is DERIVED server-side
+ * A media attachment — just the uploaded asset's id. The post SHAPE (`post_type`)
+ * is DERIVED server-side
  * from the media's byte-detected kind, so the customer never declares a media
  * `kind` here — they attach the asset and we figure out the rest.
  */

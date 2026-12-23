@@ -29,7 +29,8 @@ export type ConnectErrorReason =
   | 'auth_failed' // the Nango grant failed (bad token, validation, unknown)
   | 'connection_not_found' // we couldn't read back the connection the grant made
   | 'select_failed' // discovery/selection failed (and isn't reauth)
-  | 'reauth_required'; // the grant must be reconnected before an account binds
+  | 'reauth_required' // the grant must be reconnected before an account binds
+  | 'account_not_available'; // a reconnect authorized a different platform account
 
 /**
  * The single outcome of a connect attempt. `active` carries the activated
@@ -65,6 +66,9 @@ export interface ConnectMachineDeps {
   ) => Promise<Connection>;
   readonly pollIntervalMs: number;
   readonly pollTimeoutMs: number;
+  /** The grant reconnects an existing connection, so a grant that never lands
+   * on it authorized another platform account (`account_not_available`). */
+  readonly reconnecting?: boolean;
 }
 
 const PENDING: ConnectOutcome = { status: 'connected_pending' };
@@ -216,9 +220,11 @@ export async function runEmbeddedConnect(
   }
 
   // Slow webhook: the grant succeeded but the row isn't visible yet. The host
-  // refetches its list, so this is `connected_pending`, not an error.
+  // refetches its list, so this is `connected_pending`, not an error. A
+  // reconnect leaves the connection unchanged when the user authorized a
+  // different platform account, so its row never carries this grant.
   if (connection === null) {
-    return PENDING;
+    return deps.reconnecting ? failed('account_not_available') : PENDING;
   }
 
   // Single-account platforms (and an already-resolved race) land ACTIVE already.

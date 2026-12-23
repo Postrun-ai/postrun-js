@@ -169,13 +169,11 @@ export const SAMPLES: Sample[] = [
       },
       [
         {
+          field: 'variants.0.media.0',
           code: 'media_not_ready',
-          message: 'Referenced media is not ready to publish yet.',
+          detail: 'Referenced media is not ready to publish yet.',
           display_error:
             'Your media is still processing — please wait a moment and try again.',
-          variant_index: 0,
-          path: ['media', 0],
-          platform: 'tiktok',
         },
       ],
     ),

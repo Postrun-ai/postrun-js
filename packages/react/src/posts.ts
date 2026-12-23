@@ -34,14 +34,24 @@ import type {
 } from '@postrun/js';
 
 /**
- * The calendar/queue filter surface — a date window over `schedule_at` plus a
- * derived-status multi-select, scoped to an optional profile. Picked straight
+ * The calendar/queue filter surface — a date window over `schedule_at`, status
+ * and approval multi-selects, a channel (`platform` or `connection_id`), a
+ * `tag`, and the `sort`/`order`, scoped to an optional profile. Picked straight
  * from the generated `ListPostsQuery` contract (no hand-typed shapes), so it
  * can never drift from the API. Pagination still rides through via `usePosts`.
  */
 export type CalendarFilters = Pick<
   ListPostsQuery,
-  'profile_id' | 'scheduled_after' | 'scheduled_before' | 'status'
+  | 'profile_id'
+  | 'scheduled_after'
+  | 'scheduled_before'
+  | 'status'
+  | 'approval_status'
+  | 'platform'
+  | 'connection_id'
+  | 'tag'
+  | 'sort'
+  | 'order'
 >;
 
 import { useConnections } from './connections';
@@ -244,10 +254,11 @@ export function useCreatePost(profileId: string) {
 }
 
 /** What `validate` checks: the composition, and the write it is for (`publish`,
- * `now` by default; a `schedule` verdict lets an account that needs reconnecting
- * through, since it can be reconnected before the post is due). */
+ * `now` by default; `schedule` needs the `schedule_at` it would publish at, and
+ * lets an account that needs reconnecting through, since it can be reconnected
+ * before the post is due). */
 type ValidateInput = Pick<ComposePostInput, 'content' | 'channels'> &
-  Pick<ValidatePostInput, 'publish'>;
+  Pick<ValidatePostInput, 'publish' | 'schedule_at'>;
 
 /** A `POST /v1/posts/validate` verdict, and whether it answers the composition
  * as it is now. Gate a publish only on a `current` one: an older verdict says
@@ -288,7 +299,7 @@ export function useValidatePost(profileId: string) {
   const mutation = useMutation(
     {
       mutationFn: async (input: ValidateInput) => {
-        const { publish, ...composition } = input;
+        const { publish, schedule_at, ...composition } = input;
         const { variants } = buildCreatePost(
           { ...composition, profileId },
           connected,
@@ -296,7 +307,7 @@ export function useValidatePost(profileId: string) {
         const verdict = (
           await postsValidate({
             client,
-            body: { profile_id: profileId, variants, publish },
+            body: { profile_id: profileId, variants, publish, schedule_at },
           })
         ).data;
         return { verdict, checked: compositionKey(input) };

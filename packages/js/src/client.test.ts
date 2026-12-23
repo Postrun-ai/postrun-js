@@ -58,7 +58,12 @@ test('interceptor populates code, request_id and fieldErrors from the problem bo
     detail: 'One or more fields are invalid.',
     request_id: 'req_xyz789',
     errors: [
-      { field: 'limit', code: 'too_big', detail: 'Must be ≤ 100.' },
+      {
+        field: 'limit',
+        code: 'invalid_value',
+        detail: 'Must be ≤ 100.',
+        display_error: 'Ask for 100 items or fewer.',
+      },
     ],
   });
 
@@ -72,7 +77,12 @@ test('interceptor populates code, request_id and fieldErrors from the problem bo
     expect(error.code).toBe('validation_failed');
     expect(error.request_id).toBe('req_xyz789');
     expect(error.fieldErrors).toEqual([
-      { field: 'limit', code: 'too_big', detail: 'Must be ≤ 100.' },
+      {
+        field: 'limit',
+        code: 'invalid_value',
+        detail: 'Must be ≤ 100.',
+        display_error: 'Ask for 100 items or fewer.',
+      },
     ]);
   }
 });

@@ -8,7 +8,7 @@ import type { ReadyMedia } from '../types';
 import { LI_VAR, varRef } from './theme';
 
 /**
- * A LinkedIn document post (`content_kind: 'document'`) — the PDF/slide unit
+ * A LinkedIn document post (`post_type: 'document'`) — the PDF/slide unit
  * LinkedIn renders as a page preview with a dark caption bar (title + "Document").
  * The document asset rides on the variant `media[]`; if the host resolves a
  * first-page image it shows here, otherwise a clean document affordance. Title is

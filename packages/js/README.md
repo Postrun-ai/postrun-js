@@ -100,7 +100,7 @@ try {
 | `code` | `PostrunErrorCode \| undefined` | Closed union; `undefined` only for an unrecognized code. |
 | `displayError` | `string \| undefined` | A short line you can show your end user as-is. `message` is for developers. |
 | `request_id` | `string \| undefined` | Quote this in support requests. |
-| `fieldErrors` | `{ field, code, detail, display_error? }[]` | Per-field validation problems (empty unless 422). |
+| `fieldErrors` | `FieldError[]` (`{ field, code, detail, display_error, hint?, allowed?, got? }`) | Per-field validation problems (empty unless 422). Split `field` with `parseFieldPath`. |
 | `problem` | `PostrunProblem \| undefined` | The full parsed RFC 9457 body. |
 
 A request that never reached Postrun (offline, DNS, dropped connection) throws a

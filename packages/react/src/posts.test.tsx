@@ -88,6 +88,31 @@ test('useCalendar forwards the date range + multi-status filters to the request'
   expect(url.searchParams.getAll('status')).toEqual(['scheduled', 'failed']);
 });
 
+test('useCalendar forwards the channel, approval, tag and sort filters', async () => {
+  const calls = recordFetch(LIST);
+  renderHook(
+    () =>
+      useCalendar({
+        platform: ['x', 'linkedin'],
+        connection_id: 'conn_1',
+        approval_status: ['pending'],
+        tag: 'launch',
+        sort: 'schedule_at',
+        order: 'asc',
+      }),
+    { wrapper: testWrapper() },
+  );
+
+  await waitFor(() => expect(calls).toHaveLength(1));
+  const url = new URL(calls[0]!.url);
+  expect(url.searchParams.getAll('platform')).toEqual(['x', 'linkedin']);
+  expect(url.searchParams.get('connection_id')).toBe('conn_1');
+  expect(url.searchParams.getAll('approval_status')).toEqual(['pending']);
+  expect(url.searchParams.get('tag')).toBe('launch');
+  expect(url.searchParams.get('sort')).toBe('schedule_at');
+  expect(url.searchParams.get('order')).toBe('asc');
+});
+
 test('useCalendar returns the typed list and forwards a lone status value', async () => {
   const calls = recordFetch(LIST);
   const { result } = renderHook(() => useCalendar({ status: ['scheduled'] }), {
@@ -345,10 +370,18 @@ const VALIDATION = {
   publishable: false,
   issues: [
     {
+      field: 'variants.0.media',
       code: 'media_count_invalid',
-      message: 'X text post cannot carry media.',
-      variant_index: 0,
-      path: ['media'],
+      detail: 'X text post cannot carry media.',
+      display_error: 'Remove the media from this post.',
+    },
+  ],
+  variants: [
+    {
+      index: 0,
+      platform: 'x',
+      post_type: 'text',
+      usage: { body: { used: 2, max: 280 }, media: { used: 1, max: 4 } },
     },
   ],
 };
@@ -466,13 +499,20 @@ test('useValidatePost checks the write it is told and sends only what the endpoi
       content: { body: 'later' },
       channels: { x: { settings: {} } },
       publish: 'schedule',
+      schedule_at: '2026-12-24T09:00:00Z',
     });
   });
 
   const sent = calls.find((c) => new URL(c.url).pathname.endsWith('/posts/validate'))!;
   const body = await sent.json();
   expect(body.publish).toBe('schedule');
-  expect(Object.keys(body).sort()).toEqual(['profile_id', 'publish', 'variants']);
+  expect(body.schedule_at).toBe('2026-12-24T09:00:00Z');
+  expect(Object.keys(body).sort()).toEqual([
+    'profile_id',
+    'publish',
+    'schedule_at',
+    'variants',
+  ]);
 });
 
 test('useValidatePost is a READ — read-only return shape, no mutation handle', async () => {

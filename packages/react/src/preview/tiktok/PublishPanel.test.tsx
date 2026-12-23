@@ -41,14 +41,13 @@ function verdict(
 
 function issue(
   code: ValidationIssue['code'],
-  variant_index = 0,
+  variantIndex = 0,
 ): ValidationIssue {
   return {
+    field: `variants.${variantIndex}.media`,
     code,
-    message: code,
+    detail: code,
     display_error: code,
-    variant_index,
-    path: ['media'],
   };
 }
 

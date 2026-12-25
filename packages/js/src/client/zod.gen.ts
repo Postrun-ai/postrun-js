@@ -2478,10 +2478,6 @@ export const zConnectionsConnectBody = z.object({
     branding: zConnectBranding.optional()
 });
 
-export const zConnectionsConnectHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
-});
-
 export const zConnectionsConnectPath = z.object({
     id: z.string()
 });
@@ -2496,10 +2492,6 @@ export const zConnectionsReconnectBody = z.object({
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
     locale: z.string().max(35).optional().default('auto'),
     branding: zConnectBranding.optional()
-});
-
-export const zConnectionsReconnectHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
 });
 
 export const zConnectionsReconnectPath = z.object({

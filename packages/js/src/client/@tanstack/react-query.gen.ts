@@ -379,7 +379,7 @@ export const connectionsListAccountsOptions = (options: Options<ConnectionsListA
 /**
  * Connect a platform account
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
  *
  * Starts connecting a platform account to a profile. Returns a connect link: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem`. `@postrun/react` does this for you.
  *
@@ -406,7 +406,7 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
 /**
  * Reconnect a connection
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
  *
  * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  *

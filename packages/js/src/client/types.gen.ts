@@ -7479,16 +7479,6 @@ export type ConnectionsConnectData = {
         locale?: string;
         branding?: ConnectBranding;
     };
-    headers?: {
-        /**
-         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
-         *
-         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
-         *
-         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
-         */
-        'Idempotency-Key'?: string;
-    };
     path: {
         /**
          * The ID of the profile.
@@ -7794,16 +7784,6 @@ export type ConnectionsReconnectData = {
          */
         locale?: string;
         branding?: ConnectBranding;
-    };
-    headers?: {
-        /**
-         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
-         *
-         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
-         *
-         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
-         */
-        'Idempotency-Key'?: string;
     };
     path: {
         /**

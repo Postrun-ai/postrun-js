@@ -43,6 +43,9 @@ export const zErrorCode = z.enum([
     'connection_not_pending',
     'not_implemented',
     'connection_discovery_failed',
+    'connect_link_expired',
+    'connect_link_used',
+    'connect_session_unavailable',
     'tiktok_creator_info_unavailable',
     'tiktok_analytics_unavailable',
     'instagram_analytics_unavailable',
@@ -1186,15 +1189,34 @@ export const zDiscoverableAccount = z.object({
 });
 
 /**
- * A connect session lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or pass the session to the embedded connect flow in `@postrun/react`.
+ * A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ */
+export const zConnectLink = z.object({
+    hosted_connect_url: z.string(),
+    connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    expires_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
  */
 export const zConnectSession = z.object({
-    hosted_connect_url: z.string(),
-    connect_token: z.string(),
     connect_session_token: z.string(),
-    provider_config_key: z.string(),
     connect_host: z.string(),
-    expires_at: z.iso.datetime({ offset: true })
+    provider_config_key: z.string(),
+    session_expires_at: z.iso.datetime({ offset: true }),
+    connect_token: z.string(),
+    profile_id: z.string(),
+    platform: z.enum([
+        'x',
+        'linkedin',
+        'facebook_page',
+        'instagram',
+        'tiktok',
+        'youtube'
+    ]),
+    connection_id: z.string().nullable(),
+    return_url: z.url().max(2048).nullable()
 });
 
 export const zWebhookEventTypeList = z.object({
@@ -2152,6 +2174,42 @@ export const zMetadataPatch = z.record(z.string(), z.union([
 ]).nullable());
 
 /**
+ * Colours for the hosted connect page.
+ */
+export const zConnectBrandingColors = z.object({
+    background: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
+    button: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional()
+});
+
+/**
+ * How the hosted connect page looks. Every field is optional, and a field you leave out uses Postrun's neutral theme. The page and its expired-link message both use it.
+ */
+export const zConnectBranding = z.object({
+    display_name: z.string().min(1).max(60).optional(),
+    logo_url: z.url().max(2048).optional(),
+    icon_url: z.url().max(2048).optional(),
+    appearance: z.enum([
+        'auto',
+        'light',
+        'dark'
+    ]).optional().default('auto'),
+    colors: zConnectBrandingColors.optional(),
+    dark_colors: zConnectBrandingColors.optional(),
+    radius: z.enum([
+        'none',
+        'small',
+        'medium',
+        'large',
+        'pill'
+    ]).optional().default('medium'),
+    links: z.object({
+        terms_url: z.url().max(2048).optional(),
+        privacy_url: z.url().max(2048).optional(),
+        support_url: z.url().max(2048).optional()
+    }).optional()
+});
+
+/**
  * The same six metrics for a post on any platform, taken from its platform’s own metrics, so posts can be sorted and summed together. A metric the platform did not report is null.
  */
 export const zPostMetricSummary = z.object({
@@ -2506,11 +2564,10 @@ export const zConnectionsConnectBody = z.object({
         'tiktok',
         'youtube'
     ]),
-    return_url: z.url().max(2048).optional()
-});
-
-export const zConnectionsConnectHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
+    return_url: z.url().max(2048).optional(),
+    ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
+    locale: z.string().max(35).optional().default('auto'),
+    branding: zConnectBranding.optional()
 });
 
 export const zConnectionsConnectPath = z.object({
@@ -2520,14 +2577,13 @@ export const zConnectionsConnectPath = z.object({
 /**
  * Successful response.
  */
-export const zConnectionsConnectResponse = zConnectSession;
+export const zConnectionsConnectResponse = zConnectLink;
 
 export const zConnectionsReconnectBody = z.object({
-    return_url: z.url().max(2048).optional()
-});
-
-export const zConnectionsReconnectHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
+    return_url: z.url().max(2048).optional(),
+    ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
+    locale: z.string().max(35).optional().default('auto'),
+    branding: zConnectBranding.optional()
 });
 
 export const zConnectionsReconnectPath = z.object({
@@ -2537,7 +2593,20 @@ export const zConnectionsReconnectPath = z.object({
 /**
  * Successful response.
  */
-export const zConnectionsReconnectResponse = zConnectSession;
+export const zConnectionsReconnectResponse = zConnectLink;
+
+/**
+ * The code of a connect link and the claim of the browser that continues from it.
+ */
+export const zConnectionsRedeemBody = z.object({
+    connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/)
+});
+
+/**
+ * Successful response.
+ */
+export const zConnectionsRedeemResponse = zConnectSession;
 
 export const zConnectionsGetAnalyticsPath = z.object({
     id: z.string()

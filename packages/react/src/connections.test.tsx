@@ -32,16 +32,27 @@ vi.mock('@nangohq/frontend', async (importOriginal) => {
 });
 
 /** A connect session with the embedded Nango fields the SDK reads. */
-const SESSION = {
-  hosted_connect_url: 'https://postrun.ai/connect?session_token=cst_1',
-  connect_token: 'eyJ.scoped.token',
-  connect_session_token: 'cst_1',
-  provider_config_key: 'twitter-v2',
-  connect_host: 'https://auth.postrun.ai',
-  expires_at: '2026-01-01T00:00:00Z',
+/** The link a connect or reconnect creates, and the session its redeem returns. */
+const LINK = {
+  hosted_connect_url: `https://postrun.ai/connect?connect_code=${'c'.repeat(43)}`,
+  connect_code: 'c'.repeat(43),
+  expires_at: '2026-01-01T00:10:00Z',
 };
 
-/** Route-aware fetch stub: pick a response per (method, pathname). */
+const SESSION = {
+  connect_session_token: 'cst_1',
+  connect_host: 'https://auth.postrun.ai',
+  provider_config_key: 'twitter-v2',
+  session_expires_at: '2026-01-01T00:30:00Z',
+  connect_token: 'eyJ.scoped.token',
+  profile_id: 'prof_1',
+  platform: 'x',
+  connection_id: null,
+  return_url: null,
+};
+
+/** Route-aware fetch stub: pick a response per (method, pathname). A redeem the
+ * route leaves unanswered returns {@link SESSION}. */
 function stubRoutes(
   route: (
     method: string,
@@ -55,7 +66,11 @@ function stubRoutes(
     vi.fn(async (request: Request) => {
       calls.push(request);
       const url = new URL(request.url);
-      const match = route(request.method, url.pathname, url);
+      const match =
+        route(request.method, url.pathname, url) ??
+        (request.method === 'POST' && url.pathname.endsWith('/connect/redeem')
+          ? { body: SESSION }
+          : undefined);
       if (!match) throw new Error(`no route for ${request.method} ${url.pathname}`);
       return new Response(JSON.stringify(match.body), {
         status: match.status ?? 200,
@@ -190,10 +205,10 @@ test('useSelectAccount activates the connection by id', async () => {
   expect(activated).toEqual(ACTIVE);
 });
 
-test('useConnect pre-mints the session on mount (gesture-safe) and becomes idle', async () => {
+test('useConnect creates a link and redeems it on mount (gesture-safe), then becomes idle', async () => {
   const calls = stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -202,13 +217,42 @@ test('useConnect pre-mints the session on mount (gesture-safe) and becomes idle'
     { wrapper: testWrapper() },
   );
 
-  // Starts in `preparing` while the session mints…
   expect(result.current.state.phase).toBe('preparing');
-  // …then becomes `idle` (session held) once the POST /connect resolves.
   await waitFor(() => expect(result.current.state.phase).toBe('idle'));
 
-  expect(calls[0]!.method).toBe('POST');
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/profiles\/prof_1\/connect$/);
+  expect(calls.map((call) => `${call.method} ${new URL(call.url).pathname}`)).toEqual([
+    'POST /v1/profiles/prof_1/connect',
+    'POST /v1/connect/redeem',
+  ]);
+  const redeem = await calls[1]!.json();
+  expect(redeem.connect_code).toBe(LINK.connect_code);
+  expect(redeem.claim).toMatch(/^[A-Za-z0-9_-]{43}$/);
+});
+
+test.each([
+  [410, 'connect_link_expired', 'connect_link_expired'],
+  [409, 'connect_link_used', 'connect_link_used'],
+  [404, 'not_found', 'connect_link_invalid'],
+  [422, 'validation_failed', 'connect_link_invalid'],
+  [502, 'connect_session_unavailable', 'prepare_failed'],
+])('useConnect: a redeem answering %i %s ends in error %s', async (status, code, reason) => {
+  stubRoutes((method, pathname) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: LINK, status: 201 };
+    if (method === 'POST' && pathname.endsWith('/connect/redeem'))
+      return { body: { type: 'about:blank', title: 'x', status, code }, status };
+    return undefined;
+  });
+  const onError = vi.fn();
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'x', onError }),
+    { wrapper: testWrapper() },
+  );
+
+  await waitFor(() => expect(result.current.state).toEqual({ phase: 'error', reason }));
+  expect(onError).toHaveBeenCalledWith(reason);
+  expect(nangoCtor).not.toHaveBeenCalled();
 });
 
 test('useConnect: start() opens nango.auth() in-page (no redirect) → single-account active', async () => {
@@ -218,7 +262,7 @@ test('useConnect: start() opens nango.auth() in-page (no redirect) → single-ac
   });
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     // The poll, filtered by the Nango connection id, returns the active row.
     if (
       method === 'GET' &&
@@ -258,7 +302,7 @@ test('useReconnect mints its session from the connection and resolves it active'
   });
   const calls = stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connections/conn_1/reconnect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/profiles/prof_1/connections') &&
@@ -292,7 +336,7 @@ test('useConnect: multi-account grant exposes the picker, then select() activate
   });
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
@@ -329,7 +373,7 @@ test('useConnect: a window_closed AuthError resolves to cancelled (not an error)
   authMock.mockRejectedValue(new AuthError('closed', 'window_closed'));
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -363,7 +407,7 @@ test('useConnect: a popup that reports closed before the grant lands still conne
   );
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
@@ -399,7 +443,7 @@ test('useConnect: reset() while connecting cancels cleanly — closes the popup,
   );
   stubRoutes((method, pathname) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (method === 'GET' && pathname.endsWith('/connections'))
       return { body: listOf(ACTIVE) };
     return undefined;
@@ -440,7 +484,7 @@ test('useConnect: a re-entrant start() while a flow is running is a no-op (one p
   });
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
@@ -473,7 +517,7 @@ test('useConnect: reset() during picking unwinds the flow and re-mints to idle',
   });
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
@@ -511,7 +555,7 @@ test('useConnect: unmounting mid-flow fires no onConnected (no setState after un
   );
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
@@ -567,7 +611,9 @@ test('useConnect: abandoning WHILE connecting (before the picker) never flips to
       calls.push(request);
       const { pathname } = new URL(request.url);
       if (request.method === 'POST' && pathname.endsWith('/connect'))
-        return json(SESSION, 201);
+        return json(LINK, 201);
+      if (request.method === 'POST' && pathname.endsWith('/connect/redeem'))
+        return json(SESSION);
       if (request.method === 'GET' && pathname.endsWith('/connections'))
         return json(listOf(CONNECTION)); // PENDING → goes to discovery
       if (request.method === 'GET' && pathname.endsWith('/accounts')) {
@@ -614,7 +660,7 @@ test('useConnect: a SYNCHRONOUS Nango/auth throw becomes a typed auth_failed (no
   });
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -639,7 +685,7 @@ test('useConnect: onError fires with the typed reason on failure', async () => {
   });
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -659,7 +705,7 @@ test('useConnect: onCancelled fires on a window_closed AuthError', async () => {
   authMock.mockRejectedValue(new AuthError('closed', 'window_closed'));
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -695,7 +741,9 @@ test('useConnect: a successful connect auto-refetches useConnections', async () 
       const url = new URL(request.url);
       const { pathname } = url;
       if (request.method === 'POST' && pathname.endsWith('/connect'))
-        return json(SESSION, 201);
+        return json(LINK, 201);
+      if (request.method === 'POST' && pathname.endsWith('/connect/redeem'))
+        return json(SESSION);
       if (request.method === 'GET' && pathname.endsWith('/connections')) {
         // The flow's correlation poll (filtered) vs the `useConnections` query.
         if (url.searchParams.get('grant_id') === 'nango_1')
@@ -730,7 +778,7 @@ test('useConnect: a successful connect auto-refetches useConnections', async () 
 test('useConnect: prepareOnMount=false defers minting until prepare()', async () => {
   const calls = stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -747,14 +795,16 @@ test('useConnect: prepareOnMount=false defers minting until prepare()', async ()
   // …until the host calls prepare() (the picker-on-intent path).
   act(() => result.current.prepare());
   await waitFor(() => expect(result.current.state.phase).toBe('idle'));
-  expect(calls).toHaveLength(1);
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/profiles\/prof_1\/connect$/);
+  expect(calls.map((call) => new URL(call.url).pathname)).toEqual([
+    '/v1/profiles/prof_1/connect',
+    '/v1/connect/redeem',
+  ]);
 });
 
 test('useConnect: start() before a session is held kicks prepare() (no popup yet)', async () => {
   const calls = stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -770,15 +820,21 @@ test('useConnect: start() before a session is held kicks prepare() (no popup yet
   act(() => result.current.start());
   expect(authMock).not.toHaveBeenCalled();
   await waitFor(() => expect(result.current.state.phase).toBe('idle'));
-  expect(calls).toHaveLength(1);
+  expect(calls.map((call) => new URL(call.url).pathname)).toEqual([
+    '/v1/profiles/prof_1/connect',
+    '/v1/connect/redeem',
+  ]);
 });
 
-test('useConnect: a session-mint failure fires onError(prepare_failed), not auth_failed', async () => {
-  // POST /connect fails — we couldn't even mint a session (vs a Nango grant
-  // failure). These are different origins and must carry different reasons.
-  stubRoutes((method, pathname) =>
+test.each([
+  [500, 'internal_error'],
+  [404, 'not_found'],
+])('useConnect: creating the link failing with %i %s fires onError(prepare_failed)', async (status, code) => {
+  // POST /connect fails — no link, so no session (vs a Nango grant failure, or
+  // a redeem refusing the link). Each origin carries its own reason.
+  const calls = stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: { code: 'internal_error', status: 500 }, status: 500 }
+      ? { body: { code, status }, status }
       : undefined,
   );
 
@@ -793,6 +849,7 @@ test('useConnect: a session-mint failure fires onError(prepare_failed), not auth
     expect(result.current.state.reason).toBe('prepare_failed');
   }
   expect(onError).toHaveBeenCalledWith('prepare_failed');
+  expect(calls.some((call) => call.url.endsWith('/connect/redeem'))).toBe(false);
 });
 
 test('useConnect: a 2xx connect with no body surfaces a typed error (no silent hang)', async () => {
@@ -815,7 +872,7 @@ test('useConnect: a 2xx connect with no body surfaces a typed error (no silent h
 test('useConnect: prepare() is idempotent — rapid calls mint exactly once', async () => {
   const calls = stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -833,7 +890,10 @@ test('useConnect: prepare() is idempotent — rapid calls mint exactly once', as
   });
 
   await waitFor(() => expect(result.current.state.phase).toBe('idle'));
-  expect(calls).toHaveLength(1);
+  expect(calls.map((call) => new URL(call.url).pathname)).toEqual([
+    '/v1/profiles/prof_1/connect',
+    '/v1/connect/redeem',
+  ]);
 });
 
 test('useConnect: onError does not fire for a flow abandoned before it settles', async () => {
@@ -845,7 +905,7 @@ test('useConnect: onError does not fire for a flow abandoned before it settles',
   );
   stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
-      ? { body: SESSION, status: 201 }
+      ? { body: LINK, status: 201 }
       : undefined,
   );
 
@@ -874,7 +934,7 @@ test('useConnect: onSuccess fires on a single-account active connect', async () 
   });
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&
@@ -904,7 +964,7 @@ test('useConnect: onSuccess ALSO fires on connected_pending (grant landed, binds
   });
   stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connect'))
-      return { body: SESSION, status: 201 };
+      return { body: LINK, status: 201 };
     if (
       method === 'GET' &&
       pathname.endsWith('/connections') &&

@@ -106,8 +106,28 @@ function ConnectX({
 
 Prefer wiring it yourself? `useConnect({ profileId, platform, onConnected })`
 returns the same `{ state, start, prepare, select, reset }` — `<Connect>` is just
-a thin render-prop wrapper over it. The hosted `/connect` page remains available
-as a no-SDK fallback (link to the `hosted_connect_url` from a `POST .../connect`).
+a thin render-prop wrapper over it. On mount it creates a connect link
+(`POST /v1/profiles/{id}/connect`) and redeems its `connect_code`
+(`POST /v1/connect/redeem`) with a claim from `createConnectClaim()`, so the
+sign-in session is held before the click. The hosted `/connect` page remains
+available as a no-SDK fallback: send your user to the link's `hosted_connect_url`.
+
+`onError(reason)` gets a `ConnectErrorReason`:
+
+| Reason | What happened |
+| --- | --- |
+| `prepare_failed` | The link or its sign-in session could not be created. Retry with `reset()`. |
+| `connect_link_expired` | The link or its sign-in session ran out. `reset()` makes a new link. |
+| `connect_link_used` | Another browser redeemed the link, or it already connected an account. |
+| `connect_link_invalid` | The API knows no link with this code. |
+| `auth_failed` | The platform sign-in failed. |
+| `connection_not_found` | The connection the sign-in made could not be read back. |
+| `select_failed` | Choosing the account failed. |
+| `reauth_required` | Your user left out a permission the platform needs. Ask them to connect again. |
+| `account_not_available` | A reconnect authorized a different platform account. |
+
+A popup the browser blocked ends in `cancelled`, like a closed one: the next
+click tries again.
 
 A successful connect auto-refetches your `useConnections` list, so the new account
 shows up with no manual refetch. Prefer callbacks to reading `state.phase`? Use
@@ -117,10 +137,10 @@ connection), `onError(reason)`, and `onCancelled()`. While `state.phase` is
 `connecting`, show a Cancel wired to `reset()`: it ends the attempt and fires no
 callback.
 
-**Multi-platform picker?** A session is pre-minted on mount, which is ideal for a
-dedicated button but would mint one per platform in a "pick a network" list. Set
-`prepareOnMount={false}` and call `prepare()` on the button's intent
-(`onPointerEnter`/`onFocus`) so only the platform the user is about to click mints:
+**Multi-platform picker?** A link is created and redeemed on mount, which is ideal
+for a dedicated button but would make one per platform in a "pick a network" list.
+Set `prepareOnMount={false}` and call `prepare()` on the button's intent
+(`onPointerEnter`/`onFocus`) so only the platform the user is about to click gets one:
 
 ```tsx
 <Connect profileId={id} platform="facebook_page" prepareOnMount={false} onConnected={refetch}>

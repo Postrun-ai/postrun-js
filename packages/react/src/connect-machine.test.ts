@@ -89,7 +89,7 @@ test('closing the popup is cancelled, not an error', async () => {
   expect(outcome).toEqual({ status: 'cancelled' });
 });
 
-test('a blocked popup surfaces popup_blocked', async () => {
+test('a blocked popup is cancelled, so the next click can try again', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({
       authorize: async () => {
@@ -97,7 +97,7 @@ test('a blocked popup surfaces popup_blocked', async () => {
       },
     }),
   );
-  expect(outcome).toEqual({ status: 'error', reason: 'popup_blocked' });
+  expect(outcome).toEqual({ status: 'cancelled' });
 });
 
 test('any other AuthError is auth_failed', async () => {

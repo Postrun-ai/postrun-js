@@ -585,6 +585,62 @@ export const zProfile = z.object({
 });
 
 /**
+ * The profiles the token can reach. `profile_ids`: the profiles whose IDs are in `values`. Each ID must belong to a profile in your account. `external_id`: the profiles whose `external_id` is in `values`, checked on every request, so a profile you create or relabel later with a listed `external_id` is included. `all`: every profile in your account, including profiles you create later. Only an `all` token can create a profile or change a profile's `external_id`.
+ */
+export const zProfileScope = z.union([
+    z.object({
+        type: z.literal('profile_ids'),
+        values: z.array(z.string()).min(1).max(100)
+    }),
+    z.object({
+        type: z.literal('external_id'),
+        values: z.array(z.string().min(1).max(255)).min(1).max(50)
+    }),
+    z.object({
+        type: z.literal('all')
+    })
+]);
+
+/**
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ */
+export const zTokenScopes = z.array(z.enum([
+    'profiles:read',
+    'profiles:write',
+    'profiles:delete',
+    'connections:read',
+    'connections:write',
+    'connections:delete',
+    'posts:read',
+    'posts:write',
+    'posts:delete',
+    'posts:publish',
+    'posts:approve',
+    'media:read',
+    'media:write',
+    'media:delete'
+])).min(1);
+
+/**
+ * An agent token, without its secret value. Postrun returns the token itself only when it is created.
+ */
+export const zAgentToken = z.object({
+    object: z.literal('agent_token'),
+    id: z.string(),
+    name: z.string().nullable(),
+    status: z.enum([
+        'active',
+        'expired',
+        'revoked'
+    ]),
+    profile_scope: zProfileScope,
+    scopes: zTokenScopes,
+    expires_at: z.iso.datetime({ offset: true }),
+    revoked_at: z.iso.datetime({ offset: true }).nullable(),
+    created_at: z.iso.datetime({ offset: true })
+});
+
+/**
  * Where a post stands in approval. `pending`: waiting for a decision. `approved`: approved, so it can publish. `rejected`: rejected, so it does not publish.
  */
 export const zPostApprovalStatus = z.enum([
@@ -670,6 +726,97 @@ export const zYouTubeCaptionTrack = z.object({
     media_id: z.string(),
     language: z.string(),
     name: z.string().optional()
+});
+
+/**
+ * An operation is one endpoint of the Postrun API that your credential can call.
+ */
+export const zOperation = z.object({
+    object: z.literal('operation'),
+    id: z.string(),
+    method: z.enum([
+        'GET',
+        'POST',
+        'PUT',
+        'PATCH',
+        'DELETE'
+    ]),
+    path: z.string(),
+    summary: z.string(),
+    area: z.string(),
+    access: z.enum(['read', 'write'])
+});
+
+/**
+ * An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references.
+ */
+export const zOperationDetail = z.object({
+    object: z.literal('operation_detail'),
+    id: z.string(),
+    method: z.enum([
+        'GET',
+        'POST',
+        'PUT',
+        'PATCH',
+        'DELETE'
+    ]),
+    path: z.string(),
+    summary: z.string(),
+    area: z.string(),
+    access: z.enum(['read', 'write']),
+    description: z.string(),
+    path_parameters: z.array(z.object({
+        name: z.string(),
+        required: z.boolean(),
+        schema: z.record(z.string(), z.unknown())
+    })),
+    query_parameters: z.array(z.object({
+        name: z.string(),
+        required: z.boolean(),
+        schema: z.record(z.string(), z.unknown())
+    })),
+    request_body: z.record(z.string(), z.unknown()).nullable(),
+    response: z.object({
+        status: z.int().gte(-9007199254740991).lte(9007199254740991),
+        schema: z.record(z.string(), z.unknown()).nullable()
+    }),
+    errors: z.array(z.object({
+        status: z.int().gte(-9007199254740991).lte(9007199254740991),
+        codes: z.array(zErrorCode)
+    })),
+    idempotent: z.boolean(),
+    token_scope: z.enum([
+        'profiles:read',
+        'profiles:write',
+        'profiles:delete',
+        'connections:read',
+        'connections:write',
+        'connections:delete',
+        'posts:read',
+        'posts:write',
+        'posts:delete',
+        'posts:publish',
+        'posts:approve',
+        'media:read',
+        'media:write',
+        'media:delete'
+    ]).nullable(),
+    token_scope_to_publish: z.enum([
+        'profiles:read',
+        'profiles:write',
+        'profiles:delete',
+        'connections:read',
+        'connections:write',
+        'connections:delete',
+        'posts:read',
+        'posts:write',
+        'posts:delete',
+        'posts:publish',
+        'posts:approve',
+        'media:read',
+        'media:write',
+        'media:delete'
+    ]).nullable()
 });
 
 /**
@@ -1089,6 +1236,7 @@ export const zRequestLog = z.object({
     object: z.literal('request_log'),
     source: z.enum([
         'api',
+        'dashboard',
         'mcp',
         'scheduler'
     ]),
@@ -1163,6 +1311,7 @@ export const zRequestLogSummary = z.object({
     object: z.literal('request_log'),
     source: z.enum([
         'api',
+        'dashboard',
         'mcp',
         'scheduler'
     ]),
@@ -1987,7 +2136,7 @@ export const zCreatePostBody = z.object({
         z.number(),
         z.boolean()
     ])).optional(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string().max(100)).max(20).optional(),
     notes: z.string().optional(),
     dry_run: z.boolean().optional().default(false),
     variants: z.array(zPostVariantInput).min(1)
@@ -2663,7 +2812,7 @@ export const zPostsListQuery = z.object({
     approval_status: z.array(zPostApprovalStatus).optional(),
     platform: z.array(zPostPlatform).optional(),
     connection_id: z.string().optional(),
-    tag: z.string().optional(),
+    tag: z.string().max(100).optional(),
     sort: z.enum([
         'created_at',
         'schedule_at',
@@ -2730,7 +2879,7 @@ export const zPostsUpdateBody = z.object({
     schedule_at: z.iso.datetime({ offset: true }).optional(),
     external_id: z.string().min(1).max(255).nullish(),
     metadata: zMetadataPatch.optional(),
-    tags: z.array(z.string()).optional(),
+    tags: z.array(z.string().max(100)).max(20).optional(),
     notes: z.string().nullish(),
     dry_run: z.boolean().optional().default(false),
     variants: z.array(zPostVariantInput).min(1).optional()
@@ -2854,9 +3003,18 @@ export const zPostsRejectResponse = zPostWriteResult;
 
 export const zPostsValidateBody = z.object({
     profile_id: z.string(),
-    variants: z.array(zPostVariantInput).min(1),
     publish: z.enum(['now', 'schedule']).optional().default('now'),
-    schedule_at: z.iso.datetime({ offset: true }).optional()
+    schedule_at: z.iso.datetime({ offset: true }).optional(),
+    external_id: z.string().min(1).max(255).optional(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])).optional(),
+    tags: z.array(z.string().max(100)).max(20).optional(),
+    notes: z.string().optional(),
+    dry_run: z.boolean().optional().default(false),
+    variants: z.array(zPostVariantInput).min(1)
 });
 
 /**
@@ -2886,7 +3044,7 @@ export const zPostsListCommentsPath = z.object({
 export const zPostsListCommentsQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
     cursor: z.string().min(1).optional(),
-    parent_id: z.string().regex(/^\d+(_\d+)?$/).optional()
+    parent_id: z.string().regex(/^[A-Za-z0-9_.-]+$/).optional()
 });
 
 /**
@@ -2896,7 +3054,7 @@ export const zPostsListCommentsResponse = zPostCommentList;
 
 export const zPostsCreateCommentBody = z.object({
     text: z.string().min(1),
-    parent_id: z.string().regex(/^\d+(_\d+)?$/).optional(),
+    parent_id: z.string().regex(/^[A-Za-z0-9_.-]+$/).optional(),
     dry_run: z.boolean().optional().default(false)
 });
 
@@ -2921,7 +3079,7 @@ export const zPostsDeleteCommentHeaders = z.object({
 export const zPostsDeleteCommentPath = z.object({
     id: z.string(),
     variant_id: z.string(),
-    comment_id: z.string().regex(/^\d+(_\d+)?$/)
+    comment_id: z.string().regex(/^[A-Za-z0-9_.-]+$/)
 });
 
 export const zPostsDeleteCommentQuery = z.object({
@@ -2946,7 +3104,7 @@ export const zPostsUpdateCommentHeaders = z.object({
 export const zPostsUpdateCommentPath = z.object({
     id: z.string(),
     variant_id: z.string(),
-    comment_id: z.string().regex(/^\d+(_\d+)?$/)
+    comment_id: z.string().regex(/^[A-Za-z0-9_.-]+$/)
 });
 
 /**
@@ -3030,6 +3188,7 @@ export const zLogsListQuery = z.object({
     offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
     profile_id: z.string().optional(),
     connection_id: z.string().optional(),
+    post_id: z.string().optional(),
     platform: z.enum([
         'x',
         'linkedin',
@@ -3041,6 +3200,7 @@ export const zLogsListQuery = z.object({
     status: z.enum(['success', 'error']).optional(),
     source: z.enum([
         'api',
+        'dashboard',
         'mcp',
         'scheduler'
     ]).optional(),
@@ -3237,49 +3397,72 @@ export const zWebhooksPingResponse = z.object({
     id: z.string()
 });
 
-/**
- * The profiles, scopes and lifetime of a new frontend token.
- */
-export const zTokensMintBody = z.object({
-    profile_scope: z.union([
-        z.object({
-            type: z.literal('profile_ids'),
-            values: z.array(z.string()).min(1).max(100)
-        }),
-        z.object({
-            type: z.literal('external_id'),
-            values: z.array(z.string().min(1).max(255)).min(1).max(50)
-        }),
-        z.object({
-            type: z.literal('all')
-        })
-    ]),
-    scopes: z.array(z.enum([
-        'profiles:read',
-        'profiles:write',
-        'profiles:delete',
-        'connections:read',
-        'connections:write',
-        'connections:delete',
-        'posts:read',
-        'posts:write',
-        'posts:delete',
-        'posts:approve',
-        'media:read',
-        'media:write',
-        'media:delete'
-    ])).min(1),
-    ttl_seconds: z.int().gte(60).lte(1800).optional().default(900)
+export const zTokensListQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
 });
 
 /**
- * A new frontend token and when it expires.
+ * Successful response.
+ */
+export const zTokensListResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zAgentToken),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+/**
+ * The type, profiles, scopes and lifetime of a new token.
+ */
+export const zTokensMintBody = z.union([
+    z.object({
+        type: z.literal('frontend').optional().default('frontend'),
+        profile_scope: zProfileScope,
+        scopes: zTokenScopes,
+        ttl_seconds: z.int().gte(60).lte(1800).optional().default(900)
+    }),
+    z.object({
+        type: z.literal('agent'),
+        name: z.string().min(1).max(100).optional(),
+        profile_scope: zProfileScope,
+        scopes: zTokenScopes,
+        ttl_seconds: z.int().gte(60).lte(2592000).optional().default(1800)
+    })
+]);
+
+/**
+ * A new token and when it expires.
  */
 export const zTokensMintResponse = z.object({
     id: z.string(),
     token: z.string(),
     expires_at: z.iso.datetime({ offset: true })
 });
+
+export const zTokensGetPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zTokensGetResponse = zAgentToken;
+
+export const zTokensRevokeHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zTokensRevokePath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zTokensRevokeResponse = zAgentToken;
 
 export const zAnalyticsListPostsQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
@@ -3376,3 +3559,30 @@ export const zAnalyticsListConnectionHistoryResponse = z.object({
     offset: z.int().gte(-9007199254740991).lte(9007199254740991),
     has_more: z.boolean()
 });
+
+export const zOperationsListQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
+    query: z.string().max(200).optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zOperationsListResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zOperation),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+export const zOperationsGetPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zOperationsGetResponse = zOperationDetail;

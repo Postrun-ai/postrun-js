@@ -611,6 +611,75 @@ export type Profile = {
 };
 
 /**
+ * An agent token, without its secret value. Postrun returns the token itself only when it is created.
+ */
+export type AgentToken = {
+    /**
+     * Always `agent_token`.
+     */
+    object: 'agent_token';
+    /**
+     * The ID of the token. Each request log of a call made with the token shows this ID in `token_id`.
+     */
+    id: string;
+    /**
+     * The name you gave the token, or `null`.
+     */
+    name: string | null;
+    /**
+     * `active`: the token works. `expired`: `expires_at` has passed. `revoked`: you revoked the token.
+     */
+    status: 'active' | 'expired' | 'revoked';
+    profile_scope: ProfileScope;
+    scopes: TokenScopes;
+    /**
+     * When the token expires, as an ISO 8601 timestamp.
+     */
+    expires_at: string;
+    /**
+     * When you revoked the token, as an ISO 8601 timestamp, or `null` if you have not.
+     */
+    revoked_at: string | null;
+    /**
+     * When the token was created, as an ISO 8601 timestamp.
+     */
+    created_at: string;
+};
+
+/**
+ * The profiles the token can reach. `profile_ids`: the profiles whose IDs are in `values`. Each ID must belong to a profile in your account. `external_id`: the profiles whose `external_id` is in `values`, checked on every request, so a profile you create or relabel later with a listed `external_id` is included. `all`: every profile in your account, including profiles you create later. Only an `all` token can create a profile or change a profile's `external_id`.
+ */
+export type ProfileScope = {
+    /**
+     * Always `profile_ids`: the token covers the listed profiles.
+     */
+    type: 'profile_ids';
+    /**
+     * The IDs of the profiles that the token covers.
+     */
+    values: Array<string>;
+} | {
+    /**
+     * Always `external_id`: the token covers the profiles with a listed `external_id`.
+     */
+    type: 'external_id';
+    /**
+     * The `external_id` values of the profiles that the token covers.
+     */
+    values: Array<string>;
+} | {
+    /**
+     * Always `all`: the token covers every profile in your account.
+     */
+    type: 'all';
+};
+
+/**
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ */
+export type TokenScopes = Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete'>;
+
+/**
  * A post is content to publish for one profile. It has one or more variants, and each variant publishes to one platform account.
  */
 export type Post = {
@@ -1592,6 +1661,162 @@ export type YouTubePlaylist = {
 };
 
 /**
+ * An operation is one endpoint of the Postrun API that your credential can call.
+ */
+export type Operation = {
+    /**
+     * Always the string `operation`.
+     */
+    object: 'operation';
+    /**
+     * The ID of the endpoint, as the API reference lists it.
+     */
+    id: string;
+    /**
+     * The HTTP method of the endpoint: `GET`, `POST`, `PUT`, `PATCH` or `DELETE`.
+     */
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    /**
+     * The path of the endpoint. A segment in braces is a path parameter.
+     */
+    path: string;
+    /**
+     * What the endpoint does.
+     */
+    summary: string;
+    /**
+     * The area of the API that the endpoint belongs to.
+     */
+    area: string;
+    /**
+     * Whether the endpoint changes data. `read`: it changes nothing. `write`: it creates, changes or deletes data, or publishes to a platform.
+     */
+    access: 'read' | 'write';
+};
+
+/**
+ * An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references.
+ */
+export type OperationDetail = {
+    /**
+     * Always the string `operation_detail`.
+     */
+    object: 'operation_detail';
+    /**
+     * The ID of the endpoint, as the API reference lists it.
+     */
+    id: string;
+    /**
+     * The HTTP method of the endpoint: `GET`, `POST`, `PUT`, `PATCH` or `DELETE`.
+     */
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    /**
+     * The path of the endpoint. A segment in braces is a path parameter.
+     */
+    path: string;
+    /**
+     * What the endpoint does.
+     */
+    summary: string;
+    /**
+     * The area of the API that the endpoint belongs to.
+     */
+    area: string;
+    /**
+     * Whether the endpoint changes data. `read`: it changes nothing. `write`: it creates, changes or deletes data, or publishes to a platform.
+     */
+    access: 'read' | 'write';
+    /**
+     * What the endpoint does and how to call it, as the API reference describes it. The first paragraph says which credentials can call the endpoint.
+     */
+    description: string;
+    /**
+     * The parameters in the path. Empty when the path has none.
+     */
+    path_parameters: Array<{
+        /**
+         * The name of the parameter.
+         */
+        name: string;
+        /**
+         * Whether every request must send the parameter.
+         */
+        required: boolean;
+        /**
+         * The JSON Schema of the parameter’s value.
+         */
+        schema: {
+            [key: string]: unknown;
+        };
+    }>;
+    /**
+     * The parameters in the query string. Empty when the endpoint reads none.
+     */
+    query_parameters: Array<{
+        /**
+         * The name of the parameter.
+         */
+        name: string;
+        /**
+         * Whether every request must send the parameter.
+         */
+        required: boolean;
+        /**
+         * The JSON Schema of the parameter’s value.
+         */
+        schema: {
+            [key: string]: unknown;
+        };
+    }>;
+    /**
+     * The JSON Schema of the request body. null when the endpoint takes no body.
+     */
+    request_body: {
+        [key: string]: unknown;
+    } | null;
+    /**
+     * The successful response of the endpoint.
+     */
+    response: {
+        /**
+         * The HTTP status of a successful response.
+         */
+        status: number;
+        /**
+         * The JSON Schema of a successful response body. null when the response has no body.
+         */
+        schema: {
+            [key: string]: unknown;
+        } | null;
+    };
+    /**
+     * The errors that the endpoint returns, one entry for each HTTP status. Every error body has the same fields.
+     */
+    errors: Array<{
+        /**
+         * The HTTP status of the error response.
+         */
+        status: number;
+        /**
+         * Every `code` that the endpoint returns with `status`.
+         */
+        codes: Array<ErrorCode>;
+    }>;
+    /**
+     * Whether the endpoint accepts the `Idempotency-Key` header.
+     */
+    idempotent: boolean;
+    /**
+     * The scope that a token from `POST /v1/tokens` needs to call the endpoint. null when no scope decides it: any token can call the endpoint, or only a secret key can. The first paragraph of `description` says which.
+     */
+    token_scope: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete' | null;
+    /**
+     * The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless the post's profile requires approval. null when every request to the endpoint needs only `token_scope`.
+     */
+    token_scope_to_publish: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete' | null;
+};
+
+/**
  * A comment on a published post, or a reply to a comment.
  */
 export type PostComment = {
@@ -1608,7 +1833,7 @@ export type PostComment = {
      */
     parent_id: string | null;
     /**
-     * The text of the comment. Empty when the comment is only a photo or a sticker.
+     * The text of the comment. Empty when the comment is only a photo or a sticker, or when YouTube does not return the text.
      */
     text: string;
     /**
@@ -1620,11 +1845,11 @@ export type PostComment = {
          */
         id: string;
         /**
-         * The name of the person or Facebook Page. null on Instagram.
+         * The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it.
          */
         name: string | null;
         /**
-         * The Instagram username. null on Facebook.
+         * The Instagram username. null on Facebook and YouTube.
          */
         username: string | null;
     } | null;
@@ -1633,7 +1858,7 @@ export type PostComment = {
      */
     like_count: number | null;
     /**
-     * The number of replies to the comment. null on Instagram, which does not report it.
+     * The number of replies to the comment. null on Instagram, which does not report it, and on a reply on YouTube.
      */
     reply_count: number | null;
     /**
@@ -1689,7 +1914,7 @@ export type CommentWriteResult = {
      */
     parent_id: string | null;
     /**
-     * The text of the comment. Empty when the comment is only a photo or a sticker.
+     * The text of the comment. Empty when the comment is only a photo or a sticker, or when YouTube does not return the text.
      */
     text: string;
     /**
@@ -1701,11 +1926,11 @@ export type CommentWriteResult = {
          */
         id: string;
         /**
-         * The name of the person or Facebook Page. null on Instagram.
+         * The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it.
          */
         name: string | null;
         /**
-         * The Instagram username. null on Facebook.
+         * The Instagram username. null on Facebook and YouTube.
          */
         username: string | null;
     } | null;
@@ -1714,7 +1939,7 @@ export type CommentWriteResult = {
      */
     like_count: number | null;
     /**
-     * The number of replies to the comment. null on Instagram, which does not report it.
+     * The number of replies to the comment. null on Instagram, which does not report it, and on a reply on YouTube.
      */
     reply_count: number | null;
     /**
@@ -2773,9 +2998,9 @@ export type RequestLog = {
      */
     object: 'request_log';
     /**
-     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `mcp` is reserved, and no request log has it.
+     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `dashboard`: a change that a member of your account made in the Postrun dashboard. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `mcp` is reserved, and no request log has it.
      */
-    source: 'api' | 'mcp' | 'scheduler';
+    source: 'api' | 'dashboard' | 'mcp' | 'scheduler';
     /**
      * What was done, as `<resource>.<operation>`, for example `posts.create`. `posts.publish` is a publish that Postrun ran outside a request.
      */
@@ -2801,7 +3026,7 @@ export type RequestLog = {
      */
     request_path: string | null;
     /**
-     * The parameters and body of the request, with credentials removed. null when the request had none, and for every request about comments, to a `/youtube` endpoint, or to `GET /v1/connections/{id}/accounts`. A value over 64 KiB is replaced by `{ truncated: true, original_bytes, preview }`: `original_bytes` is its size in bytes, and `preview` is its first 64 KiB as JSON text.
+     * The parameters and body of the request, with credentials removed. null when the request had none, and for every request about comments, to a `/youtube` endpoint, or to `GET /v1/connections/{id}/accounts`. A value nested more than 32 levels deep is replaced by the text `[truncated]`. A value over 64 KiB is replaced by `{ truncated: true, original_bytes, preview }`: `original_bytes` is its size in bytes, and `preview` is its first 64 KiB as JSON text.
      */
     request_body?: unknown | null;
     /**
@@ -2809,7 +3034,7 @@ export type RequestLog = {
      */
     response_body?: unknown | null;
     /**
-     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.variants[].error`.
+     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint, or when the error body is over 64 KiB. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.variants[].error`.
      */
     error: RequestLogError | null;
     /**
@@ -2871,7 +3096,7 @@ export type RequestLog = {
      */
     post_id: string | null;
     /**
-     * The `Idempotency-Key` header of the request. null when the request had none.
+     * The `Idempotency-Key` header of the request, without spaces at either end. null when the request had none, or one that is not a valid key.
      */
     idempotency_key: string | null;
     /**
@@ -2891,11 +3116,11 @@ export type RequestLog = {
      */
     connection_id: string | null;
     /**
-     * The ID of the secret key that made the call, or that created the frontend token that made it. null when `source` is `scheduler`.
+     * The ID of the secret key that made the call, or that created the frontend token that made it. null when `source` is `dashboard` or `scheduler`.
      */
     api_key_id: string | null;
     /**
-     * The ID of the frontend token that made the call, the `id` that `POST /v1/tokens` returned. null when a secret key made the call or `source` is `scheduler`.
+     * The ID of the frontend token that made the call, the `id` that `POST /v1/tokens` returned. null when a secret key made the call or `source` is `dashboard` or `scheduler`.
      */
     token_id: string | null;
     /**
@@ -2939,7 +3164,7 @@ export type RequestLogError = {
     request_id?: string;
     source?: ErrorSource;
     /**
-     * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+     * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
      */
     errors?: Array<FieldError>;
     /**
@@ -2967,9 +3192,9 @@ export type RequestLogSummary = {
      */
     object: 'request_log';
     /**
-     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `mcp` is reserved, and no request log has it.
+     * Where the action came from. `api`: a call to the API with a secret key or a frontend token. `dashboard`: a change that a member of your account made in the Postrun dashboard. `scheduler`: a publish that Postrun ran outside a request, at the post’s `schedule_at` or after the request that started it returned. `mcp` is reserved, and no request log has it.
      */
-    source: 'api' | 'mcp' | 'scheduler';
+    source: 'api' | 'dashboard' | 'mcp' | 'scheduler';
     /**
      * What was done, as `<resource>.<operation>`, for example `posts.create`. `posts.publish` is a publish that Postrun ran outside a request.
      */
@@ -2995,7 +3220,7 @@ export type RequestLogSummary = {
      */
     request_path: string | null;
     /**
-     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.variants[].error`.
+     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint, or when the error body is over 64 KiB. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post that is `failed` or `partially_published`, `{ code, message }` with `code` `post_publish_failed` or `post_partially_published`. The reason for each variant is in `outcome.variants[].error`.
      */
     error: RequestLogError | null;
     /**
@@ -3057,7 +3282,7 @@ export type RequestLogSummary = {
      */
     post_id: string | null;
     /**
-     * The `Idempotency-Key` header of the request. null when the request had none.
+     * The `Idempotency-Key` header of the request, without spaces at either end. null when the request had none, or one that is not a valid key.
      */
     idempotency_key: string | null;
     /**
@@ -3077,11 +3302,11 @@ export type RequestLogSummary = {
      */
     connection_id: string | null;
     /**
-     * The ID of the secret key that made the call, or that created the frontend token that made it. null when `source` is `scheduler`.
+     * The ID of the secret key that made the call, or that created the frontend token that made it. null when `source` is `dashboard` or `scheduler`.
      */
     api_key_id: string | null;
     /**
-     * The ID of the frontend token that made the call, the `id` that `POST /v1/tokens` returned. null when a secret key made the call or `source` is `scheduler`.
+     * The ID of the frontend token that made the call, the `id` that `POST /v1/tokens` returned. null when a secret key made the call or `source` is `dashboard` or `scheduler`.
      */
     token_id: string | null;
     /**
@@ -3318,7 +3543,7 @@ export type CreatePostBody = {
         [key: string]: string | number | boolean;
     };
     /**
-     * Labels for your own use.
+     * Labels for your own use: at most 20, each at most 100 characters.
      */
     tags?: Array<string>;
     /**
@@ -3778,7 +4003,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -3816,7 +4041,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -3854,7 +4079,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -3892,7 +4117,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -3930,7 +4155,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -3968,7 +4193,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4006,7 +4231,7 @@ export type ProfilesListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4119,7 +4344,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4157,7 +4382,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4195,7 +4420,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4233,7 +4458,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4271,7 +4496,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4309,7 +4534,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4347,7 +4572,7 @@ export type ProfilesCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4421,7 +4646,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4459,7 +4684,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4497,7 +4722,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4535,7 +4760,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4573,7 +4798,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4611,7 +4836,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4649,7 +4874,7 @@ export type ProfilesDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4726,7 +4951,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4764,7 +4989,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4802,7 +5027,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4840,7 +5065,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4878,7 +5103,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4916,7 +5141,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -4954,7 +5179,7 @@ export type ProfilesGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5042,7 +5267,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5080,7 +5305,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5118,7 +5343,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5156,7 +5381,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5194,7 +5419,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5232,7 +5457,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5270,7 +5495,7 @@ export type ProfilesUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5349,7 +5574,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5387,7 +5612,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5425,7 +5650,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5463,7 +5688,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5501,7 +5726,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5539,7 +5764,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5577,7 +5802,7 @@ export type ProfilesSetRequiresApprovalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5658,7 +5883,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5696,7 +5921,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5734,7 +5959,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5772,7 +5997,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5810,7 +6035,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5848,7 +6073,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5886,7 +6111,7 @@ export type ConnectionsListByProfileErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -5985,7 +6210,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6023,7 +6248,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6061,7 +6286,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6099,7 +6324,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6137,7 +6362,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6175,7 +6400,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6213,7 +6438,7 @@ export type ConnectionsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6290,7 +6515,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6328,7 +6553,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6366,7 +6591,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6404,7 +6629,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6442,7 +6667,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6480,7 +6705,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6518,7 +6743,7 @@ export type ConnectionsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6597,7 +6822,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6635,7 +6860,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6673,7 +6898,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6711,7 +6936,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6749,7 +6974,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6787,7 +7012,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6825,7 +7050,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6863,7 +7088,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6901,7 +7126,7 @@ export type ConnectionsSelectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -6965,7 +7190,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7003,7 +7228,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7041,7 +7266,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7079,7 +7304,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7117,7 +7342,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7155,7 +7380,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7193,7 +7418,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7231,7 +7456,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7269,7 +7494,7 @@ export type ConnectionsListAccountsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7361,7 +7586,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7399,7 +7624,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7437,7 +7662,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7475,7 +7700,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7513,7 +7738,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7551,7 +7776,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7589,7 +7814,7 @@ export type ConnectionsConnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7668,7 +7893,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7706,7 +7931,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7744,7 +7969,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7782,7 +8007,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7820,7 +8045,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7858,7 +8083,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7896,7 +8121,7 @@ export type ConnectionsReconnectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7960,7 +8185,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -7998,7 +8223,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8036,7 +8261,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8074,7 +8299,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8112,7 +8337,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8150,7 +8375,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8188,7 +8413,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8226,7 +8451,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8264,7 +8489,7 @@ export type ConnectionsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8354,7 +8579,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8392,7 +8617,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8430,7 +8655,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8468,7 +8693,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8506,7 +8731,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8544,7 +8769,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8582,7 +8807,7 @@ export type MediaListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8710,7 +8935,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8748,7 +8973,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8786,7 +9011,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8824,7 +9049,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8862,7 +9087,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8900,7 +9125,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8938,7 +9163,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -8976,7 +9201,7 @@ export type MediaCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9202,7 +9427,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9240,7 +9465,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9278,7 +9503,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9316,7 +9541,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9354,7 +9579,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
         /**
@@ -9396,7 +9621,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9434,7 +9659,7 @@ export type MediaDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9511,7 +9736,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9549,7 +9774,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9587,7 +9812,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9625,7 +9850,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9663,7 +9888,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9701,7 +9926,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9739,7 +9964,7 @@ export type MediaGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9831,7 +10056,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9869,7 +10094,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9907,7 +10132,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9945,7 +10170,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -9983,7 +10208,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10021,7 +10246,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10059,7 +10284,7 @@ export type MediaUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10128,7 +10353,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10166,7 +10391,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10204,7 +10429,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10242,7 +10467,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10280,7 +10505,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10318,7 +10543,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10356,7 +10581,7 @@ export type MediaSignPartErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10425,7 +10650,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10463,7 +10688,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10501,7 +10726,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10539,7 +10764,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10577,7 +10802,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10615,7 +10840,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10653,7 +10878,7 @@ export type MediaListPartsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10759,7 +10984,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10797,7 +11022,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10835,7 +11060,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10873,7 +11098,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10911,7 +11136,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10949,7 +11174,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -10987,7 +11212,7 @@ export type MediaCompleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11061,7 +11286,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11099,7 +11324,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11137,7 +11362,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11175,7 +11400,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11213,7 +11438,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11251,7 +11476,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11289,7 +11514,7 @@ export type MediaAbortErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11411,7 +11636,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11449,7 +11674,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11487,7 +11712,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11525,7 +11750,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11563,7 +11788,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11601,7 +11826,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11639,7 +11864,7 @@ export type PostsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11733,7 +11958,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11771,7 +11996,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11809,7 +12034,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11847,7 +12072,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11885,7 +12110,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11923,7 +12148,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -11961,7 +12186,7 @@ export type PostsCreateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12035,7 +12260,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12073,7 +12298,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12111,7 +12336,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12149,7 +12374,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12187,7 +12412,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12225,7 +12450,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12263,7 +12488,7 @@ export type PostsDeleteErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12340,7 +12565,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12378,7 +12603,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12416,7 +12641,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12454,7 +12679,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12492,7 +12717,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12530,7 +12755,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12568,7 +12793,7 @@ export type PostsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12601,7 +12826,7 @@ export type PostsUpdateData = {
         external_id?: string | null;
         metadata?: MetadataPatch;
         /**
-         * Labels for your own use. Replaces the stored list.
+         * Labels for your own use: at most 20, each at most 100 characters. Replaces the stored list.
          */
         tags?: Array<string>;
         /**
@@ -12672,7 +12897,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12710,7 +12935,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12748,7 +12973,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12786,7 +13011,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12824,7 +13049,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12862,7 +13087,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12900,7 +13125,7 @@ export type PostsUpdateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -12979,7 +13204,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13017,7 +13242,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13055,7 +13280,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13093,7 +13318,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13131,7 +13356,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13169,7 +13394,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13207,7 +13432,7 @@ export type PostsRetryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13290,7 +13515,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13328,7 +13553,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13366,7 +13591,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13404,7 +13629,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13442,7 +13667,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13480,7 +13705,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13518,7 +13743,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13556,7 +13781,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13594,7 +13819,7 @@ export type PostsUnpublishErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13738,7 +13963,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13776,7 +14001,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13814,7 +14039,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13852,7 +14077,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13890,7 +14115,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13928,7 +14153,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -13966,7 +14191,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14004,7 +14229,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14042,7 +14267,7 @@ export type PostsEditVariantErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14121,7 +14346,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14159,7 +14384,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14197,7 +14422,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14235,7 +14460,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14273,7 +14498,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14311,7 +14536,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14349,7 +14574,7 @@ export type PostsApproveErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14428,7 +14653,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14466,7 +14691,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14504,7 +14729,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14542,7 +14767,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14580,7 +14805,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14618,7 +14843,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14656,7 +14881,7 @@ export type PostsRejectErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14680,10 +14905,6 @@ export type PostsValidateData = {
          */
         profile_id: string;
         /**
-         * The variants to check, one for each platform account to publish to.
-         */
-        variants: Array<PostVariantInput>;
-        /**
          * When the post would publish. `now`: checks the post for publishing immediately. `schedule`: checks it for publishing at `schedule_at`. A connection that needs reconnecting is a problem only for `now`, because your user can reconnect it before the scheduled time.
          */
         publish?: 'now' | 'schedule';
@@ -14691,6 +14912,32 @@ export type PostsValidateData = {
          * When the post would publish, as an ISO 8601 timestamp with `Z` or a UTC offset. Required when `publish` is `schedule`, and not accepted when `publish` is `now`. A time less than 1 minute in the future adds a `schedule_in_past` entry to `issues`.
          */
         schedule_at?: string;
+        /**
+         * Accepted so that a `POST /v1/posts` body can be sent unchanged, checked as `POST /v1/posts` checks it, and then ignored.
+         */
+        external_id?: string;
+        /**
+         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it.
+         */
+        metadata?: {
+            [key: string]: string | number | boolean;
+        };
+        /**
+         * Accepted so that a `POST /v1/posts` body can be sent unchanged, checked as `POST /v1/posts` checks it, and then ignored.
+         */
+        tags?: Array<string>;
+        /**
+         * Accepted so that a `POST /v1/posts` body can be sent unchanged, checked as `POST /v1/posts` checks it, and then ignored.
+         */
+        notes?: string;
+        /**
+         * Accepted so that a `POST /v1/posts` body can be sent unchanged, checked as `POST /v1/posts` checks it, and then ignored.
+         */
+        dry_run?: boolean;
+        /**
+         * The variants to check, one for each platform account to publish to.
+         */
+        variants: Array<PostVariantInput>;
     };
     path?: never;
     query?: never;
@@ -14732,7 +14979,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14770,7 +15017,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14808,7 +15055,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14846,7 +15093,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14884,7 +15131,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14922,7 +15169,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -14960,7 +15207,7 @@ export type PostsValidateErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15041,7 +15288,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15079,7 +15326,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15117,7 +15364,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15155,7 +15402,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15193,7 +15440,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15231,7 +15478,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15269,7 +15516,7 @@ export type PostsGetAnalyticsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15350,7 +15597,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15388,7 +15635,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15426,7 +15673,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15464,7 +15711,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15502,7 +15749,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15540,7 +15787,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15578,7 +15825,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15616,7 +15863,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15654,7 +15901,7 @@ export type PostsListCommentsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15678,7 +15925,7 @@ export type PostsCreateCommentData = {
          */
         text: string;
         /**
-         * The ID of the comment to reply to. Omit `parent_id` to comment on the post itself. Instagram adds a reply to a reply under the first comment of the thread.
+         * The ID of the comment to reply to. Omit `parent_id` to comment on the post itself. Instagram and YouTube add a reply to a reply under the first comment of the thread.
          */
         parent_id?: string;
         /**
@@ -15745,7 +15992,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15783,7 +16030,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15821,7 +16068,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15859,7 +16106,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15897,7 +16144,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15935,7 +16182,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -15973,7 +16220,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16011,7 +16258,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16049,7 +16296,7 @@ export type PostsCreateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16136,7 +16383,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16174,7 +16421,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16212,7 +16459,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16250,7 +16497,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16288,7 +16535,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16326,7 +16573,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16364,7 +16611,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16402,7 +16649,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16440,7 +16687,7 @@ export type PostsDeleteCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16464,7 +16711,7 @@ export type PostsUpdateCommentData = {
          */
         text?: string;
         /**
-         * If true, hides the comment from the public. If false, shows it again. A comment whose `supported_actions` does not have `hide` cannot be hidden, but it can be shown again.
+         * If true, hides the comment from the public. If false, shows it again. A comment whose `supported_actions` does not have `hide` cannot be hidden, but it can be shown again. YouTube comments cannot be hidden.
          */
         hidden?: boolean;
         /**
@@ -16535,7 +16782,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16573,7 +16820,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16611,7 +16858,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16649,7 +16896,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16687,7 +16934,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16725,7 +16972,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16763,7 +17010,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16801,7 +17048,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16839,7 +17086,7 @@ export type PostsUpdateCommentErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16903,7 +17150,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16941,7 +17188,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -16979,7 +17226,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17017,7 +17264,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17055,7 +17302,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17093,7 +17340,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17131,7 +17378,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17169,7 +17416,7 @@ export type TiktokCreatorInfoErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17242,7 +17489,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17280,7 +17527,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17318,7 +17565,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17356,7 +17603,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17394,7 +17641,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17432,7 +17679,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17470,7 +17717,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17508,7 +17755,7 @@ export type YoutubeListPlaylistsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17617,7 +17864,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17655,7 +17902,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17693,7 +17940,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17731,7 +17978,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17769,7 +18016,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17807,7 +18054,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17845,7 +18092,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17883,7 +18130,7 @@ export type YoutubeCreatePlaylistErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17960,7 +18207,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -17998,7 +18245,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18036,7 +18283,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18074,7 +18321,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18112,7 +18359,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18150,7 +18397,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18188,7 +18435,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18226,7 +18473,7 @@ export type YoutubeListCategoriesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18289,6 +18536,10 @@ export type LogsListData = {
          */
         connection_id?: string;
         /**
+         * Returns only request logs whose `post_id` equals this value.
+         */
+        post_id?: string;
+        /**
          * Returns only request logs whose `platforms` include this platform. `x`: X. `linkedin`: LinkedIn. `facebook_page`: a Facebook Page. `instagram`: Instagram. `tiktok`: TikTok. `youtube`: YouTube.
          */
         platform?: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
@@ -18297,9 +18548,9 @@ export type LogsListData = {
          */
         status?: 'success' | 'error';
         /**
-         * Returns only request logs with this `source`. `api`: calls to the API. `scheduler`: publishes Postrun ran outside a request. `mcp`: matches no request log.
+         * Returns only request logs with this `source`. `api`: calls to the API. `dashboard`: changes made in the Postrun dashboard. `scheduler`: publishes Postrun ran outside a request. `mcp`: matches no request log.
          */
-        source?: 'api' | 'mcp' | 'scheduler';
+        source?: 'api' | 'dashboard' | 'mcp' | 'scheduler';
         /**
          * Returns only request logs whose `action` equals this value, for example `posts.create`.
          */
@@ -18351,7 +18602,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18389,7 +18640,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18427,7 +18678,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18465,7 +18716,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18503,7 +18754,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18541,7 +18792,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18579,7 +18830,7 @@ export type LogsListErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18668,7 +18919,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18706,7 +18957,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18744,7 +18995,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18782,7 +19033,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18820,7 +19071,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18858,7 +19109,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18896,7 +19147,7 @@ export type LogsGetErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -18964,7 +19215,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19002,7 +19253,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19040,7 +19291,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19078,7 +19329,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19116,7 +19367,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19154,7 +19405,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19192,7 +19443,7 @@ export type WebhooksListEndpointsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19332,7 +19583,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19370,7 +19621,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19408,7 +19659,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19446,7 +19697,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19484,7 +19735,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19522,7 +19773,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19560,7 +19811,7 @@ export type WebhooksCreateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19667,7 +19918,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19705,7 +19956,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19743,7 +19994,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19781,7 +20032,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19819,7 +20070,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19857,7 +20108,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19895,7 +20146,7 @@ export type WebhooksDeleteEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -19972,7 +20223,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20010,7 +20261,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20048,7 +20299,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20086,7 +20337,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20124,7 +20375,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20162,7 +20413,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20200,7 +20451,7 @@ export type WebhooksGetEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20324,7 +20575,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20362,7 +20613,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20400,7 +20651,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20438,7 +20689,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20476,7 +20727,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20514,7 +20765,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20552,7 +20803,7 @@ export type WebhooksUpdateEndpointErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20644,7 +20895,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20682,7 +20933,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20720,7 +20971,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20758,7 +21009,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20796,7 +21047,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20834,7 +21085,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20872,7 +21123,7 @@ export type WebhooksCreatePortalErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20936,7 +21187,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -20974,7 +21225,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21012,7 +21263,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21050,7 +21301,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21088,7 +21339,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21126,7 +21377,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21164,7 +21415,7 @@ export type WebhooksListEventTypesErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21238,7 +21489,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21276,7 +21527,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21314,7 +21565,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21352,7 +21603,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21390,7 +21641,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21428,7 +21679,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21466,7 +21717,7 @@ export type WebhooksPingErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21488,44 +21739,355 @@ export type WebhooksPingResponses = {
 
 export type WebhooksPingResponse = WebhooksPingResponses[keyof WebhooksPingResponses];
 
+export type TokensListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The maximum number of items to return on the page.
+         */
+        limit?: number;
+        /**
+         * The number of items to skip before the page starts.
+         */
+        offset?: number;
+    };
+    url: '/tokens';
+};
+
+export type TokensListErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type TokensListError = TokensListErrors[keyof TokensListErrors];
+
+export type TokensListResponses = {
+    /**
+     * Successful response.
+     */
+    200: {
+        /**
+         * Always the string `list`.
+         */
+        object: 'list';
+        /**
+         * The items on this page.
+         */
+        data: Array<AgentToken>;
+        /**
+         * The number of items that match the query, across every page.
+         */
+        total: number;
+        /**
+         * The `limit` used for this page.
+         */
+        limit: number;
+        /**
+         * The `offset` used for this page.
+         */
+        offset: number;
+        /**
+         * Whether more items follow this page.
+         */
+        has_more: boolean;
+    };
+};
+
+export type TokensListResponse = TokensListResponses[keyof TokensListResponses];
+
 export type TokensMintData = {
     /**
-     * The profiles, scopes and lifetime of a new frontend token.
+     * The type, profiles, scopes and lifetime of a new token.
      */
     body: {
         /**
-         * The profiles the token can reach. `profile_ids`: the profiles whose IDs are in `values`. Each ID must belong to a profile in your account. `external_id`: the profiles whose `external_id` is in `values`, checked on every request, so a profile you create or relabel later with a listed `external_id` is included. `all`: every profile in your account, including profiles you create later. Only an `all` token can create a profile or change a profile's `external_id`.
+         * `frontend`, the default: a short-lived token for a browser. Postrun does not store it, so it cannot be listed or revoked.
          */
-        profile_scope: {
-            /**
-             * Always `profile_ids`: the token covers the listed profiles.
-             */
-            type: 'profile_ids';
-            /**
-             * The IDs of the profiles that the token covers.
-             */
-            values: Array<string>;
-        } | {
-            /**
-             * Always `external_id`: the token covers the profiles with a listed `external_id`.
-             */
-            type: 'external_id';
-            /**
-             * The `external_id` values of the profiles that the token covers.
-             */
-            values: Array<string>;
-        } | {
-            /**
-             * Always `all`: the token covers every profile in your account.
-             */
-            type: 'all';
-        };
+        type?: 'frontend';
+        profile_scope: ProfileScope;
+        scopes: TokenScopes;
         /**
-         * The scopes to grant, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes neither `delete` nor `posts:approve`. An endpoint that accepts only a secret key refuses every frontend token. Each endpoint's authentication note names the scope it needs.
+         * How long the token is valid, in seconds, from 60 to 1800. A frontend token cannot be revoked before it expires, so keep the lifetime short.
          */
-        scopes: Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete'>;
+        ttl_seconds?: number;
+    } | {
         /**
-         * How long the token is valid, in seconds. A single token cannot be revoked before it expires, so keep the lifetime short.
+         * `agent`: a token for an AI agent or a script. Postrun stores it, so you can list it and revoke it before it expires.
+         */
+        type: 'agent';
+        /**
+         * A name that tells you what the token is for, up to 100 characters.
+         */
+        name?: string;
+        profile_scope: ProfileScope;
+        scopes: TokenScopes;
+        /**
+         * How long the token is valid, in seconds, from 60 to 2,592,000 (30 days).
          */
         ttl_seconds?: number;
     };
@@ -21569,7 +22131,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21607,7 +22169,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21645,7 +22207,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21683,7 +22245,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21721,7 +22283,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21759,7 +22321,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21797,7 +22359,7 @@ export type TokensMintErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21807,7 +22369,7 @@ export type TokensMintError = TokensMintErrors[keyof TokensMintErrors];
 
 export type TokensMintResponses = {
     /**
-     * A new frontend token and when it expires.
+     * A new token and when it expires.
      */
     201: {
         /**
@@ -21815,7 +22377,7 @@ export type TokensMintResponses = {
          */
         id: string;
         /**
-         * The frontend token. Send it to your frontend, which sends it as `Authorization: Bearer <token>`.
+         * The token. Send it as `Authorization: Bearer <token>`. Postrun returns it only in this response.
          */
         token: string;
         /**
@@ -21826,6 +22388,600 @@ export type TokensMintResponses = {
 };
 
 export type TokensMintResponse = TokensMintResponses[keyof TokensMintResponses];
+
+export type TokensGetData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the agent token.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/tokens/{id}';
+};
+
+export type TokensGetErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type TokensGetError = TokensGetErrors[keyof TokensGetErrors];
+
+export type TokensGetResponses = {
+    /**
+     * Successful response.
+     */
+    200: AgentToken;
+};
+
+export type TokensGetResponse = TokensGetResponses[keyof TokensGetResponses];
+
+export type TokensRevokeData = {
+    body?: never;
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        /**
+         * The ID of the agent token.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/tokens/{id}/revoke';
+};
+
+export type TokensRevokeErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type TokensRevokeError = TokensRevokeErrors[keyof TokensRevokeErrors];
+
+export type TokensRevokeResponses = {
+    /**
+     * Successful response.
+     */
+    200: AgentToken;
+};
+
+export type TokensRevokeResponse = TokensRevokeResponses[keyof TokensRevokeResponses];
 
 export type AnalyticsListPostsData = {
     body?: never;
@@ -21916,7 +23072,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21954,7 +23110,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -21992,7 +23148,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22030,7 +23186,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22068,7 +23224,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22106,7 +23262,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22144,7 +23300,7 @@ export type AnalyticsListPostsErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22242,7 +23398,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22280,7 +23436,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22318,7 +23474,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22356,7 +23512,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22394,7 +23550,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22432,7 +23588,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22470,7 +23626,7 @@ export type AnalyticsListPostHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22579,7 +23735,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22617,7 +23773,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22655,7 +23811,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22693,7 +23849,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22731,7 +23887,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22769,7 +23925,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22807,7 +23963,7 @@ export type AnalyticsGetDailyErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22888,7 +24044,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22926,7 +24082,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -22964,7 +24120,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -23002,7 +24158,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -23040,7 +24196,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -23078,7 +24234,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -23116,7 +24272,7 @@ export type AnalyticsListConnectionHistoryErrors = {
         request_id?: string;
         source?: ErrorSource;
         /**
-         * One entry for each field with a problem. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
          */
         errors?: Array<FieldError>;
     };
@@ -23157,3 +24313,620 @@ export type AnalyticsListConnectionHistoryResponses = {
 };
 
 export type AnalyticsListConnectionHistoryResponse = AnalyticsListConnectionHistoryResponses[keyof AnalyticsListConnectionHistoryResponses];
+
+export type OperationsListData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * The maximum number of items to return on the page.
+         */
+        limit?: number;
+        /**
+         * The number of items to skip before the page starts.
+         */
+        offset?: number;
+        /**
+         * Words that describe what you want to do, for example `schedule a post`. At most 200 characters. With `query`, the best match comes first. Without it, every endpoint that your credential can call is listed.
+         */
+        query?: string;
+    };
+    url: '/operations';
+};
+
+export type OperationsListErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type OperationsListError = OperationsListErrors[keyof OperationsListErrors];
+
+export type OperationsListResponses = {
+    /**
+     * Successful response.
+     */
+    200: {
+        /**
+         * Always the string `list`.
+         */
+        object: 'list';
+        /**
+         * The items on this page.
+         */
+        data: Array<Operation>;
+        /**
+         * The number of items that match the query, across every page.
+         */
+        total: number;
+        /**
+         * The `limit` used for this page.
+         */
+        limit: number;
+        /**
+         * The `offset` used for this page.
+         */
+        offset: number;
+        /**
+         * Whether more items follow this page.
+         */
+        has_more: boolean;
+    };
+};
+
+export type OperationsListResponse = OperationsListResponses[keyof OperationsListResponses];
+
+export type OperationsGetData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the endpoint, as the API reference and `GET /v1/operations` list it.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/operations/{id}';
+};
+
+export type OperationsGetErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type OperationsGetError = OperationsGetErrors[keyof OperationsGetErrors];
+
+export type OperationsGetResponses = {
+    /**
+     * Successful response.
+     */
+    200: OperationDetail;
+};
+
+export type OperationsGetResponse = OperationsGetResponses[keyof OperationsGetResponses];

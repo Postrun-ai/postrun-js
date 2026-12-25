@@ -1,5 +1,22 @@
 # @postrun/react
 
+## 6.6.0
+
+### Minor Changes
+
+- Sync to the API spec.
+
+  - `posts:publish` is a token scope. A token with `posts:write` and no `posts:publish` saves posts only as drafts. Publishing, scheduling, retrying, unpublishing, editing a live post and writing comments need `posts:publish`. Add it to the `scopes` of any token that publishes.
+  - Agent tokens are typed: `tokensList`, `tokensGet` and `tokensRevoke`, with `AgentToken`, `ProfileScope` and `TokenScopes`.
+  - `operationsList` and `operationsGet` list the API's endpoints and return the full contract of one.
+  - A post takes at most 20 `tags`, each at most 100 characters.
+  - Comment routes cover YouTube.
+
+### Patch Changes
+
+- Updated dependencies
+  - @postrun/js@6.6.0
+
 ## 6.5.0
 
 ### Minor Changes

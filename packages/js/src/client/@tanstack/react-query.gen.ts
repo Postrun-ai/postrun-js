@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsRedeem, connectionsSelect, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsRedeemData, ConnectionsRedeemError, ConnectionsRedeemResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
+import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsRedeem, connectionsSelect, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsRedeemData, ConnectionsRedeemError, ConnectionsRedeemResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -535,11 +535,11 @@ export const mediaListInfiniteOptions = (options?: Options<MediaListData>) => in
 });
 
 /**
- * Create a media asset
+ * Upload or import a media asset
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.
  *
- * Creates a media asset in a profile. Upload the file in parts, or send a `source_url` for Postrun to download the file from.
+ * Creates a media asset in a profile for one image, video, GIF, document or caption file. Upload the file in parts, or send a `source_url` for Postrun to download the file from.
  *
  * To upload the file, omit `source_url`. The media asset starts as `uploading`, with an `upload` session. Split the file into parts of `upload.part_size` bytes. Get a URL for each part from `POST /v1/media/{id}/multipart/sign` and send the part to that URL. Then call `POST /v1/media/{id}/multipart/complete`.
  *
@@ -786,7 +786,7 @@ export const postsListInfiniteOptions = (options?: Options<PostsListData>) => in
 /**
  * Create a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. A dry run needs only `posts:write`.
  *
  * Creates a post and its variants. `publish` decides whether the post publishes now, publishes at `schedule_at`, or is saved as a draft.
  *
@@ -840,7 +840,7 @@ export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryK
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
- * Retrieves a post with its variants and the media assets they use.
+ * Retrieves a post with its variants and the media assets they use. A failed variant has an `error` that says why it failed.
  */
 export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<PostsGetResponse, PostsGetError, PostsGetResponse, ReturnType<typeof postsGetQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -858,7 +858,7 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, unless the post's profile requires approval: there the change sets `approval_status` back to `pending`. A dry run needs only `posts:write`.
  *
  * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
  *
@@ -891,7 +891,7 @@ export const postsUpdateMutation = (options?: Partial<Options<PostsUpdateData>>)
 /**
  * Retry a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
  * Publishes the post’s failed variants again, now. Postrun retries each failed variant whose `error.retryable` is `true` and that still has a connection. Every other variant keeps its status.
  *
@@ -918,7 +918,7 @@ export const postsRetryMutation = (options?: Partial<Options<PostsRetryData>>): 
 /**
  * Unpublish a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
  * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
  *
@@ -943,7 +943,7 @@ export const postsUnpublishMutation = (options?: Partial<Options<PostsUnpublishD
 /**
  * Edit a published variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
  * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
  *
@@ -1065,7 +1065,7 @@ export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
- * Returns the lifetime metrics of each variant of a post. TikTok, Instagram, Facebook Page and YouTube variants have metrics.
+ * Returns the lifetime metrics of each variant of a post, such as likes, comments and shares. TikTok, Instagram, Facebook Page and YouTube variants have metrics.
  *
  * A variant without metrics has an `error`, and the other variants still return theirs. `analytics_not_supported`: the variant’s platform has no post metrics, the variant is a Facebook Page video that is not a Reel, or the variant is a story.
  *
@@ -1099,7 +1099,9 @@ export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData
  *
  * A page can hold fewer comments than `limit`, or none, while `has_more` is true. Instagram returns at most 50 comments a page.
  *
- * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ *
+ * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
 export const postsListCommentsOptions = (options: Options<PostsListCommentsData>) => queryOptions<PostsListCommentsResponse, PostsListCommentsError, PostsListCommentsResponse, ReturnType<typeof postsListCommentsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -1125,7 +1127,9 @@ export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListComm
  *
  * A page can hold fewer comments than `limit`, or none, while `has_more` is true. Instagram returns at most 50 comments a page.
  *
- * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ *
+ * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
 export const postsListCommentsInfiniteOptions = (options: Options<PostsListCommentsData>) => infiniteQueryOptions<PostsListCommentsResponse, PostsListCommentsError, InfiniteData<PostsListCommentsResponse>, QueryKey<Options<PostsListCommentsData>>, string | Pick<QueryKey<Options<PostsListCommentsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
@@ -1152,11 +1156,13 @@ export const postsListCommentsInfiniteOptions = (options: Options<PostsListComme
 /**
  * Comment on a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
- * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ *
+ * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  *
  * Comments do not count as publishes. If the platform does not confirm the comment, the error is `comment_failed`. List the comments before you send the request again, because the comment may exist.
  */
@@ -1177,11 +1183,15 @@ export const postsCreateCommentMutation = (options?: Partial<Options<PostsCreate
 /**
  * Delete a comment
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
  * Deletes a comment from the published post of a variant. Postrun cannot restore a deleted comment. Only a comment whose `supported_actions` has `delete` can be deleted.
  *
- * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
+ * On YouTube, deleting a comment another person wrote removes it from public view, together with its replies.
+ *
+ * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
+ *
+ * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
 export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDeleteCommentData>>): UseMutationOptions<PostsDeleteCommentResponse, PostsDeleteCommentError, Options<PostsDeleteCommentData>> => {
     const mutationOptions: UseMutationOptions<PostsDeleteCommentResponse, PostsDeleteCommentError, Options<PostsDeleteCommentData>> = {
@@ -1200,13 +1210,15 @@ export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDelete
 /**
  * Update a comment
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
  * Changes the text of a comment, hides it from the public, or shows it again. Send `text`, `hidden` or both.
  *
- * `text` can change only on a comment on Facebook that the variant’s own Facebook Page wrote. Instagram cannot change the text of a comment. `hidden` works on both platforms. The comment’s `supported_actions` says whether its `text` can change and whether it can be hidden.
+ * `text` can change on a Facebook comment that the variant’s Facebook Page wrote, and on a YouTube comment that the variant’s channel wrote. Instagram cannot change the text of a comment. `hidden` works on Facebook and Instagram, never on YouTube. The comment’s `supported_actions` says whether its `text` can change and whether it can be hidden.
  *
- * Facebook Page and Instagram variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
+ * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
+ *
+ * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
 export const postsUpdateCommentMutation = (options?: Partial<Options<PostsUpdateCommentData>>): UseMutationOptions<PostsUpdateCommentResponse, PostsUpdateCommentError, Options<PostsUpdateCommentData>> => {
     const mutationOptions: UseMutationOptions<PostsUpdateCommentResponse, PostsUpdateCommentError, Options<PostsUpdateCommentData>> = {
@@ -1978,4 +1990,79 @@ export const analyticsListConnectionHistoryInfiniteOptions = (options: Options<A
         return data;
     },
     queryKey: analyticsListConnectionHistoryInfiniteQueryKey(options)
+});
+
+export const operationsListQueryKey = (options?: Options<OperationsListData>) => createQueryKey('operationsList', options);
+
+/**
+ * List operations
+ *
+ * **Authentication.** A secret key, or any token from `POST /v1/tokens`. A token gets only the endpoints that it can call.
+ *
+ * Returns the endpoints that your credential can call. Send `query` to find endpoints by plain words, best match first. Without `query`, the list follows the order of the API reference.
+ */
+export const operationsListOptions = (options?: Options<OperationsListData>) => queryOptions<OperationsListResponse, OperationsListError, OperationsListResponse, ReturnType<typeof operationsListQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await operationsList({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: operationsListQueryKey(options)
+});
+
+export const operationsListInfiniteQueryKey = (options?: Options<OperationsListData>): QueryKey<Options<OperationsListData>> => createQueryKey('operationsList', options, true);
+
+/**
+ * List operations
+ *
+ * **Authentication.** A secret key, or any token from `POST /v1/tokens`. A token gets only the endpoints that it can call.
+ *
+ * Returns the endpoints that your credential can call. Send `query` to find endpoints by plain words, best match first. Without `query`, the list follows the order of the API reference.
+ */
+export const operationsListInfiniteOptions = (options?: Options<OperationsListData>) => infiniteQueryOptions<OperationsListResponse, OperationsListError, InfiniteData<OperationsListResponse>, QueryKey<Options<OperationsListData>>, number | Pick<QueryKey<Options<OperationsListData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<OperationsListData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                offset: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await operationsList({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: operationsListInfiniteQueryKey(options)
+});
+
+export const operationsGetQueryKey = (options: Options<OperationsGetData>) => createQueryKey('operationsGet', options);
+
+/**
+ * Retrieve an operation
+ *
+ * **Authentication.** A secret key, or any token from `POST /v1/tokens`. A token gets only the endpoints that it can call.
+ *
+ * Retrieves the full contract of one endpoint that your credential can call: its parameters, request body, successful response and errors, as JSON Schema. Find the ID with `GET /v1/operations`.
+ */
+export const operationsGetOptions = (options: Options<OperationsGetData>) => queryOptions<OperationsGetResponse, OperationsGetError, OperationsGetResponse, ReturnType<typeof operationsGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await operationsGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: operationsGetQueryKey(options)
 });

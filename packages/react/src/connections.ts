@@ -6,13 +6,15 @@ import {
   connectionsConnect,
   connectionsDelete,
   connectionsReconnect,
+  connectionsRedeem,
   connectionsListAccounts,
   connectionsListByProfile,
   connectionsSelect,
+  createConnectClaim,
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
-  ConnectSession,
+  ConnectLink,
   Connection,
   ConnectionStatus,
   DiscoverableAccount,
@@ -29,6 +31,7 @@ import {
 import {
   type ConnectErrorReason,
   type ConnectOutcome,
+  openConnectSession,
   runEmbeddedConnect,
 } from './connect-machine';
 import { usePostrun } from './context';
@@ -67,12 +70,12 @@ export interface UseConnectParams {
    * stays in the `cancelled` phase; call `reset()` to re-arm for another try. */
   onCancelled?: () => void;
   /**
-   * Pre-mint the Nango session on mount (default `true`). Keep it `true` for a
-   * dedicated "Connect X" button. Set it `false` for a MULTI-platform picker —
-   * then call `prepare()` on the platform button's `onPointerEnter`/`onFocus` so
-   * only the platform the user is about to click mints a session (not all of
-   * them on open). The popup still needs a pre-minted session, so prepare on
-   * intent, not on click.
+   * Create and redeem the connect link on mount (default `true`), so the Nango
+   * session is held before the click. Keep it `true` for a dedicated "Connect X"
+   * button. Set it `false` for a MULTI-platform picker — then call `prepare()`
+   * on the platform button's `onPointerEnter`/`onFocus` so only the platform the
+   * user is about to click gets a link (not all of them on open). The popup
+   * still needs a held session, so prepare on intent, not on click.
    */
   prepareOnMount?: boolean;
 }
@@ -105,14 +108,15 @@ export interface UseConnectResult {
    */
   start: () => void;
   /**
-   * Mint the Nango session ahead of the click. Idempotent (a no-op if a session
-   * is already held or a mint is in flight). Only needed with
-   * `prepareOnMount: false` — call it on the button's `onPointerEnter`/`onFocus`.
+   * Create and redeem the connect link ahead of the click, so the Nango session
+   * is held. Idempotent (a no-op if a session is already held or one is being
+   * opened). Only needed with `prepareOnMount: false` — call it on the button's
+   * `onPointerEnter`/`onFocus`.
    */
   prepare: () => void;
   /** When `phase` is `picking`, activate the connection with the chosen account. */
   select: (externalAccountId: string) => void;
-  /** Return to a fresh, ready state (re-mints the session) — e.g. a "try again".
+  /** Return to a fresh, ready state (opens a new link) — e.g. a "try again".
    * While `connecting`, this is the Cancel: it closes the OAuth popup (when the
    * browser still lets us reach it) and fires no outcome callback. */
   reset: () => void;
@@ -130,7 +134,7 @@ interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
   /** Changes when the session must be minted again (the platform, or the
    * connection being reconnected). */
   readonly sessionKey: string;
-  readonly openSession: () => Promise<{ data?: ConnectSession }>;
+  readonly openLink: () => Promise<{ data: ConnectLink }>;
   readonly reconnecting: boolean;
 }
 
@@ -146,11 +150,13 @@ interface HeldSession {
  * resolves in-page, then the account picker (for multi-account platforms) renders
  * inside the host app via `state.accounts` + `select()`. White-label, one click.
  *
- * The Plaid pattern: the Nango session is PRE-MINTED on mount (and on `reset`),
- * because `nango.auth()` opens its popup synchronously — minting in the click
- * would push `window.open` out of the user gesture and the browser would block
- * the popup. `start()` therefore fires `nango.auth()` with the already-held token
- * and zero `await` before it.
+ * The Plaid pattern: on mount (and on `reset`) the hook creates a connect link
+ * and redeems its `connect_code` (`POST /v1/connect/redeem`) with a fresh claim,
+ * so the Nango session is held before the click. `nango.auth()` opens its popup
+ * synchronously — fetching the session in the click would push `window.open`
+ * out of the user gesture and the browser would block the popup. `start()`
+ * therefore fires `nango.auth()` with the already-held token and zero `await`
+ * before it.
  *
  * The hosted `/connect` page remains the fallback for callers NOT using this SDK
  * (a plain link to `hosted_connect_url`); this hook never redirects.
@@ -164,7 +170,7 @@ export function useConnect({
     ...params,
     sessionKey: platform,
     reconnecting: false,
-    openSession: () =>
+    openLink: () =>
       connectionsConnect({
         client,
         path: { id: params.profileId },
@@ -190,7 +196,7 @@ export function useReconnect({
     ...params,
     sessionKey: connectionId,
     reconnecting: true,
-    openSession: () =>
+    openLink: () =>
       connectionsReconnect({ client, path: { id: connectionId } }),
   });
 }
@@ -198,7 +204,7 @@ export function useReconnect({
 function useConnectFlow({
   profileId,
   sessionKey,
-  openSession,
+  openLink,
   reconnecting,
   onConnected,
   onSuccess,
@@ -237,9 +243,9 @@ function useConnectFlow({
   const onSuccessRef = useRef(onSuccess);
   const onErrorRef = useRef(onError);
   const onCancelledRef = useRef(onCancelled);
-  const openSessionRef = useRef(openSession);
+  const openLinkRef = useRef(openLink);
   useEffect(() => {
-    openSessionRef.current = openSession;
+    openLinkRef.current = openLink;
     onConnectedRef.current = onConnected;
     onSuccessRef.current = onSuccess;
     onErrorRef.current = onError;
@@ -259,44 +265,41 @@ function useConnectFlow({
     pick?.reject(new Error('connect flow abandoned'));
   }, []);
 
-  // Mint the Nango session ahead of the click — `nango.auth()` opens its popup
-  // synchronously, so an async mint in the click would break the gesture.
-  // Idempotent: a held session or an in-flight mint short-circuits.
+  // Hold the Nango session ahead of the click — `nango.auth()` opens its popup
+  // synchronously, so fetching the session in the click would break the
+  // gesture. Idempotent: a held session or one being opened short-circuits.
   const prepare = useCallback(() => {
     if (sessionRef.current || preparingRef.current) return;
     preparingRef.current = true;
     const gen = prepareGenRef.current;
     setState({ phase: 'preparing' });
 
-    // A mint failure (request rejected, OR a 2xx with no body) — clear the
-    // in-flight flag (so a retry is possible, never a stuck `preparing`) and
-    // surface a typed `prepare_failed`. Distinct from `auth_failed`: the OAuth
-    // popup never opened; we couldn't even get a session.
-    const failPrepare = () => {
+    void openConnectSession({
+      openLink: async () => (await openLinkRef.current()).data,
+      redeem: async (connectCode) =>
+        (
+          await connectionsRedeem({
+            client,
+            body: { connect_code: connectCode, claim: createConnectClaim() },
+          })
+        ).data,
+    }).then((outcome) => {
+      if (prepareGenRef.current !== gen) return;
+      // Cleared on failure too, so a retry is possible (never a stuck
+      // `preparing`). The OAuth popup never opened.
       preparingRef.current = false;
-      setState({ phase: 'error', reason: 'prepare_failed' });
-      onErrorRef.current?.('prepare_failed');
-    };
-
-    openSessionRef.current()
-      .then(({ data }) => {
-        if (prepareGenRef.current !== gen) return;
-        if (!data) {
-          failPrepare();
-          return;
-        }
-        preparingRef.current = false;
-        sessionRef.current = {
-          token: data.connect_session_token,
-          providerConfigKey: data.provider_config_key,
-          host: data.connect_host,
-        };
-        setState({ phase: 'idle' });
-      })
-      .catch(() => {
-        if (prepareGenRef.current !== gen) return;
-        failPrepare();
-      });
+      if (!outcome.ok) {
+        setState({ phase: 'error', reason: outcome.reason });
+        onErrorRef.current?.(outcome.reason);
+        return;
+      }
+      sessionRef.current = {
+        token: outcome.session.connect_session_token,
+        providerConfigKey: outcome.session.provider_config_key,
+        host: outcome.session.connect_host,
+      };
+      setState({ phase: 'idle' });
+    });
   }, [client, profileId, sessionKey]);
 
   // On mount and on every profile/platform/reset change: invalidate the held

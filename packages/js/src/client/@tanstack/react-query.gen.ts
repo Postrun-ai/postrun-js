@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsSelect, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensMint, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensMintData, TokensMintError, TokensMintResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
+import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsRedeem, connectionsSelect, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsRedeemData, ConnectionsRedeemError, ConnectionsRedeemResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -44,7 +44,7 @@ export const profilesListQueryKey = (options?: Options<ProfilesListData>) => cre
 /**
  * List profiles
  *
- * **Authentication.** A secret key, or a frontend token that grants `profiles:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `profiles:read`. A token gets results only from the profiles it covers.
  *
  * Returns the profiles in your account, newest first. A frontend token sees only the profiles it covers.
  */
@@ -95,7 +95,7 @@ export const profilesListInfiniteQueryKey = (options?: Options<ProfilesListData>
 /**
  * List profiles
  *
- * **Authentication.** A secret key, or a frontend token that grants `profiles:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `profiles:read`. A token gets results only from the profiles it covers.
  *
  * Returns the profiles in your account, newest first. A frontend token sees only the profiles it covers.
  */
@@ -124,7 +124,7 @@ export const profilesListInfiniteOptions = (options?: Options<ProfilesListData>)
 /**
  * Create a profile
  *
- * **Authentication.** A secret key, or a frontend token that has a `profile_scope` of `all` and grants `profiles:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that has a `profile_scope` of `all` and grants `profiles:write`.
  *
  * Creates a profile for one client or brand in your account. Connections, posts and media assets belong to a profile.
  */
@@ -145,7 +145,7 @@ export const profilesCreateMutation = (options?: Partial<Options<ProfilesCreateD
 /**
  * Delete a profile
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `profiles:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `profiles:delete`.
  *
  * Deletes a profile, with its posts, media assets and request logs. A post that is already published stays on its platform.
  *
@@ -170,7 +170,7 @@ export const profilesGetQueryKey = (options: Options<ProfilesGetData>) => create
 /**
  * Retrieve a profile
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `profiles:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `profiles:read`.
  *
  * Retrieves a profile.
  */
@@ -190,7 +190,7 @@ export const profilesGetOptions = (options: Options<ProfilesGetData>) => queryOp
 /**
  * Update a profile
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `profiles:write`. Only a frontend token with a `profile_scope` of `all` can send `external_id`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `profiles:write`. Only a token with a `profile_scope` of `all` can send `external_id`.
  *
  * Updates a profile. Send at least one field. A field you omit keeps its value.
  */
@@ -211,7 +211,7 @@ export const profilesUpdateMutation = (options?: Partial<Options<ProfilesUpdateD
 /**
  * Set whether a profile requires approval
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Turns approval on or off for a profile.
  *
@@ -238,7 +238,7 @@ export const connectionsListByProfileQueryKey = (options: Options<ConnectionsLis
 /**
  * List a profile's connections
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:read`.
  *
  * Returns the connections of a profile, newest first.
  */
@@ -260,7 +260,7 @@ export const connectionsListByProfileInfiniteQueryKey = (options: Options<Connec
 /**
  * List a profile's connections
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:read`.
  *
  * Returns the connections of a profile, newest first.
  */
@@ -289,7 +289,7 @@ export const connectionsListByProfileInfiniteOptions = (options: Options<Connect
 /**
  * Delete a connection
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:delete`.
  *
  * Deletes a connection, even when variants are scheduled to publish through it. To fix a connection whose `status` is `needs_reauth`, reconnect it with `POST /v1/connections/{id}/reconnect`, which keeps the connection and its scheduled variants.
  *
@@ -316,7 +316,7 @@ export const connectionsGetQueryKey = (options: Options<ConnectionsGetData>) => 
 /**
  * Retrieve a connection
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Retrieves a connection.
  */
@@ -336,7 +336,7 @@ export const connectionsGetOptions = (options: Options<ConnectionsGetData>) => q
 /**
  * Select a connection's platform account
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
  *
  * Chooses the platform account of a `pending` connection, which makes the connection `active`. The platform account must be one that `GET /v1/connections/{id}/accounts` lists for the connection. Postrun reads its name and other display details from the platform.
  */
@@ -359,7 +359,7 @@ export const connectionsListAccountsQueryKey = (options: Options<ConnectionsList
 /**
  * List a connection's platform accounts
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the platform accounts that your user authorized for a connection. Use it to choose the platform account of a `pending` connection with `PATCH /v1/connections/{id}`.
  */
@@ -379,9 +379,11 @@ export const connectionsListAccountsOptions = (options: Options<ConnectionsListA
 /**
  * Connect a platform account
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `connections:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`.
  *
- * Starts connecting a platform account to a profile. Returns a connect session: open `hosted_connect_url`, or pass the session to the embedded connect flow in `@postrun/react`.
+ * Starts connecting a platform account to a profile. Returns a connect link: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem`. `@postrun/react` does this for you.
+ *
+ * The link works until `expires_at`, in the first browser that continues from it. It connects at most one platform account.
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
@@ -404,9 +406,9 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
 /**
  * Reconnect a connection
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
  *
- * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect session, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or pass the session to the embedded connect flow in `@postrun/react`.
+ * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  *
  * Use it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.
  *
@@ -428,12 +430,37 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
     return mutationOptions;
 };
 
+/**
+ * Redeem a connect link
+ *
+ * **Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.
+ *
+ * Starts the sign-in of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.
+ *
+ * The first redeem stores `claim`. A later redeem with the same `claim` returns the same session, so a retry or a page refresh is safe. A redeem with another `claim` returns `connect_link_used`.
+ *
+ * A link can be redeemed until its `expires_at`. Its session then lasts 30 minutes, whatever the link's `ttl_seconds` was.
+ */
+export const connectionsRedeemMutation = (options?: Partial<Options<ConnectionsRedeemData>>): UseMutationOptions<ConnectionsRedeemResponse, ConnectionsRedeemError, Options<ConnectionsRedeemData>> => {
+    const mutationOptions: UseMutationOptions<ConnectionsRedeemResponse, ConnectionsRedeemError, Options<ConnectionsRedeemData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await connectionsRedeem({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const connectionsGetAnalyticsQueryKey = (options: Options<ConnectionsGetAnalyticsData>) => createQueryKey('connectionsGetAnalytics', options);
 
 /**
  * Retrieve connection analytics
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the totals and the daily activity of the platform account of a connection. TikTok, Instagram, Facebook Page and YouTube connections have analytics.
  *
@@ -459,7 +486,7 @@ export const mediaListQueryKey = (options?: Options<MediaListData>) => createQue
 /**
  * List media assets
  *
- * **Authentication.** A secret key, or a frontend token that grants `media:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `media:read`. A token gets results only from the profiles it covers.
  *
  * Returns the media assets in your account, newest first. A frontend token sees only the media assets in the profiles it covers.
  */
@@ -481,7 +508,7 @@ export const mediaListInfiniteQueryKey = (options?: Options<MediaListData>): Que
 /**
  * List media assets
  *
- * **Authentication.** A secret key, or a frontend token that grants `media:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `media:read`. A token gets results only from the profiles it covers.
  *
  * Returns the media assets in your account, newest first. A frontend token sees only the media assets in the profiles it covers.
  */
@@ -510,7 +537,7 @@ export const mediaListInfiniteOptions = (options?: Options<MediaListData>) => in
 /**
  * Create a media asset
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `media:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.
  *
  * Creates a media asset in a profile. Upload the file in parts, or send a `source_url` for Postrun to download the file from.
  *
@@ -541,7 +568,7 @@ export const mediaCreateMutation = (options?: Partial<Options<MediaCreateData>>)
 /**
  * Delete a media asset
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:delete`.
  *
  * Deletes a media asset. A media asset that a post uses cannot be deleted, whatever the status of the post. The error lists those posts in `post_ids`.
  */
@@ -564,7 +591,7 @@ export const mediaGetQueryKey = (options: Options<MediaGetData>) => createQueryK
 /**
  * Retrieve a media asset
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:read`.
  *
  * Retrieves a media asset, with its `status` and the result for each platform in `per_platform`.
  */
@@ -584,7 +611,7 @@ export const mediaGetOptions = (options: Options<MediaGetData>) => queryOptions<
 /**
  * Update a media asset
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:write`.
  *
  * Updates a media asset. Send only the fields to change, and at least one field. A field you omit keeps its value.
  *
@@ -609,7 +636,7 @@ export const mediaUpdateMutation = (options?: Partial<Options<MediaUpdateData>>)
 /**
  * Create an upload URL for a part
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:write`.
  *
  * Returns a URL to upload one part of the file, valid for 10 minutes. Send the bytes of the part to the URL with a `PUT` request. Keep the `ETag` header of the `PUT` response for `POST /v1/media/{id}/multipart/complete`.
  *
@@ -636,7 +663,7 @@ export const mediaListPartsQueryKey = (options: Options<MediaListPartsData>) => 
 /**
  * List uploaded parts
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:write`.
  *
  * Returns the parts of the file that Postrun has received for the upload of a media asset. To resume an interrupted upload, upload only the parts that are missing, then complete the upload.
  *
@@ -658,7 +685,7 @@ export const mediaListPartsOptions = (options: Options<MediaListPartsData>) => q
 /**
  * Complete an upload
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:write`.
  *
  * Completes the upload of a media asset, and Postrun starts preparing the file. Send every part that you uploaded.
  *
@@ -683,11 +710,11 @@ export const mediaCompleteMutation = (options?: Partial<Options<MediaCompleteDat
 /**
  * Abort an upload
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the media asset and grants `media:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:write`.
  *
  * Aborts the upload of a media asset and discards the parts already uploaded. The media asset becomes `failed`, and `error.code` is `media_upload_abandoned`.
  *
- * If the media asset has no upload in progress, the response is the media asset, unchanged.
+ * Aborting an upload again returns the `failed` media asset. If the upload is already complete, or the file came from `source_url`, the request fails with `409` and `code` `conflict`, and the media asset is unchanged.
  */
 export const mediaAbortMutation = (options?: Partial<Options<MediaAbortData>>): UseMutationOptions<MediaAbortResponse, MediaAbortError, Options<MediaAbortData>> => {
     const mutationOptions: UseMutationOptions<MediaAbortResponse, MediaAbortError, Options<MediaAbortData>> = {
@@ -708,7 +735,7 @@ export const postsListQueryKey = (options?: Options<PostsListData>) => createQue
 /**
  * List posts
  *
- * **Authentication.** A secret key, or a frontend token that grants `posts:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
  * Returns the posts in your account, newest first unless you send `sort`. A post must match every filter you send.
  */
@@ -730,7 +757,7 @@ export const postsListInfiniteQueryKey = (options?: Options<PostsListData>): Que
 /**
  * List posts
  *
- * **Authentication.** A secret key, or a frontend token that grants `posts:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
  * Returns the posts in your account, newest first unless you send `sort`. A post must match every filter you send.
  */
@@ -759,11 +786,13 @@ export const postsListInfiniteOptions = (options?: Options<PostsListData>) => in
 /**
  * Create a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:write`.
  *
  * Creates a post and its variants. `publish` decides whether the post publishes now, publishes at `schedule_at`, or is saved as a draft.
  *
  * Each variant’s connection and media assets must belong to the post’s profile, drafts included. When `publish` is `now` or `schedule`, Postrun also checks that the post is ready to publish. The `not_publishable` error lists each problem in `errors`. A draft is saved even when it is not ready.
+ *
+ * A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
  *
  * In a profile that requires approval, the post starts with `approval_status` `pending` and publishes only once it is approved.
  *
@@ -786,7 +815,7 @@ export const postsCreateMutation = (options?: Partial<Options<PostsCreateData>>)
 /**
  * Delete a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
  *
  * Deletes a post and its variants. Deleting a scheduled post cancels its schedule. A variant that is already published stays on its platform. To delete it from its platform, unpublish the variant first with `POST /v1/posts/{id}/variants/{variant_id}/unpublish`.
  */
@@ -809,7 +838,7 @@ export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryK
 /**
  * Retrieve a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
  * Retrieves a post with its variants and the media assets they use.
  */
@@ -829,7 +858,7 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
  *
  * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
  *
@@ -837,7 +866,7 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
  *
  * `publish` moves the post to a new state. The move applies to every variant except a failed variant whose `error.retryable` is `false`, which stays `failed`. To publish that variant, send corrected `variants`.
  *
- * Postrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`.
+ * Postrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
  *
  * Sending `variants` resets `approval_status`: to `pending` in a profile that requires approval, and to null in a profile that does not. Other fields leave `approval_status` unchanged.
  *
@@ -862,7 +891,7 @@ export const postsUpdateMutation = (options?: Partial<Options<PostsUpdateData>>)
 /**
  * Retry a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
  *
  * Publishes the post’s failed variants again, now. Postrun retries each failed variant whose `error.retryable` is `true` and that still has a connection. Every other variant keeps its status.
  *
@@ -889,7 +918,7 @@ export const postsRetryMutation = (options?: Partial<Options<PostsRetryData>>): 
 /**
  * Unpublish a variant
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
  *
  * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
  *
@@ -914,7 +943,7 @@ export const postsUnpublishMutation = (options?: Partial<Options<PostsUnpublishD
 /**
  * Edit a published variant
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
  *
  * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
  *
@@ -945,7 +974,7 @@ export const postsEditVariantMutation = (options?: Partial<Options<PostsEditVari
 /**
  * Approve a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:approve`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:approve`.
  *
  * Approves a post whose `approval_status` is `pending` or `rejected`, and sends `post.approved`. Approving a post that is already approved changes nothing, so the request is safe to send again.
  *
@@ -976,7 +1005,7 @@ export const postsApproveMutation = (options?: Partial<Options<PostsApproveData>
 /**
  * Reject a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:approve`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:approve`.
  *
  * Rejects a post whose `approval_status` is `pending` or `approved`, and sends `post.rejected`. A rejected post does not publish. Rejecting a post that is already rejected changes nothing.
  *
@@ -1005,9 +1034,11 @@ export const postsRejectMutation = (options?: Partial<Options<PostsRejectData>>)
 /**
  * Validate a post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:read`.
  *
- * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish` and `schedule_at`. Nothing is saved.
+ * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish` and `schedule_at`, in the same order. Nothing is saved.
+ *
+ * You can send the body of a `POST /v1/posts` request unchanged. `external_id`, `metadata`, `tags`, `notes` and `dry_run` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
  *
  * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. `variants` reports how much of each platform limit every variant uses, for a composer to show.
  *
@@ -1032,7 +1063,7 @@ export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData
 /**
  * Retrieve post analytics
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
  * Returns the lifetime metrics of each variant of a post. TikTok, Instagram, Facebook Page and YouTube variants have metrics.
  *
@@ -1062,7 +1093,7 @@ export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData
 /**
  * List the comments on a variant
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
  * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
  *
@@ -1088,7 +1119,7 @@ export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListComm
 /**
  * List the comments on a variant
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
  * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
  *
@@ -1121,7 +1152,7 @@ export const postsListCommentsInfiniteOptions = (options: Options<PostsListComme
 /**
  * Comment on a variant
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
  *
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
@@ -1146,7 +1177,7 @@ export const postsCreateCommentMutation = (options?: Partial<Options<PostsCreate
 /**
  * Delete a comment
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:delete`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
  *
  * Deletes a comment from the published post of a variant. Postrun cannot restore a deleted comment. Only a comment whose `supported_actions` has `delete` can be deleted.
  *
@@ -1169,7 +1200,7 @@ export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDelete
 /**
  * Update a comment
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the post and grants `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`.
  *
  * Changes the text of a comment, hides it from the public, or shows it again. Send `text`, `hidden` or both.
  *
@@ -1196,7 +1227,7 @@ export const tiktokCreatorInfoQueryKey = (options: Options<TiktokCreatorInfoData
 /**
  * Retrieve TikTok creator info
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Retrieves the publish options of the TikTok account behind a connection, as TikTok reports them now: its profile, who can view its photo posts, which interactions it allows, and its longest allowed video.
  *
@@ -1220,7 +1251,7 @@ export const youtubeListPlaylistsQueryKey = (options: Options<YoutubeListPlaylis
 /**
  * List YouTube playlists
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the playlists of the YouTube channel of a connection, in the order YouTube returns them. The connection must be a YouTube connection.
  */
@@ -1242,7 +1273,7 @@ export const youtubeListPlaylistsInfiniteQueryKey = (options: Options<YoutubeLis
 /**
  * List YouTube playlists
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the playlists of the YouTube channel of a connection, in the order YouTube returns them. The connection must be a YouTube connection.
  */
@@ -1271,7 +1302,7 @@ export const youtubeListPlaylistsInfiniteOptions = (options: Options<YoutubeList
 /**
  * Create a YouTube playlist
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
  *
  * Creates a playlist on the YouTube channel of a connection. The connection must be a YouTube connection.
  *
@@ -1296,7 +1327,7 @@ export const youtubeListCategoriesQueryKey = (options: Options<YoutubeListCatego
 /**
  * List YouTube video categories
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the video categories that a YouTube video can use in one country, in the order YouTube returns them. The connection must be a YouTube connection.
  */
@@ -1318,7 +1349,7 @@ export const youtubeListCategoriesInfiniteQueryKey = (options: Options<YoutubeLi
 /**
  * List YouTube video categories
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the video categories that a YouTube video can use in one country, in the order YouTube returns them. The connection must be a YouTube connection.
  */
@@ -1349,9 +1380,9 @@ export const logsListQueryKey = (options?: Options<LogsListData>) => createQuery
 /**
  * List request logs
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
- * Returns the request logs in your account, newest first. Postrun writes one request log for each API call made with a valid secret key or frontend token, and for each publish it runs outside a request. Calls to `/v1/logs` are not logged.
+ * Returns the request logs in your account, newest first. Postrun writes one request log for each API call made with a valid secret key or frontend token, for each change made in the Postrun dashboard, and for each publish it runs outside a request. Calls to `/v1/logs` are not logged.
  *
  * A request log in this list has no `request_body` or `response_body`. Retrieve the request log to read them.
  */
@@ -1373,9 +1404,9 @@ export const logsListInfiniteQueryKey = (options?: Options<LogsListData>): Query
 /**
  * List request logs
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
- * Returns the request logs in your account, newest first. Postrun writes one request log for each API call made with a valid secret key or frontend token, and for each publish it runs outside a request. Calls to `/v1/logs` are not logged.
+ * Returns the request logs in your account, newest first. Postrun writes one request log for each API call made with a valid secret key or frontend token, for each change made in the Postrun dashboard, and for each publish it runs outside a request. Calls to `/v1/logs` are not logged.
  *
  * A request log in this list has no `request_body` or `response_body`. Retrieve the request log to read them.
  */
@@ -1406,7 +1437,7 @@ export const logsGetQueryKey = (options: Options<LogsGetData>) => createQueryKey
 /**
  * Retrieve a request log
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Retrieves a request log, including its `request_body` and `response_body`.
  */
@@ -1428,7 +1459,7 @@ export const webhooksListEndpointsQueryKey = (options?: Options<WebhooksListEndp
 /**
  * List webhook endpoints
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Returns the webhook endpoints in your account.
  */
@@ -1450,7 +1481,7 @@ export const webhooksListEndpointsInfiniteQueryKey = (options?: Options<Webhooks
 /**
  * List webhook endpoints
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Returns the webhook endpoints in your account.
  */
@@ -1479,7 +1510,7 @@ export const webhooksListEndpointsInfiniteOptions = (options?: Options<WebhooksL
 /**
  * Create a webhook endpoint
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Creates a webhook endpoint: a URL that receives the event types you choose.
  *
@@ -1504,7 +1535,7 @@ export const webhooksCreateEndpointMutation = (options?: Partial<Options<Webhook
 /**
  * Delete a webhook endpoint
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Deletes a webhook endpoint. Postrun stops sending events to it.
  */
@@ -1527,7 +1558,7 @@ export const webhooksGetEndpointQueryKey = (options: Options<WebhooksGetEndpoint
 /**
  * Retrieve a webhook endpoint
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Retrieves a webhook endpoint.
  */
@@ -1547,7 +1578,7 @@ export const webhooksGetEndpointOptions = (options: Options<WebhooksGetEndpointD
 /**
  * Update a webhook endpoint
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Updates a webhook endpoint. Send only the fields to change, and at least one field. A field you omit keeps its value.
  */
@@ -1568,7 +1599,7 @@ export const webhooksUpdateEndpointMutation = (options?: Partial<Options<Webhook
 /**
  * Create a webhook portal link
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Creates a one-time link to the webhook portal. The link and the portal session it opens expire 60 minutes after Postrun creates the link.
  *
@@ -1593,7 +1624,7 @@ export const webhooksListEventTypesQueryKey = (options?: Options<WebhooksListEve
 /**
  * List webhook event types
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Returns every event type a webhook endpoint can receive, with a description of each.
  */
@@ -1613,7 +1644,7 @@ export const webhooksListEventTypesOptions = (options?: Options<WebhooksListEven
 /**
  * Send a test event
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
  * Sends a `webhook.ping` event to every webhook endpoint that receives `webhook.ping`. Use it to check that your endpoint receives events and verifies their signatures.
  */
@@ -1631,14 +1662,71 @@ export const webhooksPingMutation = (options?: Partial<Options<WebhooksPingData>
     return mutationOptions;
 };
 
+export const tokensListQueryKey = (options?: Options<TokensListData>) => createQueryKey('tokensList', options);
+
 /**
- * Create a frontend token
+ * List agent tokens
  *
- * **Authentication.** A secret key. A frontend token cannot call this endpoint.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
  *
- * Creates a frontend token, so your frontend can call Postrun directly. Call it from your server with a secret key that has write access, then send the token to the browser. Keep the secret key on your server.
+ * Returns the agent tokens of your account, newest first, including expired and revoked ones. Frontend tokens are not stored, so they are not listed.
+ */
+export const tokensListOptions = (options?: Options<TokensListData>) => queryOptions<TokensListResponse, TokensListError, TokensListResponse, ReturnType<typeof tokensListQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await tokensList({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: tokensListQueryKey(options)
+});
+
+export const tokensListInfiniteQueryKey = (options?: Options<TokensListData>): QueryKey<Options<TokensListData>> => createQueryKey('tokensList', options, true);
+
+/**
+ * List agent tokens
  *
- * The token reaches only the profiles in `profile_scope`, and only the endpoints its `scopes` allow. It works until `expires_at`, or until you delete the secret key that created it.
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
+ *
+ * Returns the agent tokens of your account, newest first, including expired and revoked ones. Frontend tokens are not stored, so they are not listed.
+ */
+export const tokensListInfiniteOptions = (options?: Options<TokensListData>) => infiniteQueryOptions<TokensListResponse, TokensListError, InfiniteData<TokensListResponse>, QueryKey<Options<TokensListData>>, number | Pick<QueryKey<Options<TokensListData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<TokensListData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                offset: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await tokensList({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: tokensListInfiniteQueryKey(options)
+});
+
+/**
+ * Create a token
+ *
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
+ *
+ * Creates a token that calls Postrun without your secret key. Call it from your server with a secret key that has write access. Keep the secret key on your server.
+ *
+ * A `frontend` token, the default, is for a browser: send it to your frontend. It works for up to 30 minutes and Postrun does not store it.
+ *
+ * An `agent` token is for an AI agent or a script. It works for up to 30 days, and you can list it and revoke it. Postrun returns the token itself only in this response.
+ *
+ * Either token reaches only the profiles in `profile_scope`, and only the endpoints its `scopes` allow. It works until `expires_at`, until you revoke it, or until you delete the secret key that created it. Neither token can create, list or revoke tokens.
  */
 export const tokensMintMutation = (options?: Partial<Options<TokensMintData>>): UseMutationOptions<TokensMintResponse, TokensMintError, Options<TokensMintData>> => {
     const mutationOptions: UseMutationOptions<TokensMintResponse, TokensMintError, Options<TokensMintData>> = {
@@ -1654,12 +1742,55 @@ export const tokensMintMutation = (options?: Partial<Options<TokensMintData>>): 
     return mutationOptions;
 };
 
+export const tokensGetQueryKey = (options: Options<TokensGetData>) => createQueryKey('tokensGet', options);
+
+/**
+ * Retrieve an agent token
+ *
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
+ *
+ * Returns an agent token, without the token itself. `status` says whether it still works.
+ */
+export const tokensGetOptions = (options: Options<TokensGetData>) => queryOptions<TokensGetResponse, TokensGetError, TokensGetResponse, ReturnType<typeof tokensGetQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await tokensGet({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: tokensGetQueryKey(options)
+});
+
+/**
+ * Revoke an agent token
+ *
+ * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
+ *
+ * Revokes an agent token: every request made with it from now on fails with `unauthorized`. Postrun keeps the revoked token, so you can still retrieve and list it. Revoking a revoked token changes nothing and returns it again.
+ */
+export const tokensRevokeMutation = (options?: Partial<Options<TokensRevokeData>>): UseMutationOptions<TokensRevokeResponse, TokensRevokeError, Options<TokensRevokeData>> => {
+    const mutationOptions: UseMutationOptions<TokensRevokeResponse, TokensRevokeError, Options<TokensRevokeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await tokensRevoke({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
 export const analyticsListPostsQueryKey = (options?: Options<AnalyticsListPostsData>) => createQueryKey('analyticsListPosts', options);
 
 /**
  * List tracked posts
  *
- * **Authentication.** A secret key, or a frontend token that grants `posts:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
  * Returns the tracked posts in your account with their latest metrics, newest first. A tracked post must match every filter you send.
  *
@@ -1685,7 +1816,7 @@ export const analyticsListPostsInfiniteQueryKey = (options?: Options<AnalyticsLi
 /**
  * List tracked posts
  *
- * **Authentication.** A secret key, or a frontend token that grants `posts:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
  * Returns the tracked posts in your account with their latest metrics, newest first. A tracked post must match every filter you send.
  *
@@ -1720,7 +1851,7 @@ export const analyticsListPostHistoryQueryKey = (options: Options<AnalyticsListP
 /**
  * List the history of a tracked post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the tracked post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the tracked post and grants `posts:read`.
  *
  * Returns the metrics of a tracked post at each point Postrun read them, oldest first. A read that returned no metrics has no entry.
  */
@@ -1742,7 +1873,7 @@ export const analyticsListPostHistoryInfiniteQueryKey = (options: Options<Analyt
 /**
  * List the history of a tracked post
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the tracked post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the tracked post and grants `posts:read`.
  *
  * Returns the metrics of a tracked post at each point Postrun read them, oldest first. A read that returned no metrics has no entry.
  */
@@ -1773,7 +1904,7 @@ export const analyticsGetDailyQueryKey = (options: Options<AnalyticsGetDailyData
 /**
  * Retrieve daily analytics totals
  *
- * **Authentication.** A secret key, or a frontend token that grants `posts:read`. A frontend token gets results only from the profiles it covers.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
  * Returns the latest metrics of your tracked posts, summed by the UTC day each post was published. A post adds all of its latest metrics to its publish day, even when the views or likes came on later days.
  *
@@ -1797,7 +1928,7 @@ export const analyticsListConnectionHistoryQueryKey = (options: Options<Analytic
 /**
  * List the daily history of a connection
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the days of the platform account of a connection that Postrun read, newest first. Postrun reads TikTok, Instagram and Facebook Page connections once a day.
  *
@@ -1821,7 +1952,7 @@ export const analyticsListConnectionHistoryInfiniteQueryKey = (options: Options<
 /**
  * List the daily history of a connection
  *
- * **Authentication.** A secret key, or a frontend token that covers the profile of the connection and grants `connections:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:read`.
  *
  * Returns the days of the platform account of a connection that Postrun read, newest first. Postrun reads TikTok, Instagram and Facebook Page connections once a day.
  *

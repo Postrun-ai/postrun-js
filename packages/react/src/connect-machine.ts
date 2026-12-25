@@ -2,7 +2,13 @@ import { AuthError } from '@nangohq/frontend';
 import pWaitFor, { TimeoutError } from 'p-wait-for';
 
 import { PostrunError } from '@postrun/js';
-import type { Connection, DiscoverableAccount } from '@postrun/js';
+import type {
+  ConnectLink,
+  ConnectSession,
+  Connection,
+  DiscoverableAccount,
+  PostrunErrorCode,
+} from '@postrun/js';
 
 /**
  * The pure orchestration behind the embedded (no-redirect) connect flow. It is
@@ -24,8 +30,10 @@ import type { Connection, DiscoverableAccount } from '@postrun/js';
 
 /** Why a connect attempt ended in `error` — actionable reasons for the host. */
 export type ConnectErrorReason =
-  | 'prepare_failed' // couldn't mint the connect session (BEFORE any OAuth popup)
-  | 'popup_blocked' // the browser blocked the OAuth popup
+  | 'prepare_failed' // couldn't create the link or start its session (BEFORE any OAuth popup)
+  | 'connect_link_expired' // the link or its sign-in session ran out
+  | 'connect_link_used' // another page redeemed the link, or it already connected an account
+  | 'connect_link_invalid' // the API knows no link with this code
   | 'auth_failed' // the Nango grant failed (bad token, validation, unknown)
   | 'connection_not_found' // we couldn't read back the connection the grant made
   | 'select_failed' // discovery/selection failed (and isn't reauth)
@@ -88,9 +96,8 @@ const failed = (reason: ConnectErrorReason): ConnectOutcome => ({
 function outcomeForAuthError(error: AuthError): ConnectOutcome {
   switch (error.type) {
     case 'window_closed':
-      return CANCELLED;
     case 'blocked_by_browser':
-      return failed('popup_blocked');
+      return CANCELLED;
     case 'missing_auth_token':
     case 'invalid_host_url':
     case 'missing_credentials':
@@ -100,6 +107,52 @@ function outcomeForAuthError(error: AuthError): ConnectOutcome {
     case 'resource_capped':
     case 'unknown_error':
       return failed('auth_failed');
+  }
+}
+
+export interface ConnectSessionDeps {
+  /** Create the connect link (`connectionsConnect` or `connectionsReconnect`). */
+  readonly openLink: () => Promise<ConnectLink>;
+  /** Redeem the link's code (`connectionsRedeem`) with this page's claim. */
+  readonly redeem: (connectCode: string) => Promise<ConnectSession>;
+}
+
+export type ConnectSessionOutcome =
+  | { ok: true; session: ConnectSession }
+  | { ok: false; reason: ConnectErrorReason };
+
+const REDEEM_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
+  connect_link_expired: 'connect_link_expired',
+  connect_link_used: 'connect_link_used',
+  not_found: 'connect_link_invalid',
+  validation_failed: 'connect_link_invalid',
+};
+
+/**
+ * Create a connect link and redeem it, so the Nango session is held before the
+ * click. Never throws. A failed redeem maps its API code onto a reason;
+ * `connect_session_unavailable` and any other failure is `prepare_failed`.
+ */
+export async function openConnectSession(
+  deps: ConnectSessionDeps,
+): Promise<ConnectSessionOutcome> {
+  let link: ConnectLink;
+
+  try {
+    link = await deps.openLink();
+  } catch {
+    return { ok: false, reason: 'prepare_failed' };
+  }
+
+  try {
+    return { ok: true, session: await deps.redeem(link.connect_code) };
+  } catch (error) {
+    const reason =
+      error instanceof PostrunError && error.code
+        ? REDEEM_FAILURES[error.code]
+        : undefined;
+
+    return { ok: false, reason: reason ?? 'prepare_failed' };
   }
 }
 

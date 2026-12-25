@@ -43,6 +43,9 @@ export const zErrorCode = z.enum([
     'connection_not_pending',
     'not_implemented',
     'connection_discovery_failed',
+    'connect_link_expired',
+    'connect_link_used',
+    'connect_session_unavailable',
     'tiktok_creator_info_unavailable',
     'tiktok_analytics_unavailable',
     'instagram_analytics_unavailable',
@@ -585,6 +588,61 @@ export const zProfile = z.object({
 });
 
 /**
+ * The profiles the token can reach. `profile_ids`: the profiles whose IDs are in `values`. Each ID must belong to a profile in your account. `external_id`: the profiles whose `external_id` is in `values`, checked on every request, so a profile you create or relabel later with a listed `external_id` is included. `all`: every profile in your account, including profiles you create later. Only an `all` token can create a profile or change a profile's `external_id`.
+ */
+export const zProfileScope = z.union([
+    z.object({
+        type: z.literal('profile_ids'),
+        values: z.array(z.string()).min(1).max(100)
+    }),
+    z.object({
+        type: z.literal('external_id'),
+        values: z.array(z.string().min(1).max(255)).min(1).max(50)
+    }),
+    z.object({
+        type: z.literal('all')
+    })
+]);
+
+/**
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes neither `delete` nor `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ */
+export const zTokenScopes = z.array(z.enum([
+    'profiles:read',
+    'profiles:write',
+    'profiles:delete',
+    'connections:read',
+    'connections:write',
+    'connections:delete',
+    'posts:read',
+    'posts:write',
+    'posts:delete',
+    'posts:approve',
+    'media:read',
+    'media:write',
+    'media:delete'
+])).min(1);
+
+/**
+ * An agent token, without its secret value. Postrun returns the token itself only when it is created.
+ */
+export const zAgentToken = z.object({
+    object: z.literal('agent_token'),
+    id: z.string(),
+    name: z.string().nullable(),
+    status: z.enum([
+        'active',
+        'expired',
+        'revoked'
+    ]),
+    profile_scope: zProfileScope,
+    scopes: zTokenScopes,
+    expires_at: z.iso.datetime({ offset: true }),
+    revoked_at: z.iso.datetime({ offset: true }).nullable(),
+    created_at: z.iso.datetime({ offset: true })
+});
+
+/**
  * Where a post stands in approval. `pending`: waiting for a decision. `approved`: approved, so it can publish. `rejected`: rejected, so it does not publish.
  */
 export const zPostApprovalStatus = z.enum([
@@ -1039,15 +1097,34 @@ export const zDiscoverableAccount = z.object({
 });
 
 /**
- * A connect session lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or pass the session to the embedded connect flow in `@postrun/react`.
+ * A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ */
+export const zConnectLink = z.object({
+    hosted_connect_url: z.string(),
+    connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    expires_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
  */
 export const zConnectSession = z.object({
-    hosted_connect_url: z.string(),
-    connect_token: z.string(),
     connect_session_token: z.string(),
-    provider_config_key: z.string(),
     connect_host: z.string(),
-    expires_at: z.iso.datetime({ offset: true })
+    provider_config_key: z.string(),
+    session_expires_at: z.iso.datetime({ offset: true }),
+    connect_token: z.string(),
+    profile_id: z.string(),
+    platform: z.enum([
+        'x',
+        'linkedin',
+        'facebook_page',
+        'instagram',
+        'tiktok',
+        'youtube'
+    ]),
+    connection_id: z.string().nullable(),
+    return_url: z.url().max(2048).nullable()
 });
 
 export const zWebhookEventTypeList = z.object({
@@ -1089,6 +1166,7 @@ export const zRequestLog = z.object({
     object: z.literal('request_log'),
     source: z.enum([
         'api',
+        'dashboard',
         'mcp',
         'scheduler'
     ]),
@@ -1163,6 +1241,7 @@ export const zRequestLogSummary = z.object({
     object: z.literal('request_log'),
     source: z.enum([
         'api',
+        'dashboard',
         'mcp',
         'scheduler'
     ]),
@@ -2003,6 +2082,42 @@ export const zMetadataPatch = z.record(z.string(), z.union([
 ]).nullable());
 
 /**
+ * Colours for the hosted connect page.
+ */
+export const zConnectBrandingColors = z.object({
+    background: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional(),
+    button: z.string().regex(/^#[0-9A-Fa-f]{6}$/).optional()
+});
+
+/**
+ * How the hosted connect page looks. Every field is optional, and a field you leave out uses Postrun's neutral theme. The page and its expired-link message both use it.
+ */
+export const zConnectBranding = z.object({
+    display_name: z.string().min(1).max(60).optional(),
+    logo_url: z.url().max(2048).optional(),
+    icon_url: z.url().max(2048).optional(),
+    appearance: z.enum([
+        'auto',
+        'light',
+        'dark'
+    ]).optional().default('auto'),
+    colors: zConnectBrandingColors.optional(),
+    dark_colors: zConnectBrandingColors.optional(),
+    radius: z.enum([
+        'none',
+        'small',
+        'medium',
+        'large',
+        'pill'
+    ]).optional().default('medium'),
+    links: z.object({
+        terms_url: z.url().max(2048).optional(),
+        privacy_url: z.url().max(2048).optional(),
+        support_url: z.url().max(2048).optional()
+    }).optional()
+});
+
+/**
  * The same six metrics for a post on any platform, taken from its platform’s own metrics, so posts can be sorted and summed together. A metric the platform did not report is null.
  */
 export const zPostMetricSummary = z.object({
@@ -2357,7 +2472,10 @@ export const zConnectionsConnectBody = z.object({
         'tiktok',
         'youtube'
     ]),
-    return_url: z.url().max(2048).optional()
+    return_url: z.url().max(2048).optional(),
+    ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
+    locale: z.string().max(35).optional().default('auto'),
+    branding: zConnectBranding.optional()
 });
 
 export const zConnectionsConnectHeaders = z.object({
@@ -2371,10 +2489,13 @@ export const zConnectionsConnectPath = z.object({
 /**
  * Successful response.
  */
-export const zConnectionsConnectResponse = zConnectSession;
+export const zConnectionsConnectResponse = zConnectLink;
 
 export const zConnectionsReconnectBody = z.object({
-    return_url: z.url().max(2048).optional()
+    return_url: z.url().max(2048).optional(),
+    ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
+    locale: z.string().max(35).optional().default('auto'),
+    branding: zConnectBranding.optional()
 });
 
 export const zConnectionsReconnectHeaders = z.object({
@@ -2388,7 +2509,20 @@ export const zConnectionsReconnectPath = z.object({
 /**
  * Successful response.
  */
-export const zConnectionsReconnectResponse = zConnectSession;
+export const zConnectionsReconnectResponse = zConnectLink;
+
+/**
+ * The code of a connect link and the claim of the browser that continues from it.
+ */
+export const zConnectionsRedeemBody = z.object({
+    connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/)
+});
+
+/**
+ * Successful response.
+ */
+export const zConnectionsRedeemResponse = zConnectSession;
 
 export const zConnectionsGetAnalyticsPath = z.object({
     id: z.string()
@@ -2854,9 +2988,18 @@ export const zPostsRejectResponse = zPostWriteResult;
 
 export const zPostsValidateBody = z.object({
     profile_id: z.string(),
-    variants: z.array(zPostVariantInput).min(1),
     publish: z.enum(['now', 'schedule']).optional().default('now'),
-    schedule_at: z.iso.datetime({ offset: true }).optional()
+    schedule_at: z.iso.datetime({ offset: true }).optional(),
+    external_id: z.string().min(1).max(255).optional(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])).optional(),
+    tags: z.array(z.string()).optional(),
+    notes: z.string().optional(),
+    dry_run: z.boolean().optional().default(false),
+    variants: z.array(zPostVariantInput).min(1)
 });
 
 /**
@@ -3030,6 +3173,7 @@ export const zLogsListQuery = z.object({
     offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
     profile_id: z.string().optional(),
     connection_id: z.string().optional(),
+    post_id: z.string().optional(),
     platform: z.enum([
         'x',
         'linkedin',
@@ -3041,6 +3185,7 @@ export const zLogsListQuery = z.object({
     status: z.enum(['success', 'error']).optional(),
     source: z.enum([
         'api',
+        'dashboard',
         'mcp',
         'scheduler'
     ]).optional(),
@@ -3237,49 +3382,72 @@ export const zWebhooksPingResponse = z.object({
     id: z.string()
 });
 
-/**
- * The profiles, scopes and lifetime of a new frontend token.
- */
-export const zTokensMintBody = z.object({
-    profile_scope: z.union([
-        z.object({
-            type: z.literal('profile_ids'),
-            values: z.array(z.string()).min(1).max(100)
-        }),
-        z.object({
-            type: z.literal('external_id'),
-            values: z.array(z.string().min(1).max(255)).min(1).max(50)
-        }),
-        z.object({
-            type: z.literal('all')
-        })
-    ]),
-    scopes: z.array(z.enum([
-        'profiles:read',
-        'profiles:write',
-        'profiles:delete',
-        'connections:read',
-        'connections:write',
-        'connections:delete',
-        'posts:read',
-        'posts:write',
-        'posts:delete',
-        'posts:approve',
-        'media:read',
-        'media:write',
-        'media:delete'
-    ])).min(1),
-    ttl_seconds: z.int().gte(60).lte(1800).optional().default(900)
+export const zTokensListQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0)
 });
 
 /**
- * A new frontend token and when it expires.
+ * Successful response.
+ */
+export const zTokensListResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zAgentToken),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+/**
+ * The type, profiles, scopes and lifetime of a new token.
+ */
+export const zTokensMintBody = z.union([
+    z.object({
+        type: z.literal('frontend').optional().default('frontend'),
+        profile_scope: zProfileScope,
+        scopes: zTokenScopes,
+        ttl_seconds: z.int().gte(60).lte(1800).optional().default(900)
+    }),
+    z.object({
+        type: z.literal('agent'),
+        name: z.string().min(1).max(100).optional(),
+        profile_scope: zProfileScope,
+        scopes: zTokenScopes,
+        ttl_seconds: z.int().gte(60).lte(2592000).optional().default(1800)
+    })
+]);
+
+/**
+ * A new token and when it expires.
  */
 export const zTokensMintResponse = z.object({
     id: z.string(),
     token: z.string(),
     expires_at: z.iso.datetime({ offset: true })
 });
+
+export const zTokensGetPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zTokensGetResponse = zAgentToken;
+
+export const zTokensRevokeHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zTokensRevokePath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zTokensRevokeResponse = zAgentToken;
 
 export const zAnalyticsListPostsQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),

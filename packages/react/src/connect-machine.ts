@@ -3,10 +3,10 @@ import pWaitFor, { TimeoutError } from 'p-wait-for';
 
 import { PostrunError } from '@postrun/js';
 import type {
-  ConnectLink,
   ConnectSession,
   Connection,
   DiscoverableAccount,
+  Link,
   PostrunErrorCode,
 } from '@postrun/js';
 
@@ -31,9 +31,10 @@ import type {
 /** Why a connect attempt ended in `error` — actionable reasons for the host. */
 export type ConnectErrorReason =
   | 'prepare_failed' // couldn't create the link or start its session (BEFORE any OAuth popup)
-  | 'connect_link_expired' // the link or its sign-in session ran out
-  | 'connect_link_used' // another page redeemed the link, or it already connected an account
-  | 'connect_link_invalid' // the API knows no link with this code
+  | 'link_expired' // the link can start no more sign-ins
+  | 'link_used' // the link already connected an account on this platform
+  | 'link_revoked' // the link was revoked
+  | 'link_invalid' // the API knows no such link
   | 'auth_failed' // the Nango grant failed (bad token, validation, unknown)
   | 'connection_not_found' // we couldn't read back the connection the grant made
   | 'select_failed' // discovery/selection failed (and isn't reauth)
@@ -112,31 +113,33 @@ function outcomeForAuthError(error: AuthError): ConnectOutcome {
 
 export interface ConnectSessionDeps {
   /** Create the connect link (`connectionsConnect` or `connectionsReconnect`). */
-  readonly openLink: () => Promise<ConnectLink>;
-  /** Redeem the link's code (`connectionsRedeem`) with this page's claim. */
-  readonly redeem: (connectCode: string) => Promise<ConnectSession>;
+  readonly openLink: () => Promise<Link>;
+  /** Start the link's sign-in session (`linksCreateConnectSession`). */
+  readonly startSession: (linkId: string) => Promise<ConnectSession>;
 }
 
 export type ConnectSessionOutcome =
   | { ok: true; session: ConnectSession }
   | { ok: false; reason: ConnectErrorReason };
 
-const REDEEM_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
-  connect_link_expired: 'connect_link_expired',
-  connect_link_used: 'connect_link_used',
-  not_found: 'connect_link_invalid',
-  validation_failed: 'connect_link_invalid',
+const SESSION_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
+  link_expired: 'link_expired',
+  link_used: 'link_used',
+  link_revoked: 'link_revoked',
+  not_found: 'link_invalid',
+  validation_failed: 'link_invalid',
 };
 
 /**
- * Create a connect link and redeem it, so the Nango session is held before the
- * click. Never throws. A failed redeem maps its API code onto a reason;
- * `connect_session_unavailable` and any other failure is `prepare_failed`.
+ * Create a connect link and start its sign-in session, so the Nango session is
+ * held before the click. Never throws. A refused session maps its API code onto
+ * a reason; `connect_session_unavailable` and any other failure is
+ * `prepare_failed`.
  */
 export async function openConnectSession(
   deps: ConnectSessionDeps,
 ): Promise<ConnectSessionOutcome> {
-  let link: ConnectLink;
+  let link: Link;
 
   try {
     link = await deps.openLink();
@@ -145,11 +148,11 @@ export async function openConnectSession(
   }
 
   try {
-    return { ok: true, session: await deps.redeem(link.connect_code) };
+    return { ok: true, session: await deps.startSession(link.id) };
   } catch (error) {
     const reason =
       error instanceof PostrunError && error.code
-        ? REDEEM_FAILURES[error.code]
+        ? SESSION_FAILURES[error.code]
         : undefined;
 
     return { ok: false, reason: reason ?? 'prepare_failed' };

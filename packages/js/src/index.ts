@@ -35,7 +35,6 @@ export type {
   UpdateProfileInput,
   ConnectionList,
   ListConnectionsQuery,
-  ConnectablePlatform,
   DiscoverableAccountList,
   SelectAccountInput,
   XPostVariant,
@@ -66,8 +65,6 @@ export type {
 } from './resources';
 
 export { isPublished, failedVariants } from './resources';
-
-export { createConnectClaim } from './connect';
 
 export { parseFieldPath } from './field-path';
 export type { FieldPath } from './field-path';

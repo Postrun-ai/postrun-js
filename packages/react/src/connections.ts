@@ -6,18 +6,17 @@ import {
   connectionsConnect,
   connectionsDelete,
   connectionsReconnect,
-  connectionsRedeem,
   connectionsListAccounts,
   connectionsListByProfile,
   connectionsSelect,
-  createConnectClaim,
+  linksCreateConnectSession,
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
-  ConnectLink,
   Connection,
   ConnectionStatus,
   DiscoverableAccount,
+  Link,
   SelectAccountInput,
 } from '@postrun/js';
 import {
@@ -70,8 +69,8 @@ export interface UseConnectParams {
    * stays in the `cancelled` phase; call `reset()` to re-arm for another try. */
   onCancelled?: () => void;
   /**
-   * Create and redeem the connect link on mount (default `true`), so the Nango
-   * session is held before the click. Keep it `true` for a dedicated "Connect X"
+   * Create the connect link and start its sign-in session on mount (default
+   * `true`), so the Nango session is held before the click. Keep it `true` for a dedicated "Connect X"
    * button. Set it `false` for a MULTI-platform picker — then call `prepare()`
    * on the platform button's `onPointerEnter`/`onFocus` so only the platform the
    * user is about to click gets a link (not all of them on open). The popup
@@ -108,8 +107,8 @@ export interface UseConnectResult {
    */
   start: () => void;
   /**
-   * Create and redeem the connect link ahead of the click, so the Nango session
-   * is held. Idempotent (a no-op if a session is already held or one is being
+   * Create the connect link and start its sign-in session ahead of the click,
+   * so the Nango session is held. Idempotent (a no-op if a session is already held or one is being
    * opened). Only needed with `prepareOnMount: false` — call it on the button's
    * `onPointerEnter`/`onFocus`.
    */
@@ -134,7 +133,7 @@ interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
   /** Changes when the session must be minted again (the platform, or the
    * connection being reconnected). */
   readonly sessionKey: string;
-  readonly openLink: () => Promise<{ data: ConnectLink }>;
+  readonly openLink: () => Promise<{ data: Link }>;
   readonly reconnecting: boolean;
 }
 
@@ -151,15 +150,15 @@ interface HeldSession {
  * inside the host app via `state.accounts` + `select()`. White-label, one click.
  *
  * The Plaid pattern: on mount (and on `reset`) the hook creates a connect link
- * and redeems its `connect_code` (`POST /v1/connect/redeem`) with a fresh claim,
- * so the Nango session is held before the click. `nango.auth()` opens its popup
+ * and starts its sign-in session (`POST /v1/links/{id}/connect/sessions`) with
+ * your frontend token, so the Nango session is held before the click. `nango.auth()` opens its popup
  * synchronously — fetching the session in the click would push `window.open`
  * out of the user gesture and the browser would block the popup. `start()`
  * therefore fires `nango.auth()` with the already-held token and zero `await`
  * before it.
  *
- * The hosted `/connect` page remains the fallback for callers NOT using this SDK
- * (a plain link to `hosted_connect_url`); this hook never redirects.
+ * The hosted connect page remains the fallback for callers NOT using this SDK
+ * (a plain link to the link's `url`); this hook never redirects.
  */
 export function useConnect({
   platform,
@@ -174,7 +173,7 @@ export function useConnect({
       connectionsConnect({
         client,
         path: { id: params.profileId },
-        body: { platform },
+        body: { platforms: [platform] },
       }),
   });
 }
@@ -276,11 +275,12 @@ function useConnectFlow({
 
     void openConnectSession({
       openLink: async () => (await openLinkRef.current()).data,
-      redeem: async (connectCode) =>
+      startSession: async (linkId) =>
         (
-          await connectionsRedeem({
+          await linksCreateConnectSession({
             client,
-            body: { connect_code: connectCode, claim: createConnectClaim() },
+            path: { id: linkId },
+            body: {},
           })
         ).data,
     }).then((outcome) => {

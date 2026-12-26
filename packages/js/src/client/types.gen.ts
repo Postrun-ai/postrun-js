@@ -1695,7 +1695,7 @@ export type Operation = {
 };
 
 /**
- * An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references.
+ * An operation detail describes how to call one endpoint that your credential can call: its parameters, request body, success status and errors. Every JSON Schema in it is complete, with no references.
  */
 export type OperationDetail = {
     /**
@@ -1775,20 +1775,15 @@ export type OperationDetail = {
         [key: string]: unknown;
     } | null;
     /**
-     * The successful response of the endpoint.
+     * The HTTP status of a successful response.
      */
-    response: {
-        /**
-         * The HTTP status of a successful response.
-         */
-        status: number;
-        /**
-         * The JSON Schema of a successful response body. null when the response has no body.
-         */
-        schema: {
-            [key: string]: unknown;
-        } | null;
-    };
+    success_status: number;
+    /**
+     * The JSON Schema of a successful response body. null when the request does not send `include_response_schema` as true, or when the response has no body.
+     */
+    response_schema: {
+        [key: string]: unknown;
+    } | null;
     /**
      * The errors that the endpoint returns, one entry for each HTTP status. Every error body has the same fields.
      */
@@ -2730,7 +2725,7 @@ export type YouTubePostMetrics = {
         [key: string]: number;
     } | null;
     /**
-     * Share of signed-in viewers of each gender over the life of the video, from 0 to 1, keyed by `female`, `male` or `user_specified`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     * Share of signed-in viewers of each gender over the life of the video, from 0 to 1, keyed by YouTube’s gender value: "female", "male" or "genderUserSpecified". YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
      */
     audience_genders: {
         [key: string]: number;
@@ -2848,7 +2843,7 @@ export type YouTubeAccountMetrics = {
         [key: string]: number;
     } | null;
     /**
-     * Share of signed-in viewers of each gender of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by `female`, `male` or `user_specified`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     * Share of signed-in viewers of each gender of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by YouTube’s gender value: "female", "male" or "genderUserSpecified". YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
      */
     audience_genders: {
         [key: string]: number;
@@ -9299,7 +9294,7 @@ export type MediaCreateData = {
          */
         profile_id: string;
         /**
-         * A public HTTPS URL that Postrun downloads the file from. If Postrun cannot download the file, the media asset becomes `failed` with `error.code` `media_fetch_failed`. Omit `source_url` to upload the file yourself with the `upload` session.
+         * A public HTTPS URL that Postrun downloads the file from, for example `https://example.com/photo.jpg`. The URL must use port 443, the HTTPS default, and so must every URL it redirects to. If Postrun cannot download the file, the media asset becomes `failed` with `error.code` `media_fetch_failed`. Omit `source_url` to upload the file yourself with the `upload` session.
          */
         source_url?: string;
         /**
@@ -9809,6 +9804,515 @@ export type MediaCreateResponses = {
 };
 
 export type MediaCreateResponse = MediaCreateResponses[keyof MediaCreateResponses];
+
+export type MediaCreateUploadLinkData = {
+    /**
+     * The media asset to create for an upload link.
+     */
+    body: {
+        /**
+         * The ID of the profile that owns the media asset. A frontend token can create a media asset only in a profile that it covers.
+         */
+        profile_id: string;
+        /**
+         * The platforms to prepare the media asset for. Postrun checks the file against the rules of each platform, and `per_platform` has the result for each one. To publish the media asset on a platform, include the platform here. Omit `targets` to add platforms later with `PATCH /v1/media/{id}`.
+         */
+        targets?: Array<PostPlatform>;
+        /**
+         * If true, Postrun publishes the original file unchanged. Postrun still checks the file against the rules of each platform in `targets`, and reports each broken rule in that platform’s `warnings`. Every platform is `ready` once the media asset is `ready`, and the platform decides whether to accept the file. A rule for one type of post, such as the length of a story or a Facebook reel, still stops a post when it is scheduled or published. If false, Postrun converts the file where a platform requires it.
+         */
+        raw?: boolean;
+        /**
+         * Text that describes the media asset for people who cannot see it.
+         */
+        alt_text?: string;
+        /**
+         * Your own ID for the media asset, unique within the profile.
+         */
+        external_id?: string;
+        /**
+         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it.
+         */
+        metadata?: {
+            [key: string]: string | number | boolean;
+        };
+    };
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/media/upload-link';
+};
+
+export type MediaCreateUploadLinkErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    503: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'media_upload_init_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type MediaCreateUploadLinkError = MediaCreateUploadLinkErrors[keyof MediaCreateUploadLinkErrors];
+
+export type MediaCreateUploadLinkResponses = {
+    /**
+     * Successful response.
+     */
+    201: {
+        /**
+         * The ID of the media asset.
+         */
+        id: string;
+        /**
+         * The type of the object, always `media`.
+         */
+        object: 'media';
+        /**
+         * The ID of the profile that owns the media asset.
+         */
+        profile_id: string;
+        /**
+         * The type of file. Postrun sets it from the file itself, so you never send it. null until Postrun has read the file, and on a `failed` media asset whose file type Postrun does not support or could not identify.
+         */
+        kind: MediaKind | null;
+        /**
+         * The MIME type of the uploaded file, for example `video/mp4`. Postrun sets it from the file itself. null until Postrun has read the file, and on a `failed` media asset whose file type Postrun does not support or could not identify.
+         */
+        content_type: string | null;
+        status: MediaStatus;
+        /**
+         * How far Postrun has got with the file, for a progress bar. Branch on `status`, not on `progress`.
+         */
+        progress: {
+            stage: MediaStage;
+            /**
+             * An estimate of how far Postrun has got with the file, as a percentage. `percent` can go down.
+             */
+            percent: number;
+        };
+        /**
+         * Whether Postrun publishes the original file unchanged, as set by `raw` when the media asset was created.
+         */
+        raw: boolean;
+        /**
+         * Why the media asset failed. No platform can publish a failed media asset. null unless `status` is `failed`.
+         */
+        error: {
+            /**
+             * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
+             */
+            code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
+            /**
+             * What is wrong with the file, for a developer. Its text can change, so never parse it.
+             */
+            message: string;
+            /**
+             * What to change so that the file is accepted.
+             */
+            hint?: string;
+            /**
+             * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
+             */
+            allowed?: Array<string>;
+            /**
+             * What the file has, with its unit, such as `12.4 MB`.
+             */
+            got?: string;
+            /**
+             * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
+             */
+            display_error: string;
+        } | null;
+        /**
+         * Details that Postrun read from the uploaded file. null unless `status` is `ready`.
+         */
+        source: {
+            /**
+             * The format of the file. For an image, a GIF, a document or a caption file, the MIME type, for example `image/heic`. For a video, the container, for example `mp4` or `mov`.
+             */
+            format: string;
+            /**
+             * The size of the file, in bytes.
+             */
+            bytes: number;
+            /**
+             * The width of the file in pixels, as it displays. For a video, the rotation is applied. null for a document or a caption file, and when Postrun could not read the file.
+             */
+            width: number | null;
+            /**
+             * The height of the file in pixels, as it displays. For a video, the rotation is applied. null for a document or a caption file, and when Postrun could not read the file.
+             */
+            height: number | null;
+            /**
+             * The length of a video, in milliseconds. null for an image, a GIF, a document or a caption file, and for a video that does not state its length.
+             */
+            duration_ms: number | null;
+            /**
+             * Whether the image is animated, as an animated WebP or PNG is. Absent for a video, a GIF, a document or a caption file.
+             */
+            animated?: boolean;
+            /**
+             * The number of frames in the GIF. Absent for an image, a video, a document or a caption file.
+             */
+            frames?: number;
+        } | null;
+        /**
+         * Text that describes the media asset for people who cannot see it. null when the media asset has no alt text.
+         */
+        alt_text: string | null;
+        /**
+         * The result for each platform in the media asset’s targets, keyed by platform. A platform that is not a target is absent.
+         */
+        per_platform: {
+            x?: MediaPlatformEntry;
+            linkedin?: MediaPlatformEntry;
+            facebook_page?: MediaFacebookPageEntry;
+            instagram?: MediaInstagramEntry;
+            tiktok?: MediaPlatformEntry;
+            youtube?: MediaPlatformEntry;
+        };
+        /**
+         * Your own ID for the media asset, unique within its profile. null when you have not set one.
+         */
+        external_id: string | null;
+        /**
+         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it.
+         */
+        metadata: {
+            [key: string]: string | number | boolean;
+        };
+        /**
+         * When the media asset was created, as an ISO 8601 timestamp.
+         */
+        created_at: string;
+        /**
+         * When the media asset last changed, as an ISO 8601 timestamp.
+         */
+        updated_at: string;
+        /**
+         * An upload link lets a person upload the file of a media asset from a browser, on Postrun's hosted upload page.
+         */
+        upload_link: {
+            /**
+             * The URL of Postrun's hosted upload page for the media asset. Give it to the person who has the file. Anyone who opens it can upload one file until `expires_at`, without signing in, so share it only with that person and never log it.
+             */
+            hosted_upload_url: string;
+            /**
+             * When the upload link stops working, as an ISO 8601 timestamp, for example `2026-06-13T15:30:00Z`. It is 1 hour after the link was created. An upload that has not finished by then fails.
+             */
+            expires_at: string;
+        };
+    };
+};
+
+export type MediaCreateUploadLinkResponse = MediaCreateUploadLinkResponses[keyof MediaCreateUploadLinkResponses];
 
 export type MediaDeleteData = {
     body?: never;
@@ -25087,7 +25591,12 @@ export type OperationsGetData = {
          */
         id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, `response_schema` has the JSON Schema of the response body. If false, `response_schema` is null.
+         */
+        include_response_schema?: boolean;
+    };
     url: '/operations/{id}';
 };
 

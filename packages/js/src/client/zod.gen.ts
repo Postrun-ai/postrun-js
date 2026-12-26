@@ -751,7 +751,7 @@ export const zOperation = z.object({
 });
 
 /**
- * An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references.
+ * An operation detail describes how to call one endpoint that your credential can call: its parameters, request body, success status and errors. Every JSON Schema in it is complete, with no references.
  */
 export const zOperationDetail = z.object({
     object: z.literal('operation_detail'),
@@ -779,10 +779,8 @@ export const zOperationDetail = z.object({
         schema: z.record(z.string(), z.unknown())
     })),
     request_body: z.record(z.string(), z.unknown()).nullable(),
-    response: z.object({
-        status: z.int().gte(-9007199254740991).lte(9007199254740991),
-        schema: z.record(z.string(), z.unknown()).nullable()
-    }),
+    success_status: z.int().gte(-9007199254740991).lte(9007199254740991),
+    response_schema: z.record(z.string(), z.unknown()).nullable(),
     errors: z.array(z.object({
         status: z.int().gte(-9007199254740991).lte(9007199254740991),
         codes: z.array(zErrorCode)
@@ -2788,6 +2786,115 @@ export const zMediaCreateResponse = z.object({
     }).nullable()
 });
 
+/**
+ * The media asset to create for an upload link.
+ */
+export const zMediaCreateUploadLinkBody = z.object({
+    profile_id: z.string(),
+    targets: z.array(zPostPlatform).min(1).optional(),
+    raw: z.boolean().optional().default(false),
+    alt_text: z.string().max(1000).optional(),
+    external_id: z.string().min(1).max(255).optional(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])).optional()
+});
+
+export const zMediaCreateUploadLinkHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zMediaCreateUploadLinkResponse = z.object({
+    id: z.string(),
+    object: z.literal('media'),
+    profile_id: z.string(),
+    kind: zMediaKind.nullable(),
+    content_type: z.string().nullable(),
+    status: zMediaStatus,
+    progress: z.object({
+        stage: zMediaStage,
+        percent: z.int().gte(0).lte(100)
+    }),
+    raw: z.boolean(),
+    error: z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages',
+            'media_caption_invalid'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    }).nullable(),
+    source: z.object({
+        format: z.string(),
+        bytes: z.int().gte(0).lte(9007199254740991),
+        width: z.int().gt(0).lte(9007199254740991).nullable(),
+        height: z.int().gt(0).lte(9007199254740991).nullable(),
+        duration_ms: z.int().gte(0).lte(9007199254740991).nullable(),
+        animated: z.boolean().optional(),
+        frames: z.int().gte(0).lte(9007199254740991).optional()
+    }).nullable(),
+    alt_text: z.string().max(1000).nullable(),
+    per_platform: z.object({
+        x: zMediaPlatformEntry.optional(),
+        linkedin: zMediaPlatformEntry.optional(),
+        facebook_page: zMediaFacebookPageEntry.optional(),
+        instagram: zMediaInstagramEntry.optional(),
+        tiktok: zMediaPlatformEntry.optional(),
+        youtube: zMediaPlatformEntry.optional()
+    }),
+    external_id: z.string().nullable(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])),
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true }),
+    upload_link: z.object({
+        hosted_upload_url: z.url(),
+        expires_at: z.iso.datetime({ offset: true })
+    })
+});
+
 export const zMediaDeleteHeaders = z.object({
     'Idempotency-Key': z.string().min(1).max(255).optional()
 });
@@ -3684,6 +3791,10 @@ export const zOperationsListResponse = z.object({
 
 export const zOperationsGetPath = z.object({
     id: z.string()
+});
+
+export const zOperationsGetQuery = z.object({
+    include_response_schema: z.boolean().optional().default(false)
 });
 
 /**

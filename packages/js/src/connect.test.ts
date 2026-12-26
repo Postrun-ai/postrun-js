@@ -1,9 +1,21 @@
 import { expect, test } from 'vitest';
 
 import { zConnectionsRedeemBody } from './client/zod.gen';
-import { createConnectClaim } from './connect';
+import {
+  createConnectClaim,
+  type HostedConnectResult,
+  parseConnectMessage,
+  parseConnectReturnUrl,
+} from './connect';
 
 const CONNECT_CODE = 'a'.repeat(43);
+
+const RESULTS: HostedConnectResult[] = [
+  { platform: 'linkedin', status: 'connected_active', connection_id: 'conn_1' },
+  { platform: 'x', status: 'not_connected' },
+  { platform: 'instagram', status: 'disconnected', connection_id: 'conn_2' },
+  { platform: 'tiktok', status: 'error', reason: 'connect_link_expired' },
+];
 
 test('a claim is a redeem body the API accepts', () => {
   const body = {
@@ -17,4 +29,34 @@ test('a claim is a redeem body the API accepts', () => {
 
 test('each claim is new', () => {
   expect(createConnectClaim()).not.toBe(createConnectClaim());
+});
+
+test('a popup message from the hosted page reads as one result per network', () => {
+  expect(
+    parseConnectMessage({ source: 'postrun:connect', results: RESULTS }),
+  ).toEqual(RESULTS);
+});
+
+test.each([
+  ['another source', { source: 'other', results: RESULTS }],
+  ['no results', { source: 'postrun:connect', results: [] }],
+  ['an unknown status', { source: 'postrun:connect', results: [{ platform: 'x', status: 'done' }] }],
+  ['not an object', 'postrun:connect'],
+])('a message with %s is not a connect result', (_case, data) => {
+  expect(parseConnectMessage(data)).toBeNull();
+});
+
+test('a return URL keeps its own parameters and reads its results', () => {
+  const url = new URL('https://app.example.com/done?tab=accounts#top');
+  url.searchParams.set('results', JSON.stringify(RESULTS));
+
+  expect(parseConnectReturnUrl(url.toString())).toEqual(RESULTS);
+});
+
+test.each([
+  ['no results', 'https://app.example.com/done'],
+  ['results that are not JSON', 'https://app.example.com/done?results=%7Bnope'],
+  ['an old single status', 'https://app.example.com/done?status=connected_active&connection_id=conn_1'],
+])('a return URL with %s reads as null', (_case, url) => {
+  expect(parseConnectReturnUrl(url)).toBeNull();
 });

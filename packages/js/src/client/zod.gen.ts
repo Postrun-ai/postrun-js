@@ -46,6 +46,7 @@ export const zErrorCode = z.enum([
     'connect_link_expired',
     'connect_link_used',
     'connect_session_unavailable',
+    'connect_browser_unverified',
     'tiktok_creator_info_unavailable',
     'tiktok_analytics_unavailable',
     'instagram_analytics_unavailable',
@@ -2622,7 +2623,8 @@ export const zConnectionsRedeemBody = z.object({
     connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
     claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
     platform: zConnectablePlatform.optional(),
-    connection_id: z.string().optional()
+    connection_id: z.string().optional(),
+    browser_check_token: z.string().min(1).max(2048).optional()
 });
 
 /**

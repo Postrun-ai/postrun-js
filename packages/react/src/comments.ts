@@ -266,13 +266,15 @@ export function useDeleteComment(target: CommentsTarget) {
 
 /** Whether the connected account wrote the comment. */
 export function isOwnComment(
-  platform: 'facebook_page' | 'instagram',
+  platform: 'facebook_page' | 'instagram' | 'youtube',
   comment: PostComment,
 ): boolean {
-  // A Page can edit only its own comments. Instagram always displays the
-  // account's own comments, so they can't be hidden:
+  // A Page or a channel can edit only its own comments:
+  // https://developers.google.com/youtube/v3/docs/comments/update
+  // Instagram always displays the account's own comments, so they can't be
+  // hidden:
   // https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-comment/
-  return platform === 'facebook_page'
-    ? comment.supported_actions.includes('edit')
-    : !comment.supported_actions.includes('hide');
+  return platform === 'instagram'
+    ? !comment.supported_actions.includes('hide')
+    : comment.supported_actions.includes('edit');
 }

@@ -489,4 +489,6 @@ test('isOwnComment reads ownership from the supported actions', () => {
   expect(isOwnComment('facebook_page', unhideable)).toBe(false);
   expect(isOwnComment('instagram', unhideable)).toBe(true);
   expect(isOwnComment('instagram', hideable)).toBe(false);
+  expect(isOwnComment('youtube', own)).toBe(true);
+  expect(isOwnComment('youtube', unhideable)).toBe(false);
 });

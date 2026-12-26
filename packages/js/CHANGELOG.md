@@ -1,5 +1,11 @@
 # @postrun/js
 
+## 6.7.1
+
+### Patch Changes
+
+- `isOwnComment` accepts `youtube`. A YouTube comment is the channel's own when its `supported_actions` has `edit`.
+
 ## 6.7.0
 
 ### Minor Changes

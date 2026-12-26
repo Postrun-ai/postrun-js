@@ -39,6 +39,10 @@ const TIKTOK_POST: TikTokPostMetrics = {
   full_video_watched_rate: 0.0237,
   new_followers: 1,
   profile_views: null,
+  impression_sources: null,
+  audience_countries: null,
+  audience_types: null,
+  video_view_retention: null,
 };
 
 const INSTAGRAM_REEL: InstagramPostMetrics = {
@@ -94,6 +98,10 @@ const YOUTUBE_VIDEO: YouTubePostMetrics = {
     subscribers_lost: 1,
     videos_added_to_playlists: 6,
   },
+  audience_ages: null,
+  audience_genders: null,
+  views_by_country: null,
+  video_view_retention: null,
 };
 
 const labels = (rows: ReadonlyArray<{ label: string }>) =>
@@ -375,6 +383,10 @@ describe('accountMetricRows', () => {
         following_count: 30,
         total_likes: 9800,
         videos_count: 42,
+        audience_ages: null,
+        audience_genders: null,
+        audience_countries: null,
+        audience_cities: null,
         daily: [],
       }),
     ).toEqual([
@@ -451,6 +463,9 @@ describe('accountMetricRows', () => {
           view_count: 987_654,
           video_count: null,
         },
+        audience_ages: null,
+        audience_genders: null,
+        views_by_country: null,
         daily: [],
         daily_by_content_type: [],
       }),
@@ -529,6 +544,10 @@ describe('accountTrend', () => {
         following_count: null,
         total_likes: null,
         videos_count: null,
+        audience_ages: null,
+        audience_genders: null,
+        audience_countries: null,
+        audience_cities: null,
         daily: [
           tiktokDay('2026-10-01', 0),
           tiktokDay('2026-10-02', null),
@@ -614,6 +633,9 @@ describe('accountTrend', () => {
   const CHANNEL: YouTubeAccountMetrics = {
     platform: 'youtube',
     statistics: { subscriber_count: null, view_count: null, video_count: null },
+    audience_ages: null,
+    audience_genders: null,
+    views_by_country: null,
     daily: [youtubeDay('2026-10-12', 100), youtubeDay('2026-10-13', 900)],
     daily_by_content_type: [
       { ...youtubeDay('2026-10-12', 100), content_type: 'VIDEO_ON_DEMAND' },

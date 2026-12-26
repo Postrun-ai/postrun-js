@@ -22,8 +22,9 @@ vi.mock('@nangohq/frontend', async (importOriginal) => {
 });
 
 const LINK = {
-  hosted_connect_url: `https://postrun.ai/connect?connect_code=${'c'.repeat(43)}`,
-  connect_code: 'c'.repeat(43),
+  id: 'link_1',
+  kind: 'connect',
+  url: `https://postrun.ai/connect?code=${'c'.repeat(43)}`,
   expires_at: '2026-01-01T00:10:00Z',
 };
 
@@ -32,7 +33,6 @@ const SESSION = {
   connect_host: 'https://auth.postrun.ai',
   provider_config_key: 'twitter-v2',
   session_expires_at: '2026-01-01T00:30:00Z',
-  connect_token: 'eyJ.scoped.token',
   profile_id: 'prof_1',
   platform: 'x',
   connection_id: null,
@@ -77,7 +77,7 @@ test('<Connect> render-prop drives a single-account connect → onConnected', as
       const { pathname } = new URL(request.url);
       if (request.method === 'POST' && pathname.endsWith('/connect'))
         return json(LINK, 201);
-      if (request.method === 'POST' && pathname.endsWith('/connect/redeem'))
+      if (request.method === 'POST' && pathname.endsWith('/links/link_1/connect/sessions'))
         return json(SESSION);
       if (request.method === 'GET' && pathname.endsWith('/connections'))
         return json({
@@ -132,7 +132,7 @@ test('<Connect> exposes the account picker, and select() activates', async () =>
       const { pathname } = new URL(request.url);
       if (request.method === 'POST' && pathname.endsWith('/connect'))
         return json(LINK, 201);
-      if (request.method === 'POST' && pathname.endsWith('/connect/redeem'))
+      if (request.method === 'POST' && pathname.endsWith('/links/link_1/connect/sessions'))
         return json(SESSION);
       if (request.method === 'GET' && pathname.endsWith('/connections'))
         return json({

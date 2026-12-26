@@ -3043,7 +3043,7 @@ export type ConnectLink = {
      */
     hosted_connect_url: string;
     /**
-     * The one-time code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.
+     * The code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.
      */
     connect_code: string;
     /**
@@ -3080,10 +3080,7 @@ export type ConnectSession = {
      * The ID of the profile that the connection will belong to.
      */
     profile_id: string;
-    /**
-     * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
-     */
-    platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+    platform: ConnectablePlatform;
     /**
      * The ID of the connection that this session reconnects: the `connection_id` you sent, or the connection of a link from `POST /v1/connections/{id}/reconnect`. null when the session connects a new platform account.
      */
@@ -3506,6 +3503,11 @@ export type CommentAction = 'reply' | 'edit' | 'hide' | 'delete';
  * The status of the connection. `pending`: your user authorized the platform, and no platform account is chosen yet. `active`: a platform account is chosen and its authorization works. `needs_reauth`: the authorization for the platform account stopped working, and publishing through the connection fails.
  */
 export type ConnectionStatus = 'pending' | 'active' | 'needs_reauth';
+
+/**
+ * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+ */
+export type ConnectablePlatform = 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
 
 /**
  * Who can view a TikTok photo post. `PUBLIC_TO_EVERYONE`: everyone, on or off TikTok. `MUTUAL_FOLLOW_FRIENDS`: the account's friends, the followers it follows back. `FOLLOWER_OF_CREATOR`: the followers of a private account. `SELF_ONLY`: only the account.
@@ -7723,7 +7725,7 @@ export type ConnectionsConnectData = {
         /**
          * The platforms your user can connect with this link, 1 to 6 different ones, in the order the hosted connect page lists them. Your user can connect one platform account on each.
          */
-        platforms: Array<'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube'>;
+        platforms: Array<ConnectablePlatform>;
         /**
          * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
          */
@@ -7738,7 +7740,7 @@ export type ConnectionsConnectData = {
         locale?: string;
         branding?: ConnectBranding;
         /**
-         * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does. Defaults to `false`. Setting it to `true` needs a secret key, or a token that grants `connections:delete`.
+         * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does.
          */
         allow_disconnect?: boolean;
     };
@@ -8048,7 +8050,7 @@ export type ConnectionsReconnectData = {
         locale?: string;
         branding?: ConnectBranding;
         /**
-         * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does. Defaults to `false`. Setting it to `true` needs a secret key, or a token that grants `connections:delete`.
+         * Whether your user can disconnect this connection from the hosted connect page. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does.
          */
         allow_disconnect?: boolean;
     };
@@ -8348,19 +8350,16 @@ export type ConnectionsRedeemData = {
      */
     body: {
         /**
-         * The one-time code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.
+         * The code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.
          */
         connect_code: string;
         /**
          * A random value that your page makes once and keeps for this link: 32 random bytes, as 43 base64url characters. The first redeem stores it, and later redeems of the link must send the same value.
          */
         claim: string;
+        platform?: ConnectablePlatform;
         /**
-         * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
-         */
-        platform?: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
-        /**
-         * The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on the platform you sign in to. Your user must authorize the same platform account again.
+         * The ID of a connection to reconnect instead of connecting a new platform account. On a link from `POST /v1/profiles/{id}/connect`, it must belong to the link's profile and be on the platform you sign in to. On a link from `POST /v1/connections/{id}/reconnect`, you can leave it out, and if you send it, it must be that connection's ID. Your user must authorize the same platform account again.
          */
         connection_id?: string;
     };

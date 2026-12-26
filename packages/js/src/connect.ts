@@ -6,8 +6,9 @@ import { zConnectionsConnectBody } from './client/zod.gen';
 /**
  * A new `claim` for `connectionsRedeem` (`POST /v1/connect/redeem`): 43 random
  * base64url characters. Make one per connect link and keep it while the page
- * lives. Redeeming the link again with the same claim returns the same session;
- * any other claim gets `connect_link_used`.
+ * lives. The first redeem stores the claim, and later redeems of the link must
+ * send the same claim or they receive `connect_link_used`; redeeming the same
+ * in-progress platform replays its session.
  */
 export function createConnectClaim(): string {
   return nanoid(43);
@@ -116,7 +117,15 @@ export function parseConnectMessage(
 export function parseConnectReturnUrl(
   url: string | URL,
 ): HostedConnectResult[] | null {
-  const raw = new URL(url).searchParams.get('results');
+  let parsedUrl: URL;
+  try {
+    parsedUrl =
+      url instanceof URL ? url : new URL(url, 'https://postrun.invalid');
+  } catch {
+    return null;
+  }
+
+  const raw = parsedUrl.searchParams.get('results');
   if (raw === null) return null;
 
   let json: unknown;

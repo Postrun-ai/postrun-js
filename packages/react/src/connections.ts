@@ -44,7 +44,7 @@ export interface ConnectionsFilter {
 
 /** Matches every profile's lists. The generated key helper needs a profile id,
  * and a write by connection id has none. */
-const EVERY_CONNECTION_LIST = [{ _id: 'connectionsListByProfile' }];
+export const EVERY_CONNECTION_LIST = [{ _id: 'connectionsListByProfile' }] as const;
 
 /** Poll cadence for reading back the connection a grant created (the row is
  * written out-of-band by the Nango auth webhook). Mirrors the hosted runner. */
@@ -143,6 +143,7 @@ interface HeldSession {
   readonly token: string;
   readonly providerConfigKey: string;
   readonly host: string;
+  readonly expiresAt: string;
 }
 
 /**
@@ -304,6 +305,7 @@ function useConnectFlow({
         token: outcome.session.connect_session_token,
         providerConfigKey: outcome.session.provider_config_key,
         host: outcome.session.connect_host,
+        expiresAt: outcome.session.session_expires_at,
       };
       setState({ phase: 'idle' });
     });
@@ -328,16 +330,15 @@ function useConnectFlow({
   }, [profileId, sessionKey, remintNonce, prepareOnMount, prepare, abandonFlow]);
 
   const start = useCallback(() => {
+    // A flow is already running — a re-entrant click must not open a 2nd popup.
+    if (inFlightRef.current) return;
+
     const session = sessionRef.current;
-    // Not minted yet (no prior intent): kick a mint so the NEXT click works. We
-    // can't open the popup now (no token) and an async mint would break the
-    // gesture — prepare on intent (hover/focus) to make the FIRST click open.
-    if (!session) {
+    if (!session || Date.parse(session.expiresAt) <= Date.now()) {
+      sessionRef.current = null;
       prepare();
       return;
     }
-    // A flow is already running — a re-entrant click must not open a 2nd popup.
-    if (inFlightRef.current) return;
 
     inFlightRef.current = true;
     const gen = flowGenRef.current;
@@ -365,6 +366,7 @@ function useConnectFlow({
         // page, so it reads as closed while still open
         // (https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cross-Origin-Opener-Policy).
         const result = await nango.auth(session.providerConfigKey);
+        if (sessionRef.current === session) sessionRef.current = null;
         return result.connectionId;
       },
       chooseAccount: (accounts) =>
@@ -439,6 +441,7 @@ function useConnectFlow({
           onCancelledRef.current?.();
           return;
         case 'error':
+          if (sessionRef.current === session) sessionRef.current = null;
           setState({ phase: 'error', reason: outcome.reason });
           onErrorRef.current?.(outcome.reason);
           return;

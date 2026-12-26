@@ -1217,28 +1217,6 @@ export const zConnectLink = z.object({
     expires_at: z.iso.datetime({ offset: true })
 });
 
-/**
- * The sign-in session for one platform of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
- */
-export const zConnectSession = z.object({
-    connect_session_token: z.string(),
-    connect_host: z.string(),
-    provider_config_key: z.string(),
-    session_expires_at: z.iso.datetime({ offset: true }),
-    connect_token: z.string(),
-    profile_id: z.string(),
-    platform: z.enum([
-        'x',
-        'linkedin',
-        'facebook_page',
-        'instagram',
-        'tiktok',
-        'youtube'
-    ]),
-    connection_id: z.string().nullable(),
-    return_url: z.url().max(2048).nullable()
-});
-
 export const zWebhookEventTypeList = z.object({
     object: z.literal('list'),
     data: z.array(z.object({
@@ -1817,6 +1795,33 @@ export const zConnection = z.object({
     created_at: z.iso.datetime({ offset: true }),
     updated_at: z.iso.datetime({ offset: true }),
     capabilities: zConnectionCapabilities.nullable()
+});
+
+/**
+ * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+ */
+export const zConnectablePlatform = z.enum([
+    'x',
+    'linkedin',
+    'facebook_page',
+    'instagram',
+    'tiktok',
+    'youtube'
+]);
+
+/**
+ * The sign-in session for one platform of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
+ */
+export const zConnectSession = z.object({
+    connect_session_token: z.string(),
+    connect_host: z.string(),
+    provider_config_key: z.string(),
+    session_expires_at: z.iso.datetime({ offset: true }),
+    connect_token: z.string(),
+    profile_id: z.string(),
+    platform: zConnectablePlatform,
+    connection_id: z.string().nullable(),
+    return_url: z.url().max(2048).nullable()
 });
 
 /**
@@ -2576,14 +2581,7 @@ export const zConnectionsListAccountsResponse = z.object({
 });
 
 export const zConnectionsConnectBody = z.object({
-    platforms: z.array(z.enum([
-        'x',
-        'linkedin',
-        'facebook_page',
-        'instagram',
-        'tiktok',
-        'youtube'
-    ])).min(1).max(6),
+    platforms: z.array(zConnectablePlatform).min(1).max(6),
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
     locale: z.string().max(35).optional().default('auto'),
@@ -2623,14 +2621,7 @@ export const zConnectionsReconnectResponse = zConnectLink;
 export const zConnectionsRedeemBody = z.object({
     connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
     claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-    platform: z.enum([
-        'x',
-        'linkedin',
-        'facebook_page',
-        'instagram',
-        'tiktok',
-        'youtube'
-    ]).optional(),
+    platform: zConnectablePlatform.optional(),
     connection_id: z.string().optional()
 });
 

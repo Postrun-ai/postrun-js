@@ -414,7 +414,7 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
  *
  * Use it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.
  *
- * Your user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the hosted connect page returns `status` `error` with `reason` `account_not_available`.
+ * Your user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the `results` entry from the hosted connect page has `status` `error` with `reason` `account_not_available`.
  *
  * A `pending` connection takes the new authorization and stays `pending`. The hosted connect page then asks your user to choose its platform account.
  */
@@ -443,7 +443,9 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
  *
  * Redeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
  *
- * A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`, until that connection is deleted.
+ * A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. On a link from `POST /v1/profiles/{id}/connect`, a redeem without `connection_id` for a platform the link already connected returns `connect_link_used`, until that connection is deleted.
+ *
+ * On a link from `POST /v1/connections/{id}/reconnect`, a redeem after the connection is reconnected returns `connect_link_used`, and a redeem after the connection is deleted returns `not_found`. Sending `connection_id` for a reconnect already in progress returns `connect_link_used`.
  *
  * The first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.
  */

@@ -111,8 +111,6 @@ type MetricKey<Metrics> = {
 
 type Fields<Metrics> = readonly MetricField<MetricKey<Metrics>>[];
 
-// `total_time_watched` is left out: next to views and average watch time it
-// adds nothing a reader acts on.
 const TIKTOK_POST: Fields<TikTokPostMetrics> = [
   { key: 'video_views', label: 'Views', headline: true },
   { key: 'reach', label: 'Reach', headline: true },

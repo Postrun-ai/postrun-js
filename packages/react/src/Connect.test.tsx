@@ -31,7 +31,7 @@ const SESSION = {
   connect_session_token: 'cst_1',
   connect_host: 'https://auth.postrun.ai',
   provider_config_key: 'twitter-v2',
-  session_expires_at: '2026-01-01T00:30:00Z',
+  session_expires_at: '2099-01-01T00:30:00Z',
   connect_token: 'eyJ.scoped.token',
   profile_id: 'prof_1',
   platform: 'x',

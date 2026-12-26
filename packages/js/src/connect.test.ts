@@ -52,12 +52,28 @@ test('a return URL keeps its own parameters and reads its results', () => {
   url.searchParams.set('results', JSON.stringify(RESULTS));
 
   expect(parseConnectReturnUrl(url.toString())).toEqual(RESULTS);
+  expect(parseConnectReturnUrl(url)).toEqual(RESULTS);
+});
+
+test.each([
+  [
+    'a relative path',
+    `/settings/accounts?tab=connections&results=${encodeURIComponent(JSON.stringify(RESULTS))}`,
+  ],
+  [
+    'a bare search string',
+    `?results=${encodeURIComponent(JSON.stringify(RESULTS))}`,
+  ],
+])('a return URL passed as %s reads its results', (_case, url) => {
+  expect(parseConnectReturnUrl(url)).toEqual(RESULTS);
 });
 
 test.each([
   ['no results', 'https://app.example.com/done'],
   ['results that are not JSON', 'https://app.example.com/done?results=%7Bnope'],
   ['an old single status', 'https://app.example.com/done?status=connected_active&connection_id=conn_1'],
+  ['a malformed URL', 'http://[::1'],
+  ['a non-URL string', 'not a url'],
 ])('a return URL with %s reads as null', (_case, url) => {
   expect(parseConnectReturnUrl(url)).toBeNull();
 });

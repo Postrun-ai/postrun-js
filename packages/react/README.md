@@ -80,7 +80,10 @@ function ConnectX({
             <ul>
               {state.accounts.map((a) => (
                 <li key={a.external_account_id}>
-                  <button onClick={() => select(a.external_account_id)}>
+                  <button
+                    disabled={a.selection.status !== 'selectable'}
+                    onClick={() => select(a.external_account_id)}
+                  >
                     {a.name ?? a.external_account_id}
                   </button>
                 </li>
@@ -125,6 +128,7 @@ hosted page" in the `@postrun/js` README.
 | `auth_failed` | The platform sign-in failed. |
 | `connection_not_found` | The connection the sign-in made could not be read back. |
 | `select_failed` | Choosing the account failed. |
+| `facebook_page_content_access_missing` | The Facebook account cannot create content on the chosen Page. |
 | `reauth_required` | Your user left out a permission the platform needs. Ask them to connect again. |
 | `account_not_available` | A reconnect authorized a different platform account. |
 

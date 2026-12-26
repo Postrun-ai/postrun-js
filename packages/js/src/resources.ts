@@ -57,7 +57,7 @@ export type ListConnectionsQuery = NonNullable<
 
 /** A platform a connection can start an OAuth connect flow for. */
 export type ConnectablePlatform =
-  NonNullable<ConnectionsConnectData['body']>['platform'];
+  NonNullable<ConnectionsConnectData['body']>['platforms'][number];
 
 /** Accounts discoverable on a pending connection, for the selection step. */
 export type DiscoverableAccountList = ConnectionsListAccountsResponse;

@@ -6,6 +6,7 @@ import type { Connection, DiscoverableAccount } from '@postrun/js';
 
 import {
   type ConnectMachineDeps,
+  openConnectSession,
   runEmbeddedConnect,
 } from './connect-machine';
 
@@ -190,6 +191,21 @@ test('a reauth-required select surfaces reauth_required', async () => {
   expect(outcome).toEqual({ status: 'error', reason: 'reauth_required' });
 });
 
+test('a Facebook Page without content access surfaces facebook_page_content_access_missing', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      selectAccount: async () => {
+        throw postrunError(422, 'facebook_page_content_access_missing');
+      },
+    }),
+  );
+  expect(outcome).toEqual({
+    status: 'error',
+    reason: 'facebook_page_content_access_missing',
+  });
+});
+
 test('any other select failure is select_failed', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({
@@ -200,6 +216,23 @@ test('any other select failure is select_failed', async () => {
     }),
   );
   expect(outcome).toEqual({ status: 'error', reason: 'select_failed' });
+});
+
+test.each([
+  ['null', null],
+  ['undefined', undefined],
+  ['an empty object', {}],
+])('openConnectSession treats a redeem returning %s as prepare_failed', async (_label, body) => {
+  const outcome = await openConnectSession({
+    openLink: async () => ({
+      hosted_connect_url: 'https://postrun.ai/connect?connect_code=abc',
+      connect_code: 'abc',
+      expires_at: '2099-01-01T00:10:00Z',
+    }),
+    redeem: async () => body as never,
+  });
+
+  expect(outcome).toEqual({ ok: false, reason: 'prepare_failed' });
 });
 
 test('a polling READ error (not a timeout) is connection_not_found', async () => {

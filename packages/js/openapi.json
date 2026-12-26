@@ -138,6 +138,7 @@
           "connect_link_expired",
           "connect_link_used",
           "connect_session_unavailable",
+          "connect_browser_unverified",
           "tiktok_creator_info_unavailable",
           "tiktok_analytics_unavailable",
           "instagram_analytics_unavailable",
@@ -1771,7 +1772,7 @@
           ],
           "type": "string"
         },
-        "description": "The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs."
+        "description": "The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs."
       },
       "Post": {
         "type": "object",
@@ -3761,33 +3762,26 @@
             ],
             "description": "The JSON Schema of the request body. null when the endpoint takes no body."
           },
-          "response": {
-            "type": "object",
-            "properties": {
-              "status": {
-                "type": "integer",
-                "minimum": -9007199254740991,
-                "maximum": 9007199254740991,
-                "description": "The HTTP status of a successful response."
+          "success_status": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991,
+            "description": "The HTTP status of a successful response."
+          },
+          "response_schema": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {}
               },
-              "schema": {
-                "anyOf": [
-                  {
-                    "type": "object",
-                    "propertyNames": {
-                      "type": "string"
-                    },
-                    "additionalProperties": {}
-                  },
-                  {
-                    "type": "null"
-                  }
-                ],
-                "description": "The JSON Schema of a successful response body. null when the response has no body."
+              {
+                "type": "null"
               }
-            },
-            "required": ["status", "schema"],
-            "description": "The successful response of the endpoint."
+            ],
+            "description": "The JSON Schema of a successful response body. null when the request does not send `include_response_schema` as true, or when the response has no body."
           },
           "errors": {
             "type": "array",
@@ -3868,7 +3862,7 @@
                 "type": "null"
               }
             ],
-            "description": "The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless the post's profile requires approval. null when every request to the endpoint needs only `token_scope`."
+            "description": "The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless it sends `publish` as `draft`. null when every request to the endpoint needs only `token_scope`."
           }
         },
         "required": [
@@ -3883,13 +3877,14 @@
           "path_parameters",
           "query_parameters",
           "request_body",
-          "response",
+          "success_status",
+          "response_schema",
           "errors",
           "idempotent",
           "token_scope",
           "token_scope_to_publish"
         ],
-        "description": "An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references."
+        "description": "An operation detail describes how to call one endpoint that your credential can call: its parameters, request body, success status and errors. Every JSON Schema in it is complete, with no references."
       },
       "PostComment": {
         "type": "object",
@@ -3937,7 +3932,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it."
+                    "description": "The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it."
                   },
                   "username": {
                     "anyOf": [
@@ -3948,7 +3943,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The Instagram username. null on Facebook and YouTube."
+                    "description": "The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle."
                   }
                 },
                 "required": ["id", "name", "username"]
@@ -4103,7 +4098,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it."
+                    "description": "The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it."
                   },
                   "username": {
                     "anyOf": [
@@ -4114,7 +4109,7 @@
                         "type": "null"
                       }
                     ],
-                    "description": "The Instagram username. null on Facebook and YouTube."
+                    "description": "The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle."
                   }
                 },
                 "required": ["id", "name", "username"]
@@ -4793,6 +4788,83 @@
               }
             ],
             "description": "Profile views from this post. TikTok reports it for Business accounts only."
+          },
+          "impression_sources": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of views from each place viewers found the post, from 0 to 1, keyed by TikTok’s source name: `For You`, `Follow`, `Search`, `Personal Profile`, `Sound`, `Direct Message` or `Others`. TikTok may add names. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days."
+          },
+          "audience_countries": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of viewers from each of the top countries or regions, from 0 to 1, keyed by ISO 3166-1 alpha-2 code, for example `US`. TikTok lists up to 10. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days."
+          },
+          "audience_types": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of viewers of each type, from 0 to 1, keyed by TikTok’s type: `FOLLOWER_PERCENT` and `NON_FOLLOWER_PERCENT` split viewers into followers and non-followers, and `NEW_VIEWER` and `RETURN_VIEWER` into viewers who had not watched the account’s posts in the past year and viewers who had. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days."
+          },
+          "video_view_retention": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "second": {
+                      "type": "number",
+                      "description": "Seconds into the video."
+                    },
+                    "percentage": {
+                      "type": "number",
+                      "description": "Share of viewers still watching at this second, from 0 to 1."
+                    }
+                  },
+                  "required": ["second", "percentage"],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of viewers still watching at each second of the video, ordered by second. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days."
           }
         },
         "required": [
@@ -4807,7 +4879,11 @@
           "total_time_watched",
           "full_video_watched_rate",
           "new_followers",
-          "profile_views"
+          "profile_views",
+          "impression_sources",
+          "audience_countries",
+          "audience_types",
+          "video_view_retention"
         ],
         "additionalProperties": false,
         "description": "The lifetime metrics of a TikTok post, as TikTok reports them. TikTok updates them 24 to 48 hours after the activity, and stops updating a post 365 days after it was published. A metric TikTok did not report is null."
@@ -4863,6 +4939,74 @@
             ],
             "description": "Public videos posted by the account."
           },
+          "audience_ages": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of followers in each age group, from 0 to 1, keyed by TikTok’s age group: `18-24`, `25-34`, `35-44`, `45-54` or `55+`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers."
+          },
+          "audience_genders": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of followers of each gender, from 0 to 1, keyed by `Female`, `Male` or `Other`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers."
+          },
+          "audience_countries": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of followers in each country or region, from 0 to 1, keyed by ISO 3166-1 alpha-2 code, for example `US`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers."
+          },
+          "audience_cities": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of followers in each of the top cities, keyed by TikTok’s city name, for example `US Cincinnati`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers."
+          },
           "daily": {
             "type": "array",
             "items": {
@@ -4877,6 +5021,10 @@
           "following_count",
           "total_likes",
           "videos_count",
+          "audience_ages",
+          "audience_genders",
+          "audience_countries",
+          "audience_cities",
           "daily"
         ],
         "additionalProperties": false,
@@ -5787,9 +5935,116 @@
               }
             ],
             "description": "The lifetime totals of the video from YouTube Analytics. null until YouTube has finished the first day of the video."
+          },
+          "audience_ages": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of signed-in viewers in each age group over the life of the video, from 0 to 1, keyed by YouTube’s age group: `age13-17`, `age18-24`, `age25-34`, `age35-44`, `age45-54`, `age55-64` or `age65-`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic."
+          },
+          "audience_genders": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of signed-in viewers of each gender over the life of the video, from 0 to 1, keyed by YouTube’s gender value: \"female\", \"male\" or \"genderUserSpecified\". YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic."
+          },
+          "views_by_country": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Views over the life of the video from each country, keyed by ISO 3166-1 alpha-2 code, for example `US`. `ZZ` holds the views YouTube could not place. YouTube leaves out countries with too few views, and the breakdown is null when it reports none."
+          },
+          "video_view_retention": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "elapsed_video_time_ratio": {
+                      "type": "number",
+                      "description": "How far into the video this point is, as a share of its length from 0.01 to 1. It marks the end of a stretch of one hundredth of the video."
+                    },
+                    "audience_watch_ratio": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Times this stretch was watched, divided by the views of the video. Above 1 when viewers rewind or replay it, as is common on Shorts. null when YouTube did not report it for this point."
+                    },
+                    "relative_retention_performance": {
+                      "anyOf": [
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "How well the video holds viewers at this point against YouTube videos of similar length, from 0 (worse than all of them) to 1 (better than all of them). 0.5 is the median. null when YouTube did not report it for this point."
+                    }
+                  },
+                  "required": [
+                    "elapsed_video_time_ratio",
+                    "audience_watch_ratio",
+                    "relative_retention_performance"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The audience retention curve of the video over its life: up to 100 points, ordered by `elapsed_video_time_ratio`. YouTube leaves out stretches it has no data for. null when YouTube has no curve, as on a video with very few views."
           }
         },
-        "required": ["platform", "statistics", "analytics"],
+        "required": [
+          "platform",
+          "statistics",
+          "analytics",
+          "audience_ages",
+          "audience_genders",
+          "views_by_country",
+          "video_view_retention"
+        ],
         "additionalProperties": false,
         "description": "The metrics of one YouTube video or Short, as YouTube reports them under its own names. `statistics` holds the live counts, and `analytics` the lifetime totals. YouTube Analytics finishes a day 48 to 72 hours after it ends."
       },
@@ -5997,6 +6252,57 @@
           "statistics": {
             "$ref": "#/components/schemas/YouTubeChannelStatistics"
           },
+          "audience_ages": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of signed-in viewers in each age group of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by YouTube’s age group: `age13-17`, `age18-24`, `age25-34`, `age35-44`, `age45-54`, `age55-64` or `age65-`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic."
+          },
+          "audience_genders": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Share of signed-in viewers of each gender of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by YouTube’s gender value: \"female\", \"male\" or \"genderUserSpecified\". YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic."
+          },
+          "views_by_country": {
+            "anyOf": [
+              {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Views of the channel’s videos in the last 90 Pacific days from each country, keyed by ISO 3166-1 alpha-2 code, for example `US`. `ZZ` holds the views YouTube could not place. YouTube leaves out countries with too few views, and the breakdown is null when it reports none."
+          },
           "daily": {
             "type": "array",
             "items": {
@@ -6015,6 +6321,9 @@
         "required": [
           "platform",
           "statistics",
+          "audience_ages",
+          "audience_genders",
+          "views_by_country",
           "daily",
           "daily_by_content_type"
         ],
@@ -6438,7 +6747,7 @@
         "properties": {
           "hosted_connect_url": {
             "type": "string",
-            "description": "The URL of Postrun's hosted connect page for this link. Open it in a popup or a new tab, or send it to your user. It works until `expires_at`, in the first browser that continues from it. Treat it as a secret and never log it.",
+            "description": "The URL of Postrun's hosted connect page for this link. Open it in a popup or a new tab, or send it to your user. Only the first browser that continues from it can use it. Treat it as a secret and never log it.",
             "examples": [
               "https://postrun.ai/connect?connect_code=Zk3lQm0pT2vXbYc8RrN1sA4dE6fG7hJ9kL0mN2oP3qR"
             ]
@@ -6446,17 +6755,17 @@
           "connect_code": {
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{43}$",
-            "description": "The one-time code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.",
+            "description": "The code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.",
             "examples": ["Zk3lQm0pT2vXbYc8RrN1sA4dE6fG7hJ9kL0mN2oP3qR"]
           },
           "expires_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the link stops working if nobody has continued from it, as an ISO 8601 timestamp."
+            "description": "When the link stops working if nobody has continued from it, as an ISO 8601 timestamp. Once your user continues, the browser they continued in can start signing in to each of the link's platforms for 30 minutes from the first redeem, even past `expires_at`. A sign-in that has started can finish within its own `session_expires_at`."
           }
         },
         "required": ["hosted_connect_url", "connect_code", "expires_at"],
-        "description": "A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page."
+        "description": "A connect link lets your user authorize one platform account on each of its platforms for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page."
       },
       "ConnectSession": {
         "type": "object",
@@ -6492,16 +6801,7 @@
             "examples": ["prof_01h455vb4pex5vsknk084sn02q"]
           },
           "platform": {
-            "enum": [
-              "x",
-              "linkedin",
-              "facebook_page",
-              "instagram",
-              "tiktok",
-              "youtube"
-            ],
-            "type": "string",
-            "description": "The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel."
+            "$ref": "#/components/schemas/ConnectablePlatform"
           },
           "connection_id": {
             "anyOf": [
@@ -6513,7 +6813,7 @@
                 "type": "null"
               }
             ],
-            "description": "The ID of the connection that the link reconnects, or null when the link connects a new platform account."
+            "description": "The ID of the connection that this session reconnects: the `connection_id` you sent, or the connection of a link from `POST /v1/connections/{id}/reconnect`. null when the session connects a new platform account."
           },
           "return_url": {
             "anyOf": [
@@ -6540,7 +6840,7 @@
           "connection_id",
           "return_url"
         ],
-        "description": "The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page."
+        "description": "The sign-in session for one platform of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page."
       },
       "WebhookEventTypeList": {
         "type": "object",
@@ -7472,6 +7772,18 @@
         "enum": ["pending", "active", "needs_reauth"],
         "type": "string",
         "description": "The status of the connection. `pending`: your user authorized the platform, and no platform account is chosen yet. `active`: a platform account is chosen and its authorization works. `needs_reauth`: the authorization for the platform account stopped working, and publishing through the connection fails."
+      },
+      "ConnectablePlatform": {
+        "enum": [
+          "x",
+          "linkedin",
+          "facebook_page",
+          "instagram",
+          "tiktok",
+          "youtube"
+        ],
+        "type": "string",
+        "description": "The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel."
       },
       "TikTokPrivacyLevel": {
         "enum": [
@@ -15249,7 +15561,7 @@
       "delete": {
         "operationId": "connections.delete",
         "summary": "Delete a connection",
-        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:delete`.\n\nDeletes a connection, even when variants are scheduled to publish through it. To fix a connection whose `status` is `needs_reauth`, reconnect it with `POST /v1/connections/{id}/reconnect`, which keeps the connection and its scheduled variants.\n\nEach variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.\n\nDeleting a YouTube connection also asks Google to revoke Postrun's access to the channel, unless another connection uses the channel. Postrun deletes what YouTube returned for the connection's variants: each `result` becomes null, and each `error` keeps its `code` without YouTube's details.",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:delete`.\n\nDeletes a connection, even when variants are scheduled to publish through it. To fix a connection whose `status` is `needs_reauth`, reconnect it with `POST /v1/connections/{id}/reconnect`, which keeps the connection and its scheduled variants.\n\nEach variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.\n\nPostrun sends `connection.deleted` with the connection as it was before the delete.\n\nDeleting a YouTube connection also asks Google to revoke Postrun's access to the channel, unless another connection uses the channel. Postrun deletes what YouTube returned for the connection's variants: each `result` becomes null, and each `error` keeps its `code` without YouTube's details.",
         "tags": ["Connections"],
         "parameters": [
           {
@@ -16741,8 +17053,8 @@
     "/profiles/{id}/connect": {
       "post": {
         "operationId": "connections.connect",
-        "summary": "Connect a platform account",
-        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.\n\nStarts connecting a platform account to a profile. Returns a connect link: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem`. `@postrun/react` does this for you.\n\nThe link works until `expires_at`, in the first browser that continues from it. It connects at most one platform account.\n\nPostrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.\n\nConnecting a platform account that the profile already has creates no second connection. When Postrun can tell which platform account your user authorized, the existing connection takes the new authorization and keeps its ID, and the hosted connect page returns that ID.",
+        "summary": "Connect a platform account on each listed platform",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. Setting `allow_disconnect` to `true` also needs `connections:delete`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.\n\nStarts connecting platform accounts to a profile. Returns a connect link for the `platforms` you list: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem` once for each platform. `@postrun/react` does this for you.\n\nOnly the first browser that continues from the link can use it. That browser must continue before `expires_at`, and can then start signing in to each listed platform for 30 minutes. The link connects at most one platform account on each listed platform.\n\nPostrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.\n\nConnecting a platform account that the profile already has creates no second connection. When Postrun can tell which platform account your user authorized, the existing connection takes the new authorization and keeps its ID, and the hosted connect page returns that ID.",
         "tags": ["Connections"],
         "parameters": [
           {
@@ -16762,30 +17074,27 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "platform": {
-                    "enum": [
-                      "x",
-                      "linkedin",
-                      "facebook_page",
-                      "instagram",
-                      "tiktok",
-                      "youtube"
-                    ],
-                    "type": "string",
-                    "description": "The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel."
+                  "platforms": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 6,
+                    "items": {
+                      "$ref": "#/components/schemas/ConnectablePlatform"
+                    },
+                    "description": "The platforms your user can connect with this link, 1 to 6 different ones, in the order the hosted connect page lists them. Your user can connect one platform account on each."
                   },
                   "return_url": {
                     "type": "string",
                     "maxLength": 2048,
                     "format": "uri",
-                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
+                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
                   },
                   "ttl_seconds": {
                     "type": "integer",
                     "minimum": 60,
                     "maximum": 604800,
                     "default": 600,
-                    "description": "How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, for 30 minutes."
+                    "description": "How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, and that browser can start signing in to the link's platforms for 30 minutes, whatever `ttl_seconds` is."
                   },
                   "locale": {
                     "type": "string",
@@ -16795,9 +17104,14 @@
                   },
                   "branding": {
                     "$ref": "#/components/schemas/ConnectBranding"
+                  },
+                  "allow_disconnect": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does."
                   }
                 },
-                "required": ["platform"],
+                "required": ["platforms"],
                 "additionalProperties": false
               }
             }
@@ -17431,7 +17745,7 @@
       "post": {
         "operationId": "connections.reconnect",
         "summary": "Reconnect a connection",
-        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.\n\nStarts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.\n\nUse it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.\n\nYour user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the hosted connect page returns `status` `error` with `reason` `account_not_available`.\n\nA `pending` connection takes the new authorization and stays `pending`. The hosted connect page then asks your user to choose its platform account.",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. Setting `allow_disconnect` to `true` also needs `connections:delete`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.\n\nStarts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link for the platform of the connection, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.\n\nUse it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.\n\nYour user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the `results` entry from the hosted connect page has `status` `error` with `reason` `account_not_available`.\n\nA `pending` connection takes the new authorization and stays `pending`. The hosted connect page then asks your user to choose its platform account.",
         "tags": ["Connections"],
         "parameters": [
           {
@@ -17455,14 +17769,14 @@
                     "type": "string",
                     "maxLength": 2048,
                     "format": "uri",
-                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
+                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
                   },
                   "ttl_seconds": {
                     "type": "integer",
                     "minimum": 60,
                     "maximum": 604800,
                     "default": 600,
-                    "description": "How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, for 30 minutes."
+                    "description": "How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, and that browser can start signing in to the link's platforms for 30 minutes, whatever `ttl_seconds` is."
                   },
                   "locale": {
                     "type": "string",
@@ -17472,6 +17786,11 @@
                   },
                   "branding": {
                     "$ref": "#/components/schemas/ConnectBranding"
+                  },
+                  "allow_disconnect": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Whether your user can disconnect this connection from the hosted connect page. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does."
                   }
                 },
                 "additionalProperties": false
@@ -18107,7 +18426,7 @@
       "post": {
         "operationId": "connections.redeem",
         "summary": "Redeem a connect link",
-        "description": "**Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.\n\nStarts the sign-in of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.\n\nThe first redeem stores `claim`. A later redeem with the same `claim` returns the same session, so a retry or a page refresh is safe. A redeem with another `claim` returns `connect_link_used`.\n\nA link can be redeemed until its `expires_at`. Its session then lasts 30 minutes, whatever the link's `ttl_seconds` was.",
+        "description": "**Authentication.** Optional. Call it from your user's browser. The connect code in the body is the credential. A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`, replaces the `browser_check_token` on the first redeem.\n\nStarts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.\n\nThe first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.\n\nThe first redeem also needs a secret key, or a token that covers the profile of the link and grants `connections:write`, as `@postrun/react` sends. Without one it needs the `browser_check_token` of the hosted connect page, and returns `connect_browser_unverified` when that is missing or invalid. Later redeems with the same `claim` need neither.\n\nRedeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.\n\nA redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. On a link from `POST /v1/profiles/{id}/connect`, a redeem without `connection_id` for a platform the link already connected returns `connect_link_used`, until that connection is deleted.\n\nOn a link from `POST /v1/connections/{id}/reconnect`, a redeem after the connection is reconnected returns `connect_link_used`, and a redeem after the connection is deleted returns `not_found`. Sending `connection_id` for a reconnect already in progress returns `connect_link_used`.\n\nThe first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.",
         "tags": ["Connections"],
         "requestBody": {
           "required": true,
@@ -18119,19 +18438,32 @@
                   "connect_code": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9_-]{43}$",
-                    "description": "The one-time code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.",
+                    "description": "The code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.",
                     "examples": ["Zk3lQm0pT2vXbYc8RrN1sA4dE6fG7hJ9kL0mN2oP3qR"]
                   },
                   "claim": {
                     "type": "string",
                     "pattern": "^[A-Za-z0-9_-]{43}$",
-                    "description": "A random value that your page makes once and keeps for this link: 32 random bytes, as 43 base64url characters. The first redeem stores it. Later redeems must send the same value, and they return the same session.",
+                    "description": "A random value that your page makes once and keeps for this link: 32 random bytes, as 43 base64url characters. The first redeem stores it, and later redeems of the link must send the same value.",
                     "examples": ["p0Q9rS8tU7vW6xY5zA4bC3dE2fG1hI0jK9lM8nO7pQ6"]
+                  },
+                  "platform": {
+                    "$ref": "#/components/schemas/ConnectablePlatform"
+                  },
+                  "connection_id": {
+                    "type": "string",
+                    "description": "The ID of a connection to reconnect instead of connecting a new platform account. On a link from `POST /v1/profiles/{id}/connect`, it must belong to the link's profile and be on the platform you sign in to. On a link from `POST /v1/connections/{id}/reconnect`, you can leave it out, and if you send it, it must be that connection's ID. Your user must authorize the same platform account again."
+                  },
+                  "browser_check_token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048,
+                    "description": "The token of the browser check that Postrun's hosted connect page runs. The first redeem of a link needs it, unless the request carries a secret key or a token that grants `connections:write` on the profile of the link. Each token works once, for one link."
                   }
                 },
                 "required": ["connect_code", "claim"],
                 "additionalProperties": false,
-                "description": "The code of a connect link and the claim of the browser that continues from it."
+                "description": "The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect. You can leave out `platform` when the link has one platform, such as a link from `POST /v1/connections/{id}/reconnect`."
               }
             }
           }
@@ -18156,6 +18488,82 @@
                       "platform": "x",
                       "connection_id": "conn_01h455vb4pex5vsknk084sn02q",
                       "return_url": "https://example.com/u/jane"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The credential does not allow this request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["connect_browser_unverified"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["connect_browser_unverified"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "connect_browser_unverified": {
+                    "summary": "The browser did not pass the check that a connect link needs.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/connect_browser_unverified",
+                      "title": "The browser did not pass the check.",
+                      "status": 403,
+                      "code": "connect_browser_unverified",
+                      "display_error": "We couldn't verify your browser. Please try again.",
+                      "detail": "The browser did not pass the check that a connect link needs.",
+                      "request_id": "req_8x2k4m9q1z"
                     }
                   }
                 }
@@ -18552,7 +18960,15 @@
             }
           }
         },
-        "security": [],
+        "security": [
+          {
+            "secretKey": []
+          },
+          {
+            "frontendToken": []
+          },
+          {}
+        ],
         "x-codeSamples": [
           {
             "lang": "javascript",
@@ -18599,6 +19015,21 @@
                         "following_count": 30,
                         "total_likes": 9800,
                         "videos_count": 42,
+                        "audience_ages": {
+                          "18-24": 0.61,
+                          "25-34": 0.39
+                        },
+                        "audience_genders": {
+                          "Female": 0.55,
+                          "Male": 0.45
+                        },
+                        "audience_countries": {
+                          "US": 0.7,
+                          "CA": 0.3
+                        },
+                        "audience_cities": {
+                          "US Cincinnati": 0.12
+                        },
                         "daily": [
                           {
                             "date": "2026-10-14",
@@ -19436,7 +19867,7 @@
       "post": {
         "operationId": "media.create",
         "summary": "Upload or import a media asset",
-        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.\n\nCreates a media asset in a profile for one image, video, GIF, document or caption file. Upload the file in parts, or send a `source_url` for Postrun to download the file from.\n\nTo upload the file, omit `source_url`. The media asset starts as `uploading`, with an `upload` session. Split the file into parts of `upload.part_size` bytes. Get a URL for each part from `POST /v1/media/{id}/multipart/sign` and send the part to that URL. Then call `POST /v1/media/{id}/multipart/complete`.\n\nComplete the upload within 24 hours of creating the media asset. After 24 hours, the media asset is `failed` and `error.code` is `media_upload_abandoned`.\n\nTo import the file, send `source_url`. The media asset starts as `processing`, and `upload` is null.\n\nA video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.\n\nRetrieve the media asset until its `status` is `ready` or `failed`. Then read `per_platform` for the result on each platform.",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.\n\nCreates a media asset in a profile for one image, video, GIF, document or caption file. Upload the file in parts, or send a `source_url` for Postrun to download the file from.\n\nTo upload the file, omit `source_url`. The media asset starts as `uploading`, with an `upload` session. Split the file into parts of `upload.part_size` bytes. Get a URL for each part from `POST /v1/media/{id}/multipart/sign` and send the part to that URL. Then call `POST /v1/media/{id}/multipart/complete`.\n\nComplete the upload within 24 hours of creating the media asset. After 24 hours, the media asset is `failed` and `error.code` is `media_upload_abandoned`.\n\nTo import the file, send `source_url`. The media asset starts as `processing`, and `upload` is null.\n\nIf a person has the file and you cannot send its bytes, create the media asset with `POST /v1/media/upload-link` instead, and give the person its link.\n\nA video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.\n\nRetrieve the media asset until its `status` is `ready` or `failed`. Then read `per_platform` for the result on each platform.",
         "tags": ["Media"],
         "requestBody": {
           "required": true,
@@ -19452,7 +19883,7 @@
                   "source_url": {
                     "type": "string",
                     "format": "uri",
-                    "description": "A public HTTPS URL that Postrun downloads the file from. If Postrun cannot download the file, the media asset becomes `failed` with `error.code` `media_fetch_failed`. Omit `source_url` to upload the file yourself with the `upload` session."
+                    "description": "A public HTTPS URL that Postrun downloads the file from, for example `https://example.com/photo.jpg`. The URL must use port 443, the HTTPS default, and so must every URL it redirects to. If Postrun cannot download the file, the media asset becomes `failed` with `error.code` `media_fetch_failed`. Omit `source_url` to upload the file yourself with the `upload` session."
                   },
                   "targets": {
                     "type": "array",
@@ -21841,6 +22272,1366 @@
             "lang": "javascript",
             "label": "@postrun/js",
             "source": "import { createPostrunClient, mediaList } from '@postrun/js';\n\nconst client = createPostrunClient({ getToken });\n\nconst { data } = await mediaList({\n  client,\n  query: { /* filters */ },\n});"
+          }
+        ]
+      }
+    },
+    "/media/upload-link": {
+      "post": {
+        "operationId": "media.createUploadLink",
+        "summary": "Create an upload link",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.\n\nCreates a media asset in a profile and returns an upload link for its file. Use it when a person has the file and you cannot send its bytes, for example an agent in a chat. Give `upload_link.hosted_upload_url` to the person. They open it in a browser and upload one file, without signing in.\n\nThe link works for 1 hour, until `upload_link.expires_at`. The media asset starts as `uploading`. Retrieve it with `GET /v1/media/{id}` until its `status` is `ready` or `failed`. If it is still `uploading` after `upload_link.expires_at`, the person did not finish: create a new upload link.\n\nA new upload link with the `external_id` of the old media asset returns a conflict. Delete the old media asset first.\n\nOnce the media asset is `ready`, add it to a post variant as `{\"media_id\": \"<id>\"}` in the variant's `media`.\n\nA video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.",
+        "tags": ["Media"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "profile_id": {
+                    "type": "string",
+                    "description": "The ID of the profile that owns the media asset. A frontend token can create a media asset only in a profile that it covers."
+                  },
+                  "targets": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/components/schemas/PostPlatform"
+                    },
+                    "description": "The platforms to prepare the media asset for. Postrun checks the file against the rules of each platform, and `per_platform` has the result for each one. To publish the media asset on a platform, include the platform here. Omit `targets` to add platforms later with `PATCH /v1/media/{id}`."
+                  },
+                  "raw": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "If true, Postrun publishes the original file unchanged. Postrun still checks the file against the rules of each platform in `targets`, and reports each broken rule in that platform’s `warnings`. Every platform is `ready` once the media asset is `ready`, and the platform decides whether to accept the file. A rule for one type of post, such as the length of a story or a Facebook reel, still stops a post when it is scheduled or published. If false, Postrun converts the file where a platform requires it."
+                  },
+                  "alt_text": {
+                    "type": "string",
+                    "maxLength": 1000,
+                    "description": "Text that describes the media asset for people who cannot see it."
+                  },
+                  "external_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255,
+                    "description": "Your own ID for the media asset, unique within the profile."
+                  },
+                  "metadata": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string",
+                      "maxLength": 40
+                    },
+                    "additionalProperties": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 500
+                        },
+                        {
+                          "type": "number"
+                        },
+                        {
+                          "type": "boolean"
+                        }
+                      ]
+                    },
+                    "description": "Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it."
+                  }
+                },
+                "required": ["profile_id"],
+                "additionalProperties": false,
+                "description": "The media asset to create for an upload link."
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The ID of the media asset.",
+                      "examples": ["med_01h455vb4pex5vsknk084sn02q"]
+                    },
+                    "object": {
+                      "const": "media",
+                      "description": "The type of the object, always `media`."
+                    },
+                    "profile_id": {
+                      "type": "string",
+                      "description": "The ID of the profile that owns the media asset."
+                    },
+                    "kind": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/MediaKind"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The type of file. Postrun sets it from the file itself, so you never send it. null until Postrun has read the file, and on a `failed` media asset whose file type Postrun does not support or could not identify."
+                    },
+                    "content_type": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "The MIME type of the uploaded file, for example `video/mp4`. Postrun sets it from the file itself. null until Postrun has read the file, and on a `failed` media asset whose file type Postrun does not support or could not identify."
+                    },
+                    "status": {
+                      "$ref": "#/components/schemas/MediaStatus"
+                    },
+                    "progress": {
+                      "type": "object",
+                      "properties": {
+                        "stage": {
+                          "$ref": "#/components/schemas/MediaStage"
+                        },
+                        "percent": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 100,
+                          "description": "An estimate of how far Postrun has got with the file, as a percentage. `percent` can go down."
+                        }
+                      },
+                      "required": ["stage", "percent"],
+                      "description": "How far Postrun has got with the file, for a progress bar. Branch on `status`, not on `progress`."
+                    },
+                    "raw": {
+                      "type": "boolean",
+                      "description": "Whether Postrun publishes the original file unchanged, as set by `raw` when the media asset was created."
+                    },
+                    "error": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "code": {
+                              "enum": [
+                                "media_unprobeable",
+                                "media_format_indeterminate",
+                                "media_format_unsupported",
+                                "media_empty",
+                                "media_too_large",
+                                "media_gif_unsupported",
+                                "media_gif_too_many_frames",
+                                "media_animation_unsupported",
+                                "media_resolution_too_high",
+                                "instagram_aspect_ratio_unsupported",
+                                "media_format_recompressed",
+                                "media_resolution_downscaled",
+                                "video_container_unsupported",
+                                "video_codec_unsupported",
+                                "video_audio_codec_unsupported",
+                                "video_too_large",
+                                "video_too_small",
+                                "video_bitrate_too_high",
+                                "video_dimensions_unsupported",
+                                "video_dimensions_too_large",
+                                "video_fps_unsupported",
+                                "video_fps_too_low",
+                                "video_aspect_unsupported",
+                                "video_duration_too_short",
+                                "video_duration_exceeds_max",
+                                "video_transform_failed",
+                                "media_fetch_failed",
+                                "media_upload_abandoned",
+                                "media_processing_failed",
+                                "document_format_unsupported",
+                                "document_too_large",
+                                "document_too_many_pages",
+                                "media_caption_invalid"
+                              ],
+                              "type": "string",
+                              "description": "Which problem Postrun found. Branch on this value. The error reference has a page for each code."
+                            },
+                            "message": {
+                              "type": "string",
+                              "description": "What is wrong with the file, for a developer. Its text can change, so never parse it."
+                            },
+                            "hint": {
+                              "type": "string",
+                              "description": "What to change so that the file is accepted."
+                            },
+                            "allowed": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              },
+                              "description": "What the platform or Postrun accepts, each value with its unit, such as `8 MB`."
+                            },
+                            "got": {
+                              "type": "string",
+                              "description": "What the file has, with its unit, such as `12.4 MB`."
+                            },
+                            "display_error": {
+                              "type": "string",
+                              "description": "A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value."
+                            }
+                          },
+                          "required": ["code", "message", "display_error"]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Why the media asset failed. No platform can publish a failed media asset. null unless `status` is `failed`."
+                    },
+                    "source": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "format": {
+                              "type": "string",
+                              "description": "The format of the file. For an image, a GIF, a document or a caption file, the MIME type, for example `image/heic`. For a video, the container, for example `mp4` or `mov`."
+                            },
+                            "bytes": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991,
+                              "description": "The size of the file, in bytes."
+                            },
+                            "width": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "exclusiveMinimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The width of the file in pixels, as it displays. For a video, the rotation is applied. null for a document or a caption file, and when Postrun could not read the file."
+                            },
+                            "height": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": -9007199254740991,
+                                  "maximum": 9007199254740991,
+                                  "exclusiveMinimum": 0
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The height of the file in pixels, as it displays. For a video, the rotation is applied. null for a document or a caption file, and when Postrun could not read the file."
+                            },
+                            "duration_ms": {
+                              "anyOf": [
+                                {
+                                  "type": "integer",
+                                  "minimum": 0,
+                                  "maximum": 9007199254740991
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ],
+                              "description": "The length of a video, in milliseconds. null for an image, a GIF, a document or a caption file, and for a video that does not state its length."
+                            },
+                            "animated": {
+                              "type": "boolean",
+                              "description": "Whether the image is animated, as an animated WebP or PNG is. Absent for a video, a GIF, a document or a caption file."
+                            },
+                            "frames": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 9007199254740991,
+                              "description": "The number of frames in the GIF. Absent for an image, a video, a document or a caption file."
+                            }
+                          },
+                          "required": [
+                            "format",
+                            "bytes",
+                            "width",
+                            "height",
+                            "duration_ms"
+                          ],
+                          "description": "Details that Postrun read from the uploaded file."
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Details that Postrun read from the uploaded file. null unless `status` is `ready`."
+                    },
+                    "alt_text": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "maxLength": 1000
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Text that describes the media asset for people who cannot see it. null when the media asset has no alt text."
+                    },
+                    "per_platform": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "$ref": "#/components/schemas/MediaPlatformEntry"
+                        },
+                        "linkedin": {
+                          "$ref": "#/components/schemas/MediaPlatformEntry"
+                        },
+                        "facebook_page": {
+                          "$ref": "#/components/schemas/MediaFacebookPageEntry"
+                        },
+                        "instagram": {
+                          "$ref": "#/components/schemas/MediaInstagramEntry"
+                        },
+                        "tiktok": {
+                          "$ref": "#/components/schemas/MediaPlatformEntry"
+                        },
+                        "youtube": {
+                          "$ref": "#/components/schemas/MediaPlatformEntry"
+                        }
+                      },
+                      "additionalProperties": false,
+                      "description": "The result for each platform in the media asset’s targets, keyed by platform. A platform that is not a target is absent."
+                    },
+                    "external_id": {
+                      "anyOf": [
+                        {
+                          "type": "string"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ],
+                      "description": "Your own ID for the media asset, unique within its profile. null when you have not set one."
+                    },
+                    "metadata": {
+                      "type": "object",
+                      "propertyNames": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "additionalProperties": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "maxLength": 500
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "boolean"
+                          }
+                        ]
+                      },
+                      "description": "Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the media asset was created, as an ISO 8601 timestamp."
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "date-time",
+                      "description": "When the media asset last changed, as an ISO 8601 timestamp."
+                    },
+                    "upload_link": {
+                      "type": "object",
+                      "properties": {
+                        "hosted_upload_url": {
+                          "type": "string",
+                          "format": "uri",
+                          "description": "The URL of Postrun's hosted upload page for the media asset. Give it to the person who has the file. Anyone who opens it can upload one file until `expires_at`, without signing in, so share it only with that person and never log it.",
+                          "examples": [
+                            "https://postrun.ai/upload#upload_id=up_7d2f&key=media%2Fa1%2Fb2&part_size=8388608&expires_at=2026-06-14T15%3A30%3A00.000Z&media_id=med_01kv3t02jdfs7tv8jzerpx1mn8&token=eyJhbGciOiJIUzI1NiJ9.e30.c2lnbmF0dXJl"
+                          ]
+                        },
+                        "expires_at": {
+                          "type": "string",
+                          "format": "date-time",
+                          "description": "When the upload link stops working, as an ISO 8601 timestamp, for example `2026-06-13T15:30:00Z`. It is 1 hour after the link was created. An upload that has not finished by then fails."
+                        }
+                      },
+                      "required": ["hosted_upload_url", "expires_at"],
+                      "description": "An upload link lets a person upload the file of a media asset from a browser, on Postrun's hosted upload page."
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "object",
+                    "profile_id",
+                    "kind",
+                    "content_type",
+                    "status",
+                    "progress",
+                    "raw",
+                    "error",
+                    "source",
+                    "alt_text",
+                    "per_platform",
+                    "external_id",
+                    "metadata",
+                    "created_at",
+                    "updated_at",
+                    "upload_link"
+                  ]
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "id": "med_01h455vb4pex5vsknk084sn02q",
+                      "object": "media",
+                      "profile_id": "prof_01h455vb4pex5vsknk084sn02q",
+                      "kind": "image",
+                      "content_type": "Example content type",
+                      "status": "uploading",
+                      "progress": {
+                        "stage": "queued",
+                        "percent": 42
+                      },
+                      "raw": false,
+                      "error": null,
+                      "source": {
+                        "format": "image/jpeg",
+                        "bytes": 248173,
+                        "width": 42,
+                        "height": 42,
+                        "duration_ms": 42,
+                        "animated": false,
+                        "frames": 42
+                      },
+                      "alt_text": "Product photo on a desk.",
+                      "per_platform": {
+                        "x": {
+                          "status": "processing",
+                          "url": "https://example.com/u/jane",
+                          "width": 42,
+                          "height": 42,
+                          "bytes": 248173,
+                          "warnings": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "errors": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ]
+                        },
+                        "linkedin": {
+                          "status": "processing",
+                          "url": "https://example.com/u/jane",
+                          "width": 42,
+                          "height": 42,
+                          "bytes": 248173,
+                          "warnings": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "errors": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ]
+                        },
+                        "facebook_page": {
+                          "status": "processing",
+                          "url": "https://example.com/u/jane",
+                          "width": 42,
+                          "height": 42,
+                          "bytes": 248173,
+                          "warnings": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "errors": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "reel": {
+                            "status": "processing",
+                            "url": "https://example.com/u/jane",
+                            "width": 42,
+                            "height": 42,
+                            "bytes": 248173,
+                            "warnings": [
+                              {
+                                "code": "media_unprobeable",
+                                "message": "Looks good.",
+                                "hint": "Example hint",
+                                "allowed": ["Example allowed"],
+                                "got": "Example got",
+                                "display_error": "Example display error"
+                              }
+                            ],
+                            "errors": [
+                              {
+                                "code": "media_unprobeable",
+                                "message": "Looks good.",
+                                "hint": "Example hint",
+                                "allowed": ["Example allowed"],
+                                "got": "Example got",
+                                "display_error": "Example display error"
+                              }
+                            ]
+                          }
+                        },
+                        "instagram": {
+                          "status": "processing",
+                          "url": "https://example.com/u/jane",
+                          "width": 42,
+                          "height": 42,
+                          "bytes": 248173,
+                          "warnings": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "errors": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "story": {
+                            "status": "processing",
+                            "url": "https://example.com/u/jane",
+                            "width": 42,
+                            "height": 42,
+                            "bytes": 248173,
+                            "warnings": [
+                              {
+                                "code": "media_unprobeable",
+                                "message": "Looks good.",
+                                "hint": "Example hint",
+                                "allowed": ["Example allowed"],
+                                "got": "Example got",
+                                "display_error": "Example display error"
+                              }
+                            ],
+                            "errors": [
+                              {
+                                "code": "media_unprobeable",
+                                "message": "Looks good.",
+                                "hint": "Example hint",
+                                "allowed": ["Example allowed"],
+                                "got": "Example got",
+                                "display_error": "Example display error"
+                              }
+                            ]
+                          }
+                        },
+                        "tiktok": {
+                          "status": "processing",
+                          "url": "https://example.com/u/jane",
+                          "width": 42,
+                          "height": 42,
+                          "bytes": 248173,
+                          "warnings": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "errors": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ]
+                        },
+                        "youtube": {
+                          "status": "processing",
+                          "url": "https://example.com/u/jane",
+                          "width": 42,
+                          "height": 42,
+                          "bytes": 248173,
+                          "warnings": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ],
+                          "errors": [
+                            {
+                              "code": "media_unprobeable",
+                              "message": "Looks good.",
+                              "hint": "Example hint",
+                              "allowed": ["Example allowed"],
+                              "got": "Example got",
+                              "display_error": "Example display error"
+                            }
+                          ]
+                        }
+                      },
+                      "external_id": "client_acme",
+                      "metadata": {
+                        "plan": "pro"
+                      },
+                      "created_at": "2026-06-16T14:32:08Z",
+                      "updated_at": "2026-06-16T14:32:08Z",
+                      "upload_link": {
+                        "hosted_upload_url": "https://postrun.ai/upload#upload_id=up_7d2f&key=media%2Fa1%2Fb2&part_size=8388608&expires_at=2026-06-14T15%3A30%3A00.000Z&media_id=med_01kv3t02jdfs7tv8jzerpx1mn8&token=eyJhbGciOiJIUzI1NiJ9.e30.c2lnbmF0dXJl",
+                        "expires_at": "2026-06-16T14:32:08Z"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["idempotency_key_invalid", "validation_failed"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["idempotency_key_invalid"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "idempotency_key_invalid": {
+                    "summary": "The `Idempotency-Key` header is empty or too long.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/idempotency_key_invalid",
+                      "title": "The Idempotency-Key header is not valid.",
+                      "status": 400,
+                      "code": "idempotency_key_invalid",
+                      "display_error": "Something went wrong. Please try again.",
+                      "detail": "The `Idempotency-Key` header is empty or too long.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  },
+                  "validation_failed": {
+                    "summary": "The request body or parameters are not valid.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/validation_failed",
+                      "title": "The request is not valid.",
+                      "status": 400,
+                      "code": "validation_failed",
+                      "display_error": "Some details aren't right. Please check them and try again.",
+                      "detail": "The request body or parameters are not valid.",
+                      "request_id": "req_8x2k4m9q1z",
+                      "errors": [
+                        {
+                          "field": "variants.0.settings.privacy_status",
+                          "code": "invalid_value",
+                          "detail": "Expected one of: public, unlisted, private.",
+                          "display_error": "Please choose one of: public, unlisted, private.",
+                          "allowed": ["public", "unlisted", "private"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request has no valid credential.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["unauthorized"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["unauthorized"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "unauthorized": {
+                    "summary": "The request has no valid credential.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/unauthorized",
+                      "title": "The request has no valid credential.",
+                      "status": 401,
+                      "code": "unauthorized",
+                      "display_error": "We couldn't confirm your access. Please sign in again.",
+                      "detail": "The request has no valid credential.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The credential does not allow this request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["forbidden"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["forbidden"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "forbidden": {
+                    "summary": "The credential is valid but does not permit this request.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/forbidden",
+                      "title": "The credential does not allow this request.",
+                      "status": 403,
+                      "code": "forbidden",
+                      "display_error": "You don't have access to do that.",
+                      "detail": "The credential is valid but does not permit this request.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource that the credential can access matches the request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["not_found"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["not_found"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "not_found": {
+                    "summary": "The resource does not exist in your account.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/not_found",
+                      "title": "The resource was not found.",
+                      "status": 404,
+                      "code": "not_found",
+                      "display_error": "We couldn't find that item.",
+                      "detail": "The resource does not exist in your account.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["conflict", "idempotency_request_in_progress"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["conflict"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "conflict": {
+                    "summary": "The request conflicts with the current state of the resource.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/conflict",
+                      "title": "The request conflicts with the current state of the resource.",
+                      "status": 409,
+                      "code": "conflict",
+                      "display_error": "That didn't go through. Please refresh and try again.",
+                      "detail": "The request conflicts with the current state of the resource.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  },
+                  "idempotency_request_in_progress": {
+                    "summary": "A request with this `Idempotency-Key` has not finished yet.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/idempotency_request_in_progress",
+                      "title": "A request with this Idempotency-Key is still running.",
+                      "status": 409,
+                      "code": "idempotency_request_in_progress",
+                      "display_error": "We're still working on this. Please wait a moment.",
+                      "detail": "A request with this `Idempotency-Key` has not finished yet.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value in the request is not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["idempotency_key_reused", "validation_failed"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["idempotency_key_reused"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "idempotency_key_reused": {
+                    "summary": "The `Idempotency-Key` was already used for a different request.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/idempotency_key_reused",
+                      "title": "The Idempotency-Key was used with a different request.",
+                      "status": 422,
+                      "code": "idempotency_key_reused",
+                      "display_error": "This looks like a different request. Please try again.",
+                      "detail": "The `Idempotency-Key` was already used for a different request.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  },
+                  "validation_failed": {
+                    "summary": "The request body or parameters are not valid.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/validation_failed",
+                      "title": "The request is not valid.",
+                      "status": 422,
+                      "code": "validation_failed",
+                      "display_error": "Some details aren't right. Please check them and try again.",
+                      "detail": "The request body or parameters are not valid.",
+                      "request_id": "req_8x2k4m9q1z",
+                      "errors": [
+                        {
+                          "field": "variants.0.settings.privacy_status",
+                          "code": "invalid_value",
+                          "detail": "Expected one of: public, unlisted, private.",
+                          "display_error": "Please choose one of: public, unlisted, private.",
+                          "allowed": ["public", "unlisted", "private"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Your account exceeded its rate limit.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["rate_limited"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["rate_limited"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "rate_limited": {
+                    "summary": "Your account sent more requests than its rate limit allows.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/rate_limited",
+                      "title": "Your account exceeded its rate limit.",
+                      "status": 429,
+                      "code": "rate_limited",
+                      "display_error": "Too many requests. Please try again shortly.",
+                      "detail": "Your account sent more requests than its rate limit allows.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Postrun could not complete the request. Send it again.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["media_upload_init_failed"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["media_upload_init_failed"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "media_upload_init_failed": {
+                    "summary": "Postrun could not start the upload.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/media_upload_init_failed",
+                      "title": "Postrun could not start the upload.",
+                      "status": 503,
+                      "code": "media_upload_init_failed",
+                      "display_error": "We couldn't start the upload. Please try again.",
+                      "detail": "Postrun could not start the upload.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "security": [
+          {
+            "secretKey": []
+          },
+          {
+            "frontendToken": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "@postrun/js",
+            "source": "import { createPostrunClient, mediaCreateUploadLink } from '@postrun/js';\n\nconst client = createPostrunClient({ getToken });\n\nconst { data } = await mediaCreateUploadLink({\n  client,\n  body: { /* … */ },\n});"
           }
         ]
       }
@@ -30821,7 +32612,7 @@
       "patch": {
         "operationId": "posts.update",
         "summary": "Update a post",
-        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, unless the post's profile requires approval: there the change sets `approval_status` back to `pending`. A dry run needs only `posts:write`.\n\nUpdates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.\n\nA post can be updated while every variant is `draft`, `scheduled` or `failed`. A post with a `publishing` or `published` variant cannot be updated. A scheduled post cannot be updated in the last minute before its `schedule_at`.\n\n`publish` moves the post to a new state. The move applies to every variant except a failed variant whose `error.retryable` is `false`, which stays `failed`. To publish that variant, send corrected `variants`.\n\nPostrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.\n\nSending `variants` resets `approval_status`: to `pending` in a profile that requires approval, and to null in a profile that does not. Other fields leave `approval_status` unchanged.\n\nThe update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.\n\nWhen the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, in every profile. Sending `publish` as `draft` with the change moves the post back to a draft, which `posts:write` alone allows. A dry run needs only `posts:write`.\n\nUpdates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.\n\nA post can be updated while every variant is `draft`, `scheduled` or `failed`. A post with a `publishing` or `published` variant cannot be updated. A scheduled post cannot be updated in the last minute before its `schedule_at`.\n\n`publish` moves the post to a new state. The move applies to every variant except a failed variant whose `error.retryable` is `false`, which stays `failed`. To publish that variant, send corrected `variants`.\n\nPostrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.\n\nSending `variants` resets `approval_status`: to `pending` in a profile that requires approval, and to null in a profile that does not. Other fields leave `approval_status` unchanged.\n\nThe update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.\n\nWhen the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.",
         "tags": ["Posts"],
         "parameters": [
           {
@@ -38926,7 +40717,31 @@
                             "total_time_watched": 695.942,
                             "full_video_watched_rate": 0.0237,
                             "new_followers": 1,
-                            "profile_views": 12
+                            "profile_views": 12,
+                            "impression_sources": {
+                              "For You": 0.8983,
+                              "Follow": 0.0113
+                            },
+                            "audience_countries": {
+                              "US": 0.7574,
+                              "GB": 0.1775
+                            },
+                            "audience_types": {
+                              "FOLLOWER_PERCENT": 0.02,
+                              "NON_FOLLOWER_PERCENT": 0.98,
+                              "NEW_VIEWER": 0.97,
+                              "RETURN_VIEWER": 0.03
+                            },
+                            "video_view_retention": [
+                              {
+                                "second": 0,
+                                "percentage": 1
+                              },
+                              {
+                                "second": 1,
+                                "percentage": 0.62
+                              }
+                            ]
                           },
                           "error": null
                         },
@@ -47791,11 +49606,12 @@
                         "post.approved_late",
                         "post.approval_overdue",
                         "connection.needs_reauth",
-                        "connection.restored"
+                        "connection.restored",
+                        "connection.deleted"
                       ],
                       "type": "string"
                     },
-                    "description": "The event types to send to the webhook endpoint. An empty array sends every event type. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again."
+                    "description": "The event types to send to the webhook endpoint. An empty array sends every event type. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again. `connection.deleted`: a connection was deleted."
                   }
                 },
                 "required": ["url", "event_types"],
@@ -49992,11 +51808,12 @@
                         "post.approved_late",
                         "post.approval_overdue",
                         "connection.needs_reauth",
-                        "connection.restored"
+                        "connection.restored",
+                        "connection.deleted"
                       ],
                       "type": "string"
                     },
-                    "description": "The event types to send to the webhook endpoint. Replaces the stored list. An empty array sends every event type. Omit `event_types` to keep the current list. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again."
+                    "description": "The event types to send to the webhook endpoint. Replaces the stored list. An empty array sends every event type. Omit `event_types` to keep the current list. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again. `connection.deleted`: a connection was deleted."
                   }
                 },
                 "additionalProperties": false
@@ -56249,7 +58066,22 @@
                             "total_time_watched": 42,
                             "full_video_watched_rate": 42,
                             "new_followers": 42,
-                            "profile_views": 42
+                            "profile_views": 42,
+                            "impression_sources": {
+                              "plan": 42
+                            },
+                            "audience_countries": {
+                              "plan": 42
+                            },
+                            "audience_types": {
+                              "plan": 42
+                            },
+                            "video_view_retention": [
+                              {
+                                "second": 42,
+                                "percentage": 42
+                              }
+                            ]
                           },
                           "captured_at": "2026-06-16T14:32:08Z",
                           "next_capture_at": "2026-06-16T14:32:08Z",
@@ -56998,7 +58830,22 @@
                             "total_time_watched": 42,
                             "full_video_watched_rate": 42,
                             "new_followers": 42,
-                            "profile_views": 42
+                            "profile_views": 42,
+                            "impression_sources": {
+                              "plan": 42
+                            },
+                            "audience_countries": {
+                              "plan": 42
+                            },
+                            "audience_types": {
+                              "plan": 42
+                            },
+                            "video_view_retention": [
+                              {
+                                "second": 42,
+                                "percentage": 42
+                              }
+                            ]
                           }
                         }
                       ],
@@ -59829,7 +61676,7 @@
       "get": {
         "operationId": "operations.get",
         "summary": "Retrieve an operation",
-        "description": "**Authentication.** A secret key, or any token from `POST /v1/tokens`. A token gets only the endpoints that it can call.\n\nRetrieves the full contract of one endpoint that your credential can call: its parameters, request body, successful response and errors, as JSON Schema. Find the ID with `GET /v1/operations`.",
+        "description": "**Authentication.** A secret key, or any token from `POST /v1/tokens`. A token gets only the endpoints that it can call.\n\nRetrieves how to call one endpoint that your credential can call: its parameters and request body as JSON Schema, the HTTP status of a successful response, and its errors. To also get the JSON Schema of the response body, send `include_response_schema` as true. Find the ID with `GET /v1/operations`.",
         "tags": ["Operations"],
         "parameters": [
           {
@@ -59840,6 +61687,17 @@
               "type": "string",
               "description": "The ID of the endpoint, as the API reference and `GET /v1/operations` list it."
             }
+          },
+          {
+            "name": "include_response_schema",
+            "in": "query",
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "description": "If true, `response_schema` has the JSON Schema of the response body. If false, `response_schema` is null."
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
           }
         ],
         "responses": {
@@ -59876,10 +61734,8 @@
                         }
                       ],
                       "request_body": {},
-                      "response": {
-                        "status": 42,
-                        "schema": {}
-                      },
+                      "success_status": 42,
+                      "response_schema": {},
                       "errors": [
                         {
                           "status": 42,
@@ -60494,7 +62350,7 @@
           {
             "lang": "javascript",
             "label": "@postrun/js",
-            "source": "import { createPostrunClient, operationsGet } from '@postrun/js';\n\nconst client = createPostrunClient({ getToken });\n\nconst { data } = await operationsGet({\n  client,\n  path: { id: '…' },\n});"
+            "source": "import { createPostrunClient, operationsGet } from '@postrun/js';\n\nconst client = createPostrunClient({ getToken });\n\nconst { data } = await operationsGet({\n  client,\n  path: { id: '…' },\n  query: { /* filters */ },\n});"
           }
         ]
       }

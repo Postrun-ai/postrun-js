@@ -1,8 +1,11 @@
 import { AuthError } from '@nangohq/frontend';
+import { createPostrunClient } from '@postrun/js';
+import { connectionsListByProfileQueryKey } from '@postrun/js/query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import {
+  EVERY_CONNECTION_LIST,
   useConnect,
   useConnection,
   useConnections,
@@ -43,7 +46,7 @@ const SESSION = {
   connect_session_token: 'cst_1',
   connect_host: 'https://auth.postrun.ai',
   provider_config_key: 'twitter-v2',
-  session_expires_at: '2026-01-01T00:30:00Z',
+  session_expires_at: '2099-01-01T00:30:00Z',
   connect_token: 'eyJ.scoped.token',
   profile_id: 'prof_1',
   platform: 'x',
@@ -224,9 +227,11 @@ test('useConnect creates a link and redeems it on mount (gesture-safe), then bec
     'POST /v1/profiles/prof_1/connect',
     'POST /v1/connect/redeem',
   ]);
+  expect(await calls[0]!.json()).toEqual({ platforms: ['x'] });
   const redeem = await calls[1]!.json();
   expect(redeem.connect_code).toBe(LINK.connect_code);
   expect(redeem.claim).toMatch(/^[A-Za-z0-9_-]{43}$/);
+  expect(redeem.platform).toBe('x');
 });
 
 test.each([
@@ -327,6 +332,8 @@ test('useReconnect mints its session from the connection and resolves it active'
   expect(calls.some((call) => call.url.endsWith('/profiles/prof_1/connect'))).toBe(
     false,
   );
+  const redeem = calls.find((call) => call.url.endsWith('/connect/redeem'))!;
+  expect((await redeem.json()).platform).toBeUndefined();
 });
 
 test('useConnect: multi-account grant exposes the picker, then select() activates', async () => {
@@ -508,6 +515,7 @@ test('useConnect: a re-entrant start() while a flow is running is a no-op (one p
   // A second click mid-flow must NOT open a second popup or race a 2nd machine.
   act(() => result.current.start());
   expect(authMock).toHaveBeenCalledTimes(1);
+  expect(result.current.state.phase).toBe('picking');
 });
 
 test('useConnect: reset() during picking unwinds the flow and re-mints to idle', async () => {
@@ -869,6 +877,208 @@ test('useConnect: a 2xx connect with no body surfaces a typed error (no silent h
   expect(onError).toHaveBeenCalledWith('prepare_failed');
 });
 
+test.each([
+  [
+    'null JSON body',
+    () =>
+      new Response(JSON.stringify(null), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      }),
+  ],
+  ['empty 200 body', () => new Response(null, { status: 200 })],
+])('useConnect: a 200 redeem with %s settles to prepare_failed instead of hanging', async (_label, makeRedeemResponse) => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request: Request) => {
+      const { pathname } = new URL(request.url);
+      if (request.method === 'POST' && pathname.endsWith('/connect')) {
+        return new Response(JSON.stringify(LINK), {
+          status: 201,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      if (request.method === 'POST' && pathname.endsWith('/connect/redeem')) {
+        return makeRedeemResponse();
+      }
+      throw new Error(`no route for ${request.method} ${pathname}`);
+    }),
+  );
+
+  const onError = vi.fn();
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'x', onError }),
+    { wrapper: testWrapper() },
+  );
+
+  await waitFor(() =>
+    expect(result.current.state).toEqual({
+      phase: 'error',
+      reason: 'prepare_failed',
+    }),
+  );
+  expect(onError).toHaveBeenCalledWith('prepare_failed');
+});
+
+test('useConnect: start() with an expired held session re-mints instead of passing it to nango.auth()', async () => {
+  let redeems = 0;
+  stubRoutes((method, pathname) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: LINK, status: 201 };
+    if (method === 'POST' && pathname.endsWith('/connect/redeem')) {
+      redeems += 1;
+      return {
+        body:
+          redeems === 1
+            ? {
+                ...SESSION,
+                connect_session_token: 'cst_expired',
+                session_expires_at: '2020-01-01T00:00:00Z',
+              }
+            : {
+                ...SESSION,
+                connect_session_token: 'cst_fresh',
+                session_expires_at: '2099-01-01T00:30:00Z',
+              },
+      };
+    }
+    if (method === 'GET' && pathname.endsWith('/connections'))
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+  authMock.mockResolvedValue({
+    providerConfigKey: 'twitter-v2',
+    connectionId: 'nango_1',
+  });
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'x' }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+  expect(redeems).toBe(1);
+
+  act(() => result.current.start());
+  expect(nangoCtor).not.toHaveBeenCalled();
+  await waitFor(() => expect(redeems).toBe(2));
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(nangoCtor).toHaveBeenCalledTimes(1);
+  expect(nangoCtor).toHaveBeenCalledWith({
+    host: 'https://auth.postrun.ai',
+    connectSessionToken: 'cst_fresh',
+  });
+});
+
+test('useConnect: calling start() after a finished attempt redeems a fresh session instead of reusing the spent token', async () => {
+  let redeems = 0;
+  stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: LINK, status: 201 };
+    if (method === 'POST' && pathname.endsWith('/connect/redeem')) {
+      redeems += 1;
+      return {
+        body: { ...SESSION, connect_session_token: `cst_${redeems}` },
+      };
+    }
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/connections') &&
+      url.searchParams.get('grant_id')
+    )
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+  authMock.mockResolvedValue({
+    providerConfigKey: 'twitter-v2',
+    connectionId: 'nango_1',
+  });
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'x' }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(nangoCtor).toHaveBeenCalledTimes(1);
+  expect(nangoCtor).toHaveBeenLastCalledWith({
+    host: 'https://auth.postrun.ai',
+    connectSessionToken: 'cst_1',
+  });
+
+  act(() => result.current.start());
+  expect(nangoCtor).toHaveBeenCalledTimes(1);
+  await waitFor(() => expect(redeems).toBe(2));
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(nangoCtor).toHaveBeenCalledTimes(2);
+  expect(nangoCtor).toHaveBeenLastCalledWith({
+    host: 'https://auth.postrun.ai',
+    connectSessionToken: 'cst_2',
+  });
+});
+
+test('useConnect: calling start() after auth_failed redeems a fresh session instead of reusing the spent token', async () => {
+  let redeems = 0;
+  stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: LINK, status: 201 };
+    if (method === 'POST' && pathname.endsWith('/connect/redeem')) {
+      redeems += 1;
+      return {
+        body: { ...SESSION, connect_session_token: `cst_${redeems}` },
+      };
+    }
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/connections') &&
+      url.searchParams.get('grant_id')
+    )
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+  authMock
+    .mockRejectedValueOnce(new AuthError('boom', 'unknown_error'))
+    .mockResolvedValueOnce({
+      providerConfigKey: 'twitter-v2',
+      connectionId: 'nango_2',
+    });
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'x' }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  await waitFor(() =>
+    expect(result.current.state).toEqual({
+      phase: 'error',
+      reason: 'auth_failed',
+    }),
+  );
+  expect(nangoCtor).toHaveBeenCalledTimes(1);
+
+  act(() => result.current.start());
+  expect(nangoCtor).toHaveBeenCalledTimes(1);
+  await waitFor(() => expect(redeems).toBe(2));
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(nangoCtor).toHaveBeenCalledTimes(2);
+  expect(nangoCtor).toHaveBeenLastCalledWith({
+    host: 'https://auth.postrun.ai',
+    connectSessionToken: 'cst_2',
+  });
+});
+
 test('useConnect: prepare() is idempotent — rapid calls mint exactly once', async () => {
   const calls = stubRoutes((method, pathname) =>
     method === 'POST' && pathname.endsWith('/connect')
@@ -1060,6 +1270,58 @@ test('selecting an account refreshes every connection list, the connection and i
       '/profiles/prof_2/connections',
     ]),
   );
+});
+
+test('useConnect: start() after cancelled reuses the unexpired held session synchronously', async () => {
+  let redeems = 0;
+  stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/connect'))
+      return { body: LINK, status: 201 };
+    if (method === 'POST' && pathname.endsWith('/connect/redeem')) {
+      redeems += 1;
+      return { body: SESSION };
+    }
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/connections') &&
+      url.searchParams.get('grant_id') === 'nango_retry'
+    )
+      return { body: listOf(ACTIVE) };
+    return undefined;
+  });
+  authMock
+    .mockRejectedValueOnce(new AuthError('closed', 'window_closed'))
+    .mockResolvedValueOnce({
+      providerConfigKey: 'twitter-v2',
+      connectionId: 'nango_retry',
+    });
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'x' }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.state.phase).toBe('cancelled'));
+
+  act(() => result.current.start());
+  await waitFor(() => expect(result.current.state.phase).toBe('active'));
+  expect(redeems).toBe(1);
+  expect(nangoCtor).toHaveBeenCalledTimes(2);
+});
+
+test('EVERY_CONNECTION_LIST matches the Hey API connectionsListByProfileQueryKey contract', () => {
+  const client = createPostrunClient({ getToken: () => 'tok' });
+  const [key] = connectionsListByProfileQueryKey({
+    client,
+    path: { id: 'prof_1' },
+  });
+
+  expect(EVERY_CONNECTION_LIST[0]).toEqual({
+    _id: 'connectionsListByProfile',
+  });
+  expect(key).toMatchObject(EVERY_CONNECTION_LIST[0]);
 });
 
 test('disconnecting refreshes every connection list and forgets the connection', async () => {

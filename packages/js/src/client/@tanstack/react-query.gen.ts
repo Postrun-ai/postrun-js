@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsRedeem, connectionsSelect, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsRedeemData, ConnectionsRedeemError, ConnectionsRedeemResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
+import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsRedeem, connectionsSelect, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaCreateUploadLink, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsRedeemData, ConnectionsRedeemError, ConnectionsRedeemResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaCreateUploadLinkData, MediaCreateUploadLinkError, MediaCreateUploadLinkResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -295,6 +295,8 @@ export const connectionsListByProfileInfiniteOptions = (options: Options<Connect
  *
  * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
  *
+ * Postrun sends `connection.deleted` with the connection as it was before the delete.
+ *
  * Deleting a YouTube connection also asks Google to revoke Postrun's access to the channel, unless another connection uses the channel. Postrun deletes what YouTube returned for the connection's variants: each `result` becomes null, and each `error` keeps its `code` without YouTube's details.
  */
 export const connectionsDeleteMutation = (options?: Partial<Options<ConnectionsDeleteData>>): UseMutationOptions<ConnectionsDeleteResponse, ConnectionsDeleteError, Options<ConnectionsDeleteData>> => {
@@ -377,13 +379,13 @@ export const connectionsListAccountsOptions = (options: Options<ConnectionsListA
 });
 
 /**
- * Connect a platform account
+ * Connect a platform account on each listed platform
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. Setting `allow_disconnect` to `true` also needs `connections:delete`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
  *
- * Starts connecting a platform account to a profile. Returns a connect link: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem`. `@postrun/react` does this for you.
+ * Starts connecting platform accounts to a profile. Returns a connect link for the `platforms` you list: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem` once for each platform. `@postrun/react` does this for you.
  *
- * The link works until `expires_at`, in the first browser that continues from it. It connects at most one platform account.
+ * Only the first browser that continues from the link can use it. That browser must continue before `expires_at`, and can then start signing in to each listed platform for 30 minutes. The link connects at most one platform account on each listed platform.
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
@@ -406,13 +408,13 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
 /**
  * Reconnect a connection
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. Setting `allow_disconnect` to `true` also needs `connections:delete`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
  *
- * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link for the platform of the connection, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  *
  * Use it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.
  *
- * Your user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the hosted connect page returns `status` `error` with `reason` `account_not_available`.
+ * Your user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the `results` entry from the hosted connect page has `status` `error` with `reason` `account_not_available`.
  *
  * A `pending` connection takes the new authorization and stays `pending`. The hosted connect page then asks your user to choose its platform account.
  */
@@ -433,13 +435,21 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
 /**
  * Redeem a connect link
  *
- * **Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.
+ * **Authentication.** Optional. Call it from your user's browser. The connect code in the body is the credential. A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`, replaces the `browser_check_token` on the first redeem.
  *
- * Starts the sign-in of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.
+ * Starts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.
  *
- * The first redeem stores `claim`. A later redeem with the same `claim` returns the same session, so a retry or a page refresh is safe. A redeem with another `claim` returns `connect_link_used`.
+ * The first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.
  *
- * A link can be redeemed until its `expires_at`. Its session then lasts 30 minutes, whatever the link's `ttl_seconds` was.
+ * The first redeem also needs a secret key, or a token that covers the profile of the link and grants `connections:write`, as `@postrun/react` sends. Without one it needs the `browser_check_token` of the hosted connect page, and returns `connect_browser_unverified` when that is missing or invalid. Later redeems with the same `claim` need neither.
+ *
+ * Redeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
+ *
+ * A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. On a link from `POST /v1/profiles/{id}/connect`, a redeem without `connection_id` for a platform the link already connected returns `connect_link_used`, until that connection is deleted.
+ *
+ * On a link from `POST /v1/connections/{id}/reconnect`, a redeem after the connection is reconnected returns `connect_link_used`, and a redeem after the connection is deleted returns `not_found`. Sending `connection_id` for a reconnect already in progress returns `connect_link_used`.
+ *
+ * The first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.
  */
 export const connectionsRedeemMutation = (options?: Partial<Options<ConnectionsRedeemData>>): UseMutationOptions<ConnectionsRedeemResponse, ConnectionsRedeemError, Options<ConnectionsRedeemData>> => {
     const mutationOptions: UseMutationOptions<ConnectionsRedeemResponse, ConnectionsRedeemError, Options<ConnectionsRedeemData>> = {
@@ -547,6 +557,8 @@ export const mediaListInfiniteOptions = (options?: Options<MediaListData>) => in
  *
  * To import the file, send `source_url`. The media asset starts as `processing`, and `upload` is null.
  *
+ * If a person has the file and you cannot send its bytes, create the media asset with `POST /v1/media/upload-link` instead, and give the person its link.
+ *
  * A video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.
  *
  * Retrieve the media asset until its `status` is `ready` or `failed`. Then read `per_platform` for the result on each platform.
@@ -555,6 +567,35 @@ export const mediaCreateMutation = (options?: Partial<Options<MediaCreateData>>)
     const mutationOptions: UseMutationOptions<MediaCreateResponse, MediaCreateError, Options<MediaCreateData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await mediaCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Create an upload link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.
+ *
+ * Creates a media asset in a profile and returns an upload link for its file. Use it when a person has the file and you cannot send its bytes, for example an agent in a chat. Give `upload_link.hosted_upload_url` to the person. They open it in a browser and upload one file, without signing in.
+ *
+ * The link works for 1 hour, until `upload_link.expires_at`. The media asset starts as `uploading`. Retrieve it with `GET /v1/media/{id}` until its `status` is `ready` or `failed`. If it is still `uploading` after `upload_link.expires_at`, the person did not finish: create a new upload link.
+ *
+ * A new upload link with the `external_id` of the old media asset returns a conflict. Delete the old media asset first.
+ *
+ * Once the media asset is `ready`, add it to a post variant as `{"media_id": "<id>"}` in the variant's `media`.
+ *
+ * A video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.
+ */
+export const mediaCreateUploadLinkMutation = (options?: Partial<Options<MediaCreateUploadLinkData>>): UseMutationOptions<MediaCreateUploadLinkResponse, MediaCreateUploadLinkError, Options<MediaCreateUploadLinkData>> => {
+    const mutationOptions: UseMutationOptions<MediaCreateUploadLinkResponse, MediaCreateUploadLinkError, Options<MediaCreateUploadLinkData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await mediaCreateUploadLink({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -858,7 +899,7 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, unless the post's profile requires approval: there the change sets `approval_status` back to `pending`. A dry run needs only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, in every profile. Sending `publish` as `draft` with the change moves the post back to a draft, which `posts:write` alone allows. A dry run needs only `posts:write`.
  *
  * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
  *
@@ -2052,7 +2093,7 @@ export const operationsGetQueryKey = (options: Options<OperationsGetData>) => cr
  *
  * **Authentication.** A secret key, or any token from `POST /v1/tokens`. A token gets only the endpoints that it can call.
  *
- * Retrieves the full contract of one endpoint that your credential can call: its parameters, request body, successful response and errors, as JSON Schema. Find the ID with `GET /v1/operations`.
+ * Retrieves how to call one endpoint that your credential can call: its parameters and request body as JSON Schema, the HTTP status of a successful response, and its errors. To also get the JSON Schema of the response body, send `include_response_schema` as true. Find the ID with `GET /v1/operations`.
  */
 export const operationsGetOptions = (options: Options<OperationsGetData>) => queryOptions<OperationsGetResponse, OperationsGetError, OperationsGetResponse, ReturnType<typeof operationsGetQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {

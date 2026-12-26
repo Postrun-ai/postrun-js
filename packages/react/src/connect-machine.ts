@@ -30,15 +30,16 @@ import type {
 
 /** Why a connect attempt ended in `error` — actionable reasons for the host. */
 export type ConnectErrorReason =
-  | 'prepare_failed' // couldn't create the link or start its session (BEFORE any OAuth popup)
-  | 'connect_link_expired' // the link or its sign-in session ran out
-  | 'connect_link_used' // another page redeemed the link, or it already connected an account
-  | 'connect_link_invalid' // the API knows no link with this code
-  | 'auth_failed' // the Nango grant failed (bad token, validation, unknown)
-  | 'connection_not_found' // we couldn't read back the connection the grant made
-  | 'select_failed' // discovery/selection failed (and isn't reauth)
-  | 'reauth_required' // the grant must be reconnected before an account binds
-  | 'account_not_available'; // a reconnect authorized a different platform account
+  | 'prepare_failed'
+  | 'connect_link_expired'
+  | 'connect_link_used'
+  | 'connect_link_invalid'
+  | 'auth_failed'
+  | 'connection_not_found'
+  | 'select_failed'
+  | 'facebook_page_content_access_missing'
+  | 'reauth_required'
+  | 'account_not_available';
 
 /**
  * The single outcome of a connect attempt. `active` carries the activated
@@ -112,9 +113,11 @@ function outcomeForAuthError(error: AuthError): ConnectOutcome {
 
 export interface ConnectSessionDeps {
   /** Create the connect link (`connectionsConnect` or `connectionsReconnect`). */
-  readonly openLink: () => Promise<ConnectLink>;
+  readonly openLink: () => Promise<ConnectLink | null | undefined>;
   /** Redeem the link's code (`connectionsRedeem`) with this page's claim. */
-  readonly redeem: (connectCode: string) => Promise<ConnectSession>;
+  readonly redeem: (
+    connectCode: string,
+  ) => Promise<ConnectSession | null | undefined>;
 }
 
 export type ConnectSessionOutcome =
@@ -128,6 +131,22 @@ const REDEEM_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
   validation_failed: 'connect_link_invalid',
 };
 
+const SELECT_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
+  connection_reauth_required: 'reauth_required',
+  facebook_page_content_access_missing: 'facebook_page_content_access_missing',
+};
+
+function isValidSession(
+  session: ConnectSession | null | undefined,
+): session is ConnectSession {
+  return Boolean(
+    session?.connect_session_token &&
+      session.provider_config_key &&
+      session.connect_host &&
+      session.session_expires_at,
+  );
+}
+
 /**
  * Create a connect link and redeem it, so the Nango session is held before the
  * click. Never throws. A failed redeem maps its API code onto a reason;
@@ -136,7 +155,7 @@ const REDEEM_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
 export async function openConnectSession(
   deps: ConnectSessionDeps,
 ): Promise<ConnectSessionOutcome> {
-  let link: ConnectLink;
+  let link: ConnectLink | null | undefined;
 
   try {
     link = await deps.openLink();
@@ -144,8 +163,16 @@ export async function openConnectSession(
     return { ok: false, reason: 'prepare_failed' };
   }
 
+  if (!link?.connect_code) {
+    return { ok: false, reason: 'prepare_failed' };
+  }
+
   try {
-    return { ok: true, session: await deps.redeem(link.connect_code) };
+    const session = await deps.redeem(link.connect_code);
+    if (!isValidSession(session)) {
+      return { ok: false, reason: 'prepare_failed' };
+    }
+    return { ok: true, session };
   } catch (error) {
     const reason =
       error instanceof PostrunError && error.code
@@ -219,11 +246,12 @@ async function bindPendingConnection(
       return PENDING;
     }
 
-    if (
-      error instanceof PostrunError &&
-      error.code === 'connection_reauth_required'
-    ) {
-      return failed('reauth_required');
+    const reason =
+      error instanceof PostrunError && error.code
+        ? SELECT_FAILURES[error.code]
+        : undefined;
+    if (reason) {
+      return failed(reason);
     }
 
     throw error;
@@ -242,9 +270,9 @@ async function bindPendingConnection(
     return active(await deps.selectAccount(connection.id, chosen));
   } catch (error) {
     if (error instanceof PostrunError) {
-      return error.code === 'connection_reauth_required'
-        ? failed('reauth_required')
-        : failed('select_failed');
+      return failed(
+        (error.code && SELECT_FAILURES[error.code]) || 'select_failed',
+      );
     }
 
     throw error;

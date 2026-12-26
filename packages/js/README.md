@@ -54,6 +54,36 @@ const postrun = createPostrunClient({
 const { data } = await postsList({ client: postrun, query: { limit: 20 } });
 ```
 
+## Connect accounts with the hosted page
+
+One connect link can cover several networks. Send your user to its
+`hosted_connect_url`, and the hosted page signs them in to each network you list:
+
+```ts
+import { connectionsConnect, parseConnectMessage, parseConnectReturnUrl } from '@postrun/js';
+
+const { data: link } = await connectionsConnect({
+  client: postrun,
+  path: { id: profileId },
+  body: { platforms: ['linkedin', 'x'], return_url: 'https://app.example.com/accounts' },
+});
+window.open(link.hosted_connect_url, 'postrun-connect', 'popup');
+
+// In a popup, the page sends its results as a browser message to the origin of `return_url`.
+window.addEventListener('message', (event) => {
+  if (event.origin !== new URL(link.hosted_connect_url).origin) return;
+  const results = parseConnectMessage(event.data);
+  if (results) refreshConnections();
+});
+
+// In its own tab, it opens `return_url` with one parameter added, `results`: the same list as JSON.
+const results = parseConnectReturnUrl(window.location.href);
+```
+
+Each result names a `platform` and a `status`: `connected_active`, `connected_pending`,
+`cancelled`, `not_connected`, `disconnected` or `error` (with a `reason`). Pass
+`allow_disconnect: true` to let your user disconnect accounts on the page as well.
+
 ## Typed errors
 
 Every request the API answers with an error throws a `PostrunError`. Its `code` is the **closed

@@ -105,12 +105,12 @@ interface MetricField<Key> {
   breakdown?: true;
 }
 
-type Fields<Metrics> = readonly MetricField<
-  Exclude<keyof Metrics, 'platform'>
->[];
+type MetricKey<Metrics> = {
+  [Key in keyof Metrics]: Metrics[Key] extends MetricValue ? Key : never;
+}[keyof Metrics];
 
-// `total_time_watched` is left out: next to views and average watch time it
-// adds nothing a reader acts on.
+type Fields<Metrics> = readonly MetricField<MetricKey<Metrics>>[];
+
 const TIKTOK_POST: Fields<TikTokPostMetrics> = [
   { key: 'video_views', label: 'Views', headline: true },
   { key: 'reach', label: 'Reach', headline: true },

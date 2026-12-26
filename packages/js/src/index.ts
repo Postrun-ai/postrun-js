@@ -67,7 +67,12 @@ export type {
 
 export { isPublished, failedVariants } from './resources';
 
-export { createConnectClaim } from './connect';
+export {
+  createConnectClaim,
+  parseConnectMessage,
+  parseConnectReturnUrl,
+} from './connect';
+export type { HostedConnectErrorReason, HostedConnectResult } from './connect';
 
 export { parseFieldPath } from './field-path';
 export type { FieldPath } from './field-path';

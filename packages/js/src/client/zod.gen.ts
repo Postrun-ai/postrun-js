@@ -46,6 +46,7 @@ export const zErrorCode = z.enum([
     'connect_link_expired',
     'connect_link_used',
     'connect_session_unavailable',
+    'connect_browser_unverified',
     'tiktok_creator_info_unavailable',
     'tiktok_analytics_unavailable',
     'instagram_analytics_unavailable',
@@ -605,7 +606,7 @@ export const zProfileScope = z.union([
 ]);
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export const zTokenScopes = z.array(z.enum([
     'profiles:read',
@@ -751,7 +752,7 @@ export const zOperation = z.object({
 });
 
 /**
- * An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references.
+ * An operation detail describes how to call one endpoint that your credential can call: its parameters, request body, success status and errors. Every JSON Schema in it is complete, with no references.
  */
 export const zOperationDetail = z.object({
     object: z.literal('operation_detail'),
@@ -779,10 +780,8 @@ export const zOperationDetail = z.object({
         schema: z.record(z.string(), z.unknown())
     })),
     request_body: z.record(z.string(), z.unknown()).nullable(),
-    response: z.object({
-        status: z.int().gte(-9007199254740991).lte(9007199254740991),
-        schema: z.record(z.string(), z.unknown()).nullable()
-    }),
+    success_status: z.int().gte(-9007199254740991).lte(9007199254740991),
+    response_schema: z.record(z.string(), z.unknown()).nullable(),
     errors: z.array(z.object({
         status: z.int().gte(-9007199254740991).lte(9007199254740991),
         codes: z.array(zErrorCode)
@@ -915,7 +914,14 @@ export const zTikTokPostMetrics = z.object({
     total_time_watched: z.number().nullable(),
     full_video_watched_rate: z.number().nullable(),
     new_followers: z.number().nullable(),
-    profile_views: z.number().nullable()
+    profile_views: z.number().nullable(),
+    impression_sources: z.record(z.string(), z.number()).nullable(),
+    audience_countries: z.record(z.string(), z.number()).nullable(),
+    audience_types: z.record(z.string(), z.number()).nullable(),
+    video_view_retention: z.array(z.object({
+        second: z.number(),
+        percentage: z.number()
+    })).nullable()
 });
 
 /**
@@ -942,6 +948,10 @@ export const zTikTokAccountMetrics = z.object({
     following_count: z.number().nullable(),
     total_likes: z.number().nullable(),
     videos_count: z.number().nullable(),
+    audience_ages: z.record(z.string(), z.number()).nullable(),
+    audience_genders: z.record(z.string(), z.number()).nullable(),
+    audience_countries: z.record(z.string(), z.number()).nullable(),
+    audience_cities: z.record(z.string(), z.number()).nullable(),
     daily: z.array(zTikTokAccountDay)
 });
 
@@ -1078,7 +1088,15 @@ export const zYouTubeVideoAnalytics = z.object({
 export const zYouTubePostMetrics = z.object({
     platform: z.literal('youtube'),
     statistics: zYouTubeVideoStatistics,
-    analytics: zYouTubeVideoAnalytics.nullable()
+    analytics: zYouTubeVideoAnalytics.nullable(),
+    audience_ages: z.record(z.string(), z.number()).nullable(),
+    audience_genders: z.record(z.string(), z.number()).nullable(),
+    views_by_country: z.record(z.string(), z.number()).nullable(),
+    video_view_retention: z.array(z.object({
+        elapsed_video_time_ratio: z.number(),
+        audience_watch_ratio: z.number().nullable(),
+        relative_retention_performance: z.number().nullable()
+    })).nullable()
 });
 
 /**
@@ -1129,6 +1147,9 @@ export const zYouTubeAccountContentTypeDay = z.object({
 export const zYouTubeAccountMetrics = z.object({
     platform: z.literal('youtube'),
     statistics: zYouTubeChannelStatistics,
+    audience_ages: z.record(z.string(), z.number()).nullable(),
+    audience_genders: z.record(z.string(), z.number()).nullable(),
+    views_by_country: z.record(z.string(), z.number()).nullable(),
     daily: z.array(zYouTubeAccountDay),
     daily_by_content_type: z.array(zYouTubeAccountContentTypeDay)
 });
@@ -1189,34 +1210,12 @@ export const zDiscoverableAccount = z.object({
 });
 
 /**
- * A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ * A connect link lets your user authorize one platform account on each of its platforms for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  */
 export const zConnectLink = z.object({
     hosted_connect_url: z.string(),
     connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
     expires_at: z.iso.datetime({ offset: true })
-});
-
-/**
- * The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
- */
-export const zConnectSession = z.object({
-    connect_session_token: z.string(),
-    connect_host: z.string(),
-    provider_config_key: z.string(),
-    session_expires_at: z.iso.datetime({ offset: true }),
-    connect_token: z.string(),
-    profile_id: z.string(),
-    platform: z.enum([
-        'x',
-        'linkedin',
-        'facebook_page',
-        'instagram',
-        'tiktok',
-        'youtube'
-    ]),
-    connection_id: z.string().nullable(),
-    return_url: z.url().max(2048).nullable()
 });
 
 export const zWebhookEventTypeList = z.object({
@@ -1797,6 +1796,33 @@ export const zConnection = z.object({
     created_at: z.iso.datetime({ offset: true }),
     updated_at: z.iso.datetime({ offset: true }),
     capabilities: zConnectionCapabilities.nullable()
+});
+
+/**
+ * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+ */
+export const zConnectablePlatform = z.enum([
+    'x',
+    'linkedin',
+    'facebook_page',
+    'instagram',
+    'tiktok',
+    'youtube'
+]);
+
+/**
+ * The sign-in session for one platform of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
+ */
+export const zConnectSession = z.object({
+    connect_session_token: z.string(),
+    connect_host: z.string(),
+    provider_config_key: z.string(),
+    session_expires_at: z.iso.datetime({ offset: true }),
+    connect_token: z.string(),
+    profile_id: z.string(),
+    platform: zConnectablePlatform,
+    connection_id: z.string().nullable(),
+    return_url: z.url().max(2048).nullable()
 });
 
 /**
@@ -2556,18 +2582,12 @@ export const zConnectionsListAccountsResponse = z.object({
 });
 
 export const zConnectionsConnectBody = z.object({
-    platform: z.enum([
-        'x',
-        'linkedin',
-        'facebook_page',
-        'instagram',
-        'tiktok',
-        'youtube'
-    ]),
+    platforms: z.array(zConnectablePlatform).min(1).max(6),
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
     locale: z.string().max(35).optional().default('auto'),
-    branding: zConnectBranding.optional()
+    branding: zConnectBranding.optional(),
+    allow_disconnect: z.boolean().optional().default(false)
 });
 
 export const zConnectionsConnectPath = z.object({
@@ -2583,7 +2603,8 @@ export const zConnectionsReconnectBody = z.object({
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
     locale: z.string().max(35).optional().default('auto'),
-    branding: zConnectBranding.optional()
+    branding: zConnectBranding.optional(),
+    allow_disconnect: z.boolean().optional().default(false)
 });
 
 export const zConnectionsReconnectPath = z.object({
@@ -2596,11 +2617,14 @@ export const zConnectionsReconnectPath = z.object({
 export const zConnectionsReconnectResponse = zConnectLink;
 
 /**
- * The code of a connect link and the claim of the browser that continues from it.
+ * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect. You can leave out `platform` when the link has one platform, such as a link from `POST /v1/connections/{id}/reconnect`.
  */
 export const zConnectionsRedeemBody = z.object({
     connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-    claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/)
+    claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    platform: zConnectablePlatform.optional(),
+    connection_id: z.string().optional(),
+    browser_check_token: z.string().min(1).max(2048).optional()
 });
 
 /**
@@ -2753,6 +2777,115 @@ export const zMediaCreateResponse = z.object({
         part_size: z.int().gt(0).lte(9007199254740991),
         expires_at: z.iso.datetime({ offset: true })
     }).nullable()
+});
+
+/**
+ * The media asset to create for an upload link.
+ */
+export const zMediaCreateUploadLinkBody = z.object({
+    profile_id: z.string(),
+    targets: z.array(zPostPlatform).min(1).optional(),
+    raw: z.boolean().optional().default(false),
+    alt_text: z.string().max(1000).optional(),
+    external_id: z.string().min(1).max(255).optional(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])).optional()
+});
+
+export const zMediaCreateUploadLinkHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zMediaCreateUploadLinkResponse = z.object({
+    id: z.string(),
+    object: z.literal('media'),
+    profile_id: z.string(),
+    kind: zMediaKind.nullable(),
+    content_type: z.string().nullable(),
+    status: zMediaStatus,
+    progress: z.object({
+        stage: zMediaStage,
+        percent: z.int().gte(0).lte(100)
+    }),
+    raw: z.boolean(),
+    error: z.object({
+        code: z.enum([
+            'media_unprobeable',
+            'media_format_indeterminate',
+            'media_format_unsupported',
+            'media_empty',
+            'media_too_large',
+            'media_gif_unsupported',
+            'media_gif_too_many_frames',
+            'media_animation_unsupported',
+            'media_resolution_too_high',
+            'instagram_aspect_ratio_unsupported',
+            'media_format_recompressed',
+            'media_resolution_downscaled',
+            'video_container_unsupported',
+            'video_codec_unsupported',
+            'video_audio_codec_unsupported',
+            'video_too_large',
+            'video_too_small',
+            'video_bitrate_too_high',
+            'video_dimensions_unsupported',
+            'video_dimensions_too_large',
+            'video_fps_unsupported',
+            'video_fps_too_low',
+            'video_aspect_unsupported',
+            'video_duration_too_short',
+            'video_duration_exceeds_max',
+            'video_transform_failed',
+            'media_fetch_failed',
+            'media_upload_abandoned',
+            'media_processing_failed',
+            'document_format_unsupported',
+            'document_too_large',
+            'document_too_many_pages',
+            'media_caption_invalid'
+        ]),
+        message: z.string(),
+        hint: z.string().optional(),
+        allowed: z.array(z.string()).optional(),
+        got: z.string().optional(),
+        display_error: z.string()
+    }).nullable(),
+    source: z.object({
+        format: z.string(),
+        bytes: z.int().gte(0).lte(9007199254740991),
+        width: z.int().gt(0).lte(9007199254740991).nullable(),
+        height: z.int().gt(0).lte(9007199254740991).nullable(),
+        duration_ms: z.int().gte(0).lte(9007199254740991).nullable(),
+        animated: z.boolean().optional(),
+        frames: z.int().gte(0).lte(9007199254740991).optional()
+    }).nullable(),
+    alt_text: z.string().max(1000).nullable(),
+    per_platform: z.object({
+        x: zMediaPlatformEntry.optional(),
+        linkedin: zMediaPlatformEntry.optional(),
+        facebook_page: zMediaFacebookPageEntry.optional(),
+        instagram: zMediaInstagramEntry.optional(),
+        tiktok: zMediaPlatformEntry.optional(),
+        youtube: zMediaPlatformEntry.optional()
+    }),
+    external_id: z.string().nullable(),
+    metadata: z.record(z.string(), z.union([
+        z.string().max(500),
+        z.number(),
+        z.boolean()
+    ])),
+    created_at: z.iso.datetime({ offset: true }),
+    updated_at: z.iso.datetime({ offset: true }),
+    upload_link: z.object({
+        hosted_upload_url: z.url(),
+        expires_at: z.iso.datetime({ offset: true })
+    })
 });
 
 export const zMediaDeleteHeaders = z.object({
@@ -3340,7 +3473,8 @@ export const zWebhooksCreateEndpointBody = z.object({
         'post.approved_late',
         'post.approval_overdue',
         'connection.needs_reauth',
-        'connection.restored'
+        'connection.restored',
+        'connection.deleted'
     ]))
 });
 
@@ -3413,7 +3547,8 @@ export const zWebhooksUpdateEndpointBody = z.object({
         'post.approved_late',
         'post.approval_overdue',
         'connection.needs_reauth',
-        'connection.restored'
+        'connection.restored',
+        'connection.deleted'
     ])).optional()
 });
 
@@ -3649,6 +3784,10 @@ export const zOperationsListResponse = z.object({
 
 export const zOperationsGetPath = z.object({
     id: z.string()
+});
+
+export const zOperationsGetQuery = z.object({
+    include_response_schema: z.boolean().optional().default(false)
 });
 
 /**

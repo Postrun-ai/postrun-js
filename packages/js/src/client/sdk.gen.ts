@@ -338,11 +338,13 @@ export const connectionsReconnect = <ThrowOnError extends boolean = true>(option
 /**
  * Redeem a connect link
  *
- * **Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.
+ * **Authentication.** Optional. Call it from your user's browser. The connect code in the body is the credential. A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`, replaces the `browser_check_token` on the first redeem.
  *
  * Starts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.
  *
  * The first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.
+ *
+ * The first redeem also needs a secret key, or a token that covers the profile of the link and grants `connections:write`, as `@postrun/react` sends. Without one it needs the `browser_check_token` of the hosted connect page, and returns `connect_browser_unverified` when that is missing or invalid. Later redeems with the same `claim` need neither.
  *
  * Redeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
  *
@@ -351,6 +353,15 @@ export const connectionsReconnect = <ThrowOnError extends boolean = true>(option
  * The first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.
  */
 export const connectionsRedeem = <ThrowOnError extends boolean = true>(options: Options<ConnectionsRedeemData, ThrowOnError>): RequestResult<ConnectionsRedeemResponses, ConnectionsRedeemErrors, ThrowOnError> => (options.client ?? client).post<ConnectionsRedeemResponses, ConnectionsRedeemErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
     url: '/connect/redeem',
     ...options,
     headers: {

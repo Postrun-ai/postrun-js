@@ -7730,7 +7730,7 @@ export type ConnectionsConnectData = {
          */
         platforms: Array<'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube'>;
         /**
-         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
+         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
          */
         return_url?: string;
         /**
@@ -8040,7 +8040,7 @@ export type ConnectionsConnectResponse = ConnectionsConnectResponses[keyof Conne
 export type ConnectionsReconnectData = {
     body?: {
         /**
-         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
+         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
          */
         return_url?: string;
         /**
@@ -8349,7 +8349,7 @@ export type ConnectionsReconnectResponse = ConnectionsReconnectResponses[keyof C
 
 export type ConnectionsRedeemData = {
     /**
-     * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect.
+     * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect. You can leave out `platform` when the link has one platform, such as a link from `POST /v1/connections/{id}/reconnect`.
      */
     body: {
         /**
@@ -8363,9 +8363,9 @@ export type ConnectionsRedeemData = {
         /**
          * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
          */
-        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+        platform?: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
         /**
-         * The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on `platform`. Your user must authorize the same platform account again.
+         * The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on the platform you sign in to. Your user must authorize the same platform account again.
          */
         connection_id?: string;
     };

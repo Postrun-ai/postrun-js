@@ -41,6 +41,7 @@ test.each([
   ['another source', { source: 'other', results: RESULTS }],
   ['no results', { source: 'postrun:connect', results: [] }],
   ['an unknown status', { source: 'postrun:connect', results: [{ platform: 'x', status: 'done' }] }],
+  ['a result with no platform', { source: 'postrun:connect', results: [{ status: 'not_connected' }] }],
   ['not an object', 'postrun:connect'],
 ])('a message with %s is not a connect result', (_case, data) => {
   expect(parseConnectMessage(data)).toBeNull();

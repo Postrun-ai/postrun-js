@@ -2620,7 +2620,7 @@ export const zConnectionsReconnectPath = z.object({
 export const zConnectionsReconnectResponse = zConnectLink;
 
 /**
- * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect.
+ * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect. You can leave out `platform` when the link has one platform, such as a link from `POST /v1/connections/{id}/reconnect`.
  */
 export const zConnectionsRedeemBody = z.object({
     connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
@@ -2632,7 +2632,7 @@ export const zConnectionsRedeemBody = z.object({
         'instagram',
         'tiktok',
         'youtube'
-    ]),
+    ]).optional(),
     connection_id: z.string().optional()
 });
 

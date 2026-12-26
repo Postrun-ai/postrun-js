@@ -1,7 +1,7 @@
 import { nanoid } from 'nanoid';
 import * as z from 'zod';
 
-import { zConnectionsRedeemBody } from './client/zod.gen';
+import { zConnectionsConnectBody } from './client/zod.gen';
 
 /**
  * A new `claim` for `connectionsRedeem` (`POST /v1/connect/redeem`): 43 random
@@ -28,7 +28,7 @@ const HostedConnectErrorReasonSchema = z.enum([
   'connect_link_invalid',
 ]);
 
-const network = { platform: zConnectionsRedeemBody.shape.platform };
+const network = { platform: zConnectionsConnectBody.shape.platforms.element };
 
 const HostedConnectResultSchema = z.discriminatedUnion('status', [
   z.object({

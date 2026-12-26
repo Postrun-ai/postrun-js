@@ -17098,7 +17098,7 @@
                     "type": "string",
                     "maxLength": 2048,
                     "format": "uri",
-                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
+                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
                   },
                   "ttl_seconds": {
                     "type": "integer",
@@ -17780,7 +17780,7 @@
                     "type": "string",
                     "maxLength": 2048,
                     "format": "uri",
-                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
+                    "description": "Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it."
                   },
                   "ttl_seconds": {
                     "type": "integer",
@@ -18437,7 +18437,7 @@
       "post": {
         "operationId": "connections.redeem",
         "summary": "Redeem a connect link",
-        "description": "**Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.\n\nStarts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.\n\nThe first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.\n\nRedeem once for each platform you sign in to. `platform` must be one of the platforms of the link. A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`.\n\nThe first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.",
+        "description": "**Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.\n\nStarts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.\n\nThe first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.\n\nRedeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.\n\nA redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`, until that connection is deleted.\n\nThe first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.",
         "tags": ["Connections"],
         "requestBody": {
           "required": true,
@@ -18472,12 +18472,12 @@
                   },
                   "connection_id": {
                     "type": "string",
-                    "description": "The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on `platform`. Your user must authorize the same platform account again."
+                    "description": "The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on the platform you sign in to. Your user must authorize the same platform account again."
                   }
                 },
-                "required": ["connect_code", "claim", "platform"],
+                "required": ["connect_code", "claim"],
                 "additionalProperties": false,
-                "description": "The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect."
+                "description": "The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect. You can leave out `platform` when the link has one platform, such as a link from `POST /v1/connections/{id}/reconnect`."
               }
             }
           }

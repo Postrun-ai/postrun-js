@@ -305,8 +305,6 @@ test('useReconnect mints its session from the connection and resolves it active'
   const calls = stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connections/conn_1/reconnect'))
       return { body: LINK, status: 201 };
-    if (method === 'GET' && pathname.endsWith('/connections/conn_1'))
-      return { body: { ...ACTIVE, platform: 'linkedin' } };
     if (
       method === 'GET' &&
       pathname.endsWith('/profiles/prof_1/connections') &&
@@ -332,7 +330,7 @@ test('useReconnect mints its session from the connection and resolves it active'
     false,
   );
   const redeem = calls.find((call) => call.url.endsWith('/connect/redeem'))!;
-  expect((await redeem.json()).platform).toBe('linkedin');
+  expect((await redeem.json()).platform).toBeUndefined();
 });
 
 test('useConnect: multi-account grant exposes the picker, then select() activates', async () => {

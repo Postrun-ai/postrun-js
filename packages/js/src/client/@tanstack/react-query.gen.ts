@@ -441,7 +441,9 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
  *
  * The first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.
  *
- * Redeem once for each platform you sign in to. `platform` must be one of the platforms of the link. A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`.
+ * Redeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
+ *
+ * A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`, until that connection is deleted.
  *
  * The first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.
  */

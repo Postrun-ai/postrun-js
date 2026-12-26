@@ -5,7 +5,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   connectionsConnect,
   connectionsDelete,
-  connectionsGet,
   connectionsReconnect,
   connectionsRedeem,
   connectionsListAccounts,
@@ -15,6 +14,7 @@ import {
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
+  ConnectLink,
   Connection,
   ConnectionStatus,
   DiscoverableAccount,
@@ -31,7 +31,6 @@ import {
 import {
   type ConnectErrorReason,
   type ConnectOutcome,
-  type OpenedLink,
   openConnectSession,
   runEmbeddedConnect,
 } from './connect-machine';
@@ -135,7 +134,8 @@ interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
   /** Changes when the session must be minted again (the platform, or the
    * connection being reconnected). */
   readonly sessionKey: string;
-  readonly openLink: () => Promise<OpenedLink>;
+  readonly platform?: ConnectablePlatform;
+  readonly openLink: () => Promise<{ data: ConnectLink }>;
   readonly reconnecting: boolean;
 }
 
@@ -170,15 +170,14 @@ export function useConnect({
   return useConnectFlow({
     ...params,
     sessionKey: platform,
+    platform,
     reconnecting: false,
-    openLink: async () => {
-      const { data: link } = await connectionsConnect({
+    openLink: () =>
+      connectionsConnect({
         client,
         path: { id: params.profileId },
         body: { platforms: [platform] },
-      });
-      return { link, platform };
-    },
+      }),
   });
 }
 
@@ -199,19 +198,15 @@ export function useReconnect({
     ...params,
     sessionKey: connectionId,
     reconnecting: true,
-    openLink: async () => {
-      const [{ data: link }, { data: connection }] = await Promise.all([
-        connectionsReconnect({ client, path: { id: connectionId } }),
-        connectionsGet({ client, path: { id: connectionId } }),
-      ]);
-      return { link, platform: connection.platform };
-    },
+    openLink: () =>
+      connectionsReconnect({ client, path: { id: connectionId } }),
   });
 }
 
 function useConnectFlow({
   profileId,
   sessionKey,
+  platform,
   openLink,
   reconnecting,
   onConnected,
@@ -283,13 +278,13 @@ function useConnectFlow({
     setState({ phase: 'preparing' });
 
     void openConnectSession({
-      openLink: () => openLinkRef.current(),
-      redeem: async ({ link, platform }) =>
+      openLink: async () => (await openLinkRef.current()).data,
+      redeem: async (connectCode) =>
         (
           await connectionsRedeem({
             client,
             body: {
-              connect_code: link.connect_code,
+              connect_code: connectCode,
               claim: createConnectClaim(),
               platform,
             },
@@ -312,7 +307,7 @@ function useConnectFlow({
       };
       setState({ phase: 'idle' });
     });
-  }, [client, profileId, sessionKey]);
+  }, [client, profileId, sessionKey, platform]);
 
   // On mount and on every profile/platform/reset change: invalidate the held
   // session + any in-flight mint + any running flow, then (when `prepareOnMount`)

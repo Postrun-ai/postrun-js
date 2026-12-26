@@ -76,7 +76,7 @@ window.addEventListener('message', (event) => {
   if (results) refreshConnections();
 });
 
-// In its own tab, it opens `return_url` with the results added as `?results=…`.
+// In its own tab, it opens `return_url` with one parameter added, `results`: the same list as JSON.
 const results = parseConnectReturnUrl(window.location.href);
 ```
 

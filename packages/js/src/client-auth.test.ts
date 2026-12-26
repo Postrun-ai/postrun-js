@@ -1,7 +1,11 @@
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { createPostrunClient } from './client';
-import { postsCreate, profilesList } from './client/sdk.gen';
+import {
+  connectionsRedeem,
+  postsCreate,
+  profilesList,
+} from './client/sdk.gen';
 import { PostrunError } from './errors';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -44,6 +48,17 @@ test('200: no retry, getToken resolves the bearer once', async () => {
   expect(calls).toHaveLength(1);
   expect(calls[0]!.headers.get('Authorization')).toBe('Bearer tok-a');
   expect(getToken).toHaveBeenCalledTimes(1);
+});
+
+test('connectionsRedeem sends the bearer, which replaces the browser check on the first redeem of a link', async () => {
+  const calls = scriptFetch({ statuses: [200] });
+
+  await connectionsRedeem({
+    client: clientWith(() => 'tok-a'),
+    body: { connect_code: 'c'.repeat(43), claim: 'k'.repeat(43) },
+  });
+
+  expect(calls[0]!.headers.get('Authorization')).toBe('Bearer tok-a');
 });
 
 test('401 then 200: forces a refresh and retries with the new bearer', async () => {

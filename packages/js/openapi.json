@@ -138,6 +138,7 @@
           "connect_link_expired",
           "connect_link_used",
           "connect_session_unavailable",
+          "connect_browser_unverified",
           "tiktok_creator_info_unavailable",
           "tiktok_analytics_unavailable",
           "instagram_analytics_unavailable",
@@ -18431,7 +18432,7 @@
       "post": {
         "operationId": "connections.redeem",
         "summary": "Redeem a connect link",
-        "description": "**Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.\n\nStarts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.\n\nThe first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.\n\nRedeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.\n\nA redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`, until that connection is deleted.\n\nThe first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.",
+        "description": "**Authentication.** Optional. Call it from your user's browser. The connect code in the body is the credential. A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`, replaces the `browser_check_token` on the first redeem.\n\nStarts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.\n\nThe first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.\n\nThe first redeem also needs a secret key, or a token that covers the profile of the link and grants `connections:write`, as `@postrun/react` sends. Without one it needs the `browser_check_token` of the hosted connect page, and returns `connect_browser_unverified` when that is missing or invalid. Later redeems with the same `claim` need neither.\n\nRedeem once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.\n\nA redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`, until that connection is deleted.\n\nThe first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.",
         "tags": ["Connections"],
         "requestBody": {
           "required": true,
@@ -18467,6 +18468,12 @@
                   "connection_id": {
                     "type": "string",
                     "description": "The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on the platform you sign in to. Your user must authorize the same platform account again."
+                  },
+                  "browser_check_token": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 2048,
+                    "description": "The token of the browser check that Postrun's hosted connect page runs. The first redeem of a link needs it, unless the request carries a secret key or a token that grants `connections:write` on the profile of the link. Each token works once, for one link."
                   }
                 },
                 "required": ["connect_code", "claim"],
@@ -18496,6 +18503,82 @@
                       "platform": "x",
                       "connection_id": "conn_01h455vb4pex5vsknk084sn02q",
                       "return_url": "https://example.com/u/jane"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The credential does not allow this request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["connect_browser_unverified"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["connect_browser_unverified"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "connect_browser_unverified": {
+                    "summary": "The browser did not pass the check that a connect link needs.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/connect_browser_unverified",
+                      "title": "The browser did not pass the check.",
+                      "status": 403,
+                      "code": "connect_browser_unverified",
+                      "display_error": "We couldn't verify your browser. Please try again.",
+                      "detail": "The browser did not pass the check that a connect link needs.",
+                      "request_id": "req_8x2k4m9q1z"
                     }
                   }
                 }
@@ -18892,7 +18975,15 @@
             }
           }
         },
-        "security": [],
+        "security": [
+          {
+            "secretKey": []
+          },
+          {
+            "frontendToken": []
+          },
+          {}
+        ],
         "x-codeSamples": [
           {
             "lang": "javascript",

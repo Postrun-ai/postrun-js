@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   connectionsConnect,
   connectionsDelete,
+  connectionsGet,
   connectionsReconnect,
   connectionsRedeem,
   connectionsListAccounts,
@@ -14,7 +15,6 @@ import {
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
-  ConnectLink,
   Connection,
   ConnectionStatus,
   DiscoverableAccount,
@@ -31,6 +31,7 @@ import {
 import {
   type ConnectErrorReason,
   type ConnectOutcome,
+  type OpenedLink,
   openConnectSession,
   runEmbeddedConnect,
 } from './connect-machine';
@@ -134,7 +135,7 @@ interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
   /** Changes when the session must be minted again (the platform, or the
    * connection being reconnected). */
   readonly sessionKey: string;
-  readonly openLink: () => Promise<{ data: ConnectLink }>;
+  readonly openLink: () => Promise<OpenedLink>;
   readonly reconnecting: boolean;
 }
 
@@ -170,12 +171,14 @@ export function useConnect({
     ...params,
     sessionKey: platform,
     reconnecting: false,
-    openLink: () =>
-      connectionsConnect({
+    openLink: async () => {
+      const { data: link } = await connectionsConnect({
         client,
         path: { id: params.profileId },
-        body: { platform },
-      }),
+        body: { platforms: [platform] },
+      });
+      return { link, platform };
+    },
   });
 }
 
@@ -196,8 +199,13 @@ export function useReconnect({
     ...params,
     sessionKey: connectionId,
     reconnecting: true,
-    openLink: () =>
-      connectionsReconnect({ client, path: { id: connectionId } }),
+    openLink: async () => {
+      const [{ data: link }, { data: connection }] = await Promise.all([
+        connectionsReconnect({ client, path: { id: connectionId } }),
+        connectionsGet({ client, path: { id: connectionId } }),
+      ]);
+      return { link, platform: connection.platform };
+    },
   });
 }
 
@@ -275,12 +283,16 @@ function useConnectFlow({
     setState({ phase: 'preparing' });
 
     void openConnectSession({
-      openLink: async () => (await openLinkRef.current()).data,
-      redeem: async (connectCode) =>
+      openLink: () => openLinkRef.current(),
+      redeem: async ({ link, platform }) =>
         (
           await connectionsRedeem({
             client,
-            body: { connect_code: connectCode, claim: createConnectClaim() },
+            body: {
+              connect_code: link.connect_code,
+              claim: createConnectClaim(),
+              platform,
+            },
           })
         ).data,
     }).then((outcome) => {

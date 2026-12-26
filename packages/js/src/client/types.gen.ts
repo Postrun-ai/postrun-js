@@ -675,7 +675,7 @@ export type ProfileScope = {
 };
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export type TokenScopes = Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete'>;
 
@@ -1811,7 +1811,7 @@ export type OperationDetail = {
      */
     token_scope: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete' | null;
     /**
-     * The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless the post's profile requires approval. null when every request to the endpoint needs only `token_scope`.
+     * The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless it sends `publish` as `draft`. null when every request to the endpoint needs only `token_scope`.
      */
     token_scope_to_publish: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete' | null;
 };
@@ -1845,11 +1845,11 @@ export type PostComment = {
          */
         id: string;
         /**
-         * The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it.
+         * The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it.
          */
         name: string | null;
         /**
-         * The Instagram username. null on Facebook and YouTube.
+         * The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle.
          */
         username: string | null;
     } | null;
@@ -1926,11 +1926,11 @@ export type CommentWriteResult = {
          */
         id: string;
         /**
-         * The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it.
+         * The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it.
          */
         name: string | null;
         /**
-         * The Instagram username. null on Facebook and YouTube.
+         * The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle.
          */
         username: string | null;
     } | null;
@@ -2284,6 +2284,37 @@ export type TikTokPostMetrics = {
      * Profile views from this post. TikTok reports it for Business accounts only.
      */
     profile_views: number | null;
+    /**
+     * Share of views from each place viewers found the post, from 0 to 1, keyed by TikTok’s source name: `For You`, `Follow`, `Search`, `Personal Profile`, `Sound`, `Direct Message` or `Others`. TikTok may add names. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    impression_sources: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of viewers from each of the top countries or regions, from 0 to 1, keyed by ISO 3166-1 alpha-2 code, for example `US`. TikTok lists up to 10. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    audience_countries: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of viewers of each type, from 0 to 1, keyed by TikTok’s type: `FOLLOWER_PERCENT` and `NON_FOLLOWER_PERCENT` split viewers into followers and non-followers, and `NEW_VIEWER` and `RETURN_VIEWER` into viewers who had not watched the account’s posts in the past year and viewers who had. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    audience_types: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of viewers still watching at each second of the video, ordered by second. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    video_view_retention: Array<{
+        /**
+         * Seconds into the video.
+         */
+        second: number;
+        /**
+         * Share of viewers still watching at this second, from 0 to 1.
+         */
+        percentage: number;
+    }> | null;
 };
 
 /**
@@ -2310,6 +2341,30 @@ export type TikTokAccountMetrics = {
      * Public videos posted by the account.
      */
     videos_count: number | null;
+    /**
+     * Share of followers in each age group, from 0 to 1, keyed by TikTok’s age group: `18-24`, `25-34`, `35-44`, `45-54` or `55+`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_ages: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of followers of each gender, from 0 to 1, keyed by `Female`, `Male` or `Other`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_genders: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of followers in each country or region, from 0 to 1, keyed by ISO 3166-1 alpha-2 code, for example `US`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_countries: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of followers in each of the top cities, keyed by TikTok’s city name, for example `US Cincinnati`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_cities: {
+        [key: string]: number;
+    } | null;
     /**
      * One entry for each UTC day in the 60 days that end yesterday, oldest first. An account younger than 60 days has fewer entries. TikTok finalizes a day 24 to 48 hours after it ends, so the newest entries can still change.
      */
@@ -2668,6 +2723,41 @@ export type YouTubePostMetrics = {
      * The lifetime totals of the video from YouTube Analytics. null until YouTube has finished the first day of the video.
      */
     analytics: YouTubeVideoAnalytics | null;
+    /**
+     * Share of signed-in viewers in each age group over the life of the video, from 0 to 1, keyed by YouTube’s age group: `age13-17`, `age18-24`, `age25-34`, `age35-44`, `age45-54`, `age55-64` or `age65-`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_ages: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of signed-in viewers of each gender over the life of the video, from 0 to 1, keyed by `female`, `male` or `user_specified`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_genders: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Views over the life of the video from each country, keyed by ISO 3166-1 alpha-2 code, for example `US`. `ZZ` holds the views YouTube could not place. YouTube leaves out countries with too few views, and the breakdown is null when it reports none.
+     */
+    views_by_country: {
+        [key: string]: number;
+    } | null;
+    /**
+     * The audience retention curve of the video over its life: up to 100 points, ordered by `elapsed_video_time_ratio`. YouTube leaves out stretches it has no data for. null when YouTube has no curve, as on a video with very few views.
+     */
+    video_view_retention: Array<{
+        /**
+         * How far into the video this point is, as a share of its length from 0.01 to 1. It marks the end of a stretch of one hundredth of the video.
+         */
+        elapsed_video_time_ratio: number;
+        /**
+         * Times this stretch was watched, divided by the views of the video. Above 1 when viewers rewind or replay it, as is common on Shorts. null when YouTube did not report it for this point.
+         */
+        audience_watch_ratio: number | null;
+        /**
+         * How well the video holds viewers at this point against YouTube videos of similar length, from 0 (worse than all of them) to 1 (better than all of them). 0.5 is the median. null when YouTube did not report it for this point.
+         */
+        relative_retention_performance: number | null;
+    }> | null;
 };
 
 /**
@@ -2751,6 +2841,24 @@ export type YouTubeAccountMetrics = {
      */
     platform: 'youtube';
     statistics: YouTubeChannelStatistics;
+    /**
+     * Share of signed-in viewers in each age group of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by YouTube’s age group: `age13-17`, `age18-24`, `age25-34`, `age35-44`, `age45-54`, `age55-64` or `age65-`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_ages: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of signed-in viewers of each gender of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by `female`, `male` or `user_specified`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_genders: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Views of the channel’s videos in the last 90 Pacific days from each country, keyed by ISO 3166-1 alpha-2 code, for example `US`. `ZZ` holds the views YouTube could not place. YouTube leaves out countries with too few views, and the breakdown is null when it reports none.
+     */
+    views_by_country: {
+        [key: string]: number;
+    } | null;
     /**
      * Up to one entry per Pacific-time day for the last 90 days, oldest first. YouTube Analytics finishes a day 48 to 72 hours after it ends, so the newest days are missing until then.
      */
@@ -2932,11 +3040,11 @@ export type AccountSelection = {
 };
 
 /**
- * A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ * A connect link lets your user authorize one platform account on each of its platforms for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  */
 export type ConnectLink = {
     /**
-     * The URL of Postrun's hosted connect page for this link. Open it in a popup or a new tab, or send it to your user. It works until `expires_at`, in the first browser that continues from it. Treat it as a secret and never log it.
+     * The URL of Postrun's hosted connect page for this link. Open it in a popup or a new tab, or send it to your user. Only the first browser that continues from it can use it. Treat it as a secret and never log it.
      */
     hosted_connect_url: string;
     /**
@@ -2944,13 +3052,13 @@ export type ConnectLink = {
      */
     connect_code: string;
     /**
-     * When the link stops working if nobody has continued from it, as an ISO 8601 timestamp.
+     * When the link stops working if nobody has continued from it, as an ISO 8601 timestamp. Once your user continues, the browser they continued in can start signing in to each of the link's platforms for 30 minutes from the first redeem, even past `expires_at`. A sign-in that has started can finish within its own `session_expires_at`.
      */
     expires_at: string;
 };
 
 /**
- * The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
+ * The sign-in session for one platform of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
  */
 export type ConnectSession = {
     /**
@@ -2982,7 +3090,7 @@ export type ConnectSession = {
      */
     platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
     /**
-     * The ID of the connection that the link reconnects, or null when the link connects a new platform account.
+     * The ID of the connection that this session reconnects: the `connection_id` you sent, or the connection of a link from `POST /v1/connections/{id}/reconnect`. null when the session connects a new platform account.
      */
     connection_id: string | null;
     /**
@@ -7618,15 +7726,15 @@ export type ConnectionsListAccountsResponse = ConnectionsListAccountsResponses[k
 export type ConnectionsConnectData = {
     body: {
         /**
-         * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+         * The platforms your user can connect with this link, 1 to 6 different ones, in the order the hosted connect page lists them. Your user can connect one platform account on each.
          */
-        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+        platforms: Array<'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube'>;
         /**
          * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
          */
         return_url?: string;
         /**
-         * How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, for 30 minutes.
+         * How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, and that browser can start signing in to the link's platforms for 30 minutes, whatever `ttl_seconds` is.
          */
         ttl_seconds?: number;
         /**
@@ -7634,6 +7742,10 @@ export type ConnectionsConnectData = {
          */
         locale?: string;
         branding?: ConnectBranding;
+        /**
+         * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does. Defaults to `false`. Setting it to `true` needs a secret key, or a token that grants `connections:delete`.
+         */
+        allow_disconnect?: boolean;
     };
     path: {
         /**
@@ -7932,7 +8044,7 @@ export type ConnectionsReconnectData = {
          */
         return_url?: string;
         /**
-         * How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, for 30 minutes.
+         * How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, and that browser can start signing in to the link's platforms for 30 minutes, whatever `ttl_seconds` is.
          */
         ttl_seconds?: number;
         /**
@@ -7940,6 +8052,10 @@ export type ConnectionsReconnectData = {
          */
         locale?: string;
         branding?: ConnectBranding;
+        /**
+         * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does. Defaults to `false`. Setting it to `true` needs a secret key, or a token that grants `connections:delete`.
+         */
+        allow_disconnect?: boolean;
     };
     path: {
         /**
@@ -8233,7 +8349,7 @@ export type ConnectionsReconnectResponse = ConnectionsReconnectResponses[keyof C
 
 export type ConnectionsRedeemData = {
     /**
-     * The code of a connect link and the claim of the browser that continues from it.
+     * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect.
      */
     body: {
         /**
@@ -8241,9 +8357,17 @@ export type ConnectionsRedeemData = {
          */
         connect_code: string;
         /**
-         * A random value that your page makes once and keeps for this link: 32 random bytes, as 43 base64url characters. The first redeem stores it. Later redeems must send the same value, and they return the same session.
+         * A random value that your page makes once and keeps for this link: 32 random bytes, as 43 base64url characters. The first redeem stores it, and later redeems of the link must send the same value.
          */
         claim: string;
+        /**
+         * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+         */
+        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+        /**
+         * The ID of a connection to reconnect instead of connecting a new platform account. It must belong to the link's profile and be on `platform`. Your user must authorize the same platform account again.
+         */
+        connection_id?: string;
     };
     path?: never;
     query?: never;
@@ -19845,9 +19969,9 @@ export type WebhooksCreateEndpointData = {
          */
         description?: string;
         /**
-         * The event types to send to the webhook endpoint. An empty array sends every event type. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again.
+         * The event types to send to the webhook endpoint. An empty array sends every event type. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again. `connection.deleted`: a connection was deleted.
          */
-        event_types: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
+        event_types: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored' | 'connection.deleted'>;
     };
     headers?: {
         /**
@@ -20832,9 +20956,9 @@ export type WebhooksUpdateEndpointData = {
          */
         disabled?: boolean;
         /**
-         * The event types to send to the webhook endpoint. Replaces the stored list. An empty array sends every event type. Omit `event_types` to keep the current list. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again.
+         * The event types to send to the webhook endpoint. Replaces the stored list. An empty array sends every event type. Omit `event_types` to keep the current list. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again. `connection.deleted`: a connection was deleted.
          */
-        event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
+        event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored' | 'connection.deleted'>;
     };
     headers?: {
         /**

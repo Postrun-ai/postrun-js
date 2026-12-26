@@ -224,9 +224,11 @@ test('useConnect creates a link and redeems it on mount (gesture-safe), then bec
     'POST /v1/profiles/prof_1/connect',
     'POST /v1/connect/redeem',
   ]);
+  expect(await calls[0]!.json()).toEqual({ platforms: ['x'] });
   const redeem = await calls[1]!.json();
   expect(redeem.connect_code).toBe(LINK.connect_code);
   expect(redeem.claim).toMatch(/^[A-Za-z0-9_-]{43}$/);
+  expect(redeem.platform).toBe('x');
 });
 
 test.each([
@@ -303,6 +305,8 @@ test('useReconnect mints its session from the connection and resolves it active'
   const calls = stubRoutes((method, pathname, url) => {
     if (method === 'POST' && pathname.endsWith('/connections/conn_1/reconnect'))
       return { body: LINK, status: 201 };
+    if (method === 'GET' && pathname.endsWith('/connections/conn_1'))
+      return { body: { ...ACTIVE, platform: 'linkedin' } };
     if (
       method === 'GET' &&
       pathname.endsWith('/profiles/prof_1/connections') &&
@@ -327,6 +331,8 @@ test('useReconnect mints its session from the connection and resolves it active'
   expect(calls.some((call) => call.url.endsWith('/profiles/prof_1/connect'))).toBe(
     false,
   );
+  const redeem = calls.find((call) => call.url.endsWith('/connect/redeem'))!;
+  expect((await redeem.json()).platform).toBe('linkedin');
 });
 
 test('useConnect: multi-account grant exposes the picker, then select() activates', async () => {

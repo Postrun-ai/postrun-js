@@ -28,6 +28,10 @@ import type {
 
 const TIKTOK_POST: TikTokPostMetrics = {
   platform: 'tiktok',
+  impression_sources: null,
+  audience_countries: null,
+  audience_types: null,
+  video_view_retention: null,
   video_views: 1231,
   reach: 154,
   likes: 10,
@@ -79,6 +83,10 @@ const FACEBOOK_POST: FacebookPostMetrics = {
 
 const YOUTUBE_VIDEO: YouTubePostMetrics = {
   platform: 'youtube',
+  audience_ages: null,
+  audience_genders: null,
+  views_by_country: null,
+  video_view_retention: null,
   statistics: { view_count: 6100, like_count: 315, comment_count: 23 },
   analytics: {
     views: 5200,
@@ -371,6 +379,10 @@ describe('accountMetricRows', () => {
     expect(
       accountMetricRows({
         platform: 'tiktok',
+        audience_ages: null,
+        audience_genders: null,
+        audience_countries: null,
+        audience_cities: null,
         followers_count: 1200,
         following_count: 30,
         total_likes: 9800,
@@ -446,6 +458,9 @@ describe('accountMetricRows', () => {
     expect(
       accountMetricRows({
         platform: 'youtube',
+        audience_ages: null,
+        audience_genders: null,
+        views_by_country: null,
         statistics: {
           subscriber_count: 12_300,
           view_count: 987_654,
@@ -525,6 +540,10 @@ describe('accountTrend', () => {
     expect(
       accountTrend({
         platform: 'tiktok',
+        audience_ages: null,
+        audience_genders: null,
+        audience_countries: null,
+        audience_cities: null,
         followers_count: 1200,
         following_count: null,
         total_likes: null,
@@ -613,6 +632,9 @@ describe('accountTrend', () => {
 
   const CHANNEL: YouTubeAccountMetrics = {
     platform: 'youtube',
+    audience_ages: null,
+    audience_genders: null,
+    views_by_country: null,
     statistics: { subscriber_count: null, view_count: null, video_count: null },
     daily: [youtubeDay('2026-10-12', 100), youtubeDay('2026-10-13', 900)],
     daily_by_content_type: [

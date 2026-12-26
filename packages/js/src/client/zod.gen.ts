@@ -605,7 +605,7 @@ export const zProfileScope = z.union([
 ]);
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export const zTokenScopes = z.array(z.enum([
     'profiles:read',
@@ -915,7 +915,14 @@ export const zTikTokPostMetrics = z.object({
     total_time_watched: z.number().nullable(),
     full_video_watched_rate: z.number().nullable(),
     new_followers: z.number().nullable(),
-    profile_views: z.number().nullable()
+    profile_views: z.number().nullable(),
+    impression_sources: z.record(z.string(), z.number()).nullable(),
+    audience_countries: z.record(z.string(), z.number()).nullable(),
+    audience_types: z.record(z.string(), z.number()).nullable(),
+    video_view_retention: z.array(z.object({
+        second: z.number(),
+        percentage: z.number()
+    })).nullable()
 });
 
 /**
@@ -942,6 +949,10 @@ export const zTikTokAccountMetrics = z.object({
     following_count: z.number().nullable(),
     total_likes: z.number().nullable(),
     videos_count: z.number().nullable(),
+    audience_ages: z.record(z.string(), z.number()).nullable(),
+    audience_genders: z.record(z.string(), z.number()).nullable(),
+    audience_countries: z.record(z.string(), z.number()).nullable(),
+    audience_cities: z.record(z.string(), z.number()).nullable(),
     daily: z.array(zTikTokAccountDay)
 });
 
@@ -1078,7 +1089,15 @@ export const zYouTubeVideoAnalytics = z.object({
 export const zYouTubePostMetrics = z.object({
     platform: z.literal('youtube'),
     statistics: zYouTubeVideoStatistics,
-    analytics: zYouTubeVideoAnalytics.nullable()
+    analytics: zYouTubeVideoAnalytics.nullable(),
+    audience_ages: z.record(z.string(), z.number()).nullable(),
+    audience_genders: z.record(z.string(), z.number()).nullable(),
+    views_by_country: z.record(z.string(), z.number()).nullable(),
+    video_view_retention: z.array(z.object({
+        elapsed_video_time_ratio: z.number(),
+        audience_watch_ratio: z.number().nullable(),
+        relative_retention_performance: z.number().nullable()
+    })).nullable()
 });
 
 /**
@@ -1129,6 +1148,9 @@ export const zYouTubeAccountContentTypeDay = z.object({
 export const zYouTubeAccountMetrics = z.object({
     platform: z.literal('youtube'),
     statistics: zYouTubeChannelStatistics,
+    audience_ages: z.record(z.string(), z.number()).nullable(),
+    audience_genders: z.record(z.string(), z.number()).nullable(),
+    views_by_country: z.record(z.string(), z.number()).nullable(),
     daily: z.array(zYouTubeAccountDay),
     daily_by_content_type: z.array(zYouTubeAccountContentTypeDay)
 });
@@ -1189,7 +1211,7 @@ export const zDiscoverableAccount = z.object({
 });
 
 /**
- * A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ * A connect link lets your user authorize one platform account on each of its platforms for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  */
 export const zConnectLink = z.object({
     hosted_connect_url: z.string(),
@@ -1198,7 +1220,7 @@ export const zConnectLink = z.object({
 });
 
 /**
- * The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
+ * The sign-in session for one platform of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
  */
 export const zConnectSession = z.object({
     connect_session_token: z.string(),
@@ -2556,18 +2578,19 @@ export const zConnectionsListAccountsResponse = z.object({
 });
 
 export const zConnectionsConnectBody = z.object({
-    platform: z.enum([
+    platforms: z.array(z.enum([
         'x',
         'linkedin',
         'facebook_page',
         'instagram',
         'tiktok',
         'youtube'
-    ]),
+    ])).min(1).max(6),
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
     locale: z.string().max(35).optional().default('auto'),
-    branding: zConnectBranding.optional()
+    branding: zConnectBranding.optional(),
+    allow_disconnect: z.boolean().optional().default(false)
 });
 
 export const zConnectionsConnectPath = z.object({
@@ -2583,7 +2606,8 @@ export const zConnectionsReconnectBody = z.object({
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
     locale: z.string().max(35).optional().default('auto'),
-    branding: zConnectBranding.optional()
+    branding: zConnectBranding.optional(),
+    allow_disconnect: z.boolean().optional().default(false)
 });
 
 export const zConnectionsReconnectPath = z.object({
@@ -2596,11 +2620,20 @@ export const zConnectionsReconnectPath = z.object({
 export const zConnectionsReconnectResponse = zConnectLink;
 
 /**
- * The code of a connect link and the claim of the browser that continues from it.
+ * The code of a connect link, the claim of the browser that continues from it, the platform to sign in to, and optionally the connection to reconnect.
  */
 export const zConnectionsRedeemBody = z.object({
     connect_code: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
-    claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/)
+    claim: z.string().regex(/^[A-Za-z0-9_-]{43}$/),
+    platform: z.enum([
+        'x',
+        'linkedin',
+        'facebook_page',
+        'instagram',
+        'tiktok',
+        'youtube'
+    ]),
+    connection_id: z.string().optional()
 });
 
 /**
@@ -3340,7 +3373,8 @@ export const zWebhooksCreateEndpointBody = z.object({
         'post.approved_late',
         'post.approval_overdue',
         'connection.needs_reauth',
-        'connection.restored'
+        'connection.restored',
+        'connection.deleted'
     ]))
 });
 
@@ -3413,7 +3447,8 @@ export const zWebhooksUpdateEndpointBody = z.object({
         'post.approved_late',
         'post.approval_overdue',
         'connection.needs_reauth',
-        'connection.restored'
+        'connection.restored',
+        'connection.deleted'
     ])).optional()
 });
 

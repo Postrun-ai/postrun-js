@@ -106,11 +106,13 @@ function ConnectX({
 
 Prefer wiring it yourself? `useConnect({ profileId, platform, onConnected })`
 returns the same `{ state, start, prepare, select, reset }` — `<Connect>` is just
-a thin render-prop wrapper over it. On mount it creates a connect link
-(`POST /v1/profiles/{id}/connect`) and redeems its `connect_code`
-(`POST /v1/connect/redeem`) with a claim from `createConnectClaim()`, so the
-sign-in session is held before the click. The hosted `/connect` page remains
-available as a no-SDK fallback: send your user to the link's `hosted_connect_url`.
+a thin render-prop wrapper over it. On mount it creates a connect link for its
+one platform (`POST /v1/profiles/{id}/connect` with `platforms: [platform]`) and
+redeems its `connect_code` for that platform (`POST /v1/connect/redeem`) with a
+claim from `createConnectClaim()`, so the sign-in session is held before the
+click. The hosted `/connect` page remains available as a no-SDK fallback, and it
+can connect several networks from one link: see "Connect accounts with the
+hosted page" in the `@postrun/js` README.
 
 `onError(reason)` gets a `ConnectErrorReason`:
 

@@ -295,6 +295,8 @@ export const connectionsListByProfileInfiniteOptions = (options: Options<Connect
  *
  * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
  *
+ * Postrun sends `connection.deleted` with the connection as it was before the delete.
+ *
  * Deleting a YouTube connection also asks Google to revoke Postrun's access to the channel, unless another connection uses the channel. Postrun deletes what YouTube returned for the connection's variants: each `result` becomes null, and each `error` keeps its `code` without YouTube's details.
  */
 export const connectionsDeleteMutation = (options?: Partial<Options<ConnectionsDeleteData>>): UseMutationOptions<ConnectionsDeleteResponse, ConnectionsDeleteError, Options<ConnectionsDeleteData>> => {
@@ -377,13 +379,13 @@ export const connectionsListAccountsOptions = (options: Options<ConnectionsListA
 });
 
 /**
- * Connect a platform account
+ * Connect a platform account on each listed platform
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:write`. Setting `allow_disconnect` to `true` also needs `connections:delete`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
  *
- * Starts connecting a platform account to a profile. Returns a connect link: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem`. `@postrun/react` does this for you.
+ * Starts connecting platform accounts to a profile. Returns a connect link for the `platforms` you list: open `hosted_connect_url`, or send it to your user. To run the sign-in in your own page, redeem `connect_code` with `POST /v1/connect/redeem` once for each platform. `@postrun/react` does this for you.
  *
- * The link works until `expires_at`, in the first browser that continues from it. It connects at most one platform account.
+ * Only the first browser that continues from the link can use it. That browser must continue before `expires_at`, and can then start signing in to each listed platform for 30 minutes. The link connects at most one platform account on each listed platform.
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
@@ -406,9 +408,9 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
 /**
  * Reconnect a connection
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`. Setting `allow_disconnect` to `true` also needs `connections:delete`. The `connect_token` from `POST /v1/connect/redeem` cannot call it.
  *
- * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link for the platform of the connection, as `POST /v1/profiles/{id}/connect` does: open `hosted_connect_url`, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
  *
  * Use it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.
  *
@@ -435,11 +437,13 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
  *
  * **Authentication.** None. Call it from your user's browser. The connect code in the body is the credential.
  *
- * Starts the sign-in of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.
+ * Starts the sign-in to one platform of a connect link and returns its session. Call it from your user's browser when they continue, then pass the session to the sign-in that `@postrun/react` runs in your page. `@postrun/react` calls it for you.
  *
- * The first redeem stores `claim`. A later redeem with the same `claim` returns the same session, so a retry or a page refresh is safe. A redeem with another `claim` returns `connect_link_used`.
+ * The first redeem stores `claim`. Later redeems must send the same `claim`. A redeem with another `claim` returns `connect_link_used`, so only one browser can use the link.
  *
- * A link can be redeemed until its `expires_at`. Its session then lasts 30 minutes, whatever the link's `ttl_seconds` was.
+ * Redeem once for each platform you sign in to. `platform` must be one of the platforms of the link. A redeem for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. A redeem for a platform the link already connected returns `connect_link_used`.
+ *
+ * The first redeem must happen before the link's `expires_at`. From the first redeem, that browser can start signing in to the link's other platforms for 30 minutes, whatever the link's `ttl_seconds` was. Each session lasts until its `session_expires_at`.
  */
 export const connectionsRedeemMutation = (options?: Partial<Options<ConnectionsRedeemData>>): UseMutationOptions<ConnectionsRedeemResponse, ConnectionsRedeemError, Options<ConnectionsRedeemData>> => {
     const mutationOptions: UseMutationOptions<ConnectionsRedeemResponse, ConnectionsRedeemError, Options<ConnectionsRedeemData>> = {
@@ -858,7 +862,7 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, unless the post's profile requires approval: there the change sets `approval_status` back to `pending`. A dry run needs only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, in every profile. Sending `publish` as `draft` with the change moves the post back to a draft, which `posts:write` alone allows. A dry run needs only `posts:write`.
  *
  * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
  *

@@ -3,6 +3,7 @@ import pWaitFor, { TimeoutError } from 'p-wait-for';
 
 import { PostrunError } from '@postrun/js';
 import type {
+  ConnectablePlatform,
   ConnectLink,
   ConnectSession,
   Connection,
@@ -110,11 +111,18 @@ function outcomeForAuthError(error: AuthError): ConnectOutcome {
   }
 }
 
+/** A connect link and the one network this page signs in to through it. */
+export interface OpenedLink {
+  readonly link: ConnectLink;
+  readonly platform: ConnectablePlatform;
+}
+
 export interface ConnectSessionDeps {
   /** Create the connect link (`connectionsConnect` or `connectionsReconnect`). */
-  readonly openLink: () => Promise<ConnectLink>;
-  /** Redeem the link's code (`connectionsRedeem`) with this page's claim. */
-  readonly redeem: (connectCode: string) => Promise<ConnectSession>;
+  readonly openLink: () => Promise<OpenedLink>;
+  /** Redeem the link's code for its network (`connectionsRedeem`) with this
+   * page's claim. */
+  readonly redeem: (opened: OpenedLink) => Promise<ConnectSession>;
 }
 
 export type ConnectSessionOutcome =
@@ -136,16 +144,16 @@ const REDEEM_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
 export async function openConnectSession(
   deps: ConnectSessionDeps,
 ): Promise<ConnectSessionOutcome> {
-  let link: ConnectLink;
+  let opened: OpenedLink;
 
   try {
-    link = await deps.openLink();
+    opened = await deps.openLink();
   } catch {
     return { ok: false, reason: 'prepare_failed' };
   }
 
   try {
-    return { ok: true, session: await deps.redeem(link.connect_code) };
+    return { ok: true, session: await deps.redeem(opened) };
   } catch (error) {
     const reason =
       error instanceof PostrunError && error.code

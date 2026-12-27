@@ -1,5 +1,68 @@
 # @postrun/react
 
+## 6.10.0
+
+### Minor Changes
+
+- 58cb5d9: A connect link connects up to 10 new accounts on each platform, and the approval popup is gone.
+
+  - Spec sync. A link from `connectionsConnect` connects up to 10 new platform accounts on each of its platforms, not one. Signing in again to an account the profile already has does not count, and a `pending` connection counts only once you choose its account with `connectionsSelect`. Each `networks[]` item of the `ConnectStatus` from `linksGetConnectStatus` has `account_limit_reached`: true once the link has connected its 10 on that platform, and then `connectable` is false.
+  - Spec sync. `ErrorCode` has `link_full` (409): the link already connected its 10 new accounts on the platform. `linksCreateConnectSession` returns it, and so does `connectionsSelect` when it chooses the account of a `pending` connection that the full link made. `link_used` now means only that a reconnect link already reconnected its connection, or that a sign-in or a reconnect on the link is still being saved. `linksCreateConnectSession` and `linksDisconnect` no longer return `link_expired`.
+  - Spec sync. `locale` is gone from the bodies of `connectionsConnect`, `connectionsReconnect` and `mediaCreateUploadLink`. Remove it from your calls.
+  - Removed with the approval popup: `opener_origin` from `CreateApprovalLinkBody` and `ApprovalLink`, and the `ApprovalLinkMessage` type with its `zApprovalLinkMessage` schema. To ask the channel owner, create the link with `approvalLinksCreate` and give the owner its `url`.
+  - `@postrun/js`: `openApprovalPopup` and `ApprovalPopupResult` are removed.
+  - `@postrun/react`: `useAskChannelOwner`, `AskChannelOwnerInput` and the `ApprovalPopupResult` re-export are removed. Use `useCreateApprovalLink` and give the owner the link's `url`. `ConnectErrorReason` has `link_full`, for a sign-in or an account choice that the full link refuses, and loses `link_expired`. On `link_full`, `reset()` makes a new link. A pick of an account that answers `conflict`, because another pick of the same connection is still running, ends in `connected_pending` instead of `error` `select_failed`: refetch your connections to see the result.
+
+- 034d7ce: - `@postrun/js`: `linksDiscardPending` (`POST /v1/links/{id}/connect/discard`) deletes the pending connection a link's own sign-in created. `linksDiscardPendingMutation` is its TanStack Query builder.
+  - `@postrun/react`: when a new sign-in on a network with a picker (Facebook Pages, some YouTube logins) finds no account left to connect, `useConnect` and `<Connect>` now delete the half-made connection and end in `{ phase: 'error', reason: 'nothing_to_connect' }`, so `onError('nothing_to_connect')` fires. Before, they ended in `connected_pending` and left a connection nobody could finish. Show "No new Pages, channels or accounts to connect for this login."
+    - If a pick of that connection is still running, the attempt ends in `connected_pending` as before.
+    - If deleting it fails, the attempt ends in `select_failed`.
+    - `useReconnect` never deletes: a reconnect that finds no account still ends in `connected_pending`.
+  - `@postrun/react`: `ConnectErrorReason` gains `nothing_to_connect`. A `switch` over it with no `default` needs the new case.
+- 7580538: Read and write with the generated TanStack Query builders; the hooks that only wrapped one are gone.
+
+  - `@postrun/js`: every generated query key now carries its operation's spec tag (`tags: ['Posts']`, `['Comments']`, …). `queryClient.invalidateQueries({ queryKey: [{ tags: ['Posts'] }] })` refreshes every cached post list and post.
+  - `@postrun/react`: these hooks are removed. Use the generated builder with `usePostrunQuery`:
+
+    | Removed                              | Use                                                                                                                                         |
+    | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+    | `useProfiles(query)`                 | `usePostrunQuery((client) => profilesListOptions({ client, query }))`                                                                       |
+    | `useProfile(id)`                     | `profilesGetOptions({ client, path: { id } })`, with `enabled: Boolean(id)`                                                                 |
+    | `useConnections(profileId, filter)`  | `connectionsListByProfileOptions({ client, path: { id: profileId }, query: filter })`, with `enabled: Boolean(profileId)`                   |
+    | `useConnection(id)`                  | `connectionsGetOptions({ client, path: { id } })`, with `enabled: Boolean(id)`                                                              |
+    | `useDiscoverableAccounts(id)`        | `connectionsListAccountsOptions({ client, path: { id } })`, with `enabled: Boolean(id)`                                                     |
+    | `usePosts(query)`                    | `postsListOptions({ client, query })`                                                                                                       |
+    | `useMediaList(query)`                | `mediaListOptions({ client, query })`                                                                                                       |
+    | `useCommentWrites(target, query)`    | `postsListCommentWritesOptions({ client, path: { id: postId, variant_id: variantId }, query })`                                             |
+    | `useCommentWrite(target, writeId)`   | `postsGetCommentWriteOptions({ client, path: { id: postId, variant_id: variantId, write_id: writeId } })`, with `enabled: Boolean(writeId)` |
+    | `useApprovalItems(query)`            | `approvalLinksListItemsOptions({ client, query })`                                                                                          |
+    | `useTikTokCreatorInfo(connectionId)` | `tiktokCreatorInfoOptions({ client, path: { id: connectionId } })`, with `enabled: connectionId !== null`                                   |
+
+  - `@postrun/react`: `postKeys`, `mediaKeys` and `commentKeys` are removed. The hooks cache under the generated keys:
+
+    | Removed                                         | Use                                                                                                                  |
+    | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+    | `postKeys.all`                                  | `[{ tags: ['Posts'] }]`                                                                                              |
+    | `postKeys.lists()`                              | `postsListQueryKey({ client })` (also matches load-more lists)                                                       |
+    | `postKeys.list(query)`                          | `postsListQueryKey({ client, query })`                                                                               |
+    | `postKeys.infinite(filters)`                    | `postsListInfiniteQueryKey({ client, query: filters })` (whatever the page size)                                     |
+    | `postKeys.detail(id)`                           | `postsGetQueryKey({ client, path: { id } })`                                                                         |
+    | `mediaKeys.lists()` / `mediaKeys.detail(id)`    | `mediaListQueryKey({ client })` / `mediaGetQueryKey({ client, path: { id } })`                                       |
+    | `useMediaInfinite` / `useProfilesInfinite` list | `mediaListInfiniteQueryKey({ client, query: filters })` / `profilesListInfiniteQueryKey({ client, query: filters })` |
+    | `commentKeys.variant(target)`                   | `postsListCommentsInfiniteQueryKey({ client, path: { id: postId, variant_id: variantId } })`                         |
+
+    `client` is `usePostrun().client`. A key needs it because it holds the client's base URL.
+
+  - `@postrun/react`: `useInfiniteList` takes a generated offset-paginated `*InfiniteOptions` and an optional page size instead of `{ queryKey, fetchPage, limit }`: `useInfiniteList(logsListInfiniteOptions({ client }), { pageSize: 50 })`. The page size defaults to 20 and is not part of the cache key.
+  - `@postrun/react`: the types `ConnectionsFilter` and `ApprovalItemsQuery` are removed; use the generated `ConnectionsListByProfileData['query']` and `ApprovalLinksListItemsData['query']`. `TikTokCreatorInfo` and `CommentsTarget` are still exported.
+
+### Patch Changes
+
+- Updated dependencies [58cb5d9]
+- Updated dependencies [034d7ce]
+- Updated dependencies [7580538]
+  - @postrun/js@6.10.0
+
 ## 6.9.0
 
 ### Minor Changes
@@ -1077,6 +1140,7 @@ event_count, created_at }`; deep-link any row to its live per-destination status
 
   The poll ceiling is now 30 minutes (`MEDIA_POLL_TIMEOUT_MS`), a generous backstop
   for real transcodes; assets still normally settle in seconds-to-minutes.
+
   - @postrun/js@2.2.1
 
 ## 2.2.0

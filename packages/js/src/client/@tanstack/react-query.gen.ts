@@ -39,7 +39,7 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
     return [params];
 };
 
-export const profilesListQueryKey = (options?: Options<ProfilesListData>) => createQueryKey('profilesList', options);
+export const profilesListQueryKey = (options?: Options<ProfilesListData>) => createQueryKey('profilesList', options, false, ['Profiles']);
 
 /**
  * List profiles
@@ -90,7 +90,7 @@ const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'hea
     return params as unknown as typeof page;
 };
 
-export const profilesListInfiniteQueryKey = (options?: Options<ProfilesListData>): QueryKey<Options<ProfilesListData>> => createQueryKey('profilesList', options, true);
+export const profilesListInfiniteQueryKey = (options?: Options<ProfilesListData>): QueryKey<Options<ProfilesListData>> => createQueryKey('profilesList', options, true, ['Profiles']);
 
 /**
  * List profiles
@@ -165,7 +165,7 @@ export const profilesDeleteMutation = (options?: Partial<Options<ProfilesDeleteD
     return mutationOptions;
 };
 
-export const profilesGetQueryKey = (options: Options<ProfilesGetData>) => createQueryKey('profilesGet', options);
+export const profilesGetQueryKey = (options: Options<ProfilesGetData>) => createQueryKey('profilesGet', options, false, ['Profiles']);
 
 /**
  * Retrieve a profile
@@ -208,7 +208,7 @@ export const profilesUpdateMutation = (options?: Partial<Options<ProfilesUpdateD
     return mutationOptions;
 };
 
-export const connectionsListByProfileQueryKey = (options: Options<ConnectionsListByProfileData>) => createQueryKey('connectionsListByProfile', options);
+export const connectionsListByProfileQueryKey = (options: Options<ConnectionsListByProfileData>) => createQueryKey('connectionsListByProfile', options, false, ['Connections']);
 
 /**
  * List a profile's connections
@@ -230,7 +230,7 @@ export const connectionsListByProfileOptions = (options: Options<ConnectionsList
     queryKey: connectionsListByProfileQueryKey(options)
 });
 
-export const connectionsListByProfileInfiniteQueryKey = (options: Options<ConnectionsListByProfileData>): QueryKey<Options<ConnectionsListByProfileData>> => createQueryKey('connectionsListByProfile', options, true);
+export const connectionsListByProfileInfiniteQueryKey = (options: Options<ConnectionsListByProfileData>): QueryKey<Options<ConnectionsListByProfileData>> => createQueryKey('connectionsListByProfile', options, true, ['Connections']);
 
 /**
  * List a profile's connections
@@ -288,7 +288,7 @@ export const connectionsDeleteMutation = (options?: Partial<Options<ConnectionsD
     return mutationOptions;
 };
 
-export const connectionsGetQueryKey = (options: Options<ConnectionsGetData>) => createQueryKey('connectionsGet', options);
+export const connectionsGetQueryKey = (options: Options<ConnectionsGetData>) => createQueryKey('connectionsGet', options, false, ['Connections']);
 
 /**
  * Retrieve a connection
@@ -333,7 +333,7 @@ export const connectionsSelectMutation = (options?: Partial<Options<ConnectionsS
     return mutationOptions;
 };
 
-export const connectionsListAccountsQueryKey = (options: Options<ConnectionsListAccountsData>) => createQueryKey('connectionsListAccounts', options);
+export const connectionsListAccountsQueryKey = (options: Options<ConnectionsListAccountsData>) => createQueryKey('connectionsListAccounts', options, false, ['Connections']);
 
 /**
  * List a connection's platform accounts
@@ -409,7 +409,7 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
     return mutationOptions;
 };
 
-export const connectionsGetAnalyticsQueryKey = (options: Options<ConnectionsGetAnalyticsData>) => createQueryKey('connectionsGetAnalytics', options);
+export const connectionsGetAnalyticsQueryKey = (options: Options<ConnectionsGetAnalyticsData>) => createQueryKey('connectionsGetAnalytics', options, false, ['Analytics']);
 
 /**
  * Retrieve connection analytics
@@ -458,7 +458,7 @@ export const linksRevokeMutation = (options?: Partial<Options<LinksRevokeData>>)
     return mutationOptions;
 };
 
-export const linksGetQueryKey = (options: Options<LinksGetData>) => createQueryKey('linksGet', options);
+export const linksGetQueryKey = (options: Options<LinksGetData>) => createQueryKey('linksGet', options, false, ['Links']);
 
 /**
  * Retrieve a link
@@ -517,7 +517,7 @@ export const linksCreateConnectSessionMutation = (options?: Partial<Options<Link
     return mutationOptions;
 };
 
-export const linksGetConnectStatusQueryKey = (options: Options<LinksGetConnectStatusData>) => createQueryKey('linksGetConnectStatus', options);
+export const linksGetConnectStatusQueryKey = (options: Options<LinksGetConnectStatusData>) => createQueryKey('linksGetConnectStatus', options, false, ['Links']);
 
 /**
  * Retrieve the connection status of a link
@@ -560,7 +560,7 @@ export const linksDisconnectMutation = (options?: Partial<Options<LinksDisconnec
     return mutationOptions;
 };
 
-export const mediaListQueryKey = (options?: Options<MediaListData>) => createQueryKey('mediaList', options);
+export const mediaListQueryKey = (options?: Options<MediaListData>) => createQueryKey('mediaList', options, false, ['Media']);
 
 /**
  * List media assets
@@ -582,7 +582,7 @@ export const mediaListOptions = (options?: Options<MediaListData>) => queryOptio
     queryKey: mediaListQueryKey(options)
 });
 
-export const mediaListInfiniteQueryKey = (options?: Options<MediaListData>): QueryKey<Options<MediaListData>> => createQueryKey('mediaList', options, true);
+export const mediaListInfiniteQueryKey = (options?: Options<MediaListData>): QueryKey<Options<MediaListData>> => createQueryKey('mediaList', options, true, ['Media']);
 
 /**
  * List media assets
@@ -698,7 +698,7 @@ export const mediaDeleteMutation = (options?: Partial<Options<MediaDeleteData>>)
     return mutationOptions;
 };
 
-export const mediaGetQueryKey = (options: Options<MediaGetData>) => createQueryKey('mediaGet', options);
+export const mediaGetQueryKey = (options: Options<MediaGetData>) => createQueryKey('mediaGet', options, false, ['Media']);
 
 /**
  * Retrieve a media asset
@@ -770,7 +770,7 @@ export const mediaSignPartMutation = (options?: Partial<Options<MediaSignPartDat
     return mutationOptions;
 };
 
-export const mediaListPartsQueryKey = (options: Options<MediaListPartsData>) => createQueryKey('mediaListParts', options);
+export const mediaListPartsQueryKey = (options: Options<MediaListPartsData>) => createQueryKey('mediaListParts', options, false, ['Media']);
 
 /**
  * List uploaded parts
@@ -842,7 +842,7 @@ export const mediaAbortMutation = (options?: Partial<Options<MediaAbortData>>): 
     return mutationOptions;
 };
 
-export const postsListQueryKey = (options?: Options<PostsListData>) => createQueryKey('postsList', options);
+export const postsListQueryKey = (options?: Options<PostsListData>) => createQueryKey('postsList', options, false, ['Posts']);
 
 /**
  * List posts
@@ -864,7 +864,7 @@ export const postsListOptions = (options?: Options<PostsListData>) => queryOptio
     queryKey: postsListQueryKey(options)
 });
 
-export const postsListInfiniteQueryKey = (options?: Options<PostsListData>): QueryKey<Options<PostsListData>> => createQueryKey('postsList', options, true);
+export const postsListInfiniteQueryKey = (options?: Options<PostsListData>): QueryKey<Options<PostsListData>> => createQueryKey('postsList', options, true, ['Posts']);
 
 /**
  * List posts
@@ -945,7 +945,7 @@ export const postsDeleteMutation = (options?: Partial<Options<PostsDeleteData>>)
     return mutationOptions;
 };
 
-export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryKey('postsGet', options);
+export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryKey('postsGet', options, false, ['Posts']);
 
 /**
  * Retrieve a post
@@ -1139,7 +1139,7 @@ export const postsValidateMutation = (options?: Partial<Options<PostsValidateDat
     return mutationOptions;
 };
 
-export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData>) => createQueryKey('postsGetAnalytics', options);
+export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData>) => createQueryKey('postsGetAnalytics', options, false, ['Analytics']);
 
 /**
  * Retrieve post analytics
@@ -1169,7 +1169,7 @@ export const postsGetAnalyticsOptions = (options: Options<PostsGetAnalyticsData>
     queryKey: postsGetAnalyticsQueryKey(options)
 });
 
-export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData>) => createQueryKey('postsListComments', options);
+export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData>) => createQueryKey('postsListComments', options, false, ['Comments']);
 
 /**
  * List the comments on a variant
@@ -1197,7 +1197,7 @@ export const postsListCommentsOptions = (options: Options<PostsListCommentsData>
     queryKey: postsListCommentsQueryKey(options)
 });
 
-export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListCommentsData>): QueryKey<Options<PostsListCommentsData>> => createQueryKey('postsListComments', options, true);
+export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListCommentsData>): QueryKey<Options<PostsListCommentsData>> => createQueryKey('postsListComments', options, true, ['Comments']);
 
 /**
  * List the comments on a variant
@@ -1321,7 +1321,7 @@ export const postsUpdateCommentMutation = (options?: Partial<Options<PostsUpdate
     return mutationOptions;
 };
 
-export const postsListCommentWritesQueryKey = (options: Options<PostsListCommentWritesData>) => createQueryKey('postsListCommentWrites', options);
+export const postsListCommentWritesQueryKey = (options: Options<PostsListCommentWritesData>) => createQueryKey('postsListCommentWrites', options, false, ['Comments']);
 
 /**
  * List the comment writes of a variant
@@ -1343,7 +1343,7 @@ export const postsListCommentWritesOptions = (options: Options<PostsListCommentW
     queryKey: postsListCommentWritesQueryKey(options)
 });
 
-export const postsListCommentWritesInfiniteQueryKey = (options: Options<PostsListCommentWritesData>): QueryKey<Options<PostsListCommentWritesData>> => createQueryKey('postsListCommentWrites', options, true);
+export const postsListCommentWritesInfiniteQueryKey = (options: Options<PostsListCommentWritesData>): QueryKey<Options<PostsListCommentWritesData>> => createQueryKey('postsListCommentWrites', options, true, ['Comments']);
 
 /**
  * List the comment writes of a variant
@@ -1397,7 +1397,7 @@ export const postsWithdrawCommentWriteMutation = (options?: Partial<Options<Post
     return mutationOptions;
 };
 
-export const postsGetCommentWriteQueryKey = (options: Options<PostsGetCommentWriteData>) => createQueryKey('postsGetCommentWrite', options);
+export const postsGetCommentWriteQueryKey = (options: Options<PostsGetCommentWriteData>) => createQueryKey('postsGetCommentWrite', options, false, ['Comments']);
 
 /**
  * Retrieve a comment write
@@ -1446,7 +1446,7 @@ export const approvalLinksCreateMutation = (options?: Partial<Options<ApprovalLi
     return mutationOptions;
 };
 
-export const approvalLinksListItemsQueryKey = (options?: Options<ApprovalLinksListItemsData>) => createQueryKey('approvalLinksListItems', options);
+export const approvalLinksListItemsQueryKey = (options?: Options<ApprovalLinksListItemsData>) => createQueryKey('approvalLinksListItems', options, false, ['Approval links']);
 
 /**
  * List items that wait for approval
@@ -1468,7 +1468,7 @@ export const approvalLinksListItemsOptions = (options?: Options<ApprovalLinksLis
     queryKey: approvalLinksListItemsQueryKey(options)
 });
 
-export const approvalLinksListItemsInfiniteQueryKey = (options?: Options<ApprovalLinksListItemsData>): QueryKey<Options<ApprovalLinksListItemsData>> => createQueryKey('approvalLinksListItems', options, true);
+export const approvalLinksListItemsInfiniteQueryKey = (options?: Options<ApprovalLinksListItemsData>): QueryKey<Options<ApprovalLinksListItemsData>> => createQueryKey('approvalLinksListItems', options, true, ['Approval links']);
 
 /**
  * List items that wait for approval
@@ -1499,7 +1499,7 @@ export const approvalLinksListItemsInfiniteOptions = (options?: Options<Approval
     queryKey: approvalLinksListItemsInfiniteQueryKey(options)
 });
 
-export const tiktokCreatorInfoQueryKey = (options: Options<TiktokCreatorInfoData>) => createQueryKey('tiktokCreatorInfo', options);
+export const tiktokCreatorInfoQueryKey = (options: Options<TiktokCreatorInfoData>) => createQueryKey('tiktokCreatorInfo', options, false, ['TikTok']);
 
 /**
  * Retrieve TikTok creator info
@@ -1523,7 +1523,7 @@ export const tiktokCreatorInfoOptions = (options: Options<TiktokCreatorInfoData>
     queryKey: tiktokCreatorInfoQueryKey(options)
 });
 
-export const youtubeListPlaylistsQueryKey = (options: Options<YoutubeListPlaylistsData>) => createQueryKey('youtubeListPlaylists', options);
+export const youtubeListPlaylistsQueryKey = (options: Options<YoutubeListPlaylistsData>) => createQueryKey('youtubeListPlaylists', options, false, ['YouTube']);
 
 /**
  * List YouTube playlists
@@ -1545,7 +1545,7 @@ export const youtubeListPlaylistsOptions = (options: Options<YoutubeListPlaylist
     queryKey: youtubeListPlaylistsQueryKey(options)
 });
 
-export const youtubeListPlaylistsInfiniteQueryKey = (options: Options<YoutubeListPlaylistsData>): QueryKey<Options<YoutubeListPlaylistsData>> => createQueryKey('youtubeListPlaylists', options, true);
+export const youtubeListPlaylistsInfiniteQueryKey = (options: Options<YoutubeListPlaylistsData>): QueryKey<Options<YoutubeListPlaylistsData>> => createQueryKey('youtubeListPlaylists', options, true, ['YouTube']);
 
 /**
  * List YouTube playlists
@@ -1599,7 +1599,7 @@ export const youtubeCreatePlaylistMutation = (options?: Partial<Options<YoutubeC
     return mutationOptions;
 };
 
-export const youtubeListCategoriesQueryKey = (options: Options<YoutubeListCategoriesData>) => createQueryKey('youtubeListCategories', options);
+export const youtubeListCategoriesQueryKey = (options: Options<YoutubeListCategoriesData>) => createQueryKey('youtubeListCategories', options, false, ['YouTube']);
 
 /**
  * List YouTube video categories
@@ -1621,7 +1621,7 @@ export const youtubeListCategoriesOptions = (options: Options<YoutubeListCategor
     queryKey: youtubeListCategoriesQueryKey(options)
 });
 
-export const youtubeListCategoriesInfiniteQueryKey = (options: Options<YoutubeListCategoriesData>): QueryKey<Options<YoutubeListCategoriesData>> => createQueryKey('youtubeListCategories', options, true);
+export const youtubeListCategoriesInfiniteQueryKey = (options: Options<YoutubeListCategoriesData>): QueryKey<Options<YoutubeListCategoriesData>> => createQueryKey('youtubeListCategories', options, true, ['YouTube']);
 
 /**
  * List YouTube video categories
@@ -1652,7 +1652,7 @@ export const youtubeListCategoriesInfiniteOptions = (options: Options<YoutubeLis
     queryKey: youtubeListCategoriesInfiniteQueryKey(options)
 });
 
-export const logsListQueryKey = (options?: Options<LogsListData>) => createQueryKey('logsList', options);
+export const logsListQueryKey = (options?: Options<LogsListData>) => createQueryKey('logsList', options, false, ['Logs']);
 
 /**
  * List request logs
@@ -1676,7 +1676,7 @@ export const logsListOptions = (options?: Options<LogsListData>) => queryOptions
     queryKey: logsListQueryKey(options)
 });
 
-export const logsListInfiniteQueryKey = (options?: Options<LogsListData>): QueryKey<Options<LogsListData>> => createQueryKey('logsList', options, true);
+export const logsListInfiniteQueryKey = (options?: Options<LogsListData>): QueryKey<Options<LogsListData>> => createQueryKey('logsList', options, true, ['Logs']);
 
 /**
  * List request logs
@@ -1709,7 +1709,7 @@ export const logsListInfiniteOptions = (options?: Options<LogsListData>) => infi
     queryKey: logsListInfiniteQueryKey(options)
 });
 
-export const logsGetQueryKey = (options: Options<LogsGetData>) => createQueryKey('logsGet', options);
+export const logsGetQueryKey = (options: Options<LogsGetData>) => createQueryKey('logsGet', options, false, ['Logs']);
 
 /**
  * Retrieve a request log
@@ -1731,7 +1731,7 @@ export const logsGetOptions = (options: Options<LogsGetData>) => queryOptions<Lo
     queryKey: logsGetQueryKey(options)
 });
 
-export const webhooksListEndpointsQueryKey = (options?: Options<WebhooksListEndpointsData>) => createQueryKey('webhooksListEndpoints', options);
+export const webhooksListEndpointsQueryKey = (options?: Options<WebhooksListEndpointsData>) => createQueryKey('webhooksListEndpoints', options, false, ['Webhooks']);
 
 /**
  * List webhook endpoints
@@ -1753,7 +1753,7 @@ export const webhooksListEndpointsOptions = (options?: Options<WebhooksListEndpo
     queryKey: webhooksListEndpointsQueryKey(options)
 });
 
-export const webhooksListEndpointsInfiniteQueryKey = (options?: Options<WebhooksListEndpointsData>): QueryKey<Options<WebhooksListEndpointsData>> => createQueryKey('webhooksListEndpoints', options, true);
+export const webhooksListEndpointsInfiniteQueryKey = (options?: Options<WebhooksListEndpointsData>): QueryKey<Options<WebhooksListEndpointsData>> => createQueryKey('webhooksListEndpoints', options, true, ['Webhooks']);
 
 /**
  * List webhook endpoints
@@ -1830,7 +1830,7 @@ export const webhooksDeleteEndpointMutation = (options?: Partial<Options<Webhook
     return mutationOptions;
 };
 
-export const webhooksGetEndpointQueryKey = (options: Options<WebhooksGetEndpointData>) => createQueryKey('webhooksGetEndpoint', options);
+export const webhooksGetEndpointQueryKey = (options: Options<WebhooksGetEndpointData>) => createQueryKey('webhooksGetEndpoint', options, false, ['Webhooks']);
 
 /**
  * Retrieve a webhook endpoint
@@ -1896,7 +1896,7 @@ export const webhooksCreatePortalMutation = (options?: Partial<Options<WebhooksC
     return mutationOptions;
 };
 
-export const webhooksListEventTypesQueryKey = (options?: Options<WebhooksListEventTypesData>) => createQueryKey('webhooksListEventTypes', options);
+export const webhooksListEventTypesQueryKey = (options?: Options<WebhooksListEventTypesData>) => createQueryKey('webhooksListEventTypes', options, false, ['Webhooks']);
 
 /**
  * List webhook event types
@@ -1939,7 +1939,7 @@ export const webhooksPingMutation = (options?: Partial<Options<WebhooksPingData>
     return mutationOptions;
 };
 
-export const tokensListQueryKey = (options?: Options<TokensListData>) => createQueryKey('tokensList', options);
+export const tokensListQueryKey = (options?: Options<TokensListData>) => createQueryKey('tokensList', options, false, ['Tokens']);
 
 /**
  * List agent tokens
@@ -1961,7 +1961,7 @@ export const tokensListOptions = (options?: Options<TokensListData>) => queryOpt
     queryKey: tokensListQueryKey(options)
 });
 
-export const tokensListInfiniteQueryKey = (options?: Options<TokensListData>): QueryKey<Options<TokensListData>> => createQueryKey('tokensList', options, true);
+export const tokensListInfiniteQueryKey = (options?: Options<TokensListData>): QueryKey<Options<TokensListData>> => createQueryKey('tokensList', options, true, ['Tokens']);
 
 /**
  * List agent tokens
@@ -2019,7 +2019,7 @@ export const tokensMintMutation = (options?: Partial<Options<TokensMintData>>): 
     return mutationOptions;
 };
 
-export const tokensGetQueryKey = (options: Options<TokensGetData>) => createQueryKey('tokensGet', options);
+export const tokensGetQueryKey = (options: Options<TokensGetData>) => createQueryKey('tokensGet', options, false, ['Tokens']);
 
 /**
  * Retrieve an agent token
@@ -2062,7 +2062,7 @@ export const tokensRevokeMutation = (options?: Partial<Options<TokensRevokeData>
     return mutationOptions;
 };
 
-export const analyticsListPostsQueryKey = (options?: Options<AnalyticsListPostsData>) => createQueryKey('analyticsListPosts', options);
+export const analyticsListPostsQueryKey = (options?: Options<AnalyticsListPostsData>) => createQueryKey('analyticsListPosts', options, false, ['Analytics']);
 
 /**
  * List tracked posts
@@ -2088,7 +2088,7 @@ export const analyticsListPostsOptions = (options?: Options<AnalyticsListPostsDa
     queryKey: analyticsListPostsQueryKey(options)
 });
 
-export const analyticsListPostsInfiniteQueryKey = (options?: Options<AnalyticsListPostsData>): QueryKey<Options<AnalyticsListPostsData>> => createQueryKey('analyticsListPosts', options, true);
+export const analyticsListPostsInfiniteQueryKey = (options?: Options<AnalyticsListPostsData>): QueryKey<Options<AnalyticsListPostsData>> => createQueryKey('analyticsListPosts', options, true, ['Analytics']);
 
 /**
  * List tracked posts
@@ -2123,7 +2123,7 @@ export const analyticsListPostsInfiniteOptions = (options?: Options<AnalyticsLis
     queryKey: analyticsListPostsInfiniteQueryKey(options)
 });
 
-export const analyticsListPostHistoryQueryKey = (options: Options<AnalyticsListPostHistoryData>) => createQueryKey('analyticsListPostHistory', options);
+export const analyticsListPostHistoryQueryKey = (options: Options<AnalyticsListPostHistoryData>) => createQueryKey('analyticsListPostHistory', options, false, ['Analytics']);
 
 /**
  * List the history of a tracked post
@@ -2145,7 +2145,7 @@ export const analyticsListPostHistoryOptions = (options: Options<AnalyticsListPo
     queryKey: analyticsListPostHistoryQueryKey(options)
 });
 
-export const analyticsListPostHistoryInfiniteQueryKey = (options: Options<AnalyticsListPostHistoryData>): QueryKey<Options<AnalyticsListPostHistoryData>> => createQueryKey('analyticsListPostHistory', options, true);
+export const analyticsListPostHistoryInfiniteQueryKey = (options: Options<AnalyticsListPostHistoryData>): QueryKey<Options<AnalyticsListPostHistoryData>> => createQueryKey('analyticsListPostHistory', options, true, ['Analytics']);
 
 /**
  * List the history of a tracked post
@@ -2176,7 +2176,7 @@ export const analyticsListPostHistoryInfiniteOptions = (options: Options<Analyti
     queryKey: analyticsListPostHistoryInfiniteQueryKey(options)
 });
 
-export const analyticsGetDailyQueryKey = (options: Options<AnalyticsGetDailyData>) => createQueryKey('analyticsGetDaily', options);
+export const analyticsGetDailyQueryKey = (options: Options<AnalyticsGetDailyData>) => createQueryKey('analyticsGetDaily', options, false, ['Analytics']);
 
 /**
  * Retrieve daily analytics totals
@@ -2200,7 +2200,7 @@ export const analyticsGetDailyOptions = (options: Options<AnalyticsGetDailyData>
     queryKey: analyticsGetDailyQueryKey(options)
 });
 
-export const analyticsListConnectionHistoryQueryKey = (options: Options<AnalyticsListConnectionHistoryData>) => createQueryKey('analyticsListConnectionHistory', options);
+export const analyticsListConnectionHistoryQueryKey = (options: Options<AnalyticsListConnectionHistoryData>) => createQueryKey('analyticsListConnectionHistory', options, false, ['Analytics']);
 
 /**
  * List the daily history of a connection
@@ -2224,7 +2224,7 @@ export const analyticsListConnectionHistoryOptions = (options: Options<Analytics
     queryKey: analyticsListConnectionHistoryQueryKey(options)
 });
 
-export const analyticsListConnectionHistoryInfiniteQueryKey = (options: Options<AnalyticsListConnectionHistoryData>): QueryKey<Options<AnalyticsListConnectionHistoryData>> => createQueryKey('analyticsListConnectionHistory', options, true);
+export const analyticsListConnectionHistoryInfiniteQueryKey = (options: Options<AnalyticsListConnectionHistoryData>): QueryKey<Options<AnalyticsListConnectionHistoryData>> => createQueryKey('analyticsListConnectionHistory', options, true, ['Analytics']);
 
 /**
  * List the daily history of a connection
@@ -2257,7 +2257,7 @@ export const analyticsListConnectionHistoryInfiniteOptions = (options: Options<A
     queryKey: analyticsListConnectionHistoryInfiniteQueryKey(options)
 });
 
-export const operationsListQueryKey = (options?: Options<OperationsListData>) => createQueryKey('operationsList', options);
+export const operationsListQueryKey = (options?: Options<OperationsListData>) => createQueryKey('operationsList', options, false, ['Operations']);
 
 /**
  * List operations
@@ -2279,7 +2279,7 @@ export const operationsListOptions = (options?: Options<OperationsListData>) => 
     queryKey: operationsListQueryKey(options)
 });
 
-export const operationsListInfiniteQueryKey = (options?: Options<OperationsListData>): QueryKey<Options<OperationsListData>> => createQueryKey('operationsList', options, true);
+export const operationsListInfiniteQueryKey = (options?: Options<OperationsListData>): QueryKey<Options<OperationsListData>> => createQueryKey('operationsList', options, true, ['Operations']);
 
 /**
  * List operations
@@ -2310,7 +2310,7 @@ export const operationsListInfiniteOptions = (options?: Options<OperationsListDa
     queryKey: operationsListInfiniteQueryKey(options)
 });
 
-export const operationsGetQueryKey = (options: Options<OperationsGetData>) => createQueryKey('operationsGet', options);
+export const operationsGetQueryKey = (options: Options<OperationsGetData>) => createQueryKey('operationsGet', options, false, ['Operations']);
 
 /**
  * Retrieve an operation

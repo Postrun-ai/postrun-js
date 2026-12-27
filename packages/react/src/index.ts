@@ -1,19 +1,19 @@
 /**
  * @postrun/react — React provider + hooks for the Postrun API.
  *
- * Wrap once with <PostrunProvider> (+ usePostrun()); the hooks do the data
- * fetching, caching, and orchestration:
- *   profiles     useProfiles · useProfilesInfinite · useProfile · useCreate/Update/DeleteProfile
- *   connections  useConnect · useReconnect · useConnections · useConnection · useDiscoverableAccounts · useSelectAccount · useDisconnect
- *   media        useMediaUpload · useMedia · useMediaList · useMediaInfinite · useUpdateMedia · useDeleteMedia
- *   posts        usePosts · usePostsInfinite · useCalendar · usePost · useCreate/Update/DeletePost ·
+ * Wrap once with <PostrunProvider> (+ usePostrun()). Read and write any endpoint
+ * with the generated `*Options` / `*InfiniteOptions` / `*Mutation` / `*QueryKey`
+ * builders through `usePostrunQuery` / `usePostrunMutation` / `useInfiniteList`.
+ * The hooks below add what a generator cannot:
+ *   profiles     useProfilesInfinite · useCreate/Update/DeleteProfile
+ *   connections  useConnect · useReconnect · useSelectAccount · useDisconnect
+ *   media        useMediaUpload · useMedia · useMediaInfinite · useUpdateMedia · useDeleteMedia
+ *   posts        usePostsInfinite · useCalendar · usePost · useCreate/Validate/Update/DeletePost ·
  *                useEditPostVariant · useUnpublishPostVariant
- *   comments     useComments · useCreate/Update/DeleteComment ·
- *                useCommentWrites · useCommentWrite · useWithdrawCommentWrite
- *   approvals    useApprovalItems · useCreateApprovalLink
+ *   comments     useComments · useCreate/Update/DeleteComment · useWithdrawCommentWrite
+ *   approvals    useCreateApprovalLink
  *
- * `*Infinite` hooks paginate (load-more); calendar/post hooks poll live while a
- * post is publishing. Composite UI (composer, calendar grid) is yours to build.
+ * Composite UI (composer, calendar grid) is yours to build.
  */
 export { PostrunProvider, usePostrun } from './context';
 export type {
@@ -22,9 +22,7 @@ export type {
 } from './context';
 
 export {
-  useProfiles,
   useProfilesInfinite,
-  useProfile,
   useCreateProfile,
   useUpdateProfile,
   useDeleteProfile,
@@ -32,9 +30,6 @@ export {
 export {
   useConnect,
   useReconnect,
-  useConnections,
-  useConnection,
-  useDiscoverableAccounts,
   useSelectAccount,
   useDisconnect,
 } from './connections';
@@ -43,7 +38,6 @@ export type {
   UseConnectResult,
   UseReconnectParams,
   ConnectState,
-  ConnectionsFilter,
 } from './connections';
 export type { ConnectErrorReason, ConnectOutcome } from './connect-machine';
 export { Connect } from './Connect';
@@ -51,7 +45,6 @@ export type { ConnectProps, ConnectRenderApi } from './Connect';
 export {
   useMediaUpload,
   useMedia,
-  useMediaList,
   useMediaInfinite,
   useUpdateMedia,
   useDeleteMedia,
@@ -65,7 +58,6 @@ export type {
 } from './media';
 export { UploadError } from '@postrun/js';
 export {
-  usePosts,
   usePostsInfinite,
   useCalendar,
   usePost,
@@ -82,16 +74,11 @@ export {
   useCreateComment,
   useUpdateComment,
   useDeleteComment,
-  useCommentWrites,
-  useCommentWrite,
   useWithdrawCommentWrite,
   isOwnComment,
 } from './comments';
-export { useApprovalItems, useCreateApprovalLink } from './approvals';
-export type { ApprovalItemsQuery } from './approvals';
-export type { CommentsTarget } from './keys';
-export { useTikTokCreatorInfo } from './tiktok';
-export type { TikTokCreatorInfo } from './tiktok';
+export type { CommentsTarget } from './comments';
+export { useCreateApprovalLink } from './approvals';
 export type {
   DiscoverableAccount,
   MediaResource,
@@ -102,6 +89,7 @@ export type {
   ValidationIssue,
   PostVariant,
   PostVariantError,
+  TikTokCreatorInfo,
 } from '@postrun/js';
 export { useInfiniteList } from './infinite-list';
 export type { InfiniteList } from './infinite-list';
@@ -115,11 +103,6 @@ export * from './query';
 // entry's `export * from '<external>'` as real ESM, but turns one inside a bundled
 // module into a runtime copy that Turbopack/webpack can't see ("export doesn't exist").
 export * from '@postrun/js/query';
-export {
-  mediaKeys,
-  postKeys,
-  commentKeys,
-} from './keys';
 
 export {
   XPostPreview,

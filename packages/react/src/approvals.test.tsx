@@ -2,9 +2,19 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import type { ApprovalLink } from '@postrun/js';
+import {
+  approvalLinksListItemsOptions,
+  mediaListOptions,
+  postsListCommentsOptions,
+  postsListOptions,
+} from '@postrun/js/query';
 
-import { useApprovalItems, useCreateApprovalLink } from './approvals';
+import { useCreateApprovalLink } from './approvals';
+import { usePostrunQuery } from './query';
 import { testWrapper } from './test-utils';
+
+const useApprovalItems = () =>
+  usePostrunQuery((client) => approvalLinksListItemsOptions({ client }));
 
 const LINK: ApprovalLink = {
   object: 'approval_link',
@@ -45,26 +55,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test('useApprovalItems forwards its filters', async () => {
-  const { reads } = serve();
-  const { result } = renderHook(
-    () =>
-      useApprovalItems({
-        connection_id: 'conn_1',
-        status: ['approval_required', 'approval_rejected'],
-      }),
-    { wrapper: testWrapper() },
-  );
-
-  await waitFor(() => expect(result.current.data).toEqual(ITEMS));
-  expect(reads[0]!.pathname).toMatch(/\/approval-items$/);
-  expect(reads[0]!.searchParams.get('connection_id')).toBe('conn_1');
-  expect(reads[0]!.searchParams.getAll('status')).toEqual([
-    'approval_required',
-    'approval_rejected',
-  ]);
-});
-
 test('useCreateApprovalLink returns the link and refetches the waiting items', async () => {
   const { reads, writes } = serve();
   const { result } = renderHook(
@@ -83,3 +73,37 @@ test('useCreateApprovalLink returns the link and refetches the waiting items', a
   expect(await writes[0]!.json()).toEqual({ item_ids: ['pv_1'] });
   await waitFor(() => expect(reads).toHaveLength(2));
 });
+
+const READERS = {
+  Posts: () => usePostrunQuery((client) => postsListOptions({ client })),
+  Comments: () =>
+    usePostrunQuery((client) =>
+      postsListCommentsOptions({
+        client,
+        path: { id: 'post_1', variant_id: 'pv_1' },
+      }),
+    ),
+  'Approval links': useApprovalItems,
+};
+
+test.each(Object.entries(READERS))(
+  'a new approval link refetches what the %s reads show, and leaves media alone',
+  async (_tag, useReader) => {
+    const { reads } = serve();
+    const { result } = renderHook(
+      () => ({
+        create: useCreateApprovalLink(),
+        reader: useReader(),
+        media: usePostrunQuery((client) => mediaListOptions({ client })),
+      }),
+      { wrapper: testWrapper() },
+    );
+    await waitFor(() => expect(result.current.reader.isSuccess).toBe(true));
+    await waitFor(() => expect(result.current.media.isSuccess).toBe(true));
+
+    await act(() => result.current.create.mutateAsync({ item_ids: ['pv_1'] }));
+
+    expect(reads).toHaveLength(3);
+    expect(reads.filter(({ pathname }) => pathname.endsWith('/media'))).toHaveLength(1);
+  },
+);

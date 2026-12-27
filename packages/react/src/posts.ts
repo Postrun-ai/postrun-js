@@ -1,9 +1,4 @@
-import {
-  hashKey,
-  type QueryClient,
-  useMutation,
-  useQuery,
-} from '@tanstack/react-query';
+import { hashKey, useMutation } from '@tanstack/react-query';
 
 import { useCallback } from 'react';
 
@@ -15,8 +10,6 @@ import {
   postsCreate,
   postsDelete,
   postsEditVariant,
-  postsGet,
-  postsList,
   postsUnpublish,
   postsUpdate,
   postsValidate,
@@ -26,19 +19,28 @@ import type {
   EditPostVariantInput,
   ListPostsQuery,
   Post,
+  PostList,
   PostStatus,
   PostValidation,
   UpdatePostInput,
   ValidatePostInput,
   ValidationIssue,
 } from '@postrun/js';
+import {
+  connectionsListByProfileOptions,
+  postsGetOptions,
+  postsGetQueryKey,
+  postsListInfiniteOptions,
+  postsListOptions,
+  postsListQueryKey,
+} from '@postrun/js/query';
 
 /**
  * The calendar/queue filter surface — a date window over `schedule_at`, a
  * status multi-select, a channel (`platform` or `connection_id`), a
  * `tag`, and the `sort`/`order`, scoped to an optional profile. Picked straight
  * from the generated `ListPostsQuery` contract (no hand-typed shapes), so it
- * can never drift from the API. Pagination still rides through via `usePosts`.
+ * can never drift from the API.
  */
 export type CalendarFilters = Pick<
   ListPostsQuery,
@@ -53,11 +55,10 @@ export type CalendarFilters = Pick<
   | 'order'
 >;
 
-import { useConnections } from './connections';
-import { usePostrun } from './context';
+import { type PostrunContextValue, usePostrun } from './context';
 import { useInfiniteList } from './infinite-list';
-import { postKeys } from './keys';
 import { useLivePosts } from './live-posts';
+import { usePostrunQuery } from './query';
 import { useRequestKey } from './request-key';
 
 /**
@@ -85,28 +86,12 @@ export interface LiveOptions {
 }
 
 /**
- * List posts — the calendar/queue data, filtered (profile_id / external_id /
- * metadata) and paginated. `data` is the typed `PostList` envelope, with each
- * post's derived status (draft / scheduled / publishing / published / failed).
- */
-export function usePosts(query?: ListPostsQuery) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: postKeys.list(query),
-      queryFn: async () =>
-        (await postsList({ client, query })).data,
-    },
-    queryClient,
-  );
-}
-
-/**
  * List posts with append-style ("load more") pagination — the calendar/queue
  * feed. Returns `{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`:
  * render `items`, call `loadMore()` (on a button or scroll end) while `hasMore`.
- * `pageSize` defaults to 20. Filters are the same as `usePosts` minus paging,
- * which the hook owns. Shares list-cache invalidation with the other post hooks,
+ * `pageSize` defaults to 20. Filters are the `GET /v1/posts` query minus
+ * paging, which the hook owns; the list caches under
+ * `postsListInfiniteQueryKey({ client, query: filters })`. Shares list-cache invalidation with the other post hooks,
  * so a create/update/delete refreshes it automatically.
  *
  * It is live by default: while a matching post is publishing, and from the
@@ -121,11 +106,8 @@ export function usePostsInfinite(
 ) {
   const { client } = usePostrun();
   useLivePosts(filters, options?.live !== false);
-  return useInfiniteList<Post>({
-    queryKey: postKeys.infinite(filters),
-    limit: options?.pageSize,
-    fetchPage: async ({ limit, offset }) =>
-      (await postsList({ client, query: { ...filters, limit, offset } })).data,
+  return useInfiniteList(postsListInfiniteOptions({ client, query: filters }), {
+    pageSize: options?.pageSize,
   });
 }
 
@@ -134,8 +116,8 @@ export function usePostsInfinite(
  * narrowed to a profile and to one or more derived statuses (e.g. only
  * `scheduled` + `failed`). Forwards the date-range + multi-status filters (and
  * any `limit`/`offset`) to the generated `postsList` and returns the same typed
- * `PostList` envelope. It shares the `postKeys.list(filters)` cache identity with
- * `usePosts` but owns its own self-terminating poll: while ANY post in the
+ * `PostList` envelope. It shares the `postsListQueryKey` cache identity with
+ * `postsListOptions` but owns its own self-terminating poll: while ANY post in the
  * window is in-flight it refetches (5s — a list is heavier than one detail), and
  * stops once every item is terminal (or the window is empty). `live` is a
  * separate option, never mixed into the API filter object; default-on, opt out
@@ -145,19 +127,14 @@ export function useCalendar(
   filters?: CalendarFilters & Pick<ListPostsQuery, 'limit' | 'offset'>,
   options?: LiveOptions,
 ) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: postKeys.list(filters),
-      queryFn: async () => (await postsList({ client, query: filters })).data,
-      refetchInterval: (query) => {
-        if (options?.live === false) return false;
-        const posts = query.state.data?.data ?? [];
-        return posts.some((post) => isLivePostStatus(post.status)) ? 5000 : false;
-      },
+  return usePostrunQuery((client) => ({
+    ...postsListOptions({ client, query: filters }),
+    refetchInterval: ({ state }: { state: { data?: PostList } }) => {
+      if (options?.live === false) return false;
+      const posts = state.data?.data ?? [];
+      return posts.some((post) => isLivePostStatus(post.status)) ? 5000 : false;
     },
-    queryClient,
-  );
+  }));
 }
 
 /**
@@ -168,21 +145,15 @@ export function useCalendar(
  * `{ live: false }` to force a one-shot.
  */
 export function usePost(id: string, options?: LiveOptions) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: postKeys.detail(id),
-      queryFn: async () =>
-        (await postsGet({ client, path: { id } })).data,
-      enabled: Boolean(id),
-      refetchInterval: (query) => {
-        if (options?.live === false) return false;
-        const status = query.state.data?.status;
-        return status && isLivePostStatus(status) ? 2000 : false;
-      },
+  return usePostrunQuery((client) => ({
+    ...postsGetOptions({ client, path: { id } }),
+    enabled: Boolean(id),
+    refetchInterval: ({ state }: { state: { data?: Post } }) => {
+      if (options?.live === false) return false;
+      const status = state.data?.status;
+      return status && isLivePostStatus(status) ? 2000 : false;
     },
-    queryClient,
-  );
+  }));
 }
 
 /**
@@ -212,7 +183,7 @@ export function usePost(id: string, options?: LiveOptions) {
  */
 export function useCreatePost(profileId: string) {
   const { client, queryClient } = usePostrun();
-  const connections = useConnections(profileId);
+  const connections = useProfileConnections(profileId);
   const connected = connections.data?.data ?? [];
 
   const mutation = useMutation(
@@ -225,7 +196,7 @@ export function useCreatePost(profileId: string) {
           })
         ).data,
       onSuccess: () =>
-        queryClient.invalidateQueries({ queryKey: postKeys.lists() }),
+        queryClient.invalidateQueries({ queryKey: postsListQueryKey({ client }) }),
     },
     queryClient,
   );
@@ -282,7 +253,7 @@ const compositionKey = (input: ValidateInput) => hashKey([input]);
  * It is a READ: no query-cache invalidation, no mutation handle. `validate` is a
  * stable callback (safe in deps); the caller debounces for live-as-you-type — the
  * hook never debounces internally. One call, no waterfall (connections are loaded
- * once by the shared `useConnections`).
+ * once per profile and shared with `useCreatePost`).
  *
  * `validationFor(input)` hands back the latest verdict tied to the composition it
  * checked: `current` only while `input` equals what was validated, so an edit not
@@ -290,7 +261,7 @@ const compositionKey = (input: ValidateInput) => hashKey([input]);
  */
 export function useValidatePost(profileId: string) {
   const { client, queryClient } = usePostrun();
-  const connections = useConnections(profileId);
+  const connections = useProfileConnections(profileId);
   const connected = connections.data?.data ?? [];
 
   // A mutation models the imperative, caller-triggered action (it is NOT a write
@@ -366,8 +337,11 @@ export function useUpdatePost(postId: string) {
       mutationFn: async (body: UpdatePostInput) =>
         (await postsUpdate({ client, path: { id: postId }, body })).data,
       onSuccess: (result) => {
-        queryClient.invalidateQueries({ queryKey: postKeys.lists() });
-        queryClient.setQueryData(postKeys.detail(postId), result);
+        queryClient.invalidateQueries({ queryKey: postsListQueryKey({ client }) });
+        queryClient.setQueryData(
+          postsGetQueryKey({ client, path: { id: postId } }),
+          result,
+        );
       },
     },
     queryClient,
@@ -376,14 +350,19 @@ export function useUpdatePost(postId: string) {
 
 /** Shows the post a variant write returned. After a failure the post is read
  * again, because the platform may have applied a write whose response was lost. */
-function variantWriteCallbacks(queryClient: QueryClient, postId: string) {
-  const queryKey = postKeys.detail(postId);
+function variantWriteCallbacks(
+  { client, queryClient }: PostrunContextValue,
+  postId: string,
+) {
+  const queryKey = postsGetQueryKey({ client, path: { id: postId } });
 
   return {
     onSuccess: async (post: Post) => {
       await queryClient.cancelQueries({ queryKey });
       queryClient.setQueryData(queryKey, post);
-      void queryClient.invalidateQueries({ queryKey: postKeys.lists() });
+      void queryClient.invalidateQueries({
+        queryKey: postsListQueryKey({ client }),
+      });
     },
     onError: () => {
       void queryClient.invalidateQueries({ queryKey });
@@ -405,7 +384,8 @@ function variantWriteCallbacks(queryClient: QueryClient, postId: string) {
  * cached post is read again.
  */
 export function useEditPostVariant(postId: string) {
-  const { client, queryClient } = usePostrun();
+  const postrun = usePostrun();
+  const { client, queryClient } = postrun;
   const send = useRequestKey();
   return useMutation(
     {
@@ -419,7 +399,7 @@ export function useEditPostVariant(postId: string) {
           });
           return data;
         }),
-      ...variantWriteCallbacks(queryClient, postId),
+      ...variantWriteCallbacks(postrun, postId),
     },
     queryClient,
   );
@@ -432,7 +412,8 @@ export function useEditPostVariant(postId: string) {
  * Retries and the cached post work as in {@link useEditPostVariant}.
  */
 export function useUnpublishPostVariant(postId: string) {
-  const { client, queryClient } = usePostrun();
+  const postrun = usePostrun();
+  const { client, queryClient } = postrun;
   const send = useRequestKey();
   return useMutation(
     {
@@ -445,7 +426,7 @@ export function useUnpublishPostVariant(postId: string) {
           });
           return data;
         }),
-      ...variantWriteCallbacks(queryClient, postId),
+      ...variantWriteCallbacks(postrun, postId),
     },
     queryClient,
   );
@@ -459,10 +440,19 @@ export function useDeletePost() {
       mutationFn: async (id: string) =>
         (await postsDelete({ client, path: { id } })).data,
       onSuccess: (_result, id) => {
-        queryClient.invalidateQueries({ queryKey: postKeys.lists() });
-        queryClient.removeQueries({ queryKey: postKeys.detail(id) });
+        queryClient.invalidateQueries({ queryKey: postsListQueryKey({ client }) });
+        queryClient.removeQueries({
+          queryKey: postsGetQueryKey({ client, path: { id } }),
+        });
       },
     },
     queryClient,
   );
+}
+
+function useProfileConnections(profileId: string) {
+  return usePostrunQuery((client) => ({
+    ...connectionsListByProfileOptions({ client, path: { id: profileId } }),
+    enabled: Boolean(profileId),
+  }));
 }

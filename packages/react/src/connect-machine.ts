@@ -23,7 +23,7 @@ import type {
  *      list finds the row this grant produced unambiguously — a concurrent connect
  *      on the same profile can't be mis-picked.
  *
- * All seams (the Nango grant, the host's account picker, the four API calls) are
+ * All seams (the Nango grant, the host's account picker, the five API calls) are
  * INJECTED, so the whole machine unit-tests without a DOM, a network, or a real
  * `nango.auth()`. The hook (`useConnect`) wires the real seams onto it.
  */
@@ -38,6 +38,7 @@ export type ConnectErrorReason =
   | 'auth_failed' // the Nango grant failed (bad token, validation, unknown)
   | 'connection_not_found' // we couldn't read back the connection the grant made
   | 'select_failed' // discovery/selection failed (and isn't reauth)
+  | 'nothing_to_connect' // the sign-in reaches no account that isn't connected already
   | 'reauth_required' // the grant must be reconnected before an account binds
   | 'account_not_available'; // a reconnect authorized a different platform account
 
@@ -45,7 +46,7 @@ export type ConnectErrorReason =
  * The single outcome of a connect attempt. `active` carries the activated
  * connection (so the host can call `onConnected`); `connected_pending` means the
  * grant succeeded but no account is bound yet (slow webhook, out-of-band binding,
- * or no reachable accounts) — the host refetches its list, it is NOT an error.
+ * or a pick of it still running) — the host refetches its list, it is NOT an error.
  */
 export type ConnectOutcome =
   | { status: 'active'; connection: Connection }
@@ -73,6 +74,8 @@ export interface ConnectMachineDeps {
     connectionId: string,
     externalAccountId: string,
   ) => Promise<Connection>;
+  /** Delete the pending connection this link's sign-in created. */
+  readonly discardPending: (connectionId: string) => Promise<void>;
   readonly pollIntervalMs: number;
   readonly pollTimeoutMs: number;
   /** The grant reconnects an existing connection, so a grant that never lands
@@ -119,7 +122,7 @@ export interface ConnectSessionDeps {
 }
 
 export type ConnectSessionOutcome =
-  | { ok: true; session: ConnectSession }
+  | { ok: true; linkId: string; session: ConnectSession }
   | { ok: false; reason: ConnectErrorReason };
 
 const SESSION_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
@@ -148,7 +151,7 @@ export async function openConnectSession(
   }
 
   try {
-    return { ok: true, session: await deps.startSession(link.id) };
+    return { ok: true, linkId: link.id, session: await deps.startSession(link.id) };
   } catch (error) {
     const reason =
       error instanceof PostrunError && error.code
@@ -210,9 +213,35 @@ const SELECT_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
   link_full: 'link_full',
 };
 
+/** A new sign-in that reaches no account left to connect: discard its pending
+ * connection so nothing half-done stays behind → `nothing_to_connect`. Already
+ * gone (`not_found`) counts as discarded; a pick of it still running
+ * (`conflict`) → `connected_pending`; any other failure → `select_failed`. */
+async function discardUnconnectable(
+  deps: ConnectMachineDeps,
+  connectionId: string,
+): Promise<ConnectOutcome> {
+  try {
+    await deps.discardPending(connectionId);
+  } catch (error) {
+    const code = error instanceof PostrunError ? error.code : undefined;
+
+    if (code === 'conflict') {
+      return PENDING;
+    }
+
+    if (code !== 'not_found') {
+      return failed('select_failed');
+    }
+  }
+
+  return failed('nothing_to_connect');
+}
+
 /** Bind a granted PENDING connection: discover → pick → select. Discovery
- * `not_implemented` (the platform binds out-of-band) or no reachable accounts →
- * `connected_pending`; a select that another pick of the same connection is
+ * `not_implemented` (the platform binds out-of-band), or no reachable accounts
+ * on a reconnect → `connected_pending`; no reachable accounts on a new sign-in →
+ * see `discardUnconnectable`; a select that another pick of the same connection is
  * still running (`conflict`) → `connected_pending`; a reauth-required discovery or
  * select → `reauth_required`; a select on a full link → `link_full`; any other
  * select failure → `select_failed`. Never throws a `PostrunError`. */
@@ -239,11 +268,10 @@ async function bindPendingConnection(
     throw error;
   }
 
-  // Nothing to pick or select: the grant landed but the connection stays PENDING
-  // (the user must fix their platform access and reconnect), so don't hand `[]`
-  // to the picker.
   if (accounts.length === 0) {
-    return PENDING;
+    return deps.reconnecting
+      ? PENDING
+      : discardUnconnectable(deps, connection.id);
   }
 
   const chosen = await deps.chooseAccount(accounts);

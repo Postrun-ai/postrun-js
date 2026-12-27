@@ -107,19 +107,20 @@ function ConnectX({
 Prefer wiring it yourself? `useConnect({ profileId, platform, onConnected })`
 returns the same `{ state, start, prepare, select, reset }` — `<Connect>` is just
 a thin render-prop wrapper over it. On mount it creates a connect link
-(`POST /v1/profiles/{id}/connect`) and redeems its `connect_code`
-(`POST /v1/connect/redeem`) with a claim from `createConnectClaim()`, so the
-sign-in session is held before the click. The hosted `/connect` page remains
-available as a no-SDK fallback: send your user to the link's `hosted_connect_url`.
+(`POST /v1/profiles/{id}/connect`) and starts its sign-in session
+(`POST /v1/links/{id}/connect/sessions`) with your frontend token, so the
+session is held before the click. The hosted connect page remains available as
+a no-SDK fallback: send your user to the link's `url`.
 
 `onError(reason)` gets a `ConnectErrorReason`:
 
 | Reason | What happened |
 | --- | --- |
 | `prepare_failed` | The link or its sign-in session could not be created. Retry with `reset()`. |
-| `connect_link_expired` | The link or its sign-in session ran out. `reset()` makes a new link. |
-| `connect_link_used` | Another browser redeemed the link, or it already connected an account. |
-| `connect_link_invalid` | The API knows no link with this code. |
+| `link_expired` | The link can start no more sign-ins. `reset()` makes a new link. |
+| `link_used` | The link already connected an account on this platform. `reset()` makes a new link. |
+| `link_revoked` | The link was revoked. `reset()` makes a new link. |
+| `link_invalid` | The API knows no such link. |
 | `auth_failed` | The platform sign-in failed. |
 | `connection_not_found` | The connection the sign-in made could not be read back. |
 | `select_failed` | Choosing the account failed. |
@@ -137,7 +138,7 @@ connection), `onError(reason)`, and `onCancelled()`. While `state.phase` is
 `connecting`, show a Cancel wired to `reset()`: it ends the attempt and fires no
 callback.
 
-**Multi-platform picker?** A link is created and redeemed on mount, which is ideal
+**Multi-platform picker?** A link is created and its session started on mount, which is ideal
 for a dedicated button but would make one per platform in a "pick a network" list.
 Set `prepareOnMount={false}` and call `prepare()` on the button's intent
 (`onPointerEnter`/`onFocus`) so only the platform the user is about to click gets one:

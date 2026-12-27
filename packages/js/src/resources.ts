@@ -1,5 +1,4 @@
 import type {
-  ConnectionsConnectData,
   ConnectionsListAccountsResponse,
   ConnectionsListByProfileData,
   ConnectionsListByProfileResponse,
@@ -54,10 +53,6 @@ export type ConnectionList = ConnectionsListByProfileResponse;
 export type ListConnectionsQuery = NonNullable<
   ConnectionsListByProfileData['query']
 >;
-
-/** A platform a connection can start an OAuth connect flow for. */
-export type ConnectablePlatform =
-  NonNullable<ConnectionsConnectData['body']>['platform'];
 
 /** Accounts discoverable on a pending connection, for the selection step. */
 export type DiscoverableAccountList = ConnectionsListAccountsResponse;

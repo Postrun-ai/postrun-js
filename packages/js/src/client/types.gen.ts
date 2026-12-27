@@ -33,7 +33,7 @@ export type ErrorSource = {
 /**
  * An error code. Branch on this value. Each code has a reference page at `https://docs.postrun.ai/errors/<code>`.
  */
-export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'connect_link_expired' | 'connect_link_used' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'link_expired' | 'link_used' | 'link_revoked' | 'human_check_failed' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'approval_not_required' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
 
 /**
  * A field error is one problem with one field of a request. An error response lists field errors in `errors`, and a validation lists them in `issues`.
@@ -675,7 +675,7 @@ export type ProfileScope = {
 };
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, unless its profile requires approval. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export type TokenScopes = Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete'>;
 
@@ -1695,7 +1695,7 @@ export type Operation = {
 };
 
 /**
- * An operation detail is the full contract of one endpoint that your credential can call: its parameters, request body, response and errors. Every JSON Schema in it is complete, with no references.
+ * An operation detail describes how to call one endpoint that your credential can call: its parameters, request body, success status and errors. Every JSON Schema in it is complete, with no references.
  */
 export type OperationDetail = {
     /**
@@ -1775,20 +1775,15 @@ export type OperationDetail = {
         [key: string]: unknown;
     } | null;
     /**
-     * The successful response of the endpoint.
+     * The HTTP status of a successful response.
      */
-    response: {
-        /**
-         * The HTTP status of a successful response.
-         */
-        status: number;
-        /**
-         * The JSON Schema of a successful response body. null when the response has no body.
-         */
-        schema: {
-            [key: string]: unknown;
-        } | null;
-    };
+    success_status: number;
+    /**
+     * The JSON Schema of a successful response body. null when the request does not send `include_response_schema` as true, or when the response has no body.
+     */
+    response_schema: {
+        [key: string]: unknown;
+    } | null;
     /**
      * The errors that the endpoint returns, one entry for each HTTP status. Every error body has the same fields.
      */
@@ -1807,11 +1802,11 @@ export type OperationDetail = {
      */
     idempotent: boolean;
     /**
-     * The scope that a token from `POST /v1/tokens` needs to call the endpoint. null when no scope decides it: any token can call the endpoint, or only a secret key can. The first paragraph of `description` says which.
+     * The scope that a token from `POST /v1/tokens` needs to call the endpoint. null when no single scope decides it: any token can call the endpoint, only a secret key can, or the scope depends on the resource. The first paragraph of `description` says which.
      */
     token_scope: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete' | null;
     /**
-     * The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless the post's profile requires approval. null when every request to the endpoint needs only `token_scope`.
+     * The scope that a token also needs when the request publishes or schedules a post: `publish` is `now` or `schedule`, or the request sends `schedule_at`, and `dry_run` is not true. A request that changes the `variants` of a scheduled post needs it too, unless it sends `publish` as `draft`. null when every request to the endpoint needs only `token_scope`.
      */
     token_scope_to_publish: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'posts:approve' | 'media:read' | 'media:write' | 'media:delete' | null;
 };
@@ -1845,11 +1840,11 @@ export type PostComment = {
          */
         id: string;
         /**
-         * The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it.
+         * The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it.
          */
         name: string | null;
         /**
-         * The Instagram username. null on Facebook and YouTube.
+         * The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle.
          */
         username: string | null;
     } | null;
@@ -1926,11 +1921,11 @@ export type CommentWriteResult = {
          */
         id: string;
         /**
-         * The name of the person, Facebook Page or YouTube channel. null on Instagram, and when YouTube does not return it.
+         * The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it.
          */
         name: string | null;
         /**
-         * The Instagram username. null on Facebook and YouTube.
+         * The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle.
          */
         username: string | null;
     } | null;
@@ -2284,6 +2279,37 @@ export type TikTokPostMetrics = {
      * Profile views from this post. TikTok reports it for Business accounts only.
      */
     profile_views: number | null;
+    /**
+     * Share of views from each place viewers found the post, from 0 to 1, keyed by TikTok’s source name: `For You`, `Follow`, `Search`, `Personal Profile`, `Sound`, `Direct Message` or `Others`. TikTok may add names. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    impression_sources: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of viewers from each of the top countries or regions, from 0 to 1, keyed by ISO 3166-1 alpha-2 code, for example `US`. TikTok lists up to 10. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    audience_countries: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of viewers of each type, from 0 to 1, keyed by TikTok’s type: `FOLLOWER_PERCENT` and `NON_FOLLOWER_PERCENT` split viewers into followers and non-followers, and `NEW_VIEWER` and `RETURN_VIEWER` into viewers who had not watched the account’s posts in the past year and viewers who had. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    audience_types: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of viewers still watching at each second of the video, ordered by second. null when TikTok has no breakdown for the post, for example when no one has watched, liked, commented on or shared it in the last 7 days.
+     */
+    video_view_retention: Array<{
+        /**
+         * Seconds into the video.
+         */
+        second: number;
+        /**
+         * Share of viewers still watching at this second, from 0 to 1.
+         */
+        percentage: number;
+    }> | null;
 };
 
 /**
@@ -2310,6 +2336,30 @@ export type TikTokAccountMetrics = {
      * Public videos posted by the account.
      */
     videos_count: number | null;
+    /**
+     * Share of followers in each age group, from 0 to 1, keyed by TikTok’s age group: `18-24`, `25-34`, `35-44`, `45-54` or `55+`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_ages: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of followers of each gender, from 0 to 1, keyed by `Female`, `Male` or `Other`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_genders: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of followers in each country or region, from 0 to 1, keyed by ISO 3166-1 alpha-2 code, for example `US`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_countries: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of followers in each of the top cities, keyed by TikTok’s city name, for example `US Cincinnati`. TikTok updates it 24 to 48 hours after the activity. null when TikTok reports no follower demographics, which it does only for accounts with 100 or more followers.
+     */
+    audience_cities: {
+        [key: string]: number;
+    } | null;
     /**
      * One entry for each UTC day in the 60 days that end yesterday, oldest first. An account younger than 60 days has fewer entries. TikTok finalizes a day 24 to 48 hours after it ends, so the newest entries can still change.
      */
@@ -2668,6 +2718,41 @@ export type YouTubePostMetrics = {
      * The lifetime totals of the video from YouTube Analytics. null until YouTube has finished the first day of the video.
      */
     analytics: YouTubeVideoAnalytics | null;
+    /**
+     * Share of signed-in viewers in each age group over the life of the video, from 0 to 1, keyed by YouTube’s age group: `age13-17`, `age18-24`, `age25-34`, `age35-44`, `age45-54`, `age55-64` or `age65-`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_ages: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of signed-in viewers of each gender over the life of the video, from 0 to 1, keyed by YouTube’s gender value: "female", "male" or "genderUserSpecified". YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_genders: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Views over the life of the video from each country, keyed by ISO 3166-1 alpha-2 code, for example `US`. `ZZ` holds the views YouTube could not place. YouTube leaves out countries with too few views, and the breakdown is null when it reports none.
+     */
+    views_by_country: {
+        [key: string]: number;
+    } | null;
+    /**
+     * The audience retention curve of the video over its life: up to 100 points, ordered by `elapsed_video_time_ratio`. YouTube leaves out stretches it has no data for. null when YouTube has no curve, as on a video with very few views.
+     */
+    video_view_retention: Array<{
+        /**
+         * How far into the video this point is, as a share of its length from 0.01 to 1. It marks the end of a stretch of one hundredth of the video.
+         */
+        elapsed_video_time_ratio: number;
+        /**
+         * Times this stretch was watched, divided by the views of the video. Above 1 when viewers rewind or replay it, as is common on Shorts. null when YouTube did not report it for this point.
+         */
+        audience_watch_ratio: number | null;
+        /**
+         * How well the video holds viewers at this point against YouTube videos of similar length, from 0 (worse than all of them) to 1 (better than all of them). 0.5 is the median. null when YouTube did not report it for this point.
+         */
+        relative_retention_performance: number | null;
+    }> | null;
 };
 
 /**
@@ -2751,6 +2836,24 @@ export type YouTubeAccountMetrics = {
      */
     platform: 'youtube';
     statistics: YouTubeChannelStatistics;
+    /**
+     * Share of signed-in viewers in each age group of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by YouTube’s age group: `age13-17`, `age18-24`, `age25-34`, `age35-44`, `age45-54`, `age55-64` or `age65-`. YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_ages: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Share of signed-in viewers of each gender of the channel’s videos in the last 90 Pacific days, from 0 to 1, keyed by YouTube’s gender value: "female", "male" or "genderUserSpecified". YouTube counts only viewers who were signed in, and withholds the breakdown when too few watched, so it is null for a video or channel with little traffic.
+     */
+    audience_genders: {
+        [key: string]: number;
+    } | null;
+    /**
+     * Views of the channel’s videos in the last 90 Pacific days from each country, keyed by ISO 3166-1 alpha-2 code, for example `US`. `ZZ` holds the views YouTube could not place. YouTube leaves out countries with too few views, and the breakdown is null when it reports none.
+     */
+    views_by_country: {
+        [key: string]: number;
+    } | null;
     /**
      * Up to one entry per Pacific-time day for the last 90 days, oldest first. YouTube Analytics finishes a day 48 to 72 hours after it ends, so the newest days are missing until then.
      */
@@ -2932,25 +3035,58 @@ export type AccountSelection = {
 };
 
 /**
- * A connect link lets your user authorize a platform account for a profile. Open `hosted_connect_url` to use Postrun's hosted connect page, or redeem `connect_code` with `POST /v1/connect/redeem` to run the sign-in in your own page.
+ * A link opens one of Postrun's hosted pages for a person who has no Postrun account. Retrieve it with `GET /v1/links/{id}`, and revoke it with `DELETE /v1/links/{id}`.
  */
-export type ConnectLink = {
+export type Link = {
     /**
-     * The URL of Postrun's hosted connect page for this link. Open it in a popup or a new tab, or send it to your user. It works until `expires_at`, in the first browser that continues from it. Treat it as a secret and never log it.
+     * The ID of the link.
      */
-    hosted_connect_url: string;
+    id: string;
+    kind: LinkKind;
     /**
-     * The one-time code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.
+     * The URL of Postrun's hosted page for the link. Open it in a popup or a new tab, or send it to the person who should use it. Anyone who has it can use the link, so treat it as a secret and never log it.
      */
-    connect_code: string;
+    url: string;
     /**
-     * When the link stops working if nobody has continued from it, as an ISO 8601 timestamp.
+     * When the link can no longer be opened, as an ISO 8601 timestamp. A person who opened it before then can keep working for up to 1 hour.
      */
     expires_at: string;
 };
 
 /**
- * The sign-in session of a redeemed connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
+ * What a link is for and whether it can still be opened. It never includes the URL of the link.
+ */
+export type LinkDetails = {
+    /**
+     * The ID of the link.
+     */
+    id: string;
+    kind: LinkKind;
+    state: LinkState;
+    /**
+     * The ID of the profile the link is for.
+     */
+    profile_id: string;
+    /**
+     * The ID of the media asset whose file the link uploads. null unless `kind` is `upload`.
+     */
+    media_id: string | null;
+    /**
+     * When the link can no longer be opened, as an ISO 8601 timestamp.
+     */
+    expires_at: string;
+    /**
+     * When the link was created, as an ISO 8601 timestamp.
+     */
+    created_at: string;
+    /**
+     * When the link was first opened, as an ISO 8601 timestamp. null when nobody has opened it.
+     */
+    opened_at: string | null;
+};
+
+/**
+ * The sign-in session for one platform of a connect link. Pass it to the sign-in that `@postrun/react` runs in your page.
  */
 export type ConnectSession = {
     /**
@@ -2966,29 +3102,121 @@ export type ConnectSession = {
      */
     provider_config_key: string;
     /**
-     * When `connect_session_token` and `connect_token` expire, as an ISO 8601 timestamp.
+     * When `connect_session_token` expires, as an ISO 8601 timestamp.
      */
     session_expires_at: string;
-    /**
-     * A frontend token for the profile with the `connections:read` and `connections:write` scopes. It expires at `session_expires_at`. Use it to list and choose platform accounts. Keep it in memory and never log it.
-     */
-    connect_token: string;
     /**
      * The ID of the profile that the connection will belong to.
      */
     profile_id: string;
+    platform: ConnectablePlatform;
     /**
-     * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
-     */
-    platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
-    /**
-     * The ID of the connection that the link reconnects, or null when the link connects a new platform account.
+     * The ID of the connection that this session reconnects: the `connection_id` you sent, or the connection of a link from `POST /v1/connections/{id}/reconnect`. null when the session connects a new platform account.
      */
     connection_id: string | null;
     /**
      * The `return_url` sent when the link was created, or null when none was sent.
      */
     return_url: string | null;
+};
+
+/**
+ * What a connect link has done on each of its platforms, and what the profile has there.
+ */
+export type ConnectStatus = {
+    /**
+     * The ID of the profile of the link.
+     */
+    profile_id: string;
+    /**
+     * Whether the link lets your user delete a connection with `POST /v1/links/{id}/connect/disconnect`.
+     */
+    allow_disconnect: boolean;
+    /**
+     * One entry for each platform of the link, in link order.
+     */
+    networks: Array<{
+        platform: ConnectablePlatform;
+        /**
+         * What the profile has on the platform. `not_connected`: no connection. `connected`: at least one `active` connection. `needs_attention`: one or more connections, and none of them is `active`.
+         */
+        state: 'not_connected' | 'connected' | 'needs_attention';
+        /**
+         * Whether `POST /v1/links/{id}/connect/sessions` can start a sign-in to connect a new platform account on this platform.
+         */
+        connectable: boolean;
+        /**
+         * The ID of the connection that the link last connected or reconnected on this platform. null when it has done neither.
+         */
+        connection_id: string | null;
+        /**
+         * What the link did on the platform. `connected_active`: the connection is `active`. `connected_pending`: the connection is `pending`, so your user must still choose its platform account. `error`: the connection must be reconnected. `disconnected`: your user deleted the connection from the link. `not_connected`: nothing yet.
+         */
+        result: {
+            /**
+             * Always `connected_active`.
+             */
+            status: 'connected_active';
+            /**
+             * The ID of the connection.
+             */
+            connection_id: string;
+        } | {
+            /**
+             * Always `connected_pending`.
+             */
+            status: 'connected_pending';
+            /**
+             * The ID of the connection.
+             */
+            connection_id: string;
+        } | {
+            /**
+             * Always `error`.
+             */
+            status: 'error';
+            /**
+             * Always `reauth_required`: the authorization for the platform account stopped working.
+             */
+            reason: 'reauth_required';
+            /**
+             * The ID of the connection.
+             */
+            connection_id: string;
+        } | {
+            /**
+             * Always `disconnected`.
+             */
+            status: 'disconnected';
+            /**
+             * The ID of the connection.
+             */
+            connection_id: string;
+        } | {
+            /**
+             * Always `not_connected`.
+             */
+            status: 'not_connected';
+        };
+        /**
+         * The connections of the profile on this platform. On a link from `POST /v1/connections/{id}/reconnect`, only the connection that the link reconnects.
+         */
+        accounts: Array<{
+            /**
+             * The ID of the connection.
+             */
+            connection_id: string;
+            /**
+             * The display name of the platform account. null until a platform account is chosen, or when the platform does not share one.
+             */
+            external_account_name: string | null;
+            /**
+             * The @handle of the platform account. null until a platform account is chosen, or when the platform does not share one.
+             */
+            username: string | null;
+            status: ConnectionStatus;
+        }>;
+    }>;
 };
 
 export type WebhookEventTypeList = {
@@ -3405,6 +3633,21 @@ export type CommentAction = 'reply' | 'edit' | 'hide' | 'delete';
 export type ConnectionStatus = 'pending' | 'active' | 'needs_reauth';
 
 /**
+ * What the link is for. `connect`: your user connects platform accounts to a profile. `upload`: a person uploads the file of one media asset.
+ */
+export type LinkKind = 'connect' | 'upload';
+
+/**
+ * Whether the link can still be opened. `open`: it can. `expired`: its `expires_at` has passed. `revoked`: you revoked it with `DELETE /v1/links/{id}`. `used`: the file of its media asset was already uploaded, which only an upload link reports.
+ */
+export type LinkState = 'open' | 'expired' | 'revoked' | 'used';
+
+/**
+ * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+ */
+export type ConnectablePlatform = 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+
+/**
  * Who can view a TikTok photo post. `PUBLIC_TO_EVERYONE`: everyone, on or off TikTok. `MUTUAL_FOLLOW_FRIENDS`: the account's friends, the followers it follows back. `FOLLOWER_OF_CREATOR`: the followers of a private account. `SELF_ONLY`: only the account.
  */
 export type TikTokPrivacyLevel = 'PUBLIC_TO_EVERYONE' | 'MUTUAL_FOLLOW_FRIENDS' | 'FOLLOWER_OF_CREATOR' | 'SELF_ONLY';
@@ -3598,9 +3841,9 @@ export type MetadataPatch = {
 };
 
 /**
- * How the hosted connect page looks. Every field is optional, and a field you leave out uses Postrun's neutral theme. The page and its expired-link message both use it.
+ * How the hosted page of a link looks. Every field is optional, and a field you leave out uses Postrun's neutral theme. The page and its message for a link that no longer works both use it.
  */
-export type ConnectBranding = {
+export type LinkBranding = {
     /**
      * Your app's name, as the page shows it to your user, 1 to 60 characters. Without it, the page uses neutral wording.
      */
@@ -3620,11 +3863,11 @@ export type ConnectBranding = {
     /**
      * The page's colours in light appearance. A colour you leave out uses Postrun's neutral theme.
      */
-    colors?: ConnectBrandingColors;
+    colors?: LinkBrandingColors;
     /**
      * The page's colours in dark appearance. A colour you leave out uses Postrun's neutral dark theme, not your light colours.
      */
-    dark_colors?: ConnectBrandingColors;
+    dark_colors?: LinkBrandingColors;
     /**
      * How rounded the corners of buttons and cards are. `none`: square corners. `small`: slightly rounded. `medium`: rounded. `large`: very rounded. `pill`: fully rounded buttons.
      */
@@ -3649,9 +3892,9 @@ export type ConnectBranding = {
 };
 
 /**
- * Colours for the hosted connect page.
+ * Colours for the hosted page of a link.
  */
-export type ConnectBrandingColors = {
+export type LinkBrandingColors = {
     /**
      * The page background, as a 6-digit hex colour such as `#F5F5F4`. Postrun picks white or black text, whichever is easier to read on it.
      */
@@ -7618,22 +7861,26 @@ export type ConnectionsListAccountsResponse = ConnectionsListAccountsResponses[k
 export type ConnectionsConnectData = {
     body: {
         /**
-         * The platform to connect. `x`: an X account. `linkedin`: a LinkedIn personal profile or Company Page, chosen after your user signs in. `facebook_page`: a Facebook Page. `instagram`: an Instagram professional account, connected through an Instagram login. `tiktok`: a TikTok account. `youtube`: a YouTube channel.
+         * The platforms your user can connect with this link, 1 to 6 different ones, in the order the hosted connect page lists them. Your user can connect one platform account on each.
          */
-        platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
+        platforms: Array<ConnectablePlatform>;
         /**
-         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
+         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
          */
         return_url?: string;
         /**
-         * How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, for 30 minutes.
+         * How long the connect link can be opened, in seconds, from 60 to 604,800 (7 days). A person who opened it before then can keep signing in to the link's platforms for up to 1 hour.
          */
         ttl_seconds?: number;
         /**
-         * The language of the hosted connect page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
+         * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
          */
         locale?: string;
-        branding?: ConnectBranding;
+        branding?: LinkBranding;
+        /**
+         * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does.
+         */
+        allow_disconnect?: boolean;
     };
     path: {
         /**
@@ -7920,7 +8167,7 @@ export type ConnectionsConnectResponses = {
     /**
      * Successful response.
      */
-    201: ConnectLink;
+    201: Link;
 };
 
 export type ConnectionsConnectResponse = ConnectionsConnectResponses[keyof ConnectionsConnectResponses];
@@ -7928,18 +8175,22 @@ export type ConnectionsConnectResponse = ConnectionsConnectResponses[keyof Conne
 export type ConnectionsReconnectData = {
     body?: {
         /**
-         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with the result added as query parameters. `status` is `connected_active`, `connected_pending`, `cancelled` or `error`. `connection_id` is present when the connection is known. `reason` is present when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends the same fields, with `source` set to `postrun:connect`, as a browser message to this URL's origin. Treat `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
+         * Where the hosted connect page sends your user when the flow ends: an https URL, or an http://localhost URL for local testing. When the page runs in its own tab, it opens this URL with one query parameter added, `results`: a JSON array with one entry for each platform of the link, in the link order. Each entry has `platform` and `status`, which is `connected_active`, `connected_pending`, `not_connected`, `cancelled`, `disconnected` or `error`. An entry has `connection_id` when the connection is known, and `reason` when `status` is `error`. The URL's other query parameters and its fragment are kept. When the page runs in a popup, it sends `{ source: 'postrun:connect', results }`, with the same `results` array, as a browser message to this URL's origin. Treat each `connection_id` as a hint: retrieve the connection with `GET /v1/connections/{id}` before you rely on it.
          */
         return_url?: string;
         /**
-         * How long `hosted_connect_url` works if nobody continues from it, in seconds, from 60 to 604,800 (7 days). Once your user continues, the link works only in their browser, for 30 minutes.
+         * How long the connect link can be opened, in seconds, from 60 to 604,800 (7 days). A person who opened it before then can keep signing in to the link's platforms for up to 1 hour.
          */
         ttl_seconds?: number;
         /**
-         * The language of the hosted connect page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
+         * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
          */
         locale?: string;
-        branding?: ConnectBranding;
+        branding?: LinkBranding;
+        /**
+         * Whether your user can disconnect this connection from the hosted connect page. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does.
+         */
+        allow_disconnect?: boolean;
     };
     path: {
         /**
@@ -8226,233 +8477,10 @@ export type ConnectionsReconnectResponses = {
     /**
      * Successful response.
      */
-    201: ConnectLink;
+    201: Link;
 };
 
 export type ConnectionsReconnectResponse = ConnectionsReconnectResponses[keyof ConnectionsReconnectResponses];
-
-export type ConnectionsRedeemData = {
-    /**
-     * The code of a connect link and the claim of the browser that continues from it.
-     */
-    body: {
-        /**
-         * The one-time code of a connect link, 43 base64url characters. It is also the `connect_code` query parameter of `hosted_connect_url`. To run the sign-in in your own page, redeem it with `POST /v1/connect/redeem`. `@postrun/react` does this for you. Treat it as a secret and never log it.
-         */
-        connect_code: string;
-        /**
-         * A random value that your page makes once and keeps for this link: 32 random bytes, as 43 base64url characters. The first redeem stores it. Later redeems must send the same value, and they return the same session.
-         */
-        claim: string;
-    };
-    path?: never;
-    query?: never;
-    url: '/connect/redeem';
-};
-
-export type ConnectionsRedeemErrors = {
-    /**
-     * An error response in the RFC 9457 problem format.
-     */
-    404: {
-        /**
-         * The URL of the reference page for `code`.
-         */
-        type: string;
-        /**
-         * A short summary of the error. It is the same for every error with this `code`.
-         */
-        title: string;
-        /**
-         * The HTTP status code of the response.
-         */
-        status: number;
-        /**
-         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
-         */
-        code: 'not_found';
-        /**
-         * A short sentence that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
-         */
-        detail?: string;
-        /**
-         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
-         */
-        request_id?: string;
-        source?: ErrorSource;
-        /**
-         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
-         */
-        errors?: Array<FieldError>;
-    };
-    /**
-     * An error response in the RFC 9457 problem format.
-     */
-    409: {
-        /**
-         * The URL of the reference page for `code`.
-         */
-        type: string;
-        /**
-         * A short summary of the error. It is the same for every error with this `code`.
-         */
-        title: string;
-        /**
-         * The HTTP status code of the response.
-         */
-        status: number;
-        /**
-         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
-         */
-        code: 'connect_link_used';
-        /**
-         * A short sentence that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
-         */
-        detail?: string;
-        /**
-         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
-         */
-        request_id?: string;
-        source?: ErrorSource;
-        /**
-         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
-         */
-        errors?: Array<FieldError>;
-    };
-    /**
-     * An error response in the RFC 9457 problem format.
-     */
-    410: {
-        /**
-         * The URL of the reference page for `code`.
-         */
-        type: string;
-        /**
-         * A short summary of the error. It is the same for every error with this `code`.
-         */
-        title: string;
-        /**
-         * The HTTP status code of the response.
-         */
-        status: number;
-        /**
-         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
-         */
-        code: 'connect_link_expired';
-        /**
-         * A short sentence that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
-         */
-        detail?: string;
-        /**
-         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
-         */
-        request_id?: string;
-        source?: ErrorSource;
-        /**
-         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
-         */
-        errors?: Array<FieldError>;
-    };
-    /**
-     * An error response in the RFC 9457 problem format.
-     */
-    422: {
-        /**
-         * The URL of the reference page for `code`.
-         */
-        type: string;
-        /**
-         * A short summary of the error. It is the same for every error with this `code`.
-         */
-        title: string;
-        /**
-         * The HTTP status code of the response.
-         */
-        status: number;
-        /**
-         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
-         */
-        code: 'validation_failed';
-        /**
-         * A short sentence that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
-         */
-        detail?: string;
-        /**
-         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
-         */
-        request_id?: string;
-        source?: ErrorSource;
-        /**
-         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
-         */
-        errors?: Array<FieldError>;
-    };
-    /**
-     * An error response in the RFC 9457 problem format.
-     */
-    502: {
-        /**
-         * The URL of the reference page for `code`.
-         */
-        type: string;
-        /**
-         * A short summary of the error. It is the same for every error with this `code`.
-         */
-        title: string;
-        /**
-         * The HTTP status code of the response.
-         */
-        status: number;
-        /**
-         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
-         */
-        code: 'connect_session_unavailable';
-        /**
-         * A short sentence that you can show your user as it is.
-         */
-        display_error: string;
-        /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
-         */
-        detail?: string;
-        /**
-         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
-         */
-        request_id?: string;
-        source?: ErrorSource;
-        /**
-         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
-         */
-        errors?: Array<FieldError>;
-    };
-};
-
-export type ConnectionsRedeemError = ConnectionsRedeemErrors[keyof ConnectionsRedeemErrors];
-
-export type ConnectionsRedeemResponses = {
-    /**
-     * Successful response.
-     */
-    200: ConnectSession;
-};
-
-export type ConnectionsRedeemResponse = ConnectionsRedeemResponses[keyof ConnectionsRedeemResponses];
 
 export type ConnectionsGetAnalyticsData = {
     body?: never;
@@ -8822,6 +8850,1611 @@ export type ConnectionsGetAnalyticsResponses = {
 
 export type ConnectionsGetAnalyticsResponse = ConnectionsGetAnalyticsResponses[keyof ConnectionsGetAnalyticsResponses];
 
+export type LinksRevokeData = {
+    body?: never;
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        /**
+         * The ID of the link.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/links/{id}';
+};
+
+export type LinksRevokeErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type LinksRevokeError = LinksRevokeErrors[keyof LinksRevokeErrors];
+
+export type LinksRevokeResponses = {
+    /**
+     * Successful response.
+     */
+    200: LinkDetails;
+};
+
+export type LinksRevokeResponse = LinksRevokeResponses[keyof LinksRevokeResponses];
+
+export type LinksGetData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the link.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/links/{id}';
+};
+
+export type LinksGetErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type LinksGetError = LinksGetErrors[keyof LinksGetErrors];
+
+export type LinksGetResponses = {
+    /**
+     * Successful response.
+     */
+    200: LinkDetails;
+};
+
+export type LinksGetResponse = LinksGetResponses[keyof LinksGetResponses];
+
+export type LinksCreateConnectSessionData = {
+    body?: {
+        platform?: ConnectablePlatform;
+        /**
+         * The ID of a connection to reconnect instead of connecting a new platform account. On a link from `POST /v1/profiles/{id}/connect`, it must belong to the link's profile and be on the platform you sign in to. On a link from `POST /v1/connections/{id}/reconnect`, you can leave it out, and if you send it, it must be that connection's ID. Your user must authorize the same platform account again.
+         */
+        connection_id?: string;
+    };
+    path: {
+        /**
+         * The ID of the link.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/links/{id}/connect/sessions';
+};
+
+export type LinksCreateConnectSessionErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress' | 'link_used';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    410: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'link_revoked' | 'link_expired';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    502: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'connect_session_unavailable';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type LinksCreateConnectSessionError = LinksCreateConnectSessionErrors[keyof LinksCreateConnectSessionErrors];
+
+export type LinksCreateConnectSessionResponses = {
+    /**
+     * Successful response.
+     */
+    200: ConnectSession;
+};
+
+export type LinksCreateConnectSessionResponse = LinksCreateConnectSessionResponses[keyof LinksCreateConnectSessionResponses];
+
+export type LinksGetConnectStatusData = {
+    body?: never;
+    path: {
+        /**
+         * The ID of the link.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/links/{id}/connect/status';
+};
+
+export type LinksGetConnectStatusErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type LinksGetConnectStatusError = LinksGetConnectStatusErrors[keyof LinksGetConnectStatusErrors];
+
+export type LinksGetConnectStatusResponses = {
+    /**
+     * Successful response.
+     */
+    200: ConnectStatus;
+};
+
+export type LinksGetConnectStatusResponse = LinksGetConnectStatusResponses[keyof LinksGetConnectStatusResponses];
+
+export type LinksDisconnectData = {
+    body: {
+        /**
+         * The ID of the connection to delete.
+         */
+        connection_id: string;
+    };
+    headers?: {
+        /**
+         * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
+         *
+         * Postrun stores the response when the request succeeds, or when it fails with an error that is not retryable. A retryable error stores nothing, so the same key runs the request again. A `validation_failed` error stores nothing when the request does not match the endpoint’s schema. It is stored when Postrun or the platform refuses the change itself, so send the corrected request with a new key.
+         *
+         * The same key with a different method, path, query or body returns `idempotency_key_reused`. The same key while the first request is still running returns `idempotency_request_in_progress`. A key is unique within your account, and Postrun keeps it for 24 hours.
+         */
+        'Idempotency-Key'?: string;
+    };
+    path: {
+        /**
+         * The ID of the link.
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/links/{id}/connect/disconnect';
+};
+
+export type LinksDisconnectErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    410: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'link_revoked' | 'link_expired';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type LinksDisconnectError = LinksDisconnectErrors[keyof LinksDisconnectErrors];
+
+export type LinksDisconnectResponses = {
+    /**
+     * Successful response.
+     */
+    200: ConnectStatus;
+};
+
+export type LinksDisconnectResponse = LinksDisconnectResponses[keyof LinksDisconnectResponses];
+
 export type MediaListData = {
     body?: never;
     path?: never;
@@ -9175,7 +10808,7 @@ export type MediaCreateData = {
          */
         profile_id: string;
         /**
-         * A public HTTPS URL that Postrun downloads the file from. If Postrun cannot download the file, the media asset becomes `failed` with `error.code` `media_fetch_failed`. Omit `source_url` to upload the file yourself with the `upload` session.
+         * A public HTTPS URL that Postrun downloads the file from, for example `https://example.com/photo.jpg`. The URL must use port 443, the HTTPS default, and so must every URL it redirects to. If Postrun cannot download the file, the media asset becomes `failed` with `error.code` `media_fetch_failed`. Omit `source_url` to upload the file yourself with the `upload` session.
          */
         source_url?: string;
         /**
@@ -9685,6 +11318,506 @@ export type MediaCreateResponses = {
 };
 
 export type MediaCreateResponse = MediaCreateResponses[keyof MediaCreateResponses];
+
+export type MediaCreateUploadLinkData = {
+    /**
+     * The media asset to create for an upload link, and how the hosted upload page looks.
+     */
+    body: {
+        /**
+         * The ID of the profile that owns the media asset. A frontend token can create a media asset only in a profile that it covers.
+         */
+        profile_id: string;
+        /**
+         * The platforms to prepare the media asset for. Postrun checks the file against the rules of each platform, and `per_platform` has the result for each one. To publish the media asset on a platform, include the platform here. Omit `targets` to add platforms later with `PATCH /v1/media/{id}`.
+         */
+        targets?: Array<PostPlatform>;
+        /**
+         * If true, Postrun publishes the original file unchanged. Postrun still checks the file against the rules of each platform in `targets`, and reports each broken rule in that platform’s `warnings`. Every platform is `ready` once the media asset is `ready`, and the platform decides whether to accept the file. A rule for one type of post, such as the length of a story or a Facebook reel, still stops a post when it is scheduled or published. If false, Postrun converts the file where a platform requires it.
+         */
+        raw?: boolean;
+        /**
+         * Text that describes the media asset for people who cannot see it.
+         */
+        alt_text?: string;
+        /**
+         * Your own ID for the media asset, unique within the profile.
+         */
+        external_id?: string;
+        /**
+         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it.
+         */
+        metadata?: {
+            [key: string]: string | number | boolean;
+        };
+        /**
+         * How long the upload link can be opened, in seconds, from 60 to 86,400 (24 hours). A person who opened it before then can keep uploading for up to 1 hour.
+         */
+        ttl_seconds?: number;
+        /**
+         * Where the hosted upload page sends the person when the upload is complete: an https URL, or an http://localhost URL for local testing.
+         */
+        return_url?: string;
+        /**
+         * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
+         */
+        locale?: string;
+        branding?: LinkBranding;
+    };
+    path?: never;
+    query?: never;
+    url: '/media/upload-link';
+};
+
+export type MediaCreateUploadLinkErrors = {
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    400: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_invalid' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    401: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'unauthorized';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    403: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'forbidden';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    404: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'not_found';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    409: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'conflict' | 'idempotency_request_in_progress';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    422: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'idempotency_key_reused' | 'validation_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    429: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'rate_limited';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    503: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'media_upload_init_failed';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
+};
+
+export type MediaCreateUploadLinkError = MediaCreateUploadLinkErrors[keyof MediaCreateUploadLinkErrors];
+
+export type MediaCreateUploadLinkResponses = {
+    /**
+     * Successful response.
+     */
+    201: {
+        /**
+         * The ID of the media asset.
+         */
+        id: string;
+        /**
+         * The type of the object, always `media`.
+         */
+        object: 'media';
+        /**
+         * The ID of the profile that owns the media asset.
+         */
+        profile_id: string;
+        /**
+         * The type of file. Postrun sets it from the file itself, so you never send it. null until Postrun has read the file, and on a `failed` media asset whose file type Postrun does not support or could not identify.
+         */
+        kind: MediaKind | null;
+        /**
+         * The MIME type of the uploaded file, for example `video/mp4`. Postrun sets it from the file itself. null until Postrun has read the file, and on a `failed` media asset whose file type Postrun does not support or could not identify.
+         */
+        content_type: string | null;
+        status: MediaStatus;
+        /**
+         * How far Postrun has got with the file, for a progress bar. Branch on `status`, not on `progress`.
+         */
+        progress: {
+            stage: MediaStage;
+            /**
+             * An estimate of how far Postrun has got with the file, as a percentage. `percent` can go down.
+             */
+            percent: number;
+        };
+        /**
+         * Whether Postrun publishes the original file unchanged, as set by `raw` when the media asset was created.
+         */
+        raw: boolean;
+        /**
+         * Why the media asset failed. No platform can publish a failed media asset. null unless `status` is `failed`.
+         */
+        error: {
+            /**
+             * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
+             */
+            code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
+            /**
+             * What is wrong with the file, for a developer. Its text can change, so never parse it.
+             */
+            message: string;
+            /**
+             * What to change so that the file is accepted.
+             */
+            hint?: string;
+            /**
+             * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
+             */
+            allowed?: Array<string>;
+            /**
+             * What the file has, with its unit, such as `12.4 MB`.
+             */
+            got?: string;
+            /**
+             * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
+             */
+            display_error: string;
+        } | null;
+        /**
+         * Details that Postrun read from the uploaded file. null unless `status` is `ready`.
+         */
+        source: {
+            /**
+             * The format of the file. For an image, a GIF, a document or a caption file, the MIME type, for example `image/heic`. For a video, the container, for example `mp4` or `mov`.
+             */
+            format: string;
+            /**
+             * The size of the file, in bytes.
+             */
+            bytes: number;
+            /**
+             * The width of the file in pixels, as it displays. For a video, the rotation is applied. null for a document or a caption file, and when Postrun could not read the file.
+             */
+            width: number | null;
+            /**
+             * The height of the file in pixels, as it displays. For a video, the rotation is applied. null for a document or a caption file, and when Postrun could not read the file.
+             */
+            height: number | null;
+            /**
+             * The length of a video, in milliseconds. null for an image, a GIF, a document or a caption file, and for a video that does not state its length.
+             */
+            duration_ms: number | null;
+            /**
+             * Whether the image is animated, as an animated WebP or PNG is. Absent for a video, a GIF, a document or a caption file.
+             */
+            animated?: boolean;
+            /**
+             * The number of frames in the GIF. Absent for an image, a video, a document or a caption file.
+             */
+            frames?: number;
+        } | null;
+        /**
+         * Text that describes the media asset for people who cannot see it. null when the media asset has no alt text.
+         */
+        alt_text: string | null;
+        /**
+         * The result for each platform in the media asset’s targets, keyed by platform. A platform that is not a target is absent.
+         */
+        per_platform: {
+            x?: MediaPlatformEntry;
+            linkedin?: MediaPlatformEntry;
+            facebook_page?: MediaFacebookPageEntry;
+            instagram?: MediaInstagramEntry;
+            tiktok?: MediaPlatformEntry;
+            youtube?: MediaPlatformEntry;
+        };
+        /**
+         * Your own ID for the media asset, unique within its profile. null when you have not set one.
+         */
+        external_id: string | null;
+        /**
+         * Your own key-value pairs, stored with the resource and returned on every read. At most 50 keys, each at most 40 characters. A value is a string of at most 500 characters, a number or a boolean. Arrays and nested objects are not accepted. The whole object is at most 16 KiB as JSON. Give a key the same value type on every resource, because the `metadata` filter matches the type exactly. Do not base permissions on metadata: a frontend token with a write scope can change it.
+         */
+        metadata: {
+            [key: string]: string | number | boolean;
+        };
+        /**
+         * When the media asset was created, as an ISO 8601 timestamp.
+         */
+        created_at: string;
+        /**
+         * When the media asset last changed, as an ISO 8601 timestamp.
+         */
+        updated_at: string;
+        upload_link: Link;
+    };
+};
+
+export type MediaCreateUploadLinkResponse = MediaCreateUploadLinkResponses[keyof MediaCreateUploadLinkResponses];
 
 export type MediaDeleteData = {
     body?: never;
@@ -19845,9 +21978,9 @@ export type WebhooksCreateEndpointData = {
          */
         description?: string;
         /**
-         * The event types to send to the webhook endpoint. An empty array sends every event type. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again.
+         * The event types to send to the webhook endpoint. An empty array sends every event type. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again. `connection.deleted`: a connection was deleted.
          */
-        event_types: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
+        event_types: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored' | 'connection.deleted'>;
     };
     headers?: {
         /**
@@ -20832,9 +22965,9 @@ export type WebhooksUpdateEndpointData = {
          */
         disabled?: boolean;
         /**
-         * The event types to send to the webhook endpoint. Replaces the stored list. An empty array sends every event type. Omit `event_types` to keep the current list. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again.
+         * The event types to send to the webhook endpoint. Replaces the stored list. An empty array sends every event type. Omit `event_types` to keep the current list. `webhook.ping`: a test event. `post.published`: a variant published. `post.failed`: a variant failed. `post.completed`: Postrun finished publishing a post. `post.platform_status_changed`: the platform’s status for a published variant changed. `post.approval_requested`: a post needs approval. `post.approved`: a post was approved. `post.rejected`: a post was rejected. `post.approved_late`: a post was approved after its `schedule_at`. `post.approval_overdue`: a post’s `schedule_at` passed while it waited for approval. `connection.needs_reauth`: a connection needs your user to reconnect it. `connection.restored`: a connection works again. `connection.deleted`: a connection was deleted.
          */
-        event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored'>;
+        event_types?: Array<'webhook.ping' | 'post.published' | 'post.failed' | 'post.completed' | 'post.platform_status_changed' | 'post.approval_requested' | 'post.approved' | 'post.rejected' | 'post.approved_late' | 'post.approval_overdue' | 'connection.needs_reauth' | 'connection.restored' | 'connection.deleted'>;
     };
     headers?: {
         /**
@@ -24963,7 +27096,12 @@ export type OperationsGetData = {
          */
         id: string;
     };
-    query?: never;
+    query?: {
+        /**
+         * If true, `response_schema` has the JSON Schema of the response body. If false, `response_schema` is null.
+         */
+        include_response_schema?: boolean;
+    };
     url: '/operations/{id}';
 };
 

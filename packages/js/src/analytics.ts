@@ -105,9 +105,13 @@ interface MetricField<Key> {
   breakdown?: true;
 }
 
-type Fields<Metrics> = readonly MetricField<
-  Exclude<keyof Metrics, 'platform'>
->[];
+type MetricKey<Metrics> = {
+  [Key in Exclude<keyof Metrics, 'platform'>]: Metrics[Key] extends MetricValue
+    ? Key
+    : never;
+}[Exclude<keyof Metrics, 'platform'>];
+
+type Fields<Metrics> = readonly MetricField<MetricKey<Metrics>>[];
 
 // `total_time_watched` is left out: next to views and average watch time it
 // adds nothing a reader acts on.

@@ -11,12 +11,14 @@ Build a full social-scheduling UI (a Hootsuite-style app) directly against Postr
 | Package | What it is |
 | --- | --- |
 | [`@postrun/js`](./packages/js) | Typed HTTP client + client-side validation, generated from the public OpenAPI spec |
-| [`@postrun/react`](./packages/react) | `<PostrunProvider>` + hooks (`useProfiles`, `useConnect`, `useMediaUpload`, `usePosts`, …) + a few domain-aware components |
+| [`@postrun/react`](./packages/react) | `<PostrunProvider>` + generated TanStack Query builders for every endpoint (`postsListOptions`, `postsDeleteMutation`, `postsGetQueryKey`, …) + hooks where they add behaviour (`useConnect`, `useMediaUpload`, `usePostsInfinite`, …) + a few domain-aware components |
 
 ## Philosophy
 
-- **Hooks do the work; you render.** Data and orchestration (the OAuth dance,
-  upload→process→poll) ship as hooks. The presentation is yours.
+- **Generated first; you render.** Every read and write is a TanStack Query
+  builder generated from the spec. Orchestration a generator cannot write (the
+  OAuth dance, upload→process→poll, live polling) ships as hooks. The
+  presentation is yours.
 - **Components only where we carry domain knowledge** you shouldn't reproduce —
   real platform brand marks, the connect flow, the media pipeline. No giant
   composer, no opinionated calendar. That's your product.

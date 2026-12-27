@@ -1,12 +1,10 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation } from '@tanstack/react-query';
 import pLimit from 'p-limit';
 import { useCallback, useRef, useState } from 'react';
 
 import {
   mediaCreate,
   mediaDelete,
-  mediaGet,
-  mediaList,
   mediaUpdate,
   uploadFile,
   waitForMedia,
@@ -21,10 +19,16 @@ import type {
   PostrunClient,
   UpdateMediaInput,
 } from '@postrun/js';
+import {
+  mediaGetOptions,
+  mediaGetQueryKey,
+  mediaListInfiniteOptions,
+  mediaListQueryKey,
+} from '@postrun/js/query';
 
 import { usePostrun } from './context';
 import { useInfiniteList } from './infinite-list';
-import { mediaKeys } from './keys';
+import { usePostrunQuery } from './query';
 
 export type MediaUploadStatus = 'idle' | MediaStatus;
 
@@ -238,8 +242,13 @@ export function useMediaUpload(
               media: settled,
               progress: 1,
             });
-            queryClient.setQueryData(mediaKeys.detail(settled.id), settled);
-            void queryClient.invalidateQueries({ queryKey: mediaKeys.lists() });
+            queryClient.setQueryData(
+              mediaGetQueryKey({ client, path: { id: settled.id } }),
+              settled,
+            );
+            void queryClient.invalidateQueries({
+              queryKey: mediaListQueryKey({ client }),
+            });
             return settled;
           })
           .catch((error: unknown): MediaResource | null => {
@@ -287,56 +296,28 @@ export function useMediaUpload(
 
 /** Retrieve a media asset; auto-polls while it is still uploading/processing. */
 export function useMedia(id: string) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: mediaKeys.detail(id),
-      queryFn: async () =>
-        (await mediaGet({ client, path: { id } })).data,
-      enabled: Boolean(id),
-      refetchInterval: (query) => {
-        const current = query.state.data;
-        return current?.status === 'uploading' || current?.status === 'processing'
-          ? 2000
-          : false;
-      },
-    },
-    queryClient,
-  );
-}
-
-/**
- * List media assets under the account, newest first. Filter by `profile_id`,
- * `status`, `kind`, your own `external_id`, or `metadata` (exact-match
- * containment), with offset `limit`/`offset` pagination. Returns one page; use
- * `useMediaInfinite` for a load-more feed.
- */
-export function useMediaList(query?: ListMediaQuery) {
-  const { client, queryClient } = usePostrun();
-  return useQuery(
-    {
-      queryKey: mediaKeys.list(query),
-      queryFn: async () => (await mediaList({ client, query })).data,
-    },
-    queryClient,
-  );
+  return usePostrunQuery((client) => ({
+    ...mediaGetOptions({ client, path: { id } }),
+    enabled: Boolean(id),
+    refetchInterval: ({ state }: { state: { data?: MediaResource } }) =>
+      state.data?.status === 'uploading' || state.data?.status === 'processing'
+        ? 2000
+        : false,
+  }));
 }
 
 /**
  * Load-more / infinite-scroll view over the media list — same filters as
- * `useMediaList` minus pagination, which the helper drives. Returns
- * `{ items, total, loadMore, hasMore, … }`.
+ * `mediaListOptions` minus pagination, which the helper drives. Returns
+ * `{ items, total, loadMore, hasMore, … }`. `pageSize` defaults to 20.
  */
 export function useMediaInfinite(
   filters?: Omit<ListMediaQuery, 'limit' | 'offset'>,
   options?: { pageSize?: number },
 ) {
   const { client } = usePostrun();
-  return useInfiniteList<MediaResource>({
-    queryKey: mediaKeys.infinite(filters),
-    limit: options?.pageSize,
-    fetchPage: async ({ limit, offset }) =>
-      (await mediaList({ client, query: { ...filters, limit, offset } })).data,
+  return useInfiniteList(mediaListInfiniteOptions({ client, query: filters }), {
+    pageSize: options?.pageSize,
   });
 }
 
@@ -348,8 +329,10 @@ export function useUpdateMedia() {
       mutationFn: async ({ id, ...body }: { id: string } & UpdateMediaInput) =>
         (await mediaUpdate({ client, path: { id }, body })).data,
       onSuccess: (result, { id }) => {
-        queryClient.setQueryData(mediaKeys.detail(id), result);
-        void queryClient.invalidateQueries({ queryKey: mediaKeys.lists() });
+        queryClient.setQueryData(mediaGetQueryKey({ client, path: { id } }), result);
+        void queryClient.invalidateQueries({
+          queryKey: mediaListQueryKey({ client }),
+        });
       },
     },
     queryClient,
@@ -364,8 +347,12 @@ export function useDeleteMedia() {
       mutationFn: async (id: string) =>
         (await mediaDelete({ client, path: { id } })).data,
       onSuccess: (_result, id) => {
-        queryClient.removeQueries({ queryKey: mediaKeys.detail(id) });
-        void queryClient.invalidateQueries({ queryKey: mediaKeys.lists() });
+        queryClient.removeQueries({
+          queryKey: mediaGetQueryKey({ client, path: { id } }),
+        });
+        void queryClient.invalidateQueries({
+          queryKey: mediaListQueryKey({ client }),
+        });
       },
     },
     queryClient,

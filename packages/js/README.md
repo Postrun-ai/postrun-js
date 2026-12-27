@@ -54,6 +54,19 @@ const postrun = createPostrunClient({
 const { data } = await postsList({ client: postrun, query: { limit: 20 } });
 ```
 
+### TanStack Query builders
+
+`@postrun/js/query` exports a generated `*Options`, `*InfiniteOptions`,
+`*Mutation` and `*QueryKey` for every operation, taking the same
+`{ client, path, query, body }` as the SDK functions. Pass them to your own
+`useQuery` / `useMutation`, or use `@postrun/react`, which re-exports them.
+
+```ts
+import { postsListOptions } from '@postrun/js/query';
+
+const posts = useQuery(postsListOptions({ client: postrun, query: { limit: 20 } }));
+```
+
 ## Typed errors
 
 Every request the API answers with an error throws a `PostrunError`. Its `code` is the **closed

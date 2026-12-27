@@ -3,14 +3,21 @@ import { afterEach, expect, test, vi } from 'vitest';
 
 import { PostrunError, uploadFile } from '@postrun/js';
 
+import { mediaListInfiniteQueryKey, mediaListOptions } from '@postrun/js/query';
+
+import { usePostrun } from './context';
 import {
   useDeleteMedia,
   useMedia,
-  useMediaList,
+  useMediaInfinite,
   useMediaUpload,
   useUpdateMedia,
 } from './media';
-import { recordFetch, testWrapper } from './test-utils';
+import { usePostrunQuery } from './query';
+import { pollingWrapper, recordFetch, testWrapper } from './test-utils';
+
+const useMediaList = () =>
+  usePostrunQuery((client) => mediaListOptions({ client }));
 
 // Mock the upload seam so tests never touch the real Uppy multipart engine —
 // preserving the rest of @postrun/js (createPostrunClient, PostrunError, …).
@@ -208,64 +215,6 @@ test('useMediaUpload uploads a file with no MIME type fine — the API detects k
   expect('content_type' in body).toBe(false);
   expect(assets).toHaveLength(1);
   expect(result.current.items[0]?.status).toBe('ready');
-});
-
-test('useMediaList returns the typed page once loaded', async () => {
-  recordFetch(MEDIA_LIST);
-  const { result } = renderHook(() => useMediaList(), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(MEDIA_LIST);
-});
-
-test('useMediaList forwards every filter, encoding metadata as one JSON param', async () => {
-  const calls = recordFetch(MEDIA_LIST);
-  renderHook(
-    () =>
-      useMediaList({
-        profile_id: 'prof_1',
-        status: 'ready',
-        kind: 'video',
-        external_id: 'ext-9',
-        metadata: { campaign: 'summer', priority: 3 },
-        limit: 5,
-      }),
-    { wrapper: testWrapper() },
-  );
-
-  await waitFor(() => expect(calls).toHaveLength(1));
-  const url = new URL(calls[0]!.url);
-  expect(url.pathname).toMatch(/\/media$/);
-  expect(url.searchParams.get('profile_id')).toBe('prof_1');
-  expect(url.searchParams.get('status')).toBe('ready');
-  expect(url.searchParams.get('kind')).toBe('video');
-  expect(url.searchParams.get('external_id')).toBe('ext-9');
-  expect(url.searchParams.get('limit')).toBe('5');
-  // The scalar metadata map rides as one URL-encoded JSON object, types intact.
-  expect(JSON.parse(url.searchParams.get('metadata')!)).toEqual({
-    campaign: 'summer',
-    priority: 3,
-  });
-});
-
-test('useMediaList surfaces a typed PostrunError instead of throwing', async () => {
-  recordFetch(
-    {
-      type: 'https://docs.postrun.ai/errors/validation_failed',
-      title: 'Bad request',
-      status: 400,
-      code: 'validation_failed',
-    },
-    400,
-  );
-  const { result } = renderHook(() => useMediaList({ status: 'ready' }), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isError).toBe(true));
-  expect(result.current.error).toBeInstanceOf(PostrunError);
 });
 
 test('useMediaUpload uploads many files, settling each into `ready`', async () => {
@@ -513,4 +462,162 @@ test('useMediaUpload onCreated never fires when creating the media fails', async
   expect(result.current.items[0]?.status).toBe('failed');
   expect(result.current.items[0]?.error).toBeInstanceOf(PostrunError);
   expect(onCreated).not.toHaveBeenCalled();
+});
+
+interface ServedAsset {
+  id: string;
+  status: string;
+  alt_text: string | null;
+}
+
+/** A server holding assets: reads list or return them, writes change them. A
+ * created asset is `med_2`, and reads of it answer the next of `statuses`. */
+function serveAssets(statuses: string[] = ['ready']) {
+  let assets: ServedAsset[] = [{ ...MEDIA, alt_text: 'old' }];
+  let read = 0;
+  const calls: Request[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request: Request) => {
+      calls.push(request);
+      const path = new URL(request.url).pathname;
+      const id = path.split('/').pop();
+      const json = (body: unknown, status = 200) =>
+        new Response(JSON.stringify(body), {
+          status,
+          headers: { 'content-type': 'application/json' },
+        });
+
+      if (request.method === 'POST') {
+        assets = [{ ...MEDIA, id: 'med_2', alt_text: 'new' }, ...assets];
+        return json({ ...MEDIA, id: 'med_2', status: 'uploading', upload: UPLOAD_SESSION }, 201);
+      }
+      if (request.method === 'PATCH') {
+        const body: Record<string, unknown> = await request.json();
+        assets = assets.map((asset) => (asset.id === id ? { ...asset, ...body } : asset));
+        return json(assets.find((asset) => asset.id === id));
+      }
+      if (request.method === 'DELETE') {
+        assets = assets.filter((asset) => asset.id !== id);
+        return json({ id, object: 'media', deleted: true });
+      }
+      if (path.endsWith('/media')) {
+        return json({ ...MEDIA_LIST, data: assets, total: assets.length });
+      }
+      const status = statuses[Math.min(read++, statuses.length - 1)]!;
+      return json({ ...assets.find((asset) => asset.id === id), status, progress: progressFor(status) });
+    }),
+  );
+  return calls;
+}
+
+const altsOf = (assets: readonly { alt_text: string | null }[] | undefined) =>
+  assets?.map(({ alt_text }) => alt_text);
+
+const assetReads = (calls: Request[], id: string) =>
+  calls.filter(
+    (call) => call.method === 'GET' && new URL(call.url).pathname.endsWith(`/media/${id}`),
+  ).length;
+
+test('an update shows in the asset with no new read, and in the mounted list', async () => {
+  const calls = serveAssets();
+  const { result } = renderHook(
+    () => ({
+      asset: useMedia('med_1'),
+      library: useMediaInfinite(),
+      update: useUpdateMedia(),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.asset.isSuccess).toBe(true));
+  await waitFor(() => expect(result.current.library.items).toHaveLength(1));
+  const reads = assetReads(calls, 'med_1');
+
+  await act(() => result.current.update.mutateAsync({ id: 'med_1', alt_text: 'edited' }));
+
+  await waitFor(() => expect(result.current.asset.data?.alt_text).toBe('edited'));
+  await waitFor(() => expect(altsOf(result.current.library.items)).toEqual(['edited']));
+  expect(assetReads(calls, 'med_1')).toBe(reads);
+});
+
+test('an uploaded asset is cached and shows in the mounted list', async () => {
+  serveAssets();
+  const wrapper = testWrapper();
+  const { result } = renderHook(
+    () => ({ library: useMediaInfinite(), upload: useMediaUpload() }),
+    { wrapper },
+  );
+  await waitFor(() => expect(result.current.library.items).toHaveLength(1));
+
+  await act(() => result.current.upload.add(videoFile(), { profileId: 'prof_1' }));
+
+  await waitFor(() => expect(altsOf(result.current.library.items)).toEqual(['new', 'old']));
+  const opened = renderHook(() => useMedia('med_2'), { wrapper });
+  expect(opened.result.current.data?.status).toBe('ready');
+});
+
+test('a deleted asset is forgotten', async () => {
+  serveAssets();
+  const wrapper = testWrapper();
+  const opened = renderHook(() => useMedia('med_1'), { wrapper });
+  await waitFor(() => expect(opened.result.current.isSuccess).toBe(true));
+  opened.unmount();
+  const { result } = renderHook(() => useDeleteMedia(), { wrapper });
+
+  await act(() => result.current.mutateAsync('med_1'));
+
+  const reopened = renderHook(() => useMedia('med_1'), { wrapper });
+  expect(reopened.result.current.data).toBeUndefined();
+});
+
+test('useMedia polls while the asset is processing, then stops once ready', async () => {
+  vi.useFakeTimers();
+  try {
+    const calls = serveAssets(['uploading', 'processing', 'ready']);
+    const { result } = renderHook(() => useMedia('med_1'), { wrapper: pollingWrapper() });
+
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    expect(result.current.data?.status).toBe('uploading');
+    expect(assetReads(calls, 'med_1')).toBe(1);
+
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(assetReads(calls, 'med_1')).toBe(2);
+
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+    expect(assetReads(calls, 'med_1')).toBe(3);
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    expect(result.current.data?.status).toBe('ready');
+
+    await act(() => vi.advanceTimersByTimeAsync(10_000));
+    expect(assetReads(calls, 'med_1')).toBe(3);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+test('an asset with no id yet sends no request', async () => {
+  const calls = serveAssets();
+  renderHook(() => useMedia(''), { wrapper: testWrapper() });
+
+  await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+
+  expect(calls).toEqual([]);
+});
+
+test('the load-more list is cached under the generated key for its filters, whatever the page size', async () => {
+  const calls = serveAssets();
+  const filters = { profile_id: 'prof_1' };
+  const { result } = renderHook(
+    () => ({ library: useMediaInfinite(filters, { pageSize: 5 }), sdk: usePostrun() }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.library.items).toHaveLength(1));
+  const { client, queryClient } = result.current.sdk;
+
+  const cached = queryClient.getQueryData<{ pages: { data: unknown[] }[] }>(
+    mediaListInfiniteQueryKey({ client, query: filters }),
+  );
+
+  expect(cached?.pages[0]?.data).toHaveLength(1);
+  expect(new URL(calls[0]!.url).searchParams.get('limit')).toBe('5');
 });

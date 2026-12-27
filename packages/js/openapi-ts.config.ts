@@ -67,6 +67,13 @@ export default defineConfig({
     // wrapper. They generate next to the SDK fns they call, so they share the one
     // configured client (the `auth: () => getToken()` Bearer). `@postrun/react`
     // re-exports them + adds the `usePostrunQuery` sugar that injects the client.
-    '@tanstack/react-query',
+    // `tags` puts the operation's spec tag in every query key, so one
+    // `invalidateQueries({ queryKey: [{ tags: ['Posts'] }] })` refreshes every
+    // cached post read (lists, load-more lists, details) with no hand-kept keys.
+    {
+      name: '@tanstack/react-query',
+      queryKeys: { tags: true },
+      infiniteQueryKeys: { tags: true },
+    },
   ],
 });

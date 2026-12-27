@@ -2,9 +2,10 @@
 
 React provider and hooks for the [Postrun API](https://postrun.ai).
 
-Wrap your app once, then build your UI from hooks that handle the data fetching,
-caching, and orchestration for you — the embedded one-click OAuth connect flow,
-the media upload pipeline, live status polling, and pagination.
+Wrap your app once. Then read and write any endpoint with the query and
+mutation builders generated from the API spec, and reach for a hook only where
+it adds behaviour: the one-click OAuth connect flow, the media upload pipeline,
+live status polling, load-more pagination, and comment cache updates.
 
 ```tsx
 import { PostrunProvider } from '@postrun/react';
@@ -27,37 +28,93 @@ function App() {
 Your backend mints a short-lived, scoped token from your secret key; the provider
 calls `getToken` to supply it. The secret key never touches the browser.
 
+## Read and write any endpoint
+
+Every API operation has generated builders, re-exported from this package:
+
+| Builder | For |
+| --- | --- |
+| `postsListOptions(...)`, `postsGetOptions(...)`, … | `useQuery` options (key + fetch) |
+| `postsListInfiniteOptions(...)`, … | `useInfiniteQuery` options for list endpoints |
+| `postsDeleteMutation(...)`, … | `useMutation` options |
+| `postsListQueryKey(...)`, `postsGetQueryKey(...)`, … | the cache key, to invalidate or update |
+
+Each one takes the same `{ client, path, query, body }` as the SDK function of
+the same name, and is typed from the spec. `usePostrunQuery` and
+`usePostrunMutation` hand your factory the provider's client and use its private
+`QueryClient`, so auth and caching work with no `QueryClientProvider`:
+
+```tsx
+import {
+  connectionsListByProfileOptions,
+  postsDeleteMutation,
+  postsListQueryKey,
+  usePostrun,
+  usePostrunMutation,
+  usePostrunQuery,
+} from '@postrun/react';
+
+function Accounts({ profileId }: { profileId: string }) {
+  const connections = usePostrunQuery((client) => ({
+    ...connectionsListByProfileOptions({ client, path: { id: profileId } }),
+    enabled: Boolean(profileId),
+  }));
+  return <ul>{connections.data?.data.map((c) => <li key={c.id}>{c.username}</li>)}</ul>;
+}
+
+function DeleteDraft({ postId }: { postId: string }) {
+  const { queryClient } = usePostrun();
+  const remove = usePostrunMutation((client) => ({
+    ...postsDeleteMutation({ client }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: postsListQueryKey({ client }) }),
+  }));
+  return <button onClick={() => remove.mutate({ path: { id: postId } })}>Delete</button>;
+}
+```
+
+Every key carries its spec tag, so one call refreshes a whole resource:
+`queryClient.invalidateQueries({ queryKey: [{ tags: ['Posts'] }] })` refetches
+every cached post list and post. The tags are `Profiles`, `Connections`,
+`Posts`, `Comments`, `Media`, `Analytics` and the rest of the spec's tags.
+
+For a "Load more" list of any offset-paginated endpoint, pass its
+`*InfiniteOptions` to `useInfiniteList`, which returns
+`{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`. Filters go in
+`query`; the page size (default 20) is the second argument and stays out of the
+cache key, so `logsListInfiniteQueryKey({ client })` addresses this list:
+
+```tsx
+const { client } = usePostrun();
+const logs = useInfiniteList(logsListInfiniteOptions({ client }), { pageSize: 50 });
+```
+
 ## Hooks
 
-**Profiles** — `useProfiles` · `useProfilesInfinite` · `useProfile` ·
-`useCreateProfile` · `useUpdateProfile` · `useDeleteProfile`
+Use these where they add behaviour the builders cannot. Every other read and
+write is a builder above.
 
-**Connections** — `useConnect` (embedded one-click OAuth) · `useReconnect`
-(authorize a `needs_reauth` connection again, keeping its id) · `Connect` (drop-in) ·
-`useConnections` · `useConnection` · `useDiscoverableAccounts` ·
-`useSelectAccount` · `useDisconnect`
-
-**Media** — `useMediaUpload` (create → bytes → poll until ready; `onCreated` hands you the id before the bytes finish) ·
-`useMedia` · `useUpdateMedia` · `useDeleteMedia`
-
-**Posts** — `usePosts` · `usePostsInfinite` · `useCalendar` · `usePost` ·
-`useCreatePost` · `useUpdatePost` · `useDeletePost` ·
-`useEditPostVariant` · `useUnpublishPostVariant` (change or delete a published
-variant on its platform) ·
-`useComments` · `useCreateComment` · `useUpdateComment` · `useDeleteComment` (comments on a published Facebook Page, Instagram or YouTube post) ·
-`useCommentWrites` · `useCommentWrite` · `useWithdrawCommentWrite` (YouTube comment changes that wait for the channel owner)
-
-**Approvals** — `useApprovalItems` · `useCreateApprovalLink` (a link for the
-YouTube channel owner to approve waiting videos and comment changes)
-
-Lists paginate with the `*Infinite` hooks — a clean append-style surface
-(`{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`). The
-calendar, post and `usePostsInfinite` hooks poll live while a post is publishing
-and stop the moment it settles, so a scheduled post visibly transitions with no
-manual refetch.
+| Hook | What it adds |
+| --- | --- |
+| `useConnect` · `useReconnect` · `Connect` | The embedded OAuth popup and account picker, as a state machine ([below](#one-click-connect)) |
+| `useSelectAccount` · `useDisconnect` | Refetch every connection list after the write |
+| `useMediaUpload` | Create → resumable upload → poll until ready, many files at once; `onCreated` hands you the id before the bytes finish |
+| `useMedia` | Polls while the asset is uploading or processing |
+| `useUpdateMedia` · `useDeleteMedia` | Update or drop the cached asset and refetch the lists |
+| `usePost` · `useCalendar` | Poll while a post is scheduled or publishing, and stop once it settles |
+| `usePostsInfinite` | Load-more posts that stay live: they refetch when a post moves or a scheduled one is due |
+| `useProfilesInfinite` · `useMediaInfinite` | Load-more profiles or media |
+| `useCreatePost` · `useValidatePost` | Build the variants from `{ content, channels }` and the profile's connections; read the publish outcome or the validation verdict |
+| `useUpdatePost` · `useDeletePost` | Update or drop the cached post and refetch the lists |
+| `useEditPostVariant` · `useUnpublishPostVariant` | Change or delete a published variant on its platform; a retry reuses the `Idempotency-Key` |
+| `useComments` | Load-more comments by cursor on a published Facebook Page, Instagram or YouTube post |
+| `useCreateComment` · `useUpdateComment` · `useDeleteComment` | Put the result into the cached comment lists and reply counts; a retry reuses the `Idempotency-Key` |
+| `useWithdrawCommentWrite` · `useCreateApprovalLink` | Retry-safe writes for YouTube changes that wait for the channel owner |
+| `useCreateProfile` · `useUpdateProfile` · `useDeleteProfile` | Refetch the profile lists after the write |
 
 Composite, opinionated UI (a post composer, a calendar grid) is **deliberately
-not shipped** — that's your product and your taste. Build it from the hooks above.
+not shipped**. That's your product and your taste. Build it from the builders
+and hooks above.
 
 ## One-click connect
 
@@ -134,7 +191,7 @@ a no-SDK fallback: send your user to the link's `url`.
 A popup the browser blocked ends in `cancelled`, like a closed one: the next
 click tries again.
 
-A successful connect auto-refetches your `useConnections` list, so the new account
+A successful connect auto-refetches every `connectionsListByProfileOptions` query, so the new account
 shows up with no manual refetch. Prefer callbacks to reading `state.phase`? Use
 `onSuccess()` (fires on success — `active` **or** `connected_pending`, ideal for
 "close the dialog"), `onConnected(connection)` (only `active`, hands you the bound
@@ -175,10 +232,16 @@ to the owner, who signs in with Google as the channel and approves or rejects
 them:
 
 ```tsx
-import { useApprovalItems, useCreateApprovalLink } from '@postrun/react';
+import {
+  approvalLinksListItemsOptions,
+  useCreateApprovalLink,
+  usePostrunQuery,
+} from '@postrun/react';
 
 function AskOwner({ connectionId }: { connectionId: string }) {
-  const items = useApprovalItems({ connection_id: connectionId });
+  const items = usePostrunQuery((client) =>
+    approvalLinksListItemsOptions({ client, query: { connection_id: connectionId } }),
+  );
   const link = useCreateApprovalLink();
   const ids = items.data?.data.map(({ id }) => id) ?? [];
 
@@ -199,7 +262,7 @@ function AskOwner({ connectionId }: { connectionId: string }) {
 
 All items of one link must be on the same YouTube connection, 50 at most. The
 link does not expire. Items the owner has not answered keep waiting in
-`useApprovalItems`.
+`approvalLinksListItemsOptions`.
 
 ## Post previews
 
@@ -211,7 +274,7 @@ the same variant you send to `useCreatePost`:
 | `XPostPreview` | X (built on `react-tweet`, so your bundler must load its CSS modules; Next.js and Vite do) |
 | `LinkedInPostPreview` | LinkedIn |
 | `InstagramPostPreview` · `ReelPreview` | Instagram feed · Reels |
-| `TikTokPostPreview` | TikTok (always dark; takes `creatorInfo` from `useTikTokCreatorInfo`) |
+| `TikTokPostPreview` | TikTok (always dark; takes `creatorInfo` from `tiktokCreatorInfoOptions`) |
 | `TikTokPublishPanel` | TikTok's required pre-publish panel (caption, audience, disclosures) |
 
 ```tsx
@@ -221,7 +284,7 @@ const { ready } = useMediaUpload();
 
 <XPostPreview
   variant={variant}            // a draft you're composing, or a post you fetched
-  connection={connection}      // from useConnections(); supplies name, @handle, avatar
+  connection={connection}      // from connectionsListByProfileOptions; supplies name, @handle, avatar
   media={ready}                // drafts only: fetched posts carry their media inline
   theme={isDark ? 'dark' : 'light'}
 />;

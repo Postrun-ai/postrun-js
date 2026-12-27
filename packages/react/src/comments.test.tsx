@@ -3,11 +3,16 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import type { PostComment, StoredCommentWrite } from '@postrun/js';
+import type {
+  PostComment,
+  PostsListCommentWritesData,
+  StoredCommentWrite,
+} from '@postrun/js';
+import { postsListCommentWritesOptions } from '@postrun/js/query';
 
 import {
+  type CommentsTarget,
   isOwnComment,
-  useCommentWrites,
   useComments,
   useCreateComment,
   useDeleteComment,
@@ -15,7 +20,20 @@ import {
   useWithdrawCommentWrite,
 } from './comments';
 import { PostrunProvider } from './context';
+import { usePostrunQuery } from './query';
 import { testWrapper } from './test-utils';
+
+const useCommentWrites = (
+  { postId, variantId }: CommentsTarget,
+  query?: PostsListCommentWritesData['query'],
+) =>
+  usePostrunQuery((client) =>
+    postsListCommentWritesOptions({
+      client,
+      path: { id: postId, variant_id: variantId },
+      query,
+    }),
+  );
 
 afterEach(() => vi.unstubAllGlobals());
 

@@ -3,17 +3,23 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import { PostrunError } from '@postrun/js';
+import type { ListProfilesQuery } from '@postrun/js';
+import { profilesGetOptions, profilesListOptions } from '@postrun/js/query';
 
 import { PostrunProvider } from './context';
 import {
   useCreateProfile,
   useDeleteProfile,
-  useProfile,
-  useProfiles,
   useProfilesInfinite,
   useUpdateProfile,
 } from './profiles';
+import { usePostrunQuery } from './query';
+
+const useProfiles = (query?: ListProfilesQuery) =>
+  usePostrunQuery((client) => profilesListOptions({ client, query }));
+
+const useProfile = (id: string) =>
+  usePostrunQuery((client) => profilesGetOptions({ client, path: { id } }));
 
 const PROFILE = {
   id: 'prof_1',
@@ -63,59 +69,6 @@ function recordFetch(body: unknown, status = 200) {
 }
 
 afterEach(() => vi.unstubAllGlobals());
-
-test('useProfiles returns the typed list once loaded', async () => {
-  recordFetch(LIST);
-  const { result } = renderHook(() => useProfiles(), { wrapper: wrapper() });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(LIST);
-});
-
-test('useProfiles surfaces a typed error instead of throwing', async () => {
-  recordFetch({ code: 'not_found', title: 'Not found', status: 404 }, 404);
-  const { result } = renderHook(() => useProfiles(), { wrapper: wrapper() });
-
-  await waitFor(() => expect(result.current.isError).toBe(true));
-  expect(result.current.error).toBeInstanceOf(PostrunError);
-});
-
-test('useProfiles forwards filters and pagination to the request', async () => {
-  const calls = recordFetch(LIST);
-  renderHook(() => useProfiles({ limit: 5, external_id: 'ext_1' }), {
-    wrapper: wrapper(),
-  });
-
-  await waitFor(() => expect(calls).toHaveLength(1));
-  const url = new URL(calls[0]!.url);
-  expect(url.pathname).toMatch(/\/profiles$/);
-  expect(url.searchParams.get('limit')).toBe('5');
-  expect(url.searchParams.get('external_id')).toBe('ext_1');
-});
-
-test('useProfiles dedupes concurrent identical queries into one request', async () => {
-  const calls = recordFetch(LIST);
-  const { result } = renderHook(
-    () => ({ a: useProfiles(), b: useProfiles() }),
-    { wrapper: wrapper() },
-  );
-
-  await waitFor(() =>
-    expect(result.current.a.isSuccess && result.current.b.isSuccess).toBe(true),
-  );
-  expect(calls).toHaveLength(1);
-});
-
-test('useProfile returns a single profile by id', async () => {
-  const calls = recordFetch(PROFILE);
-  const { result } = renderHook(() => useProfile('prof_1'), {
-    wrapper: wrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(PROFILE);
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/profiles\/prof_1$/);
-});
 
 test('useCreateProfile posts the body and returns the created profile', async () => {
   const calls = recordFetch(PROFILE, 201);

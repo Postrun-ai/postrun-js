@@ -2,16 +2,37 @@ import { AuthError } from '@nangohq/frontend';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
+import type { ConnectionStatus } from '@postrun/js';
+import {
+  connectionsGetOptions,
+  connectionsListAccountsOptions,
+  connectionsListByProfileOptions,
+} from '@postrun/js/query';
+
 import {
   useConnect,
-  useConnection,
-  useConnections,
   useDisconnect,
-  useDiscoverableAccounts,
   useReconnect,
   useSelectAccount,
 } from './connections';
+import { usePostrunQuery } from './query';
 import { recordFetch, testWrapper } from './test-utils';
+
+const useConnections = (
+  profileId: string,
+  query?: { status?: ConnectionStatus },
+) =>
+  usePostrunQuery((client) =>
+    connectionsListByProfileOptions({ client, path: { id: profileId }, query }),
+  );
+
+const useConnection = (id: string) =>
+  usePostrunQuery((client) => connectionsGetOptions({ client, path: { id } }));
+
+const useDiscoverableAccounts = (id: string) =>
+  usePostrunQuery((client) =>
+    connectionsListAccountsOptions({ client, path: { id } }),
+  );
 
 // Mock the Nango frontend popup, but keep the REAL `AuthError` so the machine's
 // `instanceof AuthError` checks work. `authMock` is the in-page `nango.auth()`;
@@ -132,56 +153,6 @@ afterEach(() => {
   authMock.mockReset();
   clearMock.mockClear();
   nangoCtor.mockClear();
-});
-
-test('useConnections lists a profile’s connections', async () => {
-  const calls = recordFetch(CONN_LIST);
-  const { result } = renderHook(() => useConnections('prof_1'), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(CONN_LIST);
-  expect(new URL(calls[0]!.url).pathname).toMatch(
-    /\/profiles\/prof_1\/connections$/,
-  );
-});
-
-test('useConnections forwards a status filter', async () => {
-  const calls = recordFetch(CONN_LIST);
-  renderHook(
-    () => useConnections('prof_1', { status: 'active' }),
-    { wrapper: testWrapper() },
-  );
-
-  await waitFor(() => expect(calls).toHaveLength(1));
-  const url = new URL(calls[0]!.url);
-  expect(url.pathname).toMatch(/\/profiles\/prof_1\/connections$/);
-  expect(url.searchParams.get('status')).toBe('active');
-});
-
-test('useConnection returns a single connection', async () => {
-  const calls = recordFetch(CONNECTION);
-  const { result } = renderHook(() => useConnection('conn_1'), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(CONNECTION);
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/connections\/conn_1$/);
-});
-
-test('useDiscoverableAccounts lists accounts for a pending connection', async () => {
-  const calls = recordFetch(ACCOUNTS);
-  const { result } = renderHook(() => useDiscoverableAccounts('conn_1'), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(ACCOUNTS);
-  expect(new URL(calls[0]!.url).pathname).toMatch(
-    /\/connections\/conn_1\/accounts$/,
-  );
 });
 
 test('useSelectAccount activates the connection by id', async () => {

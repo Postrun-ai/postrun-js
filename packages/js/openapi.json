@@ -7440,7 +7440,7 @@
                 "state": {
                   "enum": ["not_connected", "connected", "needs_attention"],
                   "type": "string",
-                  "description": "What the profile has on the platform. `not_connected`: no connection. `connected`: at least one `active` connection. `needs_attention`: one or more connections, and none of them is `active`."
+                  "description": "What the profile has on the platform, from the connections in `accounts`. `not_connected`: no connection. `connected`: at least one `active` connection. `needs_attention`: one or more connections, and none of them is `active`."
                 },
                 "connectable": {
                   "type": "boolean",
@@ -7584,7 +7584,7 @@
                       "status"
                     ]
                   },
-                  "description": "The connections of the profile on this platform. On a link from `POST /v1/connections/{id}/reconnect`, only the connection that the link reconnects."
+                  "description": "The connections of the profile on this platform, except a `pending` connection that the last sign-in from this link on this platform did not create. On a link from `POST /v1/connections/{id}/reconnect`, only the connection that the link reconnects."
                 }
               },
               "required": [
@@ -22986,6 +22986,764 @@
             "lang": "javascript",
             "label": "@postrun/js",
             "source": "import { createPostrunClient, linksDisconnect } from '@postrun/js';\n\nconst client = createPostrunClient({ getToken });\n\nconst { data } = await linksDisconnect({\n  client,\n  path: { id: '…' },\n  body: { /* … */ },\n});"
+          }
+        ]
+      }
+    },
+    "/links/{id}/connect/discard": {
+      "post": {
+        "operationId": "links.discardPending",
+        "summary": "Discard the unfinished connection of a link",
+        "description": "**Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`.\n\nDeletes the `pending` connection that a sign-in from this connect link created, as `DELETE /v1/connections/{id}` does, and returns the status of the link. Call it when your user cannot or will not choose a platform account for it, for example when `GET /v1/connections/{id}/accounts` lists none.\n\nIt works whether or not the link allows disconnecting, and deletes only that connection: never a connection with a platform account, nor one that another link, a person in the dashboard, or a request to the API created. The platform can be signed in to again, and the connection never counted toward the accounts that the link can add.",
+        "tags": ["Links"],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "description": "The ID of the link."
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IdempotencyKey"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "connection_id": {
+                    "type": "string",
+                    "description": "The ID of the connection to delete."
+                  }
+                },
+                "required": ["connection_id"],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConnectStatus"
+                },
+                "examples": {
+                  "example": {
+                    "value": {
+                      "profile_id": "prof_01h455vb4pex5vsknk084sn02q",
+                      "allow_disconnect": false,
+                      "networks": [
+                        {
+                          "platform": "x",
+                          "state": "not_connected",
+                          "connectable": false,
+                          "account_limit_reached": false,
+                          "connection_id": "conn_01h455vb4pex5vsknk084sn02q",
+                          "result": {
+                            "status": "connected_active",
+                            "connection_id": "conn_01h455vb4pex5vsknk084sn02q"
+                          },
+                          "accounts": [
+                            {
+                              "connection_id": "conn_01h455vb4pex5vsknk084sn02q",
+                              "external_account_name": "Acme",
+                              "username": "acme",
+                              "status": "active"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The request is malformed.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["idempotency_key_invalid", "validation_failed"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["idempotency_key_invalid"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "idempotency_key_invalid": {
+                    "summary": "The `Idempotency-Key` header is empty or too long.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/idempotency_key_invalid",
+                      "title": "The Idempotency-Key header is not valid.",
+                      "status": 400,
+                      "code": "idempotency_key_invalid",
+                      "display_error": "Something went wrong. Please try again.",
+                      "detail": "The `Idempotency-Key` header is empty or too long.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  },
+                  "validation_failed": {
+                    "summary": "The request body or parameters are not valid.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/validation_failed",
+                      "title": "The request is not valid.",
+                      "status": 400,
+                      "code": "validation_failed",
+                      "display_error": "Some details aren't right. Please check them and try again.",
+                      "detail": "The request body or parameters are not valid.",
+                      "request_id": "req_8x2k4m9q1z",
+                      "errors": [
+                        {
+                          "field": "variants.0.settings.privacy_status",
+                          "code": "invalid_value",
+                          "detail": "Expected one of: public, unlisted, private.",
+                          "display_error": "Please choose one of: public, unlisted, private.",
+                          "allowed": ["public", "unlisted", "private"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "The request has no valid credential.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["unauthorized"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["unauthorized"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "unauthorized": {
+                    "summary": "The request has no valid credential.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/unauthorized",
+                      "title": "The request has no valid credential.",
+                      "status": 401,
+                      "code": "unauthorized",
+                      "display_error": "We couldn't confirm your access. Please sign in again.",
+                      "detail": "The request has no valid credential.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The credential does not allow this request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["forbidden"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["forbidden"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "forbidden": {
+                    "summary": "The credential is valid but does not permit this request.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/forbidden",
+                      "title": "The credential does not allow this request.",
+                      "status": 403,
+                      "code": "forbidden",
+                      "display_error": "You don't have access to do that.",
+                      "detail": "The credential is valid but does not permit this request.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No resource that the credential can access matches the request.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["not_found"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["not_found"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "not_found": {
+                    "summary": "The resource does not exist in your account.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/not_found",
+                      "title": "The resource was not found.",
+                      "status": 404,
+                      "code": "not_found",
+                      "display_error": "We couldn't find that item.",
+                      "detail": "The resource does not exist in your account.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The request conflicts with the current state of the resource.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["conflict", "idempotency_request_in_progress"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["conflict"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "conflict": {
+                    "summary": "The request conflicts with the current state of the resource.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/conflict",
+                      "title": "The request conflicts with the current state of the resource.",
+                      "status": 409,
+                      "code": "conflict",
+                      "display_error": "That didn't go through. Please refresh and try again.",
+                      "detail": "The request conflicts with the current state of the resource.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  },
+                  "idempotency_request_in_progress": {
+                    "summary": "A request with this `Idempotency-Key` has not finished yet.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/idempotency_request_in_progress",
+                      "title": "A request with this Idempotency-Key is still running.",
+                      "status": 409,
+                      "code": "idempotency_request_in_progress",
+                      "display_error": "We're still working on this. Please wait a moment.",
+                      "detail": "A request with this `Idempotency-Key` has not finished yet.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "The resource is no longer available.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["link_revoked"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["link_revoked"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "link_revoked": {
+                    "summary": "The link was revoked.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/link_revoked",
+                      "title": "The link was revoked.",
+                      "status": 410,
+                      "code": "link_revoked",
+                      "display_error": "This link no longer works. Ask for a new one.",
+                      "detail": "The link was revoked.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "A value in the request is not valid.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["idempotency_key_reused", "validation_failed"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["idempotency_key_reused"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "idempotency_key_reused": {
+                    "summary": "The `Idempotency-Key` was already used for a different request.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/idempotency_key_reused",
+                      "title": "The Idempotency-Key was used with a different request.",
+                      "status": 422,
+                      "code": "idempotency_key_reused",
+                      "display_error": "This looks like a different request. Please try again.",
+                      "detail": "The `Idempotency-Key` was already used for a different request.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  },
+                  "validation_failed": {
+                    "summary": "The request body or parameters are not valid.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/validation_failed",
+                      "title": "The request is not valid.",
+                      "status": 422,
+                      "code": "validation_failed",
+                      "display_error": "Some details aren't right. Please check them and try again.",
+                      "detail": "The request body or parameters are not valid.",
+                      "request_id": "req_8x2k4m9q1z",
+                      "errors": [
+                        {
+                          "field": "variants.0.settings.privacy_status",
+                          "code": "invalid_value",
+                          "detail": "Expected one of: public, unlisted, private.",
+                          "display_error": "Please choose one of: public, unlisted, private.",
+                          "allowed": ["public", "unlisted", "private"]
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Your account exceeded its rate limit.",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "The URL of the reference page for `code`."
+                    },
+                    "title": {
+                      "type": "string",
+                      "description": "A short summary of the error. It is the same for every error with this `code`."
+                    },
+                    "status": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991,
+                      "description": "The HTTP status code of the response."
+                    },
+                    "code": {
+                      "type": "string",
+                      "enum": ["rate_limited"],
+                      "description": "The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.",
+                      "examples": ["rate_limited"]
+                    },
+                    "display_error": {
+                      "type": "string",
+                      "description": "A short sentence that you can show your user as it is."
+                    },
+                    "detail": {
+                      "type": "string",
+                      "description": "What went wrong with this request, for a developer. Its text can change, so never parse it."
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support."
+                    },
+                    "source": {
+                      "$ref": "#/components/schemas/ErrorSource"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/FieldError"
+                      },
+                      "description": "One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do."
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "title",
+                    "status",
+                    "code",
+                    "display_error"
+                  ],
+                  "description": "An error response in the RFC 9457 problem format."
+                },
+                "examples": {
+                  "rate_limited": {
+                    "summary": "Your account sent more requests than its rate limit allows.",
+                    "value": {
+                      "type": "https://docs.postrun.ai/errors/rate_limited",
+                      "title": "Your account exceeded its rate limit.",
+                      "status": 429,
+                      "code": "rate_limited",
+                      "display_error": "Too many requests. Please try again shortly.",
+                      "detail": "Your account sent more requests than its rate limit allows.",
+                      "request_id": "req_8x2k4m9q1z"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "secretKey": []
+          },
+          {
+            "frontendToken": []
+          }
+        ],
+        "x-codeSamples": [
+          {
+            "lang": "javascript",
+            "label": "@postrun/js",
+            "source": "import { createPostrunClient, linksDiscardPending } from '@postrun/js';\n\nconst client = createPostrunClient({ getToken });\n\nconst { data } = await linksDiscardPending({\n  client,\n  path: { id: '…' },\n  body: { /* … */ },\n});"
           }
         ]
       }

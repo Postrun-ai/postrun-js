@@ -339,6 +339,46 @@ test('useConnect: multi-account grant exposes the picker, then select() activate
   await waitFor(() => expect(result.current.state.phase).toBe('active'));
 });
 
+test('useConnect: a sign-in with nothing left to connect discards its connection through its own link', async () => {
+  authMock.mockResolvedValue({
+    providerConfigKey: 'facebook',
+    connectionId: 'nango_1',
+  });
+  const onError = vi.fn();
+  const calls = stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/profiles/prof_1/connect'))
+      return { body: LINK, status: 201 };
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/connections') &&
+      url.searchParams.get('grant_id') === 'nango_1'
+    )
+      return { body: listOf(CONNECTION) };
+    if (method === 'GET' && pathname.endsWith('/accounts'))
+      return { body: { object: 'list', data: [] } };
+    if (method === 'POST' && pathname.endsWith('/connect/discard'))
+      return { body: { profile_id: 'prof_1', allow_disconnect: false, networks: [] } };
+    return undefined;
+  });
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'facebook_page', onError }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+
+  await waitFor(() =>
+    expect(result.current.state).toEqual({ phase: 'error', reason: 'nothing_to_connect' }),
+  );
+  expect(onError).toHaveBeenCalledWith('nothing_to_connect');
+  const discard = calls.find((call) => call.url.endsWith('/connect/discard'))!;
+  expect(new URL(discard.url).pathname).toMatch(/\/links\/link_1\/connect\/discard$/);
+  expect(discard.headers.get('Authorization')).toBe('Bearer tok');
+  expect(await discard.json()).toEqual({ connection_id: 'conn_1' });
+});
+
 test('useConnect: a window_closed AuthError resolves to cancelled (not an error)', async () => {
   authMock.mockRejectedValue(new AuthError('closed', 'window_closed'));
   stubRoutes((method, pathname) =>

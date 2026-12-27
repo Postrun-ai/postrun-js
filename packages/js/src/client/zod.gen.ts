@@ -2894,6 +2894,23 @@ export const zLinksDisconnectPath = z.object({
  */
 export const zLinksDisconnectResponse = zConnectStatus;
 
+export const zLinksDiscardPendingBody = z.object({
+    connection_id: z.string()
+});
+
+export const zLinksDiscardPendingHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zLinksDiscardPendingPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zLinksDiscardPendingResponse = zConnectStatus;
+
 export const zMediaListQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
     offset: z.int().gte(0).lte(9007199254740991).optional().default(0),

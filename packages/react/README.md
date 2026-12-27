@@ -185,6 +185,7 @@ a no-SDK fallback: send your user to the link's `url`.
 | `auth_failed` | The platform sign-in failed. |
 | `connection_not_found` | The connection the sign-in made could not be read back. |
 | `select_failed` | Choosing the account failed. |
+| `nothing_to_connect` | The sign-in reaches no Page, channel or account that isn't connected already, or none at all. Show "No new Pages, channels or accounts to connect for this login." The half-made connection is deleted, so nothing is left to finish. |
 | `reauth_required` | Your user left out a permission the platform needs. Ask them to connect again. |
 | `account_not_available` | A reconnect authorized a different platform account. |
 

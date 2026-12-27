@@ -10,6 +10,7 @@ import {
   connectionsListByProfile,
   connectionsSelect,
   linksCreateConnectSession,
+  linksDiscardPending,
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
@@ -128,6 +129,7 @@ interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
 }
 
 interface HeldSession {
+  readonly linkId: string;
   readonly token: string;
   readonly providerConfigKey: string;
   readonly host: string;
@@ -284,6 +286,7 @@ function useConnectFlow({
         return;
       }
       sessionRef.current = {
+        linkId: outcome.linkId,
         token: outcome.session.connect_session_token,
         providerConfigKey: outcome.session.provider_config_key,
         host: outcome.session.connect_host,
@@ -387,6 +390,13 @@ function useConnectFlow({
         // (the machine maps the throw to `select_failed`) rather than cast.
         if (!data) throw new Error('select returned no connection');
         return data;
+      },
+      discardPending: async (connectionId) => {
+        await linksDiscardPending({
+          client,
+          path: { id: session.linkId },
+          body: { connection_id: connectionId },
+        });
       },
       pollIntervalMs: POLL_INTERVAL_MS,
       pollTimeoutMs: POLL_TIMEOUT_MS,

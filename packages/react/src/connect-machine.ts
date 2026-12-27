@@ -31,8 +31,8 @@ import type {
 /** Why a connect attempt ended in `error` — actionable reasons for the host. */
 export type ConnectErrorReason =
   | 'prepare_failed' // couldn't create the link or start its session (BEFORE any OAuth popup)
-  | 'link_expired' // the link can start no more sign-ins
-  | 'link_used' // the link already connected an account on this platform
+  | 'link_full' // the link already connected its most accounts on this platform
+  | 'link_used' // a one-time reconnect link already used, or a sign-in still being saved
   | 'link_revoked' // the link was revoked
   | 'link_invalid' // the API knows no such link
   | 'auth_failed' // the Nango grant failed (bad token, validation, unknown)
@@ -123,7 +123,7 @@ export type ConnectSessionOutcome =
   | { ok: false; reason: ConnectErrorReason };
 
 const SESSION_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
-  link_expired: 'link_expired',
+  link_full: 'link_full',
   link_used: 'link_used',
   link_revoked: 'link_revoked',
   not_found: 'link_invalid',
@@ -205,9 +205,16 @@ async function awaitGrantedConnection(
   }
 }
 
+const SELECT_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
+  connection_reauth_required: 'reauth_required',
+  link_full: 'link_full',
+};
+
 /** Bind a granted PENDING connection: discover → pick → select. Discovery
  * `not_implemented` (the platform binds out-of-band) or no reachable accounts →
- * `connected_pending`; a reauth-required discovery or select → `reauth_required`; any other
+ * `connected_pending`; a select that another pick of the same connection is
+ * still running (`conflict`) → `connected_pending`; a reauth-required discovery or
+ * select → `reauth_required`; a select on a full link → `link_full`; any other
  * select failure → `select_failed`. Never throws a `PostrunError`. */
 async function bindPendingConnection(
   deps: ConnectMachineDeps,
@@ -244,10 +251,14 @@ async function bindPendingConnection(
   try {
     return active(await deps.selectAccount(connection.id, chosen));
   } catch (error) {
+    if (error instanceof PostrunError && error.code === 'conflict') {
+      return PENDING;
+    }
+
     if (error instanceof PostrunError) {
-      return error.code === 'connection_reauth_required'
-        ? failed('reauth_required')
-        : failed('select_failed');
+      const reason = error.code ? SELECT_FAILURES[error.code] : undefined;
+
+      return failed(reason ?? 'select_failed');
     }
 
     throw error;

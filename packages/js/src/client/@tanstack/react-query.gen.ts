@@ -316,6 +316,8 @@ export const connectionsGetOptions = (options: Options<ConnectionsGetData>) => q
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
  *
  * Chooses the platform account of a `pending` connection, which makes the connection `active`. The platform account must be one that `GET /v1/connections/{id}/accounts` lists for the connection. Postrun reads its name and other display details from the platform.
+ *
+ * A second request for the same connection while the first is still choosing returns `conflict`.
  */
 export const connectionsSelectMutation = (options?: Partial<Options<ConnectionsSelectData>>): UseMutationOptions<ConnectionsSelectResponse, ConnectionsSelectError, Options<ConnectionsSelectData>> => {
     const mutationOptions: UseMutationOptions<ConnectionsSelectResponse, ConnectionsSelectError, Options<ConnectionsSelectData>> = {
@@ -360,7 +362,7 @@ export const connectionsListAccountsOptions = (options: Options<ConnectionsListA
  *
  * Starts connecting platform accounts to a profile. Returns a connect link for the `platforms` you list: its `url` opens the hosted connect page, so open it or send it to your user. To connect from your own page, call `POST /v1/links/{id}/connect/sessions` once for each platform. `@postrun/react` does this for you.
  *
- * Anyone who has the `url` can open the link until `expires_at`, and can then start signing in to each listed platform for up to 1 hour. The link connects at most one platform account on each listed platform. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
+ * Anyone who has the `url` can open the link until `expires_at`, and can then start signing in to each listed platform for up to 1 hour. The link connects up to 10 new platform accounts on each listed platform. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
@@ -487,11 +489,19 @@ export const linksGetOptions = (options: Options<LinksGetData>) => queryOptions<
  *
  * Call it once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
  *
- * A request for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. On a link from `POST /v1/profiles/{id}/connect`, a request without `connection_id` for a platform the link already connected returns `link_used`, until that connection is deleted.
+ * A request for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe.
  *
- * On a link from `POST /v1/connections/{id}/reconnect`, a request after the connection is reconnected returns `link_used`, and a request after the connection is deleted returns `not_found`. Sending `connection_id` for a reconnect already in progress returns `link_used`.
+ * On a link from `POST /v1/profiles/{id}/connect`, a request without `connection_id` starts a sign-in that connects one more platform account. After the link has connected 10 new platform accounts on the platform, it returns `link_full`. Signing in to an account the profile already has reconnects that connection and does not count.
  *
- * The token of a link can start sign-ins until 1 hour after the link's `expires_at`. A secret key, or a token from `POST /v1/tokens`, can start them until the link is revoked. Each session lasts until its `session_expires_at`.
+ * A sign-in that leaves the connection `pending` does not count either: choosing its platform account with `PATCH /v1/connections/{id}` does. The link keeps one such `pending` connection per platform, and a newer one replaces it.
+ *
+ * With `connection_id`, the request reconnects that connection, which must already have a platform account. Sending `connection_id` for a reconnect already in progress returns `link_used`.
+ *
+ * On a link from `POST /v1/connections/{id}/reconnect`, a request after the connection is reconnected returns `link_used`, and a request after the connection is deleted returns `not_found`.
+ *
+ * The token of a link lasts 1 hour from when the link was opened, so it can start sign-ins until at most 1 hour after the link's `expires_at`. A secret key, or a token from `POST /v1/tokens`, can start them until the link is revoked. Each session lasts until its `session_expires_at`.
+ *
+ * A sign-in that fails, or that ends more than 1 hour after its `session_expires_at`, creates and changes no connection, and the platform can be signed in to again.
  */
 export const linksCreateConnectSessionMutation = (options?: Partial<Options<LinksCreateConnectSessionData>>): UseMutationOptions<LinksCreateConnectSessionResponse, LinksCreateConnectSessionError, Options<LinksCreateConnectSessionData>> => {
     const mutationOptions: UseMutationOptions<LinksCreateConnectSessionResponse, LinksCreateConnectSessionError, Options<LinksCreateConnectSessionData>> = {

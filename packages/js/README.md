@@ -111,30 +111,6 @@ error. Uploads throw it too.
 if (err instanceof PostrunNetworkError) showToast("You're offline.");
 ```
 
-## YouTube owner approval popup
-
-`openApprovalPopup` opens an approval link in a popup and resolves with the
-channel owner's first decision. Call it directly in the click, with no `await`
-before it, and create the link with `opener_origin` set to your page's origin:
-
-```ts
-import { approvalLinksCreate, openApprovalPopup } from '@postrun/js';
-
-button.onclick = async () => {
-  const result = await openApprovalPopup(
-    approvalLinksCreate({
-      client,
-      body: { item_ids: ids, opener_origin: window.location.origin },
-    }).then(({ data }) => data),
-  );
-  if (result.status === 'decided') console.log(result.message.items);
-};
-```
-
-It accepts only a message from the popup, from the origin of the link's `url`,
-that parses as an `ApprovalLinkMessage`. It resolves `{ status: 'cancelled' }`
-when the popup closes, or the browser blocks it, before a decision.
-
 ## Client-side validation — `@postrun/js/schemas`
 
 The same Zod validators the API uses ship to the browser, so you can validate a

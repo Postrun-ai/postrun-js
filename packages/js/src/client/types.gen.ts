@@ -33,7 +33,7 @@ export type ErrorSource = {
 /**
  * An error code. Branch on this value. Each code has a reference page at `https://docs.postrun.ai/errors/<code>`.
  */
-export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'link_expired' | 'link_used' | 'link_revoked' | 'human_check_failed' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'approval_rejected' | 'approval_unanswered' | 'approval_not_awaiting' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'link_expired' | 'link_used' | 'link_full' | 'link_revoked' | 'human_check_failed' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'post_not_retryable' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'variant_unparseable' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'post_partially_published' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'approval_rejected' | 'approval_unanswered' | 'approval_not_awaiting' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
 
 /**
  * A field error is one problem with one field of a request. An error response lists field errors in `errors`, and a validation lists them in `issues`.
@@ -2153,13 +2153,9 @@ export type ApprovalLink = {
      */
     connection_id: string;
     /**
-     * The URL of Postrun's hosted approval page. Give it to the channel owner, as a link or in a popup. The page shows the items only after the owner signs in with Google as the channel. It does not expire.
+     * The URL of Postrun's hosted approval page. Give it to the channel owner. The page shows the items only after the owner signs in with Google as the channel. It does not expire.
      */
     url: string;
-    /**
-     * The origin that receives a message from the page after each decision. null when you did not send one.
-     */
-    opener_origin: string | null;
     /**
      * The items of the link, in the order you sent them, as the channel owner finds them.
      */
@@ -2215,41 +2211,6 @@ export type ApprovalItem = {
 };
 
 /**
- * The message that the hosted approval page posts to the window that opened it, once for each decision of the channel owner. The page posts it only to the link’s `opener_origin`, and only while that window is open. Check `event.origin` and `source` before you use it.
- */
-export type ApprovalLinkMessage = {
-    /**
-     * Always `postrun:approval`.
-     */
-    source: 'postrun:approval';
-    /**
-     * The ID of the approval link.
-     */
-    approval_link_id: string;
-    /**
-     * What the channel owner chose. `approve`: approve the items. `reject`: reject the items.
-     */
-    decision: 'approve' | 'reject';
-    /**
-     * The items the owner chose in this decision, each with its result. Items the owner did not choose keep waiting and are in a later message, when the owner answers them.
-     */
-    items: Array<{
-        /**
-         * The ID of the item, from `item_ids` of the approval link.
-         */
-        id: string;
-        /**
-         * What the decision did to the item. `approved`: the owner approved it. `rejected`: the owner rejected it. `not_awaiting`: the item no longer waited for the owner, so nothing changed. `too_late`: the post’s `schedule_at` had passed, so nothing changed. `not_in_link`: the item is no longer on the link’s YouTube connection, so nothing changed.
-         */
-        outcome: 'approved' | 'rejected' | 'not_awaiting' | 'too_late' | 'not_in_link';
-        /**
-         * The `status` of the variant or comment write after the decision. null when the item no longer exists.
-         */
-        status: PostVariantStatus | CommentWriteStatus | null;
-    }>;
-};
-
-/**
  * The items for the channel owner to approve, and how the hosted approval page looks.
  */
 export type CreateApprovalLinkBody = {
@@ -2257,10 +2218,6 @@ export type CreateApprovalLinkBody = {
      * The IDs of the items for the channel owner to answer, from 1 to 50. Each is a YouTube variant that is not approved yet, with `status` `draft`, `approval_required` or `approval_rejected`, or a comment write with `status` `approval_required`. Send each item once. All items must be on the same YouTube connection, because one owner signs in for one channel. A scheduled video must be before its `schedule_at`. A rejected video in a new link becomes `approval_required` again, and a rejected `draft` loses its `error`.
      */
     item_ids: Array<string>;
-    /**
-     * The origin of your page that opens the approval link in a popup, such as `https://app.example.com`. After each decision of the channel owner, the hosted page posts one `ApprovalLinkMessage` to the window that opened it: `{ source: "postrun:approval", approval_link_id, decision, items: [{ id, outcome, status }] }`. It posts only to this origin, and only while that window is open. Omit it and the page posts no message.
-     */
-    opener_origin?: string;
     /**
      * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
      */
@@ -3440,6 +3397,10 @@ export type ConnectStatus = {
          * Whether `POST /v1/links/{id}/connect/sessions` can start a sign-in to connect a new platform account on this platform.
          */
         connectable: boolean;
+        /**
+         * Whether the link has connected 10 new platform accounts on this platform, the most one link can. When true, `connectable` is false. Signing in again to an account the profile already has does not count. Always false on a link from `POST /v1/connections/{id}/reconnect`.
+         */
+        account_limit_reached: boolean;
         /**
          * The ID of the connection that the link last connected or reconnected on this platform. null when it has done neither.
          */
@@ -7285,7 +7246,7 @@ export type ConnectionsSelectErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'connection_reauth_required' | 'connection_not_pending';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'connection_reauth_required' | 'connection_not_pending' | 'link_full';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -7849,7 +7810,7 @@ export type ConnectionsListAccountsResponse = ConnectionsListAccountsResponses[k
 export type ConnectionsConnectData = {
     body: {
         /**
-         * The platforms your user can connect with this link, 1 to 6 different ones, in the order the hosted connect page lists them. Your user can connect one platform account on each.
+         * The platforms your user can connect with this link, 1 to 6 different ones, in the order the hosted connect page lists them.
          */
         platforms: Array<ConnectablePlatform>;
         /**
@@ -7860,10 +7821,6 @@ export type ConnectionsConnectData = {
          * How long the connect link can be opened, in seconds, from 60 to 604,800 (7 days). A person who opened it before then can keep signing in to the link's platforms for up to 1 hour.
          */
         ttl_seconds?: number;
-        /**
-         * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
-         */
-        locale?: string;
         branding?: LinkBranding;
         /**
          * Whether your user can disconnect, from the hosted connect page, a platform account the profile has on one of the platforms of the link. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does.
@@ -8170,10 +8127,6 @@ export type ConnectionsReconnectData = {
          * How long the connect link can be opened, in seconds, from 60 to 604,800 (7 days). A person who opened it before then can keep signing in to the link's platforms for up to 1 hour.
          */
         ttl_seconds?: number;
-        /**
-         * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
-         */
-        locale?: string;
         branding?: LinkBranding;
         /**
          * Whether your user can disconnect this connection from the hosted connect page. Disconnecting deletes the connection, as `DELETE /v1/connections/{id}` does.
@@ -9622,7 +9575,7 @@ export type LinksCreateConnectSessionErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'link_used';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'link_used' | 'link_full';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -9660,7 +9613,7 @@ export type LinksCreateConnectSessionErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'link_revoked' | 'link_expired';
+        code: 'link_revoked';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -10335,7 +10288,7 @@ export type LinksDisconnectErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'link_revoked' | 'link_expired';
+        code: 'link_revoked';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -11346,10 +11299,6 @@ export type MediaCreateUploadLinkData = {
          * Where the hosted upload page sends the person when the upload is complete: an https URL, or an http://localhost URL for local testing.
          */
         return_url?: string;
-        /**
-         * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
-         */
-        locale?: string;
         branding?: LinkBranding;
     };
     path?: never;

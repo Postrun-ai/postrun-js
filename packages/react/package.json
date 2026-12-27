@@ -6,7 +6,7 @@
   "homepage": "https://postrun.ai",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/postrun/postrun-js.git",
+    "url": "git+https://github.com/Postrun-ai/postrun-js.git",
     "directory": "packages/react"
   },
   "type": "module",

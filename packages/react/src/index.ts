@@ -10,7 +10,7 @@
  *                useEditPostVariant · useUnpublishPostVariant
  *   comments     useComments · useCreate/Update/DeleteComment ·
  *                useCommentWrites · useCommentWrite · useWithdrawCommentWrite
- *   approvals    useApprovalItems · useCreateApprovalLink · useAskChannelOwner
+ *   approvals    useApprovalItems · useCreateApprovalLink
  *
  * `*Infinite` hooks paginate (load-more); calendar/post hooks poll live while a
  * post is publishing. Composite UI (composer, calendar grid) is yours to build.
@@ -87,13 +87,8 @@ export {
   useWithdrawCommentWrite,
   isOwnComment,
 } from './comments';
-export {
-  useApprovalItems,
-  useCreateApprovalLink,
-  useAskChannelOwner,
-} from './approvals';
-export type { ApprovalItemsQuery, AskChannelOwnerInput } from './approvals';
-export type { ApprovalPopupResult } from '@postrun/js';
+export { useApprovalItems, useCreateApprovalLink } from './approvals';
+export type { ApprovalItemsQuery } from './approvals';
 export type { CommentsTarget } from './keys';
 export { useTikTokCreatorInfo } from './tiktok';
 export type { TikTokCreatorInfo } from './tiktok';

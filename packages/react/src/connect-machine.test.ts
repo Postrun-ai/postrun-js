@@ -190,6 +190,30 @@ test('a reauth-required select surfaces reauth_required', async () => {
   expect(outcome).toEqual({ status: 'error', reason: 'reauth_required' });
 });
 
+test('a select on a full link surfaces link_full', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      selectAccount: async () => {
+        throw postrunError(409, 'link_full');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'error', reason: 'link_full' });
+});
+
+test('a select while another pick of the connection is running is connected_pending', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      selectAccount: async () => {
+        throw postrunError(409, 'conflict');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'connected_pending' });
+});
+
 test('any other select failure is select_failed', async () => {
   const outcome = await runEmbeddedConnect(
     makeDeps({

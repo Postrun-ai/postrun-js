@@ -180,7 +180,7 @@ export function useComments(
  * On a YouTube video, `data` is a comment write (`object` `comment_write`) that
  * waits for the channel owner, not a comment: nothing is added to the list
  * until the owner approves it and YouTube makes the change. Ask the owner with
- * `useAskChannelOwner`, and show the waiting writes with {@link useCommentWrites}.
+ * `useCreateApprovalLink`, and show the waiting writes with {@link useCommentWrites}.
  * The same holds for {@link useUpdateComment} and {@link useDeleteComment}.
  */
 export function useCreateComment(target: CommentsTarget) {

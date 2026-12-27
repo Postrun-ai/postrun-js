@@ -228,7 +228,7 @@ test('useConnect creates a link and starts its sign-in session on mount (gesture
 });
 
 test.each([
-  [410, 'link_expired', 'link_expired'],
+  [409, 'link_full', 'link_full'],
   [409, 'link_used', 'link_used'],
   [410, 'link_revoked', 'link_revoked'],
   [404, 'not_found', 'link_invalid'],

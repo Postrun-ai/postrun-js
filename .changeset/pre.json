@@ -1,0 +1,10 @@
+{
+  "mode": "pre",
+  "tag": "beta",
+  "initialVersions": {
+    "@postrun/playground": "0.0.46",
+    "@postrun/js": "6.9.0",
+    "@postrun/react": "6.9.0"
+  },
+  "changesets": []
+}

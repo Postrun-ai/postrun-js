@@ -11,14 +11,21 @@ import {
   postsDeleteComment,
   postsListComments,
   postsUpdateComment,
+  postsWithdrawCommentWrite,
 } from '@postrun/js';
-import type { PostComment, PostCommentList } from '@postrun/js';
+import type { PostComment, PostCommentList, PostrunClient } from '@postrun/js';
+import { postsListCommentsInfiniteQueryKey } from '@postrun/js/query';
 
+import { refreshApprovals } from './approvals';
 import { usePostrun } from './context';
 import { loadNextPage } from './infinite-list';
-import { commentKeys } from './keys';
-import type { CommentsTarget } from './keys';
 import { useRequestKey } from './request-key';
+
+/** The published post variant whose comments a hook reads or writes. */
+export interface CommentsTarget {
+  postId: string;
+  variantId: string;
+}
 
 type CommentPages = InfiniteData<PostCommentList, string | null>;
 
@@ -27,23 +34,41 @@ const NO_COMMENTS: CommentPages = {
   pageParams: [null],
 };
 
+function commentLists(
+  client: PostrunClient,
+  { postId, variantId }: CommentsTarget,
+) {
+  const path = { id: postId, variant_id: variantId };
+  return {
+    all: postsListCommentsInfiniteQueryKey({ client, path }),
+    replies: (parentId: string | null | undefined) =>
+      postsListCommentsInfiniteQueryKey({
+        client,
+        path,
+        query: { parent_id: parentId ?? undefined },
+      }),
+  };
+}
+
+type CommentLists = ReturnType<typeof commentLists>;
+
 function findCached(
   queryClient: QueryClient,
-  target: CommentsTarget,
+  lists: CommentLists,
   commentId: string,
 ): PostComment | undefined {
   return queryClient
-    .getQueriesData<CommentPages>({ queryKey: commentKeys.variant(target) })
+    .getQueriesData<CommentPages>({ queryKey: lists.all })
     .flatMap(([, list]) => list?.pages.flatMap(({ data }) => data) ?? [])
     .find(({ id }) => id === commentId);
 }
 
 async function changeCached(
   queryClient: QueryClient,
-  target: CommentsTarget,
+  lists: CommentLists,
   change: (comments: PostComment[]) => PostComment[],
 ): Promise<void> {
-  const queryKey = commentKeys.variant(target);
+  const queryKey = lists.all;
   const isLoadingMore = ({ state }: Query) =>
     state.fetchStatus === 'fetching' && Boolean(state.fetchMeta?.fetchMore);
 
@@ -70,19 +95,19 @@ async function changeCached(
 
 async function addCached(
   queryClient: QueryClient,
-  target: CommentsTarget,
+  lists: CommentLists,
   comment: PostComment,
 ): Promise<void> {
   const list = {
-    queryKey: commentKeys.list(target, comment.parent_id),
+    queryKey: lists.replies(comment.parent_id),
     exact: true,
   };
   const neverLoaded = ({ state }: Query) => state.data === undefined;
 
   await queryClient.invalidateQueries({ ...list, predicate: neverLoaded });
-  if (findCached(queryClient, target, comment.id)) return;
+  if (findCached(queryClient, lists, comment.id)) return;
 
-  await changeCached(queryClient, target, countReply(comment.parent_id, 1));
+  await changeCached(queryClient, lists, countReply(comment.parent_id, 1));
   const loaded = queryClient.getQueryData<CommentPages>(list.queryKey);
   const { pages, pageParams } = loaded ?? NO_COMMENTS;
   queryClient.setQueryData<CommentPages>(list.queryKey, {
@@ -103,12 +128,10 @@ function countReply(parentId: string | null, change: 1 | -1) {
     );
 }
 
-function rereadOnError(queryClient: QueryClient, target: CommentsTarget) {
+function rereadOnError(queryClient: QueryClient, lists: CommentLists) {
   return {
     onError: () => {
-      void queryClient.invalidateQueries({
-        queryKey: commentKeys.variant(target),
-      });
+      void queryClient.invalidateQueries({ queryKey: lists.all });
     },
   };
 }
@@ -124,7 +147,7 @@ export function useComments(
   options?: { parentId?: string; pageSize?: number },
 ) {
   const { client, queryClient } = usePostrun();
-  const queryKey = commentKeys.list(target, options?.parentId);
+  const queryKey = commentLists(client, target).replies(options?.parentId);
   const query = useInfiniteQuery(
     {
       queryKey,
@@ -165,9 +188,17 @@ export function useComments(
  * Comment on a published post variant, or reply to a comment with `parentId`.
  * The new comment goes first in its cached list. Call `mutate` again with the
  * same input to retry safely, as in {@link useEditPostVariant}.
+ *
+ * On a YouTube video, `data` is a comment write (`object` `comment_write`) that
+ * waits for the channel owner, not a comment: nothing is added to the list
+ * until the owner approves it and YouTube makes the change. Ask the owner with
+ * `useCreateApprovalLink`, and show the waiting writes with
+ * `postsListCommentWritesOptions`.
+ * The same holds for {@link useUpdateComment} and {@link useDeleteComment}.
  */
 export function useCreateComment(target: CommentsTarget) {
   const { client, queryClient } = usePostrun();
+  const lists = commentLists(client, target);
   const send = useRequestKey();
   return useMutation(
     {
@@ -181,9 +212,12 @@ export function useCreateComment(target: CommentsTarget) {
           });
           return data;
         }),
-      onSuccess: ({ dry_run: _dryRun, ...comment }) =>
-        addCached(queryClient, target, comment),
-      ...rereadOnError(queryClient, target),
+      onSuccess: (result) => {
+        if (result.object === 'comment_write') return refreshApprovals(queryClient);
+        const { dry_run: _dryRun, ...comment } = result;
+        return addCached(queryClient, lists, comment);
+      },
+      ...rereadOnError(queryClient, lists),
     },
     queryClient,
   );
@@ -195,6 +229,7 @@ export function useCreateComment(target: CommentsTarget) {
  */
 export function useUpdateComment(target: CommentsTarget) {
   const { client, queryClient } = usePostrun();
+  const lists = commentLists(client, target);
   return useMutation(
     {
       mutationFn: async ({
@@ -216,13 +251,16 @@ export function useUpdateComment(target: CommentsTarget) {
         });
         return data;
       },
-      onSuccess: ({ dry_run: _dryRun, ...updated }) =>
-        changeCached(queryClient, target, (comments) =>
+      onSuccess: (result) => {
+        if (result.object === 'comment_write') return refreshApprovals(queryClient);
+        const { dry_run: _dryRun, ...updated } = result;
+        return changeCached(queryClient, lists, (comments) =>
           comments.map((comment) =>
             comment.id === updated.id ? updated : comment,
           ),
-        ),
-      ...rereadOnError(queryClient, target),
+        );
+      },
+      ...rereadOnError(queryClient, lists),
     },
     queryClient,
   );
@@ -235,6 +273,7 @@ export function useUpdateComment(target: CommentsTarget) {
  */
 export function useDeleteComment(target: CommentsTarget) {
   const { client, queryClient } = usePostrun();
+  const lists = commentLists(client, target);
   const send = useRequestKey();
   return useMutation(
     {
@@ -251,14 +290,44 @@ export function useDeleteComment(target: CommentsTarget) {
           });
           return data;
         }),
-      onSuccess: ({ id }) => {
-        const deleted = findCached(queryClient, target, id);
+      onSuccess: (result) => {
+        if (result.object === 'comment_write') return refreshApprovals(queryClient);
+        const { id } = result;
+        const deleted = findCached(queryClient, lists, id);
         const uncount = countReply(deleted?.parent_id ?? null, -1);
-        return changeCached(queryClient, target, (comments) =>
+        return changeCached(queryClient, lists, (comments) =>
           uncount(comments.filter((comment) => comment.id !== id)),
         );
       },
-      ...rereadOnError(queryClient, target),
+      ...rereadOnError(queryClient, lists),
+    },
+    queryClient,
+  );
+}
+
+/**
+ * Withdraw a comment write that still waits for the channel owner, by id, so
+ * it never happens. Retries work as in {@link useCreateComment}.
+ */
+export function useWithdrawCommentWrite(target: CommentsTarget) {
+  const { client, queryClient } = usePostrun();
+  const send = useRequestKey();
+  return useMutation(
+    {
+      mutationFn: (writeId: string) =>
+        send([target, 'withdraw', writeId], async (key) => {
+          const { data } = await postsWithdrawCommentWrite({
+            client,
+            path: {
+              id: target.postId,
+              variant_id: target.variantId,
+              write_id: writeId,
+            },
+            headers: { 'Idempotency-Key': key },
+          });
+          return data;
+        }),
+      onSuccess: () => refreshApprovals(queryClient),
     },
     queryClient,
   );

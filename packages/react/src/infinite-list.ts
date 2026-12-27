@@ -1,7 +1,9 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import type {
   QueryClient,
+  QueryFunction,
   QueryKey,
+  SkipToken,
   UseInfiniteQueryResult,
 } from '@tanstack/react-query';
 
@@ -9,8 +11,8 @@ import { usePostrun } from './context';
 
 /**
  * The offset-pagination envelope every Postrun list endpoint returns. The helper
- * only needs these fields; the concrete page type comes from the SDK response
- * (e.g. `PostList`), which satisfies this structurally — nothing is redeclared.
+ * only needs these fields; the concrete page type comes from the generated
+ * options (e.g. `PostList`), which satisfies this structurally.
  */
 interface PageEnvelope<TItem> {
   data: TItem[];
@@ -39,38 +41,49 @@ export interface InfiniteList<TItem> {
   refetch: () => void;
 }
 
+interface OffsetPage {
+  query: { limit: number; offset: number };
+}
+
 /**
- * Turn an offset-paginated Postrun list endpoint into a clean append-style
- * `{ items, loadMore, hasMore, … }` surface — the "Load more" / infinite-scroll
- * shape a feed or calendar wants.
+ * Turn any generated offset-paginated `*InfiniteOptions` into an append-style
+ * `{ items, loadMore, hasMore, … }` surface, the "Load more" / infinite-scroll
+ * shape a feed wants:
  *
- * Built on TanStack `useInfiniteQuery`, so page accumulation is its job and never
- * hand-rolled. The next offset is read from the envelope itself
- * (`offset + data.length`), so it stays correct regardless of page size.
- * `fetchPage` supplies the resource-specific SDK call; the page type is inferred
- * from its return, so item types are derived, never redeclared.
+ *   const { client } = usePostrun();
+ *   const logs = useInfiniteList(logsListInfiniteOptions({ client }), {
+ *     pageSize: 50,
+ *   });
+ *
+ * Pass filters in the options' `query` and the page size as `pageSize`
+ * (default 20). Each page sends its own `limit` and `offset`, so the cache key
+ * is exactly the generated `*InfiniteQueryKey` for the filters you passed and
+ * any code can address the list without knowing its page size. The next offset
+ * is read from the envelope (`offset + data.length`). The generated error type
+ * is the response body, but the client throws a `PostrunError`, so `error` is
+ * typed `Error`.
  */
-export function useInfiniteList<TItem>(args: {
-  queryKey: QueryKey;
-  fetchPage: (page: {
-    limit: number;
-    offset: number;
-  }) => Promise<PageEnvelope<TItem>>;
-  /** Items per page (default 20, the API's own default). */
-  limit?: number;
-  enabled?: boolean;
-}): InfiniteList<TItem> {
+export function useInfiniteList<
+  TPage extends PageEnvelope<unknown>,
+  TQueryKey extends QueryKey,
+>(
+  options: {
+    queryKey: TQueryKey;
+    queryFn?: QueryFunction<TPage, TQueryKey, OffsetPage> | SkipToken;
+  },
+  { pageSize = 20 }: { pageSize?: number } = {},
+): InfiniteList<TPage['data'][number]> {
   const { queryClient } = usePostrun();
-  const limit = args.limit ?? 20;
 
   const query = useInfiniteQuery(
     {
-      queryKey: args.queryKey,
-      queryFn: ({ pageParam }) => args.fetchPage({ limit, offset: pageParam }),
-      initialPageParam: 0,
-      getNextPageParam: (last) =>
-        last.has_more ? last.offset + last.data.length : undefined,
-      enabled: args.enabled,
+      queryKey: options.queryKey,
+      queryFn: options.queryFn,
+      initialPageParam: { query: { limit: pageSize, offset: 0 } },
+      getNextPageParam: (last: TPage) =>
+        last.has_more
+          ? { query: { limit: pageSize, offset: last.offset + last.data.length } }
+          : undefined,
     },
     queryClient,
   );
@@ -78,7 +91,7 @@ export function useInfiniteList<TItem>(args: {
   return {
     items: query.data?.pages.flatMap((page) => page.data) ?? [],
     total: query.data?.pages[0]?.total ?? 0,
-    loadMore: () => loadNextPage(queryClient, args.queryKey, query),
+    loadMore: () => loadNextPage(queryClient, options.queryKey, query),
     hasMore: query.hasNextPage,
     isLoading: query.isLoading,
     isLoadingMore: query.isFetchingNextPage,

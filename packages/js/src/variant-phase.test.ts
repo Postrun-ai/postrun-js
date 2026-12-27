@@ -26,7 +26,8 @@ function variant(
             published_at: '2026-12-22T10:00:00Z',
           }
         : null,
-    error: status === 'failed' ? ERROR : null,
+    error:
+      status === 'failed' || status === 'approval_rejected' ? ERROR : null,
     platform_status: state && {
       state,
       reason: null,
@@ -47,6 +48,9 @@ const CASES: [PostVariant['status'], State | null, PostVariantPhase['kind']][] =
   ['failed', null, 'failed'],
   ['failed', 'rejected', 'failed'],
   ['failed', 'failed', 'failed'],
+  ['approval_required', null, 'approval_required'],
+  ['approval_rejected', null, 'approval_rejected'],
+  ['approval_unanswered', null, 'approval_unanswered'],
 ];
 
 describe('variantPhase', () => {
@@ -70,6 +74,13 @@ describe('variantPhase', () => {
       kind: 'failed',
       error: ERROR,
       onPlatform: true,
+    });
+  });
+
+  it('carries why the channel owner rejected a video', () => {
+    expect(variantPhase(variant('approval_rejected', null))).toEqual({
+      kind: 'approval_rejected',
+      error: ERROR,
     });
   });
 });

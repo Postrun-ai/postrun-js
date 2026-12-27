@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsReconnectData, ConnectionsReconnectErrors, ConnectionsReconnectResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LinksCreateConnectSessionData, LinksCreateConnectSessionErrors, LinksCreateConnectSessionResponses, LinksDisconnectData, LinksDisconnectErrors, LinksDisconnectResponses, LinksGetConnectStatusData, LinksGetConnectStatusErrors, LinksGetConnectStatusResponses, LinksGetData, LinksGetErrors, LinksGetResponses, LinksRevokeData, LinksRevokeErrors, LinksRevokeResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaCreateUploadLinkData, MediaCreateUploadLinkErrors, MediaCreateUploadLinkResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, OperationsGetData, OperationsGetErrors, OperationsGetResponses, OperationsListData, OperationsListErrors, OperationsListResponses, PostsApproveData, PostsApproveErrors, PostsApproveResponses, PostsCreateCommentData, PostsCreateCommentErrors, PostsCreateCommentResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteCommentData, PostsDeleteCommentErrors, PostsDeleteCommentResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListCommentsData, PostsListCommentsErrors, PostsListCommentsResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRejectData, PostsRejectErrors, PostsRejectResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateCommentData, PostsUpdateCommentErrors, PostsUpdateCommentResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalErrors, ProfilesSetRequiresApprovalResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensGetData, TokensGetErrors, TokensGetResponses, TokensListData, TokensListErrors, TokensListResponses, TokensMintData, TokensMintErrors, TokensMintResponses, TokensRevokeData, TokensRevokeErrors, TokensRevokeResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ApprovalLinksCreateData, ApprovalLinksCreateErrors, ApprovalLinksCreateResponses, ApprovalLinksListItemsData, ApprovalLinksListItemsErrors, ApprovalLinksListItemsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsReconnectData, ConnectionsReconnectErrors, ConnectionsReconnectResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LinksCreateConnectSessionData, LinksCreateConnectSessionErrors, LinksCreateConnectSessionResponses, LinksDiscardPendingData, LinksDiscardPendingErrors, LinksDiscardPendingResponses, LinksDisconnectData, LinksDisconnectErrors, LinksDisconnectResponses, LinksGetConnectStatusData, LinksGetConnectStatusErrors, LinksGetConnectStatusResponses, LinksGetData, LinksGetErrors, LinksGetResponses, LinksRevokeData, LinksRevokeErrors, LinksRevokeResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaCreateUploadLinkData, MediaCreateUploadLinkErrors, MediaCreateUploadLinkResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, OperationsGetData, OperationsGetErrors, OperationsGetResponses, OperationsListData, OperationsListErrors, OperationsListResponses, PostsCreateCommentData, PostsCreateCommentErrors, PostsCreateCommentResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteCommentData, PostsDeleteCommentErrors, PostsDeleteCommentResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsDeleteVariantData, PostsDeleteVariantErrors, PostsDeleteVariantResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetCommentWriteData, PostsGetCommentWriteErrors, PostsGetCommentWriteResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListCommentsData, PostsListCommentsErrors, PostsListCommentsResponses, PostsListCommentWritesData, PostsListCommentWritesErrors, PostsListCommentWritesResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateCommentData, PostsUpdateCommentErrors, PostsUpdateCommentResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, PostsWithdrawCommentWriteData, PostsWithdrawCommentWriteErrors, PostsWithdrawCommentWriteResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensGetData, TokensGetErrors, TokensGetResponses, TokensListData, TokensListErrors, TokensListResponses, TokensMintData, TokensMintErrors, TokensMintResponses, TokensRevokeData, TokensRevokeErrors, TokensRevokeResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -134,31 +134,6 @@ export const profilesUpdate = <ThrowOnError extends boolean = true>(options: Opt
 });
 
 /**
- * Set whether a profile requires approval
- *
- * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
- *
- * Turns approval on or off for a profile.
- *
- * While approval is on, a post created in the profile, or a post whose `variants` you replace, gets `approval_status` `pending`. The post publishes only after `POST /v1/posts/{id}/approve`.
- *
- * The setting applies only to posts created or changed afterward. Turning approval off does not release a post that is already `pending`, so approve it. Turning approval on does not hold a post that is already scheduled.
- */
-export const profilesSetRequiresApproval = <ThrowOnError extends boolean = true>(options: Options<ProfilesSetRequiresApprovalData, ThrowOnError>): RequestResult<ProfilesSetRequiresApprovalResponses, ProfilesSetRequiresApprovalErrors, ThrowOnError> => (options.client ?? client).put<ProfilesSetRequiresApprovalResponses, ProfilesSetRequiresApprovalErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/profiles/{id}/requires-approval',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
  * List a profile's connections
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `connections:read`.
@@ -233,6 +208,8 @@ export const connectionsGet = <ThrowOnError extends boolean = true>(options: Opt
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
  *
  * Chooses the platform account of a `pending` connection, which makes the connection `active`. The platform account must be one that `GET /v1/connections/{id}/accounts` lists for the connection. Postrun reads its name and other display details from the platform.
+ *
+ * A second request for the same connection while the first is still choosing returns `conflict`.
  */
 export const connectionsSelect = <ThrowOnError extends boolean = true>(options: Options<ConnectionsSelectData, ThrowOnError>): RequestResult<ConnectionsSelectResponses, ConnectionsSelectErrors, ThrowOnError> => (options.client ?? client).patch<ConnectionsSelectResponses, ConnectionsSelectErrors, ThrowOnError>({
     security: [{
@@ -280,7 +257,7 @@ export const connectionsListAccounts = <ThrowOnError extends boolean = true>(opt
  *
  * Starts connecting platform accounts to a profile. Returns a connect link for the `platforms` you list: its `url` opens the hosted connect page, so open it or send it to your user. To connect from your own page, call `POST /v1/links/{id}/connect/sessions` once for each platform. `@postrun/react` does this for you.
  *
- * Anyone who has the `url` can open the link until `expires_at`, and can then start signing in to each listed platform for up to 1 hour. The link connects at most one platform account on each listed platform. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
+ * Anyone who has the `url` can open the link until `expires_at`, and can then start signing in to each listed platform for up to 1 hour. The link connects up to 10 new platform accounts on each listed platform. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
@@ -413,11 +390,19 @@ export const linksGet = <ThrowOnError extends boolean = true>(options: Options<L
  *
  * Call it once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
  *
- * A request for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. On a link from `POST /v1/profiles/{id}/connect`, a request without `connection_id` for a platform the link already connected returns `link_used`, until that connection is deleted.
+ * A request for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe.
  *
- * On a link from `POST /v1/connections/{id}/reconnect`, a request after the connection is reconnected returns `link_used`, and a request after the connection is deleted returns `not_found`. Sending `connection_id` for a reconnect already in progress returns `link_used`.
+ * On a link from `POST /v1/profiles/{id}/connect`, a request without `connection_id` starts a sign-in that connects one more platform account. After the link has connected 10 new platform accounts on the platform, it returns `link_full`. Signing in to an account the profile already has reconnects that connection and does not count.
  *
- * The token of a link can start sign-ins until 1 hour after the link's `expires_at`. A secret key, or a token from `POST /v1/tokens`, can start them until the link is revoked. Each session lasts until its `session_expires_at`.
+ * A sign-in that leaves the connection `pending` does not count either: choosing its platform account with `PATCH /v1/connections/{id}` does. The link keeps one such `pending` connection per platform, and a newer one replaces it.
+ *
+ * With `connection_id`, the request reconnects that connection, which must already have a platform account. Sending `connection_id` for a reconnect already in progress returns `link_used`.
+ *
+ * On a link from `POST /v1/connections/{id}/reconnect`, a request after the connection is reconnected returns `link_used`, and a request after the connection is deleted returns `not_found`.
+ *
+ * The token of a link lasts 1 hour from when the link was opened, so it can start sign-ins until at most 1 hour after the link's `expires_at`. A secret key, or a token from `POST /v1/tokens`, can start them until the link is revoked. Each session lasts until its `session_expires_at`.
+ *
+ * A sign-in that fails, or that ends more than 1 hour after its `session_expires_at`, creates and changes no connection, and the platform can be signed in to again.
  */
 export const linksCreateConnectSession = <ThrowOnError extends boolean = true>(options: Options<LinksCreateConnectSessionData, ThrowOnError>): RequestResult<LinksCreateConnectSessionResponses, LinksCreateConnectSessionErrors, ThrowOnError> => (options.client ?? client).post<LinksCreateConnectSessionResponses, LinksCreateConnectSessionErrors, ThrowOnError>({
     security: [{
@@ -476,6 +461,33 @@ export const linksDisconnect = <ThrowOnError extends boolean = true>(options: Op
             type: 'http'
         }],
     url: '/links/{id}/connect/disconnect',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Discard the unfinished connection of a link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`.
+ *
+ * Deletes the `pending` connection that a sign-in from this connect link created, as `DELETE /v1/connections/{id}` does, and returns the status of the link. Call it when your user cannot or will not choose a platform account for it, for example when `GET /v1/connections/{id}/accounts` lists none.
+ *
+ * It works whether or not the link allows disconnecting, and deletes only that connection: never a connection with a platform account, nor one that another link, a person in the dashboard, or a request to the API created. The platform can be signed in to again, and the connection never counted toward the accounts that the link can add.
+ */
+export const linksDiscardPending = <ThrowOnError extends boolean = true>(options: Options<LinksDiscardPendingData, ThrowOnError>): RequestResult<LinksDiscardPendingResponses, LinksDiscardPendingErrors, ThrowOnError> => (options.client ?? client).post<LinksDiscardPendingResponses, LinksDiscardPendingErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/links/{id}/connect/discard',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -783,9 +795,9 @@ export const postsList = <ThrowOnError extends boolean = true>(options?: Options
  *
  * A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
  *
- * In a profile that requires approval, the post starts with `approval_status` `pending` and publishes only once it is approved.
- *
  * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ *
+ * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
 export const postsCreate = <ThrowOnError extends boolean = true>(options: Options<PostsCreateData, ThrowOnError>): RequestResult<PostsCreateResponses, PostsCreateErrors, ThrowOnError> => (options.client ?? client).post<PostsCreateResponses, PostsCreateErrors, ThrowOnError>({
     security: [{
@@ -860,11 +872,13 @@ export const postsGet = <ThrowOnError extends boolean = true>(options: Options<P
  *
  * Postrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
  *
- * Sending `variants` resets `approval_status`: to `pending` in a profile that requires approval, and to null in a profile that does not. Other fields leave `approval_status` unchanged.
- *
  * The update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.
  *
+ * To move a YouTube variant that waits for its channel owner to another channel and keep its `id`, use `PATCH /v1/posts/{id}/variants/{variant_id}`.
+ *
  * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ *
+ * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
 export const postsUpdate = <ThrowOnError extends boolean = true>(options: Options<PostsUpdateData, ThrowOnError>): RequestResult<PostsUpdateResponses, PostsUpdateErrors, ThrowOnError> => (options.client ?? client).patch<PostsUpdateResponses, PostsUpdateErrors, ThrowOnError>({
     security: [{
@@ -891,7 +905,7 @@ export const postsUpdate = <ThrowOnError extends boolean = true>(options: Option
  *
  * Publishes the post’s failed variants again, now. Postrun retries each failed variant whose `error.retryable` is `true` and that still has a connection. Every other variant keeps its status.
  *
- * A post cannot be retried while it is publishing or scheduled to publish. A post cannot be retried either while its approval stops it from publishing: `approval_status` is `pending` or `rejected`, or the post was approved after its `schedule_at`.
+ * A post cannot be retried while it is publishing or scheduled to publish.
  *
  * To publish a variant that cannot be retried, update the post with corrected `variants`.
  *
@@ -945,15 +959,42 @@ export const postsUnpublish = <ThrowOnError extends boolean = true>(options: Opt
 });
 
 /**
- * Edit a published variant
+ * Delete a waiting variant
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
- * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
+ * Deletes a YouTube variant whose `status` is `approval_required` or `approval_rejected`, even when another variant of the post is published. The rest of the post stays as it is.
  *
- * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * A variant with another `status`, and the post’s only variant, return `conflict`. To remove the whole post, use `DELETE /v1/posts/{id}`.
  *
- * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The variant’s `media` cannot change on either platform.
+ * When the post has finished publishing and no other variant waits for a channel owner, Postrun sends `post.completed`.
+ */
+export const postsDeleteVariant = <ThrowOnError extends boolean = true>(options: Options<PostsDeleteVariantData, ThrowOnError>): RequestResult<PostsDeleteVariantResponses, PostsDeleteVariantErrors, ThrowOnError> => (options.client ?? client).delete<PostsDeleteVariantResponses, PostsDeleteVariantErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}',
+    ...options
+});
+
+/**
+ * Edit a published or waiting variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ *
+ * Changes the published post of a variant on its platform, or a YouTube video that waits for the channel owner. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
+ *
+ * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. A published variant’s post must still be on the platform.
+ *
+ * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The `media` and `connection_id` of a published variant cannot change on either platform.
+ *
+ * A YouTube variant whose `status` is `approval_required` or `approval_rejected` is edited in Postrun only, even when another variant of the post is published. `body`, `settings`, `media` and `connection_id` can change, and its `status` stays the same. A new `connection_id` needs the approval of the new channel’s owner.
  *
  * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
  *
@@ -972,74 +1013,6 @@ export const postsEditVariant = <ThrowOnError extends boolean = true>(options: O
             type: 'http'
         }],
     url: '/posts/{id}/variants/{variant_id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Approve a post
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:approve`.
- *
- * Approves a post whose `approval_status` is `pending` or `rejected`, and sends `post.approved`. Approving a post that is already approved changes nothing, so the request is safe to send again.
- *
- * An approved post publishes as it was set to: at `schedule_at`, right away if it was sent with `publish: "now"`, or when you schedule or publish it if it is a draft.
- *
- * A post approved after its `schedule_at` does not publish. It stays `scheduled`, and Postrun sends `post.approved_late`. To publish it, update it with `publish: "now"`, or with `publish: "schedule"` and a new `schedule_at`. It needs no new approval.
- *
- * The response can show the post `scheduled` while it starts publishing. Follow the `post.*` events or retrieve the post for the result.
- *
- * Postrun stores only the post’s `approval_status`. Who approves, and in what order, is up to your workflow.
- *
- * A post whose `approval_status` is null needs no approval and cannot be approved or rejected. A post with a `publishing` or `published` variant cannot be approved or rejected either.
- */
-export const postsApprove = <ThrowOnError extends boolean = true>(options: Options<PostsApproveData, ThrowOnError>): RequestResult<PostsApproveResponses, PostsApproveErrors, ThrowOnError> => (options.client ?? client).post<PostsApproveResponses, PostsApproveErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }, {
-            key: 'frontendToken',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/posts/{id}/approve',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Reject a post
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:approve`.
- *
- * Rejects a post whose `approval_status` is `pending` or `approved`, and sends `post.rejected`. A rejected post does not publish. Rejecting a post that is already rejected changes nothing.
- *
- * To publish the post later, approve it, or update its `variants`, which resets `approval_status`.
- *
- * A rejection stops the post only before it starts publishing. Once a variant is `publishing`, the post can no longer be rejected.
- *
- * Postrun stores only the post’s `approval_status`. Who approves, and in what order, is up to your workflow.
- *
- * A post whose `approval_status` is null needs no approval and cannot be approved or rejected. A post with a `publishing` or `published` variant cannot be approved or rejected either.
- */
-export const postsReject = <ThrowOnError extends boolean = true>(options: Options<PostsRejectData, ThrowOnError>): RequestResult<PostsRejectResponses, PostsRejectErrors, ThrowOnError> => (options.client ?? client).post<PostsRejectResponses, PostsRejectErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }, {
-            key: 'frontendToken',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/posts/{id}/reject',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1141,6 +1114,8 @@ export const postsListComments = <ThrowOnError extends boolean = true>(options: 
  *
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
+ * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
@@ -1174,6 +1149,8 @@ export const postsCreateComment = <ThrowOnError extends boolean = true>(options:
  *
  * On YouTube, deleting a comment another person wrote removes it from public view, together with its replies.
  *
+ * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
@@ -1201,6 +1178,8 @@ export const postsDeleteComment = <ThrowOnError extends boolean = true>(options:
  *
  * `text` can change on a Facebook comment that the variant’s Facebook Page wrote, and on a YouTube comment that the variant’s channel wrote. Instagram cannot change the text of a comment. `hidden` works on Facebook and Instagram, never on YouTube. The comment’s `supported_actions` says whether its `text` can change and whether it can be hidden.
  *
+ * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
@@ -1221,6 +1200,123 @@ export const postsUpdateComment = <ThrowOnError extends boolean = true>(options:
         'Content-Type': 'application/json',
         ...options.headers
     }
+});
+
+/**
+ * List the comment writes of a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ *
+ * Returns the comment creates, edits and deletes on a YouTube variant, newest first, with their `status`. A variant on another platform has no comment writes, so its list is empty.
+ */
+export const postsListCommentWrites = <ThrowOnError extends boolean = true>(options: Options<PostsListCommentWritesData, ThrowOnError>): RequestResult<PostsListCommentWritesResponses, PostsListCommentWritesErrors, ThrowOnError> => (options.client ?? client).get<PostsListCommentWritesResponses, PostsListCommentWritesErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comment-writes',
+    ...options
+});
+
+/**
+ * Withdraw a comment write
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ *
+ * Withdraws a comment write whose `status` is `approval_required`. Postrun deletes it, and approval links no longer show it to the channel owner.
+ *
+ * A comment write with another `status` returns `conflict`, because the channel owner has already answered it.
+ */
+export const postsWithdrawCommentWrite = <ThrowOnError extends boolean = true>(options: Options<PostsWithdrawCommentWriteData, ThrowOnError>): RequestResult<PostsWithdrawCommentWriteResponses, PostsWithdrawCommentWriteErrors, ThrowOnError> => (options.client ?? client).delete<PostsWithdrawCommentWriteResponses, PostsWithdrawCommentWriteErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comment-writes/{write_id}',
+    ...options
+});
+
+/**
+ * Retrieve a comment write
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ *
+ * Returns a comment create, edit or delete on a YouTube variant, with its `status`. When the channel owner has approved it and YouTube made the change, `status` is `succeeded` and `comment` holds the comment.
+ */
+export const postsGetCommentWrite = <ThrowOnError extends boolean = true>(options: Options<PostsGetCommentWriteData, ThrowOnError>): RequestResult<PostsGetCommentWriteResponses, PostsGetCommentWriteErrors, ThrowOnError> => (options.client ?? client).get<PostsGetCommentWriteResponses, PostsGetCommentWriteErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/posts/{id}/variants/{variant_id}/comment-writes/{write_id}',
+    ...options
+});
+
+/**
+ * Create an approval link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:publish`. A token gets results only from the profiles it covers.
+ *
+ * Creates a link to a hosted page where a YouTube channel owner approves or rejects video uploads and comment writes. YouTube requires the owner’s approval before each one happens. Give `url` to the owner. They sign in with Google as the channel, then approve or reject the items.
+ *
+ * An approved video goes out only if you asked to publish it: a waiting video publishes, or goes `scheduled` when its post has a `schedule_at`, and an approved `draft` stays a draft until you publish it. An approved comment write is sent to YouTube.
+ *
+ * To ask again about a rejected video, change it if needed and put it in a new link. It becomes `approval_required` again, and the owner can answer it once more. A rejected comment write stays rejected. Send a new comment request instead.
+ *
+ * Find the items with `GET /v1/approval-items`. One link holds the items of one YouTube connection. An item can be in several links, and the first answer counts. The link does not expire.
+ */
+export const approvalLinksCreate = <ThrowOnError extends boolean = true>(options: Options<ApprovalLinksCreateData, ThrowOnError>): RequestResult<ApprovalLinksCreateResponses, ApprovalLinksCreateErrors, ThrowOnError> => (options.client ?? client).post<ApprovalLinksCreateResponses, ApprovalLinksCreateErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/approval-links',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List items that wait for approval
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
+ *
+ * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`. A video waiting beside a published variant is listed here, though its post’s `status` is `partially_published`.
+ */
+export const approvalLinksListItems = <ThrowOnError extends boolean = true>(options?: Options<ApprovalLinksListItemsData, ThrowOnError>): RequestResult<ApprovalLinksListItemsResponses, ApprovalLinksListItemsErrors, ThrowOnError> => (options?.client ?? client).get<ApprovalLinksListItemsResponses, ApprovalLinksListItemsErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/approval-items',
+    ...options
 });
 
 /**

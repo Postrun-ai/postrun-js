@@ -195,6 +195,7 @@ describe('<TikTokPostPreview>', () => {
       warnings: [],
       supported_actions: [],
       platform_status: null,
+      approved_at: null,
       media: [
         {
           media_id: 'med_1',

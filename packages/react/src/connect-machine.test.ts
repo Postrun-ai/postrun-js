@@ -47,6 +47,7 @@ function makeDeps(over: Partial<ConnectMachineDeps> = {}): ConnectMachineDeps {
     listByGrantId: async () => [ACTIVE_CONN],
     discoverAccounts: async () => [ACCOUNT],
     selectAccount: async () => ACTIVE_CONN,
+    discardPending: async () => {},
     pollIntervalMs: 1,
     pollTimeoutMs: 50,
     ...over,
@@ -165,16 +166,75 @@ test('a grant without every permission surfaces reauth_required', async () => {
   expect(outcome).toEqual({ status: 'error', reason: 'reauth_required' });
 });
 
-test('no reachable accounts leaves the connection pending', async () => {
+test('a new sign-in with nothing left to connect discards its connection and ends nothing_to_connect', async () => {
   const chooseAccount = vi.fn(async () => 'acc_1');
+  const discardPending = vi.fn(async () => {});
   const outcome = await runEmbeddedConnect(
     makeDeps({
       listByGrantId: async () => [PENDING_CONN],
       discoverAccounts: async () => [],
       chooseAccount,
+      discardPending,
     }),
   );
   expect(chooseAccount).not.toHaveBeenCalled();
+  expect(discardPending).toHaveBeenCalledWith('conn_1');
+  expect(outcome).toEqual({ status: 'error', reason: 'nothing_to_connect' });
+});
+
+test('a discard of a connection already gone still ends nothing_to_connect', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      discoverAccounts: async () => [],
+      discardPending: async () => {
+        throw postrunError(404, 'not_found');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'error', reason: 'nothing_to_connect' });
+});
+
+test('a discard refused while a pick of the connection is running is connected_pending', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      discoverAccounts: async () => [],
+      discardPending: async () => {
+        throw postrunError(409, 'conflict');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'connected_pending' });
+});
+
+test.each([
+  ['a refused discard', () => postrunError(410, 'link_revoked')],
+  ['a network failure', () => new Error('network down')],
+])('%s while discarding is select_failed', async (_case, failure) => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      discoverAccounts: async () => [],
+      discardPending: async () => {
+        throw failure();
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'error', reason: 'select_failed' });
+});
+
+test('a reconnect with nothing to pick keeps its connection and stays pending', async () => {
+  const discardPending = vi.fn(async () => {});
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      discoverAccounts: async () => [],
+      discardPending,
+      reconnecting: true,
+    }),
+  );
+  expect(discardPending).not.toHaveBeenCalled();
   expect(outcome).toEqual({ status: 'connected_pending' });
 });
 
@@ -188,6 +248,30 @@ test('a reauth-required select surfaces reauth_required', async () => {
     }),
   );
   expect(outcome).toEqual({ status: 'error', reason: 'reauth_required' });
+});
+
+test('a select on a full link surfaces link_full', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      selectAccount: async () => {
+        throw postrunError(409, 'link_full');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'error', reason: 'link_full' });
+});
+
+test('a select while another pick of the connection is running is connected_pending', async () => {
+  const outcome = await runEmbeddedConnect(
+    makeDeps({
+      listByGrantId: async () => [PENDING_CONN],
+      selectAccount: async () => {
+        throw postrunError(409, 'conflict');
+      },
+    }),
+  );
+  expect(outcome).toEqual({ status: 'connected_pending' });
 });
 
 test('any other select failure is select_failed', async () => {

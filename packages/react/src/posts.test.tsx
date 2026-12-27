@@ -2,6 +2,7 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { PostrunError } from '@postrun/js';
+import { postsListInfiniteQueryKey, postsListOptions } from '@postrun/js/query';
 
 import {
   useCalendar,
@@ -9,12 +10,17 @@ import {
   useDeletePost,
   useEditPostVariant,
   usePost,
-  usePosts,
+  usePostsInfinite,
   useUnpublishPostVariant,
   useUpdatePost,
   useValidatePost,
 } from './posts';
+import { usePostrun } from './context';
+import { usePostrunQuery } from './query';
 import { pollingWrapper, recordFetch, testWrapper } from './test-utils';
+
+const usePosts = () =>
+  usePostrunQuery((client) => postsListOptions({ client }));
 
 const POST = {
   id: 'post_1',
@@ -42,27 +48,6 @@ const LIST = {
 
 afterEach(() => vi.unstubAllGlobals());
 
-test('usePosts returns the typed list once loaded', async () => {
-  recordFetch(LIST);
-  const { result } = renderHook(() => usePosts(), { wrapper: testWrapper() });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(LIST);
-});
-
-test('usePosts forwards profile + status filters to the request', async () => {
-  const calls = recordFetch(LIST);
-  renderHook(() => usePosts({ profile_id: 'prof_1', limit: 5 }), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(calls).toHaveLength(1));
-  const url = new URL(calls[0]!.url);
-  expect(url.pathname).toMatch(/\/posts$/);
-  expect(url.searchParams.get('profile_id')).toBe('prof_1');
-  expect(url.searchParams.get('limit')).toBe('5');
-});
-
 test('useCalendar forwards the date range + multi-status filters to the request', async () => {
   const calls = recordFetch(LIST);
   renderHook(
@@ -88,14 +73,13 @@ test('useCalendar forwards the date range + multi-status filters to the request'
   expect(url.searchParams.getAll('status')).toEqual(['scheduled', 'failed']);
 });
 
-test('useCalendar forwards the channel, approval, tag and sort filters', async () => {
+test('useCalendar forwards the channel, tag and sort filters', async () => {
   const calls = recordFetch(LIST);
   renderHook(
     () =>
       useCalendar({
         platform: ['x', 'linkedin'],
         connection_id: 'conn_1',
-        approval_status: ['pending'],
         tag: 'launch',
         sort: 'schedule_at',
         order: 'asc',
@@ -107,7 +91,6 @@ test('useCalendar forwards the channel, approval, tag and sort filters', async (
   const url = new URL(calls[0]!.url);
   expect(url.searchParams.getAll('platform')).toEqual(['x', 'linkedin']);
   expect(url.searchParams.get('connection_id')).toBe('conn_1');
-  expect(url.searchParams.getAll('approval_status')).toEqual(['pending']);
   expect(url.searchParams.get('tag')).toBe('launch');
   expect(url.searchParams.get('sort')).toBe('schedule_at');
   expect(url.searchParams.get('order')).toBe('asc');
@@ -608,6 +591,176 @@ test('useDeletePost deletes a post by id', async () => {
 
   expect(calls[0]!.method).toBe('DELETE');
   expect(new URL(calls[0]!.url).pathname).toMatch(/\/posts\/post_1$/);
+});
+
+// --- What a write does to the cached posts ---------------------------------
+
+const CONNECTION = {
+  id: 'conn_x',
+  object: 'connection',
+  profile_id: 'prof_1',
+  platform: 'x',
+  status: 'active',
+  external_account_id: 'acc_1',
+};
+
+interface ServedPost {
+  id: string;
+  [field: string]: unknown;
+}
+
+/** A server holding posts: reads list or return them, writes change them. */
+function servePosts(initial: ServedPost[]) {
+  let posts = initial;
+  const calls: Request[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request: Request) => {
+      calls.push(request);
+      const path = new URL(request.url).pathname;
+      const json = (body: unknown) =>
+        new Response(JSON.stringify(body), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      const list = (data: unknown[]) =>
+        json({ object: 'list', data, total: data.length, limit: 20, offset: 0, has_more: false });
+      const id = path.split('/').pop();
+
+      if (path.endsWith('/connections')) return list([CONNECTION]);
+      if (request.method === 'POST') {
+        const created = { ...POST, id: 'post_2', notes: 'new' };
+        posts = [created, ...posts];
+        return json(created);
+      }
+      if (request.method === 'PATCH') {
+        const body: Record<string, unknown> = await request.json();
+        posts = posts.map((post) => (post.id === id ? { ...post, ...body } : post));
+        return json(posts.find((post) => post.id === id));
+      }
+      if (request.method === 'DELETE') {
+        posts = posts.filter((post) => post.id !== id);
+        return json({ id, object: 'post', deleted: true });
+      }
+      if (path.endsWith('/posts')) return list(posts);
+      return json(posts.find((post) => post.id === id));
+    }),
+  );
+  return calls;
+}
+
+const DRAFT = { ...POST, status: 'draft', schedule_at: null, notes: 'old' };
+
+const notesOf = (posts: readonly { notes: string | null }[] | undefined) =>
+  posts?.map(({ notes }) => notes);
+
+const detailReads = (calls: Request[]) =>
+  calls.filter(
+    (call) => call.method === 'GET' && /\/posts\/post_1$/.test(new URL(call.url).pathname),
+  ).length;
+
+test('an update shows in the mounted lists, and in the post with no new read', async () => {
+  const calls = servePosts([DRAFT]);
+  const { result } = renderHook(
+    () => ({
+      post: usePost('post_1', { live: false }),
+      calendar: useCalendar(undefined, { live: false }),
+      feed: usePostsInfinite(undefined, { live: false }),
+      update: useUpdatePost('post_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.feed.items).toHaveLength(1));
+  await waitFor(() => expect(result.current.post.isSuccess).toBe(true));
+  await waitFor(() => expect(result.current.calendar.isSuccess).toBe(true));
+  const reads = detailReads(calls);
+
+  await act(() => result.current.update.mutateAsync({ notes: 'edited' }));
+
+  await waitFor(() => expect(result.current.post.data?.notes).toBe('edited'));
+  await waitFor(() => expect(notesOf(result.current.calendar.data?.data)).toEqual(['edited']));
+  await waitFor(() => expect(notesOf(result.current.feed.items)).toEqual(['edited']));
+  expect(detailReads(calls)).toBe(reads);
+});
+
+test('a deleted post leaves the mounted lists, and its post is forgotten', async () => {
+  servePosts([DRAFT]);
+  const wrapper = testWrapper();
+  const opened = renderHook(() => usePost('post_1', { live: false }), { wrapper });
+  await waitFor(() => expect(opened.result.current.isSuccess).toBe(true));
+  opened.unmount();
+  const { result } = renderHook(
+    () => ({
+      calendar: useCalendar(undefined, { live: false }),
+      feed: usePostsInfinite(undefined, { live: false }),
+      remove: useDeletePost(),
+    }),
+    { wrapper },
+  );
+  await waitFor(() => expect(result.current.feed.items).toHaveLength(1));
+  await waitFor(() => expect(result.current.calendar.data?.data).toHaveLength(1));
+
+  await act(() => result.current.remove.mutateAsync('post_1'));
+
+  await waitFor(() => expect(result.current.calendar.data?.data).toEqual([]));
+  await waitFor(() => expect(result.current.feed.items).toEqual([]));
+  const reopened = renderHook(() => usePost('post_1', { live: false }), { wrapper });
+  expect(reopened.result.current.data).toBeUndefined();
+});
+
+test('a created post shows in the mounted lists', async () => {
+  servePosts([DRAFT]);
+  const { result } = renderHook(
+    () => ({
+      calendar: useCalendar(undefined, { live: false }),
+      feed: usePostsInfinite(undefined, { live: false }),
+      composer: useCreatePost('prof_1'),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.composer.isReady).toBe(true));
+  await waitFor(() => expect(result.current.feed.items).toHaveLength(1));
+  await waitFor(() => expect(result.current.calendar.data?.data).toHaveLength(1));
+
+  await act(() =>
+    result.current.composer.create({ content: { body: 'hi' }, channels: { x: { settings: {} } } }),
+  );
+
+  await waitFor(() => expect(notesOf(result.current.calendar.data?.data)).toEqual(['new', 'old']));
+  await waitFor(() => expect(notesOf(result.current.feed.items)).toEqual(['new', 'old']));
+});
+
+test('the load-more list is cached under the generated key for its filters, whatever the page size', async () => {
+  const calls = servePosts([DRAFT]);
+  const filters = { profile_id: 'prof_1' };
+  const { result } = renderHook(
+    () => ({
+      feed: usePostsInfinite(filters, { live: false, pageSize: 5 }),
+      sdk: usePostrun(),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.feed.items).toHaveLength(1));
+  const { client, queryClient } = result.current.sdk;
+
+  const cached = queryClient.getQueryData<{ pages: { data: unknown[] }[] }>(
+    postsListInfiniteQueryKey({ client, query: filters }),
+  );
+
+  expect(cached?.pages[0]?.data).toHaveLength(1);
+  expect(new URL(calls[0]!.url).searchParams.get('limit')).toBe('5');
+});
+
+test('a post or a composer with no id yet sends no request', async () => {
+  const calls = servePosts([DRAFT]);
+  renderHook(
+    () => ({ post: usePost(''), composer: useCreatePost('') }),
+    { wrapper: testWrapper() },
+  );
+
+  await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
+
+  expect(calls).toEqual([]);
 });
 
 // --- Changing a published variant -------------------------------------------

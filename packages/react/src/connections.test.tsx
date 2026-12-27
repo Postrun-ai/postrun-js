@@ -2,16 +2,37 @@ import { AuthError } from '@nangohq/frontend';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
+import type { ConnectionStatus } from '@postrun/js';
+import {
+  connectionsGetOptions,
+  connectionsListAccountsOptions,
+  connectionsListByProfileOptions,
+} from '@postrun/js/query';
+
 import {
   useConnect,
-  useConnection,
-  useConnections,
   useDisconnect,
-  useDiscoverableAccounts,
   useReconnect,
   useSelectAccount,
 } from './connections';
+import { usePostrunQuery } from './query';
 import { recordFetch, testWrapper } from './test-utils';
+
+const useConnections = (
+  profileId: string,
+  query?: { status?: ConnectionStatus },
+) =>
+  usePostrunQuery((client) =>
+    connectionsListByProfileOptions({ client, path: { id: profileId }, query }),
+  );
+
+const useConnection = (id: string) =>
+  usePostrunQuery((client) => connectionsGetOptions({ client, path: { id } }));
+
+const useDiscoverableAccounts = (id: string) =>
+  usePostrunQuery((client) =>
+    connectionsListAccountsOptions({ client, path: { id } }),
+  );
 
 // Mock the Nango frontend popup, but keep the REAL `AuthError` so the machine's
 // `instanceof AuthError` checks work. `authMock` is the in-page `nango.auth()`;
@@ -134,56 +155,6 @@ afterEach(() => {
   nangoCtor.mockClear();
 });
 
-test('useConnections lists a profile’s connections', async () => {
-  const calls = recordFetch(CONN_LIST);
-  const { result } = renderHook(() => useConnections('prof_1'), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(CONN_LIST);
-  expect(new URL(calls[0]!.url).pathname).toMatch(
-    /\/profiles\/prof_1\/connections$/,
-  );
-});
-
-test('useConnections forwards a status filter', async () => {
-  const calls = recordFetch(CONN_LIST);
-  renderHook(
-    () => useConnections('prof_1', { status: 'active' }),
-    { wrapper: testWrapper() },
-  );
-
-  await waitFor(() => expect(calls).toHaveLength(1));
-  const url = new URL(calls[0]!.url);
-  expect(url.pathname).toMatch(/\/profiles\/prof_1\/connections$/);
-  expect(url.searchParams.get('status')).toBe('active');
-});
-
-test('useConnection returns a single connection', async () => {
-  const calls = recordFetch(CONNECTION);
-  const { result } = renderHook(() => useConnection('conn_1'), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(CONNECTION);
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/connections\/conn_1$/);
-});
-
-test('useDiscoverableAccounts lists accounts for a pending connection', async () => {
-  const calls = recordFetch(ACCOUNTS);
-  const { result } = renderHook(() => useDiscoverableAccounts('conn_1'), {
-    wrapper: testWrapper(),
-  });
-
-  await waitFor(() => expect(result.current.isSuccess).toBe(true));
-  expect(result.current.data).toEqual(ACCOUNTS);
-  expect(new URL(calls[0]!.url).pathname).toMatch(
-    /\/connections\/conn_1\/accounts$/,
-  );
-});
-
 test('useSelectAccount activates the connection by id', async () => {
   const calls = recordFetch(ACTIVE);
   const { result } = renderHook(() => useSelectAccount(), {
@@ -228,7 +199,7 @@ test('useConnect creates a link and starts its sign-in session on mount (gesture
 });
 
 test.each([
-  [410, 'link_expired', 'link_expired'],
+  [409, 'link_full', 'link_full'],
   [409, 'link_used', 'link_used'],
   [410, 'link_revoked', 'link_revoked'],
   [404, 'not_found', 'link_invalid'],
@@ -366,6 +337,46 @@ test('useConnect: multi-account grant exposes the picker, then select() activate
   act(() => result.current.select('acc_1'));
 
   await waitFor(() => expect(result.current.state.phase).toBe('active'));
+});
+
+test('useConnect: a sign-in with nothing left to connect discards its connection through its own link', async () => {
+  authMock.mockResolvedValue({
+    providerConfigKey: 'facebook',
+    connectionId: 'nango_1',
+  });
+  const onError = vi.fn();
+  const calls = stubRoutes((method, pathname, url) => {
+    if (method === 'POST' && pathname.endsWith('/profiles/prof_1/connect'))
+      return { body: LINK, status: 201 };
+    if (
+      method === 'GET' &&
+      pathname.endsWith('/connections') &&
+      url.searchParams.get('grant_id') === 'nango_1'
+    )
+      return { body: listOf(CONNECTION) };
+    if (method === 'GET' && pathname.endsWith('/accounts'))
+      return { body: { object: 'list', data: [] } };
+    if (method === 'POST' && pathname.endsWith('/connect/discard'))
+      return { body: { profile_id: 'prof_1', allow_disconnect: false, networks: [] } };
+    return undefined;
+  });
+
+  const { result } = renderHook(
+    () => useConnect({ profileId: 'prof_1', platform: 'facebook_page', onError }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.state.phase).toBe('idle'));
+
+  act(() => result.current.start());
+
+  await waitFor(() =>
+    expect(result.current.state).toEqual({ phase: 'error', reason: 'nothing_to_connect' }),
+  );
+  expect(onError).toHaveBeenCalledWith('nothing_to_connect');
+  const discard = calls.find((call) => call.url.endsWith('/connect/discard'))!;
+  expect(new URL(discard.url).pathname).toMatch(/\/links\/link_1\/connect\/discard$/);
+  expect(discard.headers.get('Authorization')).toBe('Bearer tok');
+  expect(await discard.json()).toEqual({ connection_id: 'conn_1' });
 });
 
 test('useConnect: a window_closed AuthError resolves to cancelled (not an error)', async () => {

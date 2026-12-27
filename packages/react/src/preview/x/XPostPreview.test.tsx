@@ -194,6 +194,7 @@ describe('<XPostPreview>', () => {
       warnings: [],
       supported_actions: [],
       platform_status: null,
+      approved_at: null,
       media: [
         {
           media_id: 'm1',

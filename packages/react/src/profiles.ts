@@ -1,44 +1,25 @@
 import { useMutation } from '@tanstack/react-query';
 
-import {
-  profilesCreate,
-  profilesDelete,
-  profilesList,
-  profilesUpdate,
-} from '@postrun/js';
+import { profilesCreate, profilesDelete, profilesUpdate } from '@postrun/js';
 import type {
   CreateProfileInput,
   ListProfilesQuery,
-  Profile,
   UpdateProfileInput,
 } from '@postrun/js';
 import {
-  profilesGetOptions,
   profilesGetQueryKey,
-  profilesListInfiniteQueryKey,
-  profilesListOptions,
+  profilesListInfiniteOptions,
   profilesListQueryKey,
 } from '@postrun/js/query';
 
 import { usePostrun } from './context';
 import { useInfiniteList } from './infinite-list';
-import { usePostrunQuery } from './query';
-
-/**
- * List the account's profiles (client/brand workspaces), filtered and paginated.
- * `data` is the typed `ProfileList` envelope — inferred straight from the SDK
- * call, never hand-typed. Caching, dedup, and revalidation come from the
- * provider's private QueryClient.
- */
-export function useProfiles(query?: ListProfilesQuery) {
-  return usePostrunQuery((client) => profilesListOptions({ client, query }));
-}
 
 /**
  * List profiles with append-style ("load more") pagination. Returns
  * `{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`: render
  * `items`, call `loadMore()` while `hasMore`. `pageSize` defaults to 20. Filters
- * match `useProfiles` minus paging, which the hook owns. Shares list-cache
+ * match `profilesListOptions` minus paging, which the hook owns. Shares list-cache
  * invalidation with the other profile hooks.
  */
 export function useProfilesInfinite(
@@ -46,21 +27,9 @@ export function useProfilesInfinite(
   options?: { pageSize?: number },
 ) {
   const { client } = usePostrun();
-  return useInfiniteList<Profile>({
-    queryKey: profilesListInfiniteQueryKey({ client, query: filters }),
-    limit: options?.pageSize,
-    fetchPage: async ({ limit, offset }) =>
-      (await profilesList({ client, query: { ...filters, limit, offset } }))
-        .data,
+  return useInfiniteList(profilesListInfiniteOptions({ client, query: filters }), {
+    pageSize: options?.pageSize,
   });
-}
-
-/** Retrieve a single profile by id. Disabled until an id is provided. */
-export function useProfile(id: string) {
-  return usePostrunQuery((client) => ({
-    ...profilesGetOptions({ client, path: { id } }),
-    enabled: Boolean(id),
-  }));
 }
 
 /** Create a profile; on success the profile lists are refetched. */

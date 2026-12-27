@@ -10,21 +10,18 @@ import {
   connectionsListByProfile,
   connectionsSelect,
   linksCreateConnectSession,
+  linksDiscardPending,
 } from '@postrun/js';
 import type {
   ConnectablePlatform,
   Connection,
-  ConnectionStatus,
   DiscoverableAccount,
   Link,
   SelectAccountInput,
 } from '@postrun/js';
 import {
-  connectionsGetOptions,
   connectionsGetQueryKey,
-  connectionsListAccountsOptions,
   connectionsListAccountsQueryKey,
-  connectionsListByProfileOptions,
 } from '@postrun/js/query';
 
 import {
@@ -34,12 +31,6 @@ import {
   runEmbeddedConnect,
 } from './connect-machine';
 import { usePostrun } from './context';
-import { usePostrunQuery } from './query';
-
-/** Narrows a profile's connection list by lifecycle status. */
-export interface ConnectionsFilter {
-  status?: ConnectionStatus;
-}
 
 /** Matches every profile's lists. The generated key helper needs a profile id,
  * and a write by connection id has none. */
@@ -138,6 +129,7 @@ interface ConnectFlowParams extends Omit<UseConnectParams, 'platform'> {
 }
 
 interface HeldSession {
+  readonly linkId: string;
   readonly token: string;
   readonly providerConfigKey: string;
   readonly host: string;
@@ -294,6 +286,7 @@ function useConnectFlow({
         return;
       }
       sessionRef.current = {
+        linkId: outcome.linkId,
         token: outcome.session.connect_session_token,
         providerConfigKey: outcome.session.provider_config_key,
         host: outcome.session.connect_host,
@@ -398,6 +391,13 @@ function useConnectFlow({
         if (!data) throw new Error('select returned no connection');
         return data;
       },
+      discardPending: async (connectionId) => {
+        await linksDiscardPending({
+          client,
+          path: { id: session.linkId },
+          body: { connection_id: connectionId },
+        });
+      },
       pollIntervalMs: POLL_INTERVAL_MS,
       pollTimeoutMs: POLL_TIMEOUT_MS,
       reconnecting,
@@ -455,37 +455,6 @@ function useConnectFlow({
   }, []);
 
   return { state, start, prepare, select, reset };
-}
-
-/**
- * List a profile's connected accounts. Pass a `filter` to narrow by `status` —
- * e.g. `{ status: 'active' }` to show only the accounts ready to publish to.
- */
-export function useConnections(profileId: string, filter?: ConnectionsFilter) {
-  return usePostrunQuery((client) => ({
-    ...connectionsListByProfileOptions({
-      client,
-      path: { id: profileId },
-      query: filter,
-    }),
-    enabled: Boolean(profileId),
-  }));
-}
-
-/** Retrieve a single connection by id. */
-export function useConnection(id: string) {
-  return usePostrunQuery((client) => ({
-    ...connectionsGetOptions({ client, path: { id } }),
-    enabled: Boolean(id),
-  }));
-}
-
-/** List the accounts discoverable on a pending connection (for selection). */
-export function useDiscoverableAccounts(id: string) {
-  return usePostrunQuery((client) => ({
-    ...connectionsListAccountsOptions({ client, path: { id } }),
-    enabled: Boolean(id),
-  }));
 }
 
 /** Select an account on a pending connection, activating it. */

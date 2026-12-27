@@ -1,13 +1,16 @@
 import { useEffect } from 'react';
 
 import { focusManager, hashKey, useQuery } from '@tanstack/react-query';
-import type { InfiniteData, QueryClient } from '@tanstack/react-query';
+import type { InfiniteData, QueryClient, QueryKey } from '@tanstack/react-query';
 
 import { postsList } from '@postrun/js';
 import type { ListPostsQuery, Post, PostList, PostStatus } from '@postrun/js';
+import {
+  postsListInfiniteQueryKey,
+  postsListQueryKey,
+} from '@postrun/js/query';
 
 import { usePostrun } from './context';
-import { postKeys } from './keys';
 
 const POLL_MS = 5000;
 /** A scheduled post this late is not going out by itself (its approval is pending, or came too late). */
@@ -27,9 +30,12 @@ type PostFilters = Omit<ListPostsQuery, 'limit' | 'offset'>;
 export function useLivePosts(filters: PostFilters | undefined, live: boolean) {
   const { client, queryClient } = usePostrun();
   const { status: _status, ...scope } = filters ?? {};
-  const lists = postKeys.infinite(scope);
+  const lists = postsListInfiniteQueryKey({
+    client,
+    query: filters && scope,
+  });
   const query = { ...scope, status: IN_FLIGHT, limit: 100 };
-  const queryKey = postKeys.list(query);
+  const queryKey = postsListQueryKey({ client, query });
 
   useQuery(
     {
@@ -65,17 +71,14 @@ export function useLivePosts(filters: PostFilters | undefined, live: boolean) {
     return focusManager.subscribe((focused) => {
       if (!focused) return;
       void queryClient.invalidateQueries(
-        { queryKey: postKeys.lists() },
+        { queryKey: postsListQueryKey({ client }) },
         { cancelRefetch: false },
       );
     });
-  }, [queryClient, live]);
+  }, [client, queryClient, live]);
 }
 
-function shownPosts(
-  queryClient: QueryClient,
-  lists: ReturnType<typeof postKeys.infinite>,
-): Post[] {
+function shownPosts(queryClient: QueryClient, lists: QueryKey): Post[] {
   return queryClient
     .getQueriesData<InfiniteData<PostList>>({ queryKey: lists, type: 'active' })
     .flatMap(([, list]) => list?.pages.flatMap(({ data }) => data) ?? []);

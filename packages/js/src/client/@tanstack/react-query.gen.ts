@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsSelect, linksCreateConnectSession, linksDisconnect, linksGet, linksGetConnectStatus, linksRevoke, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaCreateUploadLink, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsApprove, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsEditVariant, postsGet, postsGetAnalytics, postsList, postsListComments, postsReject, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesSetRequiresApproval, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LinksCreateConnectSessionData, LinksCreateConnectSessionError, LinksCreateConnectSessionResponse, LinksDisconnectData, LinksDisconnectError, LinksDisconnectResponse, LinksGetConnectStatusData, LinksGetConnectStatusError, LinksGetConnectStatusResponse, LinksGetData, LinksGetError, LinksGetResponse, LinksRevokeData, LinksRevokeError, LinksRevokeResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaCreateUploadLinkData, MediaCreateUploadLinkError, MediaCreateUploadLinkResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsApproveData, PostsApproveError, PostsApproveResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListData, PostsListError, PostsListResponse, PostsRejectData, PostsRejectError, PostsRejectResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesSetRequiresApprovalData, ProfilesSetRequiresApprovalError, ProfilesSetRequiresApprovalResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
+import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, approvalLinksCreate, approvalLinksListItems, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsSelect, linksCreateConnectSession, linksDiscardPending, linksDisconnect, linksGet, linksGetConnectStatus, linksRevoke, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaCreateUploadLink, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsDeleteVariant, postsEditVariant, postsGet, postsGetAnalytics, postsGetCommentWrite, postsList, postsListComments, postsListCommentWrites, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, postsWithdrawCommentWrite, profilesCreate, profilesDelete, profilesGet, profilesList, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ApprovalLinksCreateData, ApprovalLinksCreateError, ApprovalLinksCreateResponse, ApprovalLinksListItemsData, ApprovalLinksListItemsError, ApprovalLinksListItemsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LinksCreateConnectSessionData, LinksCreateConnectSessionError, LinksCreateConnectSessionResponse, LinksDiscardPendingData, LinksDiscardPendingError, LinksDiscardPendingResponse, LinksDisconnectData, LinksDisconnectError, LinksDisconnectResponse, LinksGetConnectStatusData, LinksGetConnectStatusError, LinksGetConnectStatusResponse, LinksGetData, LinksGetError, LinksGetResponse, LinksRevokeData, LinksRevokeError, LinksRevokeResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaCreateUploadLinkData, MediaCreateUploadLinkError, MediaCreateUploadLinkResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsDeleteVariantData, PostsDeleteVariantError, PostsDeleteVariantResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetCommentWriteData, PostsGetCommentWriteError, PostsGetCommentWriteResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListCommentWritesData, PostsListCommentWritesError, PostsListCommentWritesResponse, PostsListData, PostsListError, PostsListResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, PostsWithdrawCommentWriteData, PostsWithdrawCommentWriteError, PostsWithdrawCommentWriteResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -39,7 +39,7 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
     return [params];
 };
 
-export const profilesListQueryKey = (options?: Options<ProfilesListData>) => createQueryKey('profilesList', options);
+export const profilesListQueryKey = (options?: Options<ProfilesListData>) => createQueryKey('profilesList', options, false, ['Profiles']);
 
 /**
  * List profiles
@@ -90,7 +90,7 @@ const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'hea
     return params as unknown as typeof page;
 };
 
-export const profilesListInfiniteQueryKey = (options?: Options<ProfilesListData>): QueryKey<Options<ProfilesListData>> => createQueryKey('profilesList', options, true);
+export const profilesListInfiniteQueryKey = (options?: Options<ProfilesListData>): QueryKey<Options<ProfilesListData>> => createQueryKey('profilesList', options, true, ['Profiles']);
 
 /**
  * List profiles
@@ -165,7 +165,7 @@ export const profilesDeleteMutation = (options?: Partial<Options<ProfilesDeleteD
     return mutationOptions;
 };
 
-export const profilesGetQueryKey = (options: Options<ProfilesGetData>) => createQueryKey('profilesGet', options);
+export const profilesGetQueryKey = (options: Options<ProfilesGetData>) => createQueryKey('profilesGet', options, false, ['Profiles']);
 
 /**
  * Retrieve a profile
@@ -208,32 +208,7 @@ export const profilesUpdateMutation = (options?: Partial<Options<ProfilesUpdateD
     return mutationOptions;
 };
 
-/**
- * Set whether a profile requires approval
- *
- * **Authentication.** A secret key. A token from `POST /v1/tokens` cannot call this endpoint.
- *
- * Turns approval on or off for a profile.
- *
- * While approval is on, a post created in the profile, or a post whose `variants` you replace, gets `approval_status` `pending`. The post publishes only after `POST /v1/posts/{id}/approve`.
- *
- * The setting applies only to posts created or changed afterward. Turning approval off does not release a post that is already `pending`, so approve it. Turning approval on does not hold a post that is already scheduled.
- */
-export const profilesSetRequiresApprovalMutation = (options?: Partial<Options<ProfilesSetRequiresApprovalData>>): UseMutationOptions<ProfilesSetRequiresApprovalResponse, ProfilesSetRequiresApprovalError, Options<ProfilesSetRequiresApprovalData>> => {
-    const mutationOptions: UseMutationOptions<ProfilesSetRequiresApprovalResponse, ProfilesSetRequiresApprovalError, Options<ProfilesSetRequiresApprovalData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await profilesSetRequiresApproval({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-export const connectionsListByProfileQueryKey = (options: Options<ConnectionsListByProfileData>) => createQueryKey('connectionsListByProfile', options);
+export const connectionsListByProfileQueryKey = (options: Options<ConnectionsListByProfileData>) => createQueryKey('connectionsListByProfile', options, false, ['Connections']);
 
 /**
  * List a profile's connections
@@ -255,7 +230,7 @@ export const connectionsListByProfileOptions = (options: Options<ConnectionsList
     queryKey: connectionsListByProfileQueryKey(options)
 });
 
-export const connectionsListByProfileInfiniteQueryKey = (options: Options<ConnectionsListByProfileData>): QueryKey<Options<ConnectionsListByProfileData>> => createQueryKey('connectionsListByProfile', options, true);
+export const connectionsListByProfileInfiniteQueryKey = (options: Options<ConnectionsListByProfileData>): QueryKey<Options<ConnectionsListByProfileData>> => createQueryKey('connectionsListByProfile', options, true, ['Connections']);
 
 /**
  * List a profile's connections
@@ -313,7 +288,7 @@ export const connectionsDeleteMutation = (options?: Partial<Options<ConnectionsD
     return mutationOptions;
 };
 
-export const connectionsGetQueryKey = (options: Options<ConnectionsGetData>) => createQueryKey('connectionsGet', options);
+export const connectionsGetQueryKey = (options: Options<ConnectionsGetData>) => createQueryKey('connectionsGet', options, false, ['Connections']);
 
 /**
  * Retrieve a connection
@@ -341,6 +316,8 @@ export const connectionsGetOptions = (options: Options<ConnectionsGetData>) => q
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the connection and grants `connections:write`.
  *
  * Chooses the platform account of a `pending` connection, which makes the connection `active`. The platform account must be one that `GET /v1/connections/{id}/accounts` lists for the connection. Postrun reads its name and other display details from the platform.
+ *
+ * A second request for the same connection while the first is still choosing returns `conflict`.
  */
 export const connectionsSelectMutation = (options?: Partial<Options<ConnectionsSelectData>>): UseMutationOptions<ConnectionsSelectResponse, ConnectionsSelectError, Options<ConnectionsSelectData>> => {
     const mutationOptions: UseMutationOptions<ConnectionsSelectResponse, ConnectionsSelectError, Options<ConnectionsSelectData>> = {
@@ -356,7 +333,7 @@ export const connectionsSelectMutation = (options?: Partial<Options<ConnectionsS
     return mutationOptions;
 };
 
-export const connectionsListAccountsQueryKey = (options: Options<ConnectionsListAccountsData>) => createQueryKey('connectionsListAccounts', options);
+export const connectionsListAccountsQueryKey = (options: Options<ConnectionsListAccountsData>) => createQueryKey('connectionsListAccounts', options, false, ['Connections']);
 
 /**
  * List a connection's platform accounts
@@ -385,7 +362,7 @@ export const connectionsListAccountsOptions = (options: Options<ConnectionsListA
  *
  * Starts connecting platform accounts to a profile. Returns a connect link for the `platforms` you list: its `url` opens the hosted connect page, so open it or send it to your user. To connect from your own page, call `POST /v1/links/{id}/connect/sessions` once for each platform. `@postrun/react` does this for you.
  *
- * Anyone who has the `url` can open the link until `expires_at`, and can then start signing in to each listed platform for up to 1 hour. The link connects at most one platform account on each listed platform. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
+ * Anyone who has the `url` can open the link until `expires_at`, and can then start signing in to each listed platform for up to 1 hour. The link connects up to 10 new platform accounts on each listed platform. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
  *
  * Postrun creates the connection once your user authorizes the platform. The connection starts `active` when Postrun can tell which platform account to use. Otherwise it starts `pending`: list its platform accounts with `GET /v1/connections/{id}/accounts`, then choose one with `PATCH /v1/connections/{id}`.
  *
@@ -432,7 +409,7 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
     return mutationOptions;
 };
 
-export const connectionsGetAnalyticsQueryKey = (options: Options<ConnectionsGetAnalyticsData>) => createQueryKey('connectionsGetAnalytics', options);
+export const connectionsGetAnalyticsQueryKey = (options: Options<ConnectionsGetAnalyticsData>) => createQueryKey('connectionsGetAnalytics', options, false, ['Analytics']);
 
 /**
  * Retrieve connection analytics
@@ -481,7 +458,7 @@ export const linksRevokeMutation = (options?: Partial<Options<LinksRevokeData>>)
     return mutationOptions;
 };
 
-export const linksGetQueryKey = (options: Options<LinksGetData>) => createQueryKey('linksGet', options);
+export const linksGetQueryKey = (options: Options<LinksGetData>) => createQueryKey('linksGet', options, false, ['Links']);
 
 /**
  * Retrieve a link
@@ -512,11 +489,19 @@ export const linksGetOptions = (options: Options<LinksGetData>) => queryOptions<
  *
  * Call it once for each platform you sign in to. `platform` must be one of the platforms of the link, and you can leave it out when the link has one platform.
  *
- * A request for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe. On a link from `POST /v1/profiles/{id}/connect`, a request without `connection_id` for a platform the link already connected returns `link_used`, until that connection is deleted.
+ * A request for a platform whose sign-in is still running returns the same session, so a retry or a page refresh is safe.
  *
- * On a link from `POST /v1/connections/{id}/reconnect`, a request after the connection is reconnected returns `link_used`, and a request after the connection is deleted returns `not_found`. Sending `connection_id` for a reconnect already in progress returns `link_used`.
+ * On a link from `POST /v1/profiles/{id}/connect`, a request without `connection_id` starts a sign-in that connects one more platform account. After the link has connected 10 new platform accounts on the platform, it returns `link_full`. Signing in to an account the profile already has reconnects that connection and does not count.
  *
- * The token of a link can start sign-ins until 1 hour after the link's `expires_at`. A secret key, or a token from `POST /v1/tokens`, can start them until the link is revoked. Each session lasts until its `session_expires_at`.
+ * A sign-in that leaves the connection `pending` does not count either: choosing its platform account with `PATCH /v1/connections/{id}` does. The link keeps one such `pending` connection per platform, and a newer one replaces it.
+ *
+ * With `connection_id`, the request reconnects that connection, which must already have a platform account. Sending `connection_id` for a reconnect already in progress returns `link_used`.
+ *
+ * On a link from `POST /v1/connections/{id}/reconnect`, a request after the connection is reconnected returns `link_used`, and a request after the connection is deleted returns `not_found`.
+ *
+ * The token of a link lasts 1 hour from when the link was opened, so it can start sign-ins until at most 1 hour after the link's `expires_at`. A secret key, or a token from `POST /v1/tokens`, can start them until the link is revoked. Each session lasts until its `session_expires_at`.
+ *
+ * A sign-in that fails, or that ends more than 1 hour after its `session_expires_at`, creates and changes no connection, and the platform can be signed in to again.
  */
 export const linksCreateConnectSessionMutation = (options?: Partial<Options<LinksCreateConnectSessionData>>): UseMutationOptions<LinksCreateConnectSessionResponse, LinksCreateConnectSessionError, Options<LinksCreateConnectSessionData>> => {
     const mutationOptions: UseMutationOptions<LinksCreateConnectSessionResponse, LinksCreateConnectSessionError, Options<LinksCreateConnectSessionData>> = {
@@ -532,7 +517,7 @@ export const linksCreateConnectSessionMutation = (options?: Partial<Options<Link
     return mutationOptions;
 };
 
-export const linksGetConnectStatusQueryKey = (options: Options<LinksGetConnectStatusData>) => createQueryKey('linksGetConnectStatus', options);
+export const linksGetConnectStatusQueryKey = (options: Options<LinksGetConnectStatusData>) => createQueryKey('linksGetConnectStatus', options, false, ['Links']);
 
 /**
  * Retrieve the connection status of a link
@@ -575,7 +560,30 @@ export const linksDisconnectMutation = (options?: Partial<Options<LinksDisconnec
     return mutationOptions;
 };
 
-export const mediaListQueryKey = (options?: Options<MediaListData>) => createQueryKey('mediaList', options);
+/**
+ * Discard the unfinished connection of a link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`.
+ *
+ * Deletes the `pending` connection that a sign-in from this connect link created, as `DELETE /v1/connections/{id}` does, and returns the status of the link. Call it when your user cannot or will not choose a platform account for it, for example when `GET /v1/connections/{id}/accounts` lists none.
+ *
+ * It works whether or not the link allows disconnecting, and deletes only that connection: never a connection with a platform account, nor one that another link, a person in the dashboard, or a request to the API created. The platform can be signed in to again, and the connection never counted toward the accounts that the link can add.
+ */
+export const linksDiscardPendingMutation = (options?: Partial<Options<LinksDiscardPendingData>>): UseMutationOptions<LinksDiscardPendingResponse, LinksDiscardPendingError, Options<LinksDiscardPendingData>> => {
+    const mutationOptions: UseMutationOptions<LinksDiscardPendingResponse, LinksDiscardPendingError, Options<LinksDiscardPendingData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await linksDiscardPending({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const mediaListQueryKey = (options?: Options<MediaListData>) => createQueryKey('mediaList', options, false, ['Media']);
 
 /**
  * List media assets
@@ -597,7 +605,7 @@ export const mediaListOptions = (options?: Options<MediaListData>) => queryOptio
     queryKey: mediaListQueryKey(options)
 });
 
-export const mediaListInfiniteQueryKey = (options?: Options<MediaListData>): QueryKey<Options<MediaListData>> => createQueryKey('mediaList', options, true);
+export const mediaListInfiniteQueryKey = (options?: Options<MediaListData>): QueryKey<Options<MediaListData>> => createQueryKey('mediaList', options, true, ['Media']);
 
 /**
  * List media assets
@@ -713,7 +721,7 @@ export const mediaDeleteMutation = (options?: Partial<Options<MediaDeleteData>>)
     return mutationOptions;
 };
 
-export const mediaGetQueryKey = (options: Options<MediaGetData>) => createQueryKey('mediaGet', options);
+export const mediaGetQueryKey = (options: Options<MediaGetData>) => createQueryKey('mediaGet', options, false, ['Media']);
 
 /**
  * Retrieve a media asset
@@ -785,7 +793,7 @@ export const mediaSignPartMutation = (options?: Partial<Options<MediaSignPartDat
     return mutationOptions;
 };
 
-export const mediaListPartsQueryKey = (options: Options<MediaListPartsData>) => createQueryKey('mediaListParts', options);
+export const mediaListPartsQueryKey = (options: Options<MediaListPartsData>) => createQueryKey('mediaListParts', options, false, ['Media']);
 
 /**
  * List uploaded parts
@@ -857,7 +865,7 @@ export const mediaAbortMutation = (options?: Partial<Options<MediaAbortData>>): 
     return mutationOptions;
 };
 
-export const postsListQueryKey = (options?: Options<PostsListData>) => createQueryKey('postsList', options);
+export const postsListQueryKey = (options?: Options<PostsListData>) => createQueryKey('postsList', options, false, ['Posts']);
 
 /**
  * List posts
@@ -879,7 +887,7 @@ export const postsListOptions = (options?: Options<PostsListData>) => queryOptio
     queryKey: postsListQueryKey(options)
 });
 
-export const postsListInfiniteQueryKey = (options?: Options<PostsListData>): QueryKey<Options<PostsListData>> => createQueryKey('postsList', options, true);
+export const postsListInfiniteQueryKey = (options?: Options<PostsListData>): QueryKey<Options<PostsListData>> => createQueryKey('postsList', options, true, ['Posts']);
 
 /**
  * List posts
@@ -921,9 +929,9 @@ export const postsListInfiniteOptions = (options?: Options<PostsListData>) => in
  *
  * A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
  *
- * In a profile that requires approval, the post starts with `approval_status` `pending` and publishes only once it is approved.
- *
  * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ *
+ * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
 export const postsCreateMutation = (options?: Partial<Options<PostsCreateData>>): UseMutationOptions<PostsCreateResponse, PostsCreateError, Options<PostsCreateData>> => {
     const mutationOptions: UseMutationOptions<PostsCreateResponse, PostsCreateError, Options<PostsCreateData>> = {
@@ -960,7 +968,7 @@ export const postsDeleteMutation = (options?: Partial<Options<PostsDeleteData>>)
     return mutationOptions;
 };
 
-export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryKey('postsGet', options);
+export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryKey('postsGet', options, false, ['Posts']);
 
 /**
  * Retrieve a post
@@ -995,11 +1003,13 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
  *
  * Postrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
  *
- * Sending `variants` resets `approval_status`: to `pending` in a profile that requires approval, and to null in a profile that does not. Other fields leave `approval_status` unchanged.
- *
  * The update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.
  *
+ * To move a YouTube variant that waits for its channel owner to another channel and keep its `id`, use `PATCH /v1/posts/{id}/variants/{variant_id}`.
+ *
  * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ *
+ * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
 export const postsUpdateMutation = (options?: Partial<Options<PostsUpdateData>>): UseMutationOptions<PostsUpdateResponse, PostsUpdateError, Options<PostsUpdateData>> => {
     const mutationOptions: UseMutationOptions<PostsUpdateResponse, PostsUpdateError, Options<PostsUpdateData>> = {
@@ -1022,7 +1032,7 @@ export const postsUpdateMutation = (options?: Partial<Options<PostsUpdateData>>)
  *
  * Publishes the post’s failed variants again, now. Postrun retries each failed variant whose `error.retryable` is `true` and that still has a connection. Every other variant keeps its status.
  *
- * A post cannot be retried while it is publishing or scheduled to publish. A post cannot be retried either while its approval stops it from publishing: `approval_status` is `pending` or `rejected`, or the post was approved after its `schedule_at`.
+ * A post cannot be retried while it is publishing or scheduled to publish.
  *
  * To publish a variant that cannot be retried, update the post with corrected `variants`.
  *
@@ -1068,15 +1078,42 @@ export const postsUnpublishMutation = (options?: Partial<Options<PostsUnpublishD
 };
 
 /**
- * Edit a published variant
+ * Delete a waiting variant
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
  *
- * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
+ * Deletes a YouTube variant whose `status` is `approval_required` or `approval_rejected`, even when another variant of the post is published. The rest of the post stays as it is.
  *
- * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ * A variant with another `status`, and the post’s only variant, return `conflict`. To remove the whole post, use `DELETE /v1/posts/{id}`.
  *
- * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The variant’s `media` cannot change on either platform.
+ * When the post has finished publishing and no other variant waits for a channel owner, Postrun sends `post.completed`.
+ */
+export const postsDeleteVariantMutation = (options?: Partial<Options<PostsDeleteVariantData>>): UseMutationOptions<PostsDeleteVariantResponse, PostsDeleteVariantError, Options<PostsDeleteVariantData>> => {
+    const mutationOptions: UseMutationOptions<PostsDeleteVariantResponse, PostsDeleteVariantError, Options<PostsDeleteVariantData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await postsDeleteVariant({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Edit a published or waiting variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ *
+ * Changes the published post of a variant on its platform, or a YouTube video that waits for the channel owner. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
+ *
+ * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. A published variant’s post must still be on the platform.
+ *
+ * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The `media` and `connection_id` of a published variant cannot change on either platform.
+ *
+ * A YouTube variant whose `status` is `approval_required` or `approval_rejected` is edited in Postrun only, even when another variant of the post is published. `body`, `settings`, `media` and `connection_id` can change, and its `status` stays the same. A new `connection_id` needs the approval of the new channel’s owner.
  *
  * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
  *
@@ -1088,66 +1125,6 @@ export const postsEditVariantMutation = (options?: Partial<Options<PostsEditVari
     const mutationOptions: UseMutationOptions<PostsEditVariantResponse, PostsEditVariantError, Options<PostsEditVariantData>> = {
         mutationFn: async (fnOptions) => {
             const { data } = await postsEditVariant({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Approve a post
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:approve`.
- *
- * Approves a post whose `approval_status` is `pending` or `rejected`, and sends `post.approved`. Approving a post that is already approved changes nothing, so the request is safe to send again.
- *
- * An approved post publishes as it was set to: at `schedule_at`, right away if it was sent with `publish: "now"`, or when you schedule or publish it if it is a draft.
- *
- * A post approved after its `schedule_at` does not publish. It stays `scheduled`, and Postrun sends `post.approved_late`. To publish it, update it with `publish: "now"`, or with `publish: "schedule"` and a new `schedule_at`. It needs no new approval.
- *
- * The response can show the post `scheduled` while it starts publishing. Follow the `post.*` events or retrieve the post for the result.
- *
- * Postrun stores only the post’s `approval_status`. Who approves, and in what order, is up to your workflow.
- *
- * A post whose `approval_status` is null needs no approval and cannot be approved or rejected. A post with a `publishing` or `published` variant cannot be approved or rejected either.
- */
-export const postsApproveMutation = (options?: Partial<Options<PostsApproveData>>): UseMutationOptions<PostsApproveResponse, PostsApproveError, Options<PostsApproveData>> => {
-    const mutationOptions: UseMutationOptions<PostsApproveResponse, PostsApproveError, Options<PostsApproveData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsApprove({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Reject a post
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:approve`.
- *
- * Rejects a post whose `approval_status` is `pending` or `approved`, and sends `post.rejected`. A rejected post does not publish. Rejecting a post that is already rejected changes nothing.
- *
- * To publish the post later, approve it, or update its `variants`, which resets `approval_status`.
- *
- * A rejection stops the post only before it starts publishing. Once a variant is `publishing`, the post can no longer be rejected.
- *
- * Postrun stores only the post’s `approval_status`. Who approves, and in what order, is up to your workflow.
- *
- * A post whose `approval_status` is null needs no approval and cannot be approved or rejected. A post with a `publishing` or `published` variant cannot be approved or rejected either.
- */
-export const postsRejectMutation = (options?: Partial<Options<PostsRejectData>>): UseMutationOptions<PostsRejectResponse, PostsRejectError, Options<PostsRejectData>> => {
-    const mutationOptions: UseMutationOptions<PostsRejectResponse, PostsRejectError, Options<PostsRejectData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsReject({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
@@ -1185,7 +1162,7 @@ export const postsValidateMutation = (options?: Partial<Options<PostsValidateDat
     return mutationOptions;
 };
 
-export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData>) => createQueryKey('postsGetAnalytics', options);
+export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData>) => createQueryKey('postsGetAnalytics', options, false, ['Analytics']);
 
 /**
  * Retrieve post analytics
@@ -1215,7 +1192,7 @@ export const postsGetAnalyticsOptions = (options: Options<PostsGetAnalyticsData>
     queryKey: postsGetAnalyticsQueryKey(options)
 });
 
-export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData>) => createQueryKey('postsListComments', options);
+export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData>) => createQueryKey('postsListComments', options, false, ['Comments']);
 
 /**
  * List the comments on a variant
@@ -1243,7 +1220,7 @@ export const postsListCommentsOptions = (options: Options<PostsListCommentsData>
     queryKey: postsListCommentsQueryKey(options)
 });
 
-export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListCommentsData>): QueryKey<Options<PostsListCommentsData>> => createQueryKey('postsListComments', options, true);
+export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListCommentsData>): QueryKey<Options<PostsListCommentsData>> => createQueryKey('postsListComments', options, true, ['Comments']);
 
 /**
  * List the comments on a variant
@@ -1287,6 +1264,8 @@ export const postsListCommentsInfiniteOptions = (options: Options<PostsListComme
  *
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
+ * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
@@ -1316,6 +1295,8 @@ export const postsCreateCommentMutation = (options?: Partial<Options<PostsCreate
  *
  * On YouTube, deleting a comment another person wrote removes it from public view, together with its replies.
  *
+ * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
@@ -1343,6 +1324,8 @@ export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDelete
  *
  * `text` can change on a Facebook comment that the variant’s Facebook Page wrote, and on a YouTube comment that the variant’s channel wrote. Instagram cannot change the text of a comment. `hidden` works on Facebook and Instagram, never on YouTube. The comment’s `supported_actions` says whether its `text` can change and whether it can be hidden.
  *
+ * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform. Comments do not count as publishes.
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
@@ -1361,7 +1344,185 @@ export const postsUpdateCommentMutation = (options?: Partial<Options<PostsUpdate
     return mutationOptions;
 };
 
-export const tiktokCreatorInfoQueryKey = (options: Options<TiktokCreatorInfoData>) => createQueryKey('tiktokCreatorInfo', options);
+export const postsListCommentWritesQueryKey = (options: Options<PostsListCommentWritesData>) => createQueryKey('postsListCommentWrites', options, false, ['Comments']);
+
+/**
+ * List the comment writes of a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ *
+ * Returns the comment creates, edits and deletes on a YouTube variant, newest first, with their `status`. A variant on another platform has no comment writes, so its list is empty.
+ */
+export const postsListCommentWritesOptions = (options: Options<PostsListCommentWritesData>) => queryOptions<PostsListCommentWritesResponse, PostsListCommentWritesError, PostsListCommentWritesResponse, ReturnType<typeof postsListCommentWritesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await postsListCommentWrites({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: postsListCommentWritesQueryKey(options)
+});
+
+export const postsListCommentWritesInfiniteQueryKey = (options: Options<PostsListCommentWritesData>): QueryKey<Options<PostsListCommentWritesData>> => createQueryKey('postsListCommentWrites', options, true, ['Comments']);
+
+/**
+ * List the comment writes of a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ *
+ * Returns the comment creates, edits and deletes on a YouTube variant, newest first, with their `status`. A variant on another platform has no comment writes, so its list is empty.
+ */
+export const postsListCommentWritesInfiniteOptions = (options: Options<PostsListCommentWritesData>) => infiniteQueryOptions<PostsListCommentWritesResponse, PostsListCommentWritesError, InfiniteData<PostsListCommentWritesResponse>, QueryKey<Options<PostsListCommentWritesData>>, number | Pick<QueryKey<Options<PostsListCommentWritesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<PostsListCommentWritesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                offset: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await postsListCommentWrites({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: postsListCommentWritesInfiniteQueryKey(options)
+});
+
+/**
+ * Withdraw a comment write
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ *
+ * Withdraws a comment write whose `status` is `approval_required`. Postrun deletes it, and approval links no longer show it to the channel owner.
+ *
+ * A comment write with another `status` returns `conflict`, because the channel owner has already answered it.
+ */
+export const postsWithdrawCommentWriteMutation = (options?: Partial<Options<PostsWithdrawCommentWriteData>>): UseMutationOptions<PostsWithdrawCommentWriteResponse, PostsWithdrawCommentWriteError, Options<PostsWithdrawCommentWriteData>> => {
+    const mutationOptions: UseMutationOptions<PostsWithdrawCommentWriteResponse, PostsWithdrawCommentWriteError, Options<PostsWithdrawCommentWriteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await postsWithdrawCommentWrite({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const postsGetCommentWriteQueryKey = (options: Options<PostsGetCommentWriteData>) => createQueryKey('postsGetCommentWrite', options, false, ['Comments']);
+
+/**
+ * Retrieve a comment write
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ *
+ * Returns a comment create, edit or delete on a YouTube variant, with its `status`. When the channel owner has approved it and YouTube made the change, `status` is `succeeded` and `comment` holds the comment.
+ */
+export const postsGetCommentWriteOptions = (options: Options<PostsGetCommentWriteData>) => queryOptions<PostsGetCommentWriteResponse, PostsGetCommentWriteError, PostsGetCommentWriteResponse, ReturnType<typeof postsGetCommentWriteQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await postsGetCommentWrite({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: postsGetCommentWriteQueryKey(options)
+});
+
+/**
+ * Create an approval link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:publish`. A token gets results only from the profiles it covers.
+ *
+ * Creates a link to a hosted page where a YouTube channel owner approves or rejects video uploads and comment writes. YouTube requires the owner’s approval before each one happens. Give `url` to the owner. They sign in with Google as the channel, then approve or reject the items.
+ *
+ * An approved video goes out only if you asked to publish it: a waiting video publishes, or goes `scheduled` when its post has a `schedule_at`, and an approved `draft` stays a draft until you publish it. An approved comment write is sent to YouTube.
+ *
+ * To ask again about a rejected video, change it if needed and put it in a new link. It becomes `approval_required` again, and the owner can answer it once more. A rejected comment write stays rejected. Send a new comment request instead.
+ *
+ * Find the items with `GET /v1/approval-items`. One link holds the items of one YouTube connection. An item can be in several links, and the first answer counts. The link does not expire.
+ */
+export const approvalLinksCreateMutation = (options?: Partial<Options<ApprovalLinksCreateData>>): UseMutationOptions<ApprovalLinksCreateResponse, ApprovalLinksCreateError, Options<ApprovalLinksCreateData>> => {
+    const mutationOptions: UseMutationOptions<ApprovalLinksCreateResponse, ApprovalLinksCreateError, Options<ApprovalLinksCreateData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await approvalLinksCreate({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const approvalLinksListItemsQueryKey = (options?: Options<ApprovalLinksListItemsData>) => createQueryKey('approvalLinksListItems', options, false, ['Approval links']);
+
+/**
+ * List items that wait for approval
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
+ *
+ * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`. A video waiting beside a published variant is listed here, though its post’s `status` is `partially_published`.
+ */
+export const approvalLinksListItemsOptions = (options?: Options<ApprovalLinksListItemsData>) => queryOptions<ApprovalLinksListItemsResponse, ApprovalLinksListItemsError, ApprovalLinksListItemsResponse, ReturnType<typeof approvalLinksListItemsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await approvalLinksListItems({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: approvalLinksListItemsQueryKey(options)
+});
+
+export const approvalLinksListItemsInfiniteQueryKey = (options?: Options<ApprovalLinksListItemsData>): QueryKey<Options<ApprovalLinksListItemsData>> => createQueryKey('approvalLinksListItems', options, true, ['Approval links']);
+
+/**
+ * List items that wait for approval
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
+ *
+ * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`. A video waiting beside a published variant is listed here, though its post’s `status` is `partially_published`.
+ */
+export const approvalLinksListItemsInfiniteOptions = (options?: Options<ApprovalLinksListItemsData>) => infiniteQueryOptions<ApprovalLinksListItemsResponse, ApprovalLinksListItemsError, InfiniteData<ApprovalLinksListItemsResponse>, QueryKey<Options<ApprovalLinksListItemsData>>, number | Pick<QueryKey<Options<ApprovalLinksListItemsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<ApprovalLinksListItemsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                offset: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await approvalLinksListItems({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: approvalLinksListItemsInfiniteQueryKey(options)
+});
+
+export const tiktokCreatorInfoQueryKey = (options: Options<TiktokCreatorInfoData>) => createQueryKey('tiktokCreatorInfo', options, false, ['TikTok']);
 
 /**
  * Retrieve TikTok creator info
@@ -1385,7 +1546,7 @@ export const tiktokCreatorInfoOptions = (options: Options<TiktokCreatorInfoData>
     queryKey: tiktokCreatorInfoQueryKey(options)
 });
 
-export const youtubeListPlaylistsQueryKey = (options: Options<YoutubeListPlaylistsData>) => createQueryKey('youtubeListPlaylists', options);
+export const youtubeListPlaylistsQueryKey = (options: Options<YoutubeListPlaylistsData>) => createQueryKey('youtubeListPlaylists', options, false, ['YouTube']);
 
 /**
  * List YouTube playlists
@@ -1407,7 +1568,7 @@ export const youtubeListPlaylistsOptions = (options: Options<YoutubeListPlaylist
     queryKey: youtubeListPlaylistsQueryKey(options)
 });
 
-export const youtubeListPlaylistsInfiniteQueryKey = (options: Options<YoutubeListPlaylistsData>): QueryKey<Options<YoutubeListPlaylistsData>> => createQueryKey('youtubeListPlaylists', options, true);
+export const youtubeListPlaylistsInfiniteQueryKey = (options: Options<YoutubeListPlaylistsData>): QueryKey<Options<YoutubeListPlaylistsData>> => createQueryKey('youtubeListPlaylists', options, true, ['YouTube']);
 
 /**
  * List YouTube playlists
@@ -1461,7 +1622,7 @@ export const youtubeCreatePlaylistMutation = (options?: Partial<Options<YoutubeC
     return mutationOptions;
 };
 
-export const youtubeListCategoriesQueryKey = (options: Options<YoutubeListCategoriesData>) => createQueryKey('youtubeListCategories', options);
+export const youtubeListCategoriesQueryKey = (options: Options<YoutubeListCategoriesData>) => createQueryKey('youtubeListCategories', options, false, ['YouTube']);
 
 /**
  * List YouTube video categories
@@ -1483,7 +1644,7 @@ export const youtubeListCategoriesOptions = (options: Options<YoutubeListCategor
     queryKey: youtubeListCategoriesQueryKey(options)
 });
 
-export const youtubeListCategoriesInfiniteQueryKey = (options: Options<YoutubeListCategoriesData>): QueryKey<Options<YoutubeListCategoriesData>> => createQueryKey('youtubeListCategories', options, true);
+export const youtubeListCategoriesInfiniteQueryKey = (options: Options<YoutubeListCategoriesData>): QueryKey<Options<YoutubeListCategoriesData>> => createQueryKey('youtubeListCategories', options, true, ['YouTube']);
 
 /**
  * List YouTube video categories
@@ -1514,7 +1675,7 @@ export const youtubeListCategoriesInfiniteOptions = (options: Options<YoutubeLis
     queryKey: youtubeListCategoriesInfiniteQueryKey(options)
 });
 
-export const logsListQueryKey = (options?: Options<LogsListData>) => createQueryKey('logsList', options);
+export const logsListQueryKey = (options?: Options<LogsListData>) => createQueryKey('logsList', options, false, ['Logs']);
 
 /**
  * List request logs
@@ -1538,7 +1699,7 @@ export const logsListOptions = (options?: Options<LogsListData>) => queryOptions
     queryKey: logsListQueryKey(options)
 });
 
-export const logsListInfiniteQueryKey = (options?: Options<LogsListData>): QueryKey<Options<LogsListData>> => createQueryKey('logsList', options, true);
+export const logsListInfiniteQueryKey = (options?: Options<LogsListData>): QueryKey<Options<LogsListData>> => createQueryKey('logsList', options, true, ['Logs']);
 
 /**
  * List request logs
@@ -1571,7 +1732,7 @@ export const logsListInfiniteOptions = (options?: Options<LogsListData>) => infi
     queryKey: logsListInfiniteQueryKey(options)
 });
 
-export const logsGetQueryKey = (options: Options<LogsGetData>) => createQueryKey('logsGet', options);
+export const logsGetQueryKey = (options: Options<LogsGetData>) => createQueryKey('logsGet', options, false, ['Logs']);
 
 /**
  * Retrieve a request log
@@ -1593,7 +1754,7 @@ export const logsGetOptions = (options: Options<LogsGetData>) => queryOptions<Lo
     queryKey: logsGetQueryKey(options)
 });
 
-export const webhooksListEndpointsQueryKey = (options?: Options<WebhooksListEndpointsData>) => createQueryKey('webhooksListEndpoints', options);
+export const webhooksListEndpointsQueryKey = (options?: Options<WebhooksListEndpointsData>) => createQueryKey('webhooksListEndpoints', options, false, ['Webhooks']);
 
 /**
  * List webhook endpoints
@@ -1615,7 +1776,7 @@ export const webhooksListEndpointsOptions = (options?: Options<WebhooksListEndpo
     queryKey: webhooksListEndpointsQueryKey(options)
 });
 
-export const webhooksListEndpointsInfiniteQueryKey = (options?: Options<WebhooksListEndpointsData>): QueryKey<Options<WebhooksListEndpointsData>> => createQueryKey('webhooksListEndpoints', options, true);
+export const webhooksListEndpointsInfiniteQueryKey = (options?: Options<WebhooksListEndpointsData>): QueryKey<Options<WebhooksListEndpointsData>> => createQueryKey('webhooksListEndpoints', options, true, ['Webhooks']);
 
 /**
  * List webhook endpoints
@@ -1692,7 +1853,7 @@ export const webhooksDeleteEndpointMutation = (options?: Partial<Options<Webhook
     return mutationOptions;
 };
 
-export const webhooksGetEndpointQueryKey = (options: Options<WebhooksGetEndpointData>) => createQueryKey('webhooksGetEndpoint', options);
+export const webhooksGetEndpointQueryKey = (options: Options<WebhooksGetEndpointData>) => createQueryKey('webhooksGetEndpoint', options, false, ['Webhooks']);
 
 /**
  * Retrieve a webhook endpoint
@@ -1758,7 +1919,7 @@ export const webhooksCreatePortalMutation = (options?: Partial<Options<WebhooksC
     return mutationOptions;
 };
 
-export const webhooksListEventTypesQueryKey = (options?: Options<WebhooksListEventTypesData>) => createQueryKey('webhooksListEventTypes', options);
+export const webhooksListEventTypesQueryKey = (options?: Options<WebhooksListEventTypesData>) => createQueryKey('webhooksListEventTypes', options, false, ['Webhooks']);
 
 /**
  * List webhook event types
@@ -1801,7 +1962,7 @@ export const webhooksPingMutation = (options?: Partial<Options<WebhooksPingData>
     return mutationOptions;
 };
 
-export const tokensListQueryKey = (options?: Options<TokensListData>) => createQueryKey('tokensList', options);
+export const tokensListQueryKey = (options?: Options<TokensListData>) => createQueryKey('tokensList', options, false, ['Tokens']);
 
 /**
  * List agent tokens
@@ -1823,7 +1984,7 @@ export const tokensListOptions = (options?: Options<TokensListData>) => queryOpt
     queryKey: tokensListQueryKey(options)
 });
 
-export const tokensListInfiniteQueryKey = (options?: Options<TokensListData>): QueryKey<Options<TokensListData>> => createQueryKey('tokensList', options, true);
+export const tokensListInfiniteQueryKey = (options?: Options<TokensListData>): QueryKey<Options<TokensListData>> => createQueryKey('tokensList', options, true, ['Tokens']);
 
 /**
  * List agent tokens
@@ -1881,7 +2042,7 @@ export const tokensMintMutation = (options?: Partial<Options<TokensMintData>>): 
     return mutationOptions;
 };
 
-export const tokensGetQueryKey = (options: Options<TokensGetData>) => createQueryKey('tokensGet', options);
+export const tokensGetQueryKey = (options: Options<TokensGetData>) => createQueryKey('tokensGet', options, false, ['Tokens']);
 
 /**
  * Retrieve an agent token
@@ -1924,7 +2085,7 @@ export const tokensRevokeMutation = (options?: Partial<Options<TokensRevokeData>
     return mutationOptions;
 };
 
-export const analyticsListPostsQueryKey = (options?: Options<AnalyticsListPostsData>) => createQueryKey('analyticsListPosts', options);
+export const analyticsListPostsQueryKey = (options?: Options<AnalyticsListPostsData>) => createQueryKey('analyticsListPosts', options, false, ['Analytics']);
 
 /**
  * List tracked posts
@@ -1950,7 +2111,7 @@ export const analyticsListPostsOptions = (options?: Options<AnalyticsListPostsDa
     queryKey: analyticsListPostsQueryKey(options)
 });
 
-export const analyticsListPostsInfiniteQueryKey = (options?: Options<AnalyticsListPostsData>): QueryKey<Options<AnalyticsListPostsData>> => createQueryKey('analyticsListPosts', options, true);
+export const analyticsListPostsInfiniteQueryKey = (options?: Options<AnalyticsListPostsData>): QueryKey<Options<AnalyticsListPostsData>> => createQueryKey('analyticsListPosts', options, true, ['Analytics']);
 
 /**
  * List tracked posts
@@ -1985,7 +2146,7 @@ export const analyticsListPostsInfiniteOptions = (options?: Options<AnalyticsLis
     queryKey: analyticsListPostsInfiniteQueryKey(options)
 });
 
-export const analyticsListPostHistoryQueryKey = (options: Options<AnalyticsListPostHistoryData>) => createQueryKey('analyticsListPostHistory', options);
+export const analyticsListPostHistoryQueryKey = (options: Options<AnalyticsListPostHistoryData>) => createQueryKey('analyticsListPostHistory', options, false, ['Analytics']);
 
 /**
  * List the history of a tracked post
@@ -2007,7 +2168,7 @@ export const analyticsListPostHistoryOptions = (options: Options<AnalyticsListPo
     queryKey: analyticsListPostHistoryQueryKey(options)
 });
 
-export const analyticsListPostHistoryInfiniteQueryKey = (options: Options<AnalyticsListPostHistoryData>): QueryKey<Options<AnalyticsListPostHistoryData>> => createQueryKey('analyticsListPostHistory', options, true);
+export const analyticsListPostHistoryInfiniteQueryKey = (options: Options<AnalyticsListPostHistoryData>): QueryKey<Options<AnalyticsListPostHistoryData>> => createQueryKey('analyticsListPostHistory', options, true, ['Analytics']);
 
 /**
  * List the history of a tracked post
@@ -2038,7 +2199,7 @@ export const analyticsListPostHistoryInfiniteOptions = (options: Options<Analyti
     queryKey: analyticsListPostHistoryInfiniteQueryKey(options)
 });
 
-export const analyticsGetDailyQueryKey = (options: Options<AnalyticsGetDailyData>) => createQueryKey('analyticsGetDaily', options);
+export const analyticsGetDailyQueryKey = (options: Options<AnalyticsGetDailyData>) => createQueryKey('analyticsGetDaily', options, false, ['Analytics']);
 
 /**
  * Retrieve daily analytics totals
@@ -2062,7 +2223,7 @@ export const analyticsGetDailyOptions = (options: Options<AnalyticsGetDailyData>
     queryKey: analyticsGetDailyQueryKey(options)
 });
 
-export const analyticsListConnectionHistoryQueryKey = (options: Options<AnalyticsListConnectionHistoryData>) => createQueryKey('analyticsListConnectionHistory', options);
+export const analyticsListConnectionHistoryQueryKey = (options: Options<AnalyticsListConnectionHistoryData>) => createQueryKey('analyticsListConnectionHistory', options, false, ['Analytics']);
 
 /**
  * List the daily history of a connection
@@ -2086,7 +2247,7 @@ export const analyticsListConnectionHistoryOptions = (options: Options<Analytics
     queryKey: analyticsListConnectionHistoryQueryKey(options)
 });
 
-export const analyticsListConnectionHistoryInfiniteQueryKey = (options: Options<AnalyticsListConnectionHistoryData>): QueryKey<Options<AnalyticsListConnectionHistoryData>> => createQueryKey('analyticsListConnectionHistory', options, true);
+export const analyticsListConnectionHistoryInfiniteQueryKey = (options: Options<AnalyticsListConnectionHistoryData>): QueryKey<Options<AnalyticsListConnectionHistoryData>> => createQueryKey('analyticsListConnectionHistory', options, true, ['Analytics']);
 
 /**
  * List the daily history of a connection
@@ -2119,7 +2280,7 @@ export const analyticsListConnectionHistoryInfiniteOptions = (options: Options<A
     queryKey: analyticsListConnectionHistoryInfiniteQueryKey(options)
 });
 
-export const operationsListQueryKey = (options?: Options<OperationsListData>) => createQueryKey('operationsList', options);
+export const operationsListQueryKey = (options?: Options<OperationsListData>) => createQueryKey('operationsList', options, false, ['Operations']);
 
 /**
  * List operations
@@ -2141,7 +2302,7 @@ export const operationsListOptions = (options?: Options<OperationsListData>) => 
     queryKey: operationsListQueryKey(options)
 });
 
-export const operationsListInfiniteQueryKey = (options?: Options<OperationsListData>): QueryKey<Options<OperationsListData>> => createQueryKey('operationsList', options, true);
+export const operationsListInfiniteQueryKey = (options?: Options<OperationsListData>): QueryKey<Options<OperationsListData>> => createQueryKey('operationsList', options, true, ['Operations']);
 
 /**
  * List operations
@@ -2172,7 +2333,7 @@ export const operationsListInfiniteOptions = (options?: Options<OperationsListDa
     queryKey: operationsListInfiniteQueryKey(options)
 });
 
-export const operationsGetQueryKey = (options: Options<OperationsGetData>) => createQueryKey('operationsGet', options);
+export const operationsGetQueryKey = (options: Options<OperationsGetData>) => createQueryKey('operationsGet', options, false, ['Operations']);
 
 /**
  * Retrieve an operation

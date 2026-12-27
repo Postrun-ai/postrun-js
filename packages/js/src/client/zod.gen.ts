@@ -45,6 +45,7 @@ export const zErrorCode = z.enum([
     'connection_discovery_failed',
     'link_expired',
     'link_used',
+    'link_full',
     'link_revoked',
     'human_check_failed',
     'connect_session_unavailable',
@@ -68,7 +69,6 @@ export const zErrorCode = z.enum([
     'variant_not_published',
     'unpublish_failed',
     'edit_failed',
-    'approval_not_required',
     'invalid_connection',
     'invalid_connection_platform',
     'duplicate_connection',
@@ -220,6 +220,9 @@ export const zErrorCode = z.enum([
     'connection_needs_reauth',
     'publish_interrupted',
     'publish_outcome_unknown',
+    'approval_rejected',
+    'approval_unanswered',
+    'approval_not_awaiting',
     'plan_limit_reached',
     'billing_required',
     'x_link_requires_paid_plan',
@@ -584,7 +587,6 @@ export const zProfile = z.object({
         z.number(),
         z.boolean()
     ])),
-    requires_approval: z.boolean(),
     created_at: z.iso.datetime({ offset: true }),
     updated_at: z.iso.datetime({ offset: true })
 });
@@ -607,7 +609,7 @@ export const zProfileScope = z.union([
 ]);
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `posts:approve`: approve or reject posts, and includes `posts:read`. `write` includes none of `delete`, `posts:publish` and `posts:approve`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `write` includes neither `delete` nor `posts:publish`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export const zTokenScopes = z.array(z.enum([
     'profiles:read',
@@ -620,7 +622,6 @@ export const zTokenScopes = z.array(z.enum([
     'posts:write',
     'posts:delete',
     'posts:publish',
-    'posts:approve',
     'media:read',
     'media:write',
     'media:delete'
@@ -644,15 +645,6 @@ export const zAgentToken = z.object({
     revoked_at: z.iso.datetime({ offset: true }).nullable(),
     created_at: z.iso.datetime({ offset: true })
 });
-
-/**
- * Where a post stands in approval. `pending`: waiting for a decision. `approved`: approved, so it can publish. `rejected`: rejected, so it does not publish.
- */
-export const zPostApprovalStatus = z.enum([
-    'pending',
-    'approved',
-    'rejected'
-]);
 
 /**
  * An error on a variant: why it failed, or what did not complete on a variant that is published.
@@ -799,7 +791,6 @@ export const zOperationDetail = z.object({
         'posts:write',
         'posts:delete',
         'posts:publish',
-        'posts:approve',
         'media:read',
         'media:write',
         'media:delete'
@@ -815,7 +806,6 @@ export const zOperationDetail = z.object({
         'posts:write',
         'posts:delete',
         'posts:publish',
-        'posts:approve',
         'media:read',
         'media:write',
         'media:delete'
@@ -829,6 +819,79 @@ export const zDeletedComment = z.object({
     object: z.literal('comment'),
     id: z.string(),
     deleted: z.boolean(),
+    dry_run: z.boolean()
+});
+
+/**
+ * Where a YouTube comment write is. `approval_required`: it waits for the channel owner to approve it. `approval_rejected`: the channel owner rejected it, and nothing changed on YouTube. A rejected comment write stays rejected. To try again, send a new comment request. `sending`: the owner approved it and Postrun is sending it to YouTube. `succeeded`: YouTube made the change. `failed`: YouTube did not confirm the change, and `error` says why.
+ */
+export const zCommentWriteStatus = z.enum([
+    'approval_required',
+    'approval_rejected',
+    'sending',
+    'succeeded',
+    'failed'
+]);
+
+/**
+ * What the comment write does. `create`: writes a comment, or a reply when `parent_id` is set. `edit`: changes the text of the comment `comment_id`. `delete`: deletes the comment `comment_id`.
+ */
+export const zCommentWriteAction = z.enum([
+    'create',
+    'edit',
+    'delete'
+]);
+
+/**
+ * The result of a request to withdraw a comment write.
+ */
+export const zWithdrawnCommentWrite = z.object({
+    id: z.string(),
+    object: z.literal('comment_write'),
+    deleted: z.boolean(),
+    dry_run: z.boolean()
+});
+
+/**
+ * The type of the item. `video`: a YouTube variant, whose `id` starts with `pv_`. `comment_write`: a comment write, whose `id` starts with `cw_`.
+ */
+export const zApprovalItemKind = z.enum(['video', 'comment_write']);
+
+/**
+ * The `status` of the item. `draft`: a YouTube video that nobody has asked to publish yet. Approving it ahead lets it go out as soon as you publish it. `approval_required`: the item waits for the channel owner. `approval_rejected`: the owner rejected the video. Putting it in a new approval link asks the owner again and makes it `approval_required`.
+ */
+export const zApprovalItemStatus = z.enum([
+    'draft',
+    'approval_required',
+    'approval_rejected'
+]);
+
+/**
+ * A YouTube video or comment write that the channel owner has not approved.
+ */
+export const zApprovalItem = z.object({
+    id: z.string(),
+    kind: zApprovalItemKind,
+    status: zApprovalItemStatus,
+    post_id: z.string(),
+    variant_id: z.string(),
+    profile_id: z.string(),
+    connection_id: z.string().nullable(),
+    schedule_at: z.iso.datetime({ offset: true }).nullable(),
+    error: zPostVariantError.nullable(),
+    created_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * A link to a page where a YouTube channel owner approves or rejects video uploads and comment writes before Postrun sends them to YouTube. An approved item goes out only if you asked to publish it.
+ */
+export const zApprovalLink = z.object({
+    object: z.literal('approval_link'),
+    id: z.string(),
+    connection_id: z.string(),
+    url: z.url(),
+    items: z.array(zApprovalItem),
+    created_at: z.iso.datetime({ offset: true }),
     dry_run: z.boolean()
 });
 
@@ -1276,7 +1339,9 @@ export const zRequestLog = z.object({
             'publishing',
             'partially_published',
             'published',
-            'failed'
+            'failed',
+            'approval_required',
+            'approval_not_met'
         ]),
         variants: z.array(z.object({
             variant_id: z.string(),
@@ -1294,7 +1359,10 @@ export const zRequestLog = z.object({
                 'scheduled',
                 'publishing',
                 'published',
-                'failed'
+                'failed',
+                'approval_required',
+                'approval_rejected',
+                'approval_unanswered'
             ]),
             platform_post_id: z.string().nullable(),
             permalink: z.string().nullable(),
@@ -1349,7 +1417,9 @@ export const zRequestLogSummary = z.object({
             'publishing',
             'partially_published',
             'published',
-            'failed'
+            'failed',
+            'approval_required',
+            'approval_not_met'
         ]),
         variants: z.array(z.object({
             variant_id: z.string(),
@@ -1367,7 +1437,10 @@ export const zRequestLogSummary = z.object({
                 'scheduled',
                 'publishing',
                 'published',
-                'failed'
+                'failed',
+                'approval_required',
+                'approval_rejected',
+                'approval_unanswered'
             ]),
             platform_post_id: z.string().nullable(),
             permalink: z.string().nullable(),
@@ -1662,7 +1735,7 @@ export const zInstagramPostSettings = z.object({
 });
 
 /**
- * The combined status of the post’s variants, set by Postrun. `publishing`: at least one variant is publishing. `published`: every variant is published. `partially_published`: at least one variant is published and at least one is not. `scheduled`, `failed` or `draft`: no variant is publishing or published, and the value is the first of the three that any variant has.
+ * The combined status of the post’s variants, set by Postrun. `publishing`: at least one variant is publishing. `published`: every variant is published. `partially_published`: at least one variant is published and at least one is not. Otherwise no variant is publishing or published, and the value is the first that applies: `approval_required` when a variant is `approval_required`, then `scheduled`, then `failed`, then `approval_not_met` when a variant is `approval_rejected` or `approval_unanswered`, else `draft`. For `approval_required`, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
 export const zPostStatus = z.enum([
     'draft',
@@ -1670,18 +1743,23 @@ export const zPostStatus = z.enum([
     'publishing',
     'partially_published',
     'published',
-    'failed'
+    'failed',
+    'approval_required',
+    'approval_not_met'
 ]);
 
 /**
- * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`, or once the post is approved. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why.
+ * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `approval_unanswered`: the channel owner did not approve the YouTube video before `schedule_at`, so it will not publish and never changes again.
  */
 export const zPostVariantStatus = z.enum([
     'draft',
     'scheduled',
     'publishing',
     'published',
-    'failed'
+    'failed',
+    'approval_required',
+    'approval_rejected',
+    'approval_unanswered'
 ]);
 
 /**
@@ -1753,6 +1831,61 @@ export const zCommentWriteResult = z.object({
     created_at: z.iso.datetime({ offset: true }),
     dry_run: z.boolean()
 });
+
+/**
+ * A comment create, edit or delete on a YouTube video. YouTube asks the channel owner to approve each one before it happens, so Postrun stores it until the owner answers through an approval link, then sends it.
+ */
+export const zCommentWrite = z.object({
+    object: z.literal('comment_write'),
+    id: z.string(),
+    post_id: z.string(),
+    variant_id: z.string(),
+    action: zCommentWriteAction,
+    comment_id: z.string().nullable(),
+    parent_id: z.string().nullable(),
+    text: z.string().nullable(),
+    status: zCommentWriteStatus,
+    approved_at: z.iso.datetime({ offset: true }).nullable(),
+    comment: zPostComment.nullable(),
+    error: zPostVariantError.nullable(),
+    created_at: z.iso.datetime({ offset: true })
+});
+
+/**
+ * The comment write that the request stored for the channel owner to approve. On a dry run, the comment write it would store.
+ */
+export const zStoredCommentWrite = z.object({
+    object: z.literal('comment_write'),
+    id: z.string(),
+    post_id: z.string(),
+    variant_id: z.string(),
+    action: zCommentWriteAction,
+    comment_id: z.string().nullable(),
+    parent_id: z.string().nullable(),
+    text: z.string().nullable(),
+    status: zCommentWriteStatus,
+    approved_at: z.iso.datetime({ offset: true }).nullable(),
+    comment: zPostComment.nullable(),
+    error: zPostVariantError.nullable(),
+    created_at: z.iso.datetime({ offset: true }),
+    dry_run: z.boolean()
+});
+
+/**
+ * A `comment` when the change happened on the platform. A `comment_write` on a YouTube variant, where the change waits for the channel owner to approve it.
+ */
+export const zCommentChangeResult = z.union([
+    zCommentWriteResult,
+    zStoredCommentWrite
+]);
+
+/**
+ * A deleted `comment` when the platform deleted it. A `comment_write` on a YouTube variant, where the delete waits for the channel owner to approve it.
+ */
+export const zCommentDeleteResult = z.union([
+    zDeletedComment,
+    zStoredCommentWrite
+]);
 
 /**
  * The status of the connection. `pending`: your user authorized the platform, and no platform account is chosen yet. `active`: a platform account is chosen and its authorization works. `needs_reauth`: the authorization for the platform account stopped working, and publishing through the connection fails.
@@ -1869,6 +2002,7 @@ export const zConnectStatus = z.object({
             'needs_attention'
         ]),
         connectable: z.boolean(),
+        account_limit_reached: z.boolean(),
         connection_id: z.string().nullable(),
         result: z.union([
             z.object({
@@ -1971,7 +2105,7 @@ export const zYouTubePlaylist = z.object({
 export const zYouTubeLicense = z.enum(['youtube', 'creativeCommon']);
 
 /**
- * The settings for a variant that publishes a video or a Short to YouTube.
+ * The settings for a variant that publishes a video or a Short to YouTube. YouTube needs the channel owner’s approval before the video publishes. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
 export const zYouTubePostSettings = z.object({
     title: z.string().max(1000).optional(),
@@ -2043,6 +2177,7 @@ export const zPostVariant = z.union([
         connection_id: z.string().nullable(),
         body: z.string().nullable(),
         status: zPostVariantStatus,
+        approved_at: z.iso.datetime({ offset: true }).nullable(),
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
@@ -2059,6 +2194,7 @@ export const zPostVariant = z.union([
         connection_id: z.string().nullable(),
         body: z.string().nullable(),
         status: zPostVariantStatus,
+        approved_at: z.iso.datetime({ offset: true }).nullable(),
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
@@ -2075,6 +2211,7 @@ export const zPostVariant = z.union([
         connection_id: z.string().nullable(),
         body: z.string().nullable(),
         status: zPostVariantStatus,
+        approved_at: z.iso.datetime({ offset: true }).nullable(),
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
@@ -2091,6 +2228,7 @@ export const zPostVariant = z.union([
         connection_id: z.string().nullable(),
         body: z.string().nullable(),
         status: zPostVariantStatus,
+        approved_at: z.iso.datetime({ offset: true }).nullable(),
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
@@ -2107,6 +2245,7 @@ export const zPostVariant = z.union([
         connection_id: z.string().nullable(),
         body: z.string().nullable(),
         status: zPostVariantStatus,
+        approved_at: z.iso.datetime({ offset: true }).nullable(),
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
@@ -2123,6 +2262,7 @@ export const zPostVariant = z.union([
         connection_id: z.string().nullable(),
         body: z.string().nullable(),
         status: zPostVariantStatus,
+        approved_at: z.iso.datetime({ offset: true }).nullable(),
         result: zPostVariantResult.nullable(),
         error: zPostVariantError.nullable(),
         warnings: z.array(zPostVariantError),
@@ -2146,7 +2286,9 @@ export const zPost = z.object({
         'publishing',
         'partially_published',
         'published',
-        'failed'
+        'failed',
+        'approval_required',
+        'approval_not_met'
     ]),
     schedule_at: z.iso.datetime({ offset: true }).nullable(),
     tags: z.array(z.string()),
@@ -2156,8 +2298,6 @@ export const zPost = z.object({
         z.number(),
         z.boolean()
     ])),
-    approval_status: zPostApprovalStatus.nullable(),
-    approval_decided_at: z.iso.datetime({ offset: true }).nullable(),
     variants: z.array(zPostVariant),
     created_at: z.iso.datetime({ offset: true }),
     updated_at: z.iso.datetime({ offset: true })
@@ -2177,7 +2317,9 @@ export const zPostWriteResult = z.object({
         'publishing',
         'partially_published',
         'published',
-        'failed'
+        'failed',
+        'approval_required',
+        'approval_not_met'
     ]),
     schedule_at: z.iso.datetime({ offset: true }).nullable(),
     tags: z.array(z.string()),
@@ -2187,8 +2329,6 @@ export const zPostWriteResult = z.object({
         z.number(),
         z.boolean()
     ])),
-    approval_status: zPostApprovalStatus.nullable(),
-    approval_decided_at: z.iso.datetime({ offset: true }).nullable(),
     variants: z.array(zPostVariant),
     created_at: z.iso.datetime({ offset: true }),
     updated_at: z.iso.datetime({ offset: true }),
@@ -2309,6 +2449,16 @@ export const zLinkBranding = z.object({
         privacy_url: z.url().max(2048).optional(),
         support_url: z.url().max(2048).optional()
     }).optional()
+});
+
+/**
+ * The items for the channel owner to approve, and how the hosted approval page looks.
+ */
+export const zCreateApprovalLinkBody = z.object({
+    item_ids: z.array(z.string()).min(1).max(50),
+    locale: z.string().max(35).optional().default('auto'),
+    branding: zLinkBranding.optional(),
+    dry_run: z.boolean().optional().default(false)
 });
 
 /**
@@ -2562,23 +2712,6 @@ export const zProfilesUpdatePath = z.object({
  */
 export const zProfilesUpdateResponse = zProfile;
 
-export const zProfilesSetRequiresApprovalBody = z.object({
-    requires_approval: z.boolean()
-});
-
-export const zProfilesSetRequiresApprovalHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
-});
-
-export const zProfilesSetRequiresApprovalPath = z.object({
-    id: z.string()
-});
-
-/**
- * Successful response.
- */
-export const zProfilesSetRequiresApprovalResponse = zProfile;
-
 export const zConnectionsListByProfilePath = z.object({
     id: z.string()
 });
@@ -2661,7 +2794,6 @@ export const zConnectionsConnectBody = z.object({
     platforms: z.array(zConnectablePlatform).min(1).max(6),
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
-    locale: z.string().max(35).optional().default('auto'),
     branding: zLinkBranding.optional(),
     allow_disconnect: z.boolean().optional().default(false)
 });
@@ -2678,7 +2810,6 @@ export const zConnectionsConnectResponse = zLink;
 export const zConnectionsReconnectBody = z.object({
     return_url: z.url().max(2048).optional(),
     ttl_seconds: z.int().gte(60).lte(604800).optional().default(600),
-    locale: z.string().max(35).optional().default('auto'),
     branding: zLinkBranding.optional(),
     allow_disconnect: z.boolean().optional().default(false)
 });
@@ -2762,6 +2893,23 @@ export const zLinksDisconnectPath = z.object({
  * Successful response.
  */
 export const zLinksDisconnectResponse = zConnectStatus;
+
+export const zLinksDiscardPendingBody = z.object({
+    connection_id: z.string()
+});
+
+export const zLinksDiscardPendingHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zLinksDiscardPendingPath = z.object({
+    id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zLinksDiscardPendingResponse = zConnectStatus;
 
 export const zMediaListQuery = z.object({
     limit: z.int().gte(1).lte(100).optional().default(20),
@@ -2917,7 +3065,6 @@ export const zMediaCreateUploadLinkBody = z.object({
     ])).optional(),
     ttl_seconds: z.int().gte(60).lte(86400).optional().default(3600),
     return_url: z.url().max(2048).optional(),
-    locale: z.string().max(35).optional().default('auto'),
     branding: zLinkBranding.optional()
 });
 
@@ -3130,7 +3277,6 @@ export const zPostsListQuery = z.object({
     scheduled_before: z.iso.datetime({ offset: true }).optional(),
     updated_after: z.iso.datetime({ offset: true }).optional(),
     status: z.array(zPostStatus).optional(),
-    approval_status: z.array(zPostApprovalStatus).optional(),
     platform: z.array(zPostPlatform).optional(),
     connection_id: z.string().optional(),
     tag: z.string().max(100).optional(),
@@ -3254,6 +3400,29 @@ export const zPostsUnpublishPath = z.object({
  */
 export const zPostsUnpublishResponse = zPostWriteResult;
 
+export const zPostsDeleteVariantHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsDeleteVariantPath = z.object({
+    id: z.string(),
+    variant_id: z.string()
+});
+
+export const zPostsDeleteVariantQuery = z.object({
+    dry_run: z.boolean().optional().default(false)
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsDeleteVariantResponse = z.object({
+    id: z.string(),
+    object: z.literal('post_variant'),
+    deleted: z.boolean(),
+    dry_run: z.boolean()
+});
+
 export const zPostsEditVariantBody = z.object({
     body: z.string().max(100000).optional(),
     settings: z.object({
@@ -3269,8 +3438,14 @@ export const zPostsEditVariantBody = z.object({
         public_stats_viewable: z.boolean().optional(),
         default_language: z.string().optional(),
         default_audio_language: z.string().optional(),
-        recording_date: z.iso.datetime({ offset: true }).optional()
+        recording_date: z.iso.datetime({ offset: true }).optional(),
+        notify_subscribers: z.boolean().optional(),
+        first_comment: z.string().min(1).optional(),
+        playlist_ids: z.array(z.string().min(1)).min(1).max(50).optional(),
+        captions: z.array(zYouTubeCaptionTrack).min(1).max(10).optional()
     }).optional(),
+    connection_id: z.string().optional(),
+    media: z.array(zPostVariantMediaInput).optional(),
     dry_run: z.boolean().optional().default(false)
 });
 
@@ -3287,40 +3462,6 @@ export const zPostsEditVariantPath = z.object({
  * Successful response.
  */
 export const zPostsEditVariantResponse = zPostWriteResult;
-
-export const zPostsApproveBody = z.object({
-    dry_run: z.boolean().optional().default(false)
-});
-
-export const zPostsApproveHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
-});
-
-export const zPostsApprovePath = z.object({
-    id: z.string()
-});
-
-/**
- * Successful response.
- */
-export const zPostsApproveResponse = zPostWriteResult;
-
-export const zPostsRejectBody = z.object({
-    dry_run: z.boolean().optional().default(false)
-});
-
-export const zPostsRejectHeaders = z.object({
-    'Idempotency-Key': z.string().min(1).max(255).optional()
-});
-
-export const zPostsRejectPath = z.object({
-    id: z.string()
-});
-
-/**
- * Successful response.
- */
-export const zPostsRejectResponse = zPostWriteResult;
 
 export const zPostsValidateBody = z.object({
     profile_id: z.string(),
@@ -3391,7 +3532,7 @@ export const zPostsCreateCommentPath = z.object({
 /**
  * Successful response.
  */
-export const zPostsCreateCommentResponse = zCommentWriteResult;
+export const zPostsCreateCommentResponse = zCommentChangeResult;
 
 export const zPostsDeleteCommentHeaders = z.object({
     'Idempotency-Key': z.string().min(1).max(255).optional()
@@ -3410,7 +3551,7 @@ export const zPostsDeleteCommentQuery = z.object({
 /**
  * Successful response.
  */
-export const zPostsDeleteCommentResponse = zDeletedComment;
+export const zPostsDeleteCommentResponse = zCommentDeleteResult;
 
 export const zPostsUpdateCommentBody = z.object({
     text: z.string().min(1).optional(),
@@ -3431,7 +3572,91 @@ export const zPostsUpdateCommentPath = z.object({
 /**
  * Successful response.
  */
-export const zPostsUpdateCommentResponse = zCommentWriteResult;
+export const zPostsUpdateCommentResponse = zCommentChangeResult;
+
+export const zPostsListCommentWritesPath = z.object({
+    id: z.string(),
+    variant_id: z.string()
+});
+
+export const zPostsListCommentWritesQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
+    status: zCommentWriteStatus.optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsListCommentWritesResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zCommentWrite),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
+
+export const zPostsWithdrawCommentWriteHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+export const zPostsWithdrawCommentWritePath = z.object({
+    id: z.string(),
+    variant_id: z.string(),
+    write_id: z.string()
+});
+
+export const zPostsWithdrawCommentWriteQuery = z.object({
+    dry_run: z.boolean().optional().default(false)
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsWithdrawCommentWriteResponse = zWithdrawnCommentWrite;
+
+export const zPostsGetCommentWritePath = z.object({
+    id: z.string(),
+    variant_id: z.string(),
+    write_id: z.string()
+});
+
+/**
+ * Successful response.
+ */
+export const zPostsGetCommentWriteResponse = zCommentWrite;
+
+export const zApprovalLinksCreateBody = zCreateApprovalLinkBody;
+
+export const zApprovalLinksCreateHeaders = z.object({
+    'Idempotency-Key': z.string().min(1).max(255).optional()
+});
+
+/**
+ * Successful response.
+ */
+export const zApprovalLinksCreateResponse = zApprovalLink;
+
+export const zApprovalLinksListItemsQuery = z.object({
+    limit: z.int().gte(1).lte(100).optional().default(20),
+    offset: z.int().gte(0).lte(9007199254740991).optional().default(0),
+    profile_id: z.string().optional(),
+    connection_id: z.string().optional(),
+    status: z.array(zApprovalItemStatus).optional().default(['approval_required'])
+});
+
+/**
+ * Successful response.
+ */
+export const zApprovalLinksListItemsResponse = z.object({
+    object: z.literal('list'),
+    data: z.array(zApprovalItem),
+    total: z.int().gte(-9007199254740991).lte(9007199254740991),
+    limit: z.int().gte(-9007199254740991).lte(9007199254740991),
+    offset: z.int().gte(-9007199254740991).lte(9007199254740991),
+    has_more: z.boolean()
+});
 
 export const zTiktokCreatorInfoPath = z.object({
     id: z.string()
@@ -3586,11 +3811,9 @@ export const zWebhooksCreateEndpointBody = z.object({
         'post.failed',
         'post.completed',
         'post.platform_status_changed',
-        'post.approval_requested',
         'post.approved',
         'post.rejected',
-        'post.approved_late',
-        'post.approval_overdue',
+        'comment_write.completed',
         'connection.needs_reauth',
         'connection.restored',
         'connection.deleted'
@@ -3660,11 +3883,9 @@ export const zWebhooksUpdateEndpointBody = z.object({
         'post.failed',
         'post.completed',
         'post.platform_status_changed',
-        'post.approval_requested',
         'post.approved',
         'post.rejected',
-        'post.approved_late',
-        'post.approval_overdue',
+        'comment_write.completed',
         'connection.needs_reauth',
         'connection.restored',
         'connection.deleted'

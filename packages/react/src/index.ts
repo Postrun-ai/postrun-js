@@ -8,7 +8,9 @@
  *   media        useMediaUpload · useMedia · useMediaList · useMediaInfinite · useUpdateMedia · useDeleteMedia
  *   posts        usePosts · usePostsInfinite · useCalendar · usePost · useCreate/Update/DeletePost ·
  *                useEditPostVariant · useUnpublishPostVariant
- *   comments     useComments · useCreate/Update/DeleteComment
+ *   comments     useComments · useCreate/Update/DeleteComment ·
+ *                useCommentWrites · useCommentWrite · useWithdrawCommentWrite
+ *   approvals    useApprovalItems · useCreateApprovalLink · useAskChannelOwner
  *
  * `*Infinite` hooks paginate (load-more); calendar/post hooks poll live while a
  * post is publishing. Composite UI (composer, calendar grid) is yours to build.
@@ -80,8 +82,18 @@ export {
   useCreateComment,
   useUpdateComment,
   useDeleteComment,
+  useCommentWrites,
+  useCommentWrite,
+  useWithdrawCommentWrite,
   isOwnComment,
 } from './comments';
+export {
+  useApprovalItems,
+  useCreateApprovalLink,
+  useAskChannelOwner,
+} from './approvals';
+export type { ApprovalItemsQuery, AskChannelOwnerInput } from './approvals';
+export type { ApprovalPopupResult } from '@postrun/js';
 export type { CommentsTarget } from './keys';
 export { useTikTokCreatorInfo } from './tiktok';
 export type { TikTokCreatorInfo } from './tiktok';

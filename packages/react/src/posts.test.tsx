@@ -88,14 +88,13 @@ test('useCalendar forwards the date range + multi-status filters to the request'
   expect(url.searchParams.getAll('status')).toEqual(['scheduled', 'failed']);
 });
 
-test('useCalendar forwards the channel, approval, tag and sort filters', async () => {
+test('useCalendar forwards the channel, tag and sort filters', async () => {
   const calls = recordFetch(LIST);
   renderHook(
     () =>
       useCalendar({
         platform: ['x', 'linkedin'],
         connection_id: 'conn_1',
-        approval_status: ['pending'],
         tag: 'launch',
         sort: 'schedule_at',
         order: 'asc',
@@ -107,7 +106,6 @@ test('useCalendar forwards the channel, approval, tag and sort filters', async (
   const url = new URL(calls[0]!.url);
   expect(url.searchParams.getAll('platform')).toEqual(['x', 'linkedin']);
   expect(url.searchParams.get('connection_id')).toBe('conn_1');
-  expect(url.searchParams.getAll('approval_status')).toEqual(['pending']);
   expect(url.searchParams.get('tag')).toBe('launch');
   expect(url.searchParams.get('sort')).toBe('schedule_at');
   expect(url.searchParams.get('order')).toBe('asc');

@@ -3,14 +3,16 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import type { PostComment } from '@postrun/js';
+import type { PostComment, StoredCommentWrite } from '@postrun/js';
 
 import {
   isOwnComment,
+  useCommentWrites,
   useComments,
   useCreateComment,
   useDeleteComment,
   useUpdateComment,
+  useWithdrawCommentWrite,
 } from './comments';
 import { PostrunProvider } from './context';
 import { testWrapper } from './test-utils';
@@ -478,6 +480,97 @@ test('hiding again after a lost hide and an unhide is a new request', async () =
     (call) => call.headers.get('Idempotency-Key') ?? [],
   );
   expect(new Set(keys).size).toBe(keys.length);
+});
+
+function commentWrite(
+  action: StoredCommentWrite['action'],
+  commentId: string | null = null,
+): StoredCommentWrite {
+  return {
+    object: 'comment_write',
+    id: `cw_${action}`,
+    post_id: TARGET.postId,
+    variant_id: TARGET.variantId,
+    action,
+    comment_id: commentId,
+    parent_id: null,
+    text: action === 'delete' ? null : 'new',
+    status: 'approval_required',
+    approved_at: null,
+    comment: null,
+    error: null,
+    created_at: '2026-12-27T09:00:00.000Z',
+    dry_run: false,
+  };
+}
+
+test('YouTube: a comment write changes no listed comment and refetches the waiting writes', async () => {
+  const { reads } = serve(
+    { post: [comment('a')] },
+    () => commentWrite('create'),
+    () => commentWrite('edit', 'a'),
+    () => commentWrite('delete', 'a'),
+  );
+  const wrapper = testWrapper();
+  const { result } = renderComments(undefined, wrapper);
+  renderHook(() => useCommentWrites(TARGET), { wrapper });
+  const writeReads = () =>
+    reads.filter(({ pathname }) => pathname.endsWith('/comment-writes')).length;
+  await waitFor(() => expect(ids(result.current.comments)).toEqual(['a']));
+  await waitFor(() => expect(writeReads()).toBe(1));
+
+  const writes: (() => Promise<{ object: string }>)[] = [
+    () => result.current.create.mutateAsync({ text: 'new' }),
+    () => result.current.update.mutateAsync({ commentId: 'a', text: 'new' }),
+    () => result.current.remove.mutateAsync('a'),
+  ];
+  for (const [index, write] of writes.entries()) {
+    const written = await act(write);
+    expect(written.object).toBe('comment_write');
+    await act(settle);
+    expect(result.current.comments.items).toEqual([comment('a')]);
+    expect(writeReads()).toBe(index + 2);
+  }
+});
+
+test('withdrawing a comment write refetches the waiting writes', async () => {
+  const reads: URL[] = [];
+  const writes: Request[] = [];
+  vi.stubGlobal(
+    'fetch',
+    vi.fn(async (request: Request) => {
+      if (request.method === 'GET') {
+        reads.push(new URL(request.url));
+        return json({ object: 'list', data: [], total: 0, has_more: false });
+      }
+      writes.push(request);
+      return json({
+        object: 'comment_write',
+        id: 'cw_1',
+        deleted: true,
+        dry_run: false,
+      });
+    }),
+  );
+  const { result } = renderHook(
+    () => ({
+      writes: useCommentWrites(TARGET, { status: 'approval_required' }),
+      withdraw: useWithdrawCommentWrite(TARGET),
+    }),
+    { wrapper: testWrapper() },
+  );
+  await waitFor(() => expect(result.current.writes.isSuccess).toBe(true));
+
+  await act(() => result.current.withdraw.mutateAsync('cw_1'));
+
+  expect(reads[0]?.pathname).toMatch(
+    /\/posts\/post_1\/variants\/pv_1\/comment-writes$/,
+  );
+  expect(reads[0]?.searchParams.get('status')).toBe('approval_required');
+  expect(writes[0]?.method).toBe('DELETE');
+  expect(new URL(writes[0]!.url).pathname).toMatch(/\/comment-writes\/cw_1$/);
+  expect(writes[0]?.headers.get('Idempotency-Key')).toBeTruthy();
+  await waitFor(() => expect(reads).toHaveLength(2));
 });
 
 test('isOwnComment reads ownership from the supported actions', () => {

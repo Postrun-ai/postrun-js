@@ -18,6 +18,12 @@ import type { PostVariant, PostVariantError } from './client/types.gen';
  * - `failed`: it did not publish, and `error` says why. `onPlatform` is true
  *   when the platform accepted the post and then rejected it or could not
  *   process it.
+ * - `approval_required`: a YouTube video waits for the channel owner to
+ *   approve it.
+ * - `approval_rejected`: the channel owner rejected the YouTube video, and
+ *   `error` says why. A new approval link asks the owner again.
+ * - `approval_unanswered`: the channel owner did not approve the YouTube video
+ *   before `schedule_at`, so it will not publish.
  */
 export type PostVariantPhase =
   | { kind: 'waiting' }
@@ -27,7 +33,10 @@ export type PostVariantPhase =
   | { kind: 'unknown' }
   | { kind: 'deleted' }
   | { kind: 'removed' }
-  | { kind: 'failed'; error: PostVariantError | null; onPlatform: boolean };
+  | { kind: 'failed'; error: PostVariantError | null; onPlatform: boolean }
+  | { kind: 'approval_required' }
+  | { kind: 'approval_rejected'; error: PostVariantError | null }
+  | { kind: 'approval_unanswered'; error: PostVariantError | null };
 
 /** The {@link PostVariantPhase} of a variant on a returned post. */
 export function variantPhase(
@@ -41,6 +50,11 @@ export function variantPhase(
       return { kind: 'waiting' };
     case 'publishing':
       return { kind: 'publishing' };
+    case 'approval_required':
+      return { kind: 'approval_required' };
+    case 'approval_rejected':
+    case 'approval_unanswered':
+      return { kind: variant.status, error: variant.error };
     case 'failed':
       return {
         kind: 'failed',

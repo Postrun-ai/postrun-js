@@ -34,8 +34,8 @@ import type {
 } from '@postrun/js';
 
 /**
- * The calendar/queue filter surface — a date window over `schedule_at`, status
- * and approval multi-selects, a channel (`platform` or `connection_id`), a
+ * The calendar/queue filter surface — a date window over `schedule_at`, a
+ * status multi-select, a channel (`platform` or `connection_id`), a
  * `tag`, and the `sort`/`order`, scoped to an optional profile. Picked straight
  * from the generated `ListPostsQuery` contract (no hand-typed shapes), so it
  * can never drift from the API. Pagination still rides through via `usePosts`.
@@ -46,7 +46,6 @@ export type CalendarFilters = Pick<
   | 'scheduled_after'
   | 'scheduled_before'
   | 'status'
-  | 'approval_status'
   | 'platform'
   | 'connection_id'
   | 'tag'
@@ -396,7 +395,9 @@ function variantWriteCallbacks(queryClient: QueryClient, postId: string) {
  * Change a published variant of a post on its platform, such as a YouTube
  * video's title, description or visibility (`PATCH
  * /v1/posts/{id}/variants/{variant_id}`). Check `supported_actions` includes
- * `edit` first.
+ * `edit` first. A YouTube video that waits for the channel owner
+ * (`approval_required` or `approval_rejected`) is changed in Postrun before it
+ * goes out.
  *
  * Call `mutate` again with the same input to retry safely: a try that got no
  * final answer is retried with the same `Idempotency-Key`. On success the

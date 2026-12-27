@@ -72,6 +72,9 @@ export type { FieldPath } from './field-path';
 export { variantPhase } from './variant-phase';
 export type { PostVariantPhase } from './variant-phase';
 
+export { openApprovalPopup } from './approval-popup';
+export type { ApprovalPopupResult } from './approval-popup';
+
 export { UploadError, uploadFile } from './upload';
 export type { UploadFileOptions, MultipartSession } from './upload';
 

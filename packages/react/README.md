@@ -44,7 +44,11 @@ calls `getToken` to supply it. The secret key never touches the browser.
 `useCreatePost` · `useUpdatePost` · `useDeletePost` ·
 `useEditPostVariant` · `useUnpublishPostVariant` (change or delete a published
 variant on its platform) ·
-`useComments` · `useCreateComment` · `useUpdateComment` · `useDeleteComment` (comments on a published Facebook Page or Instagram post)
+`useComments` · `useCreateComment` · `useUpdateComment` · `useDeleteComment` (comments on a published Facebook Page, Instagram or YouTube post) ·
+`useCommentWrites` · `useCommentWrite` · `useWithdrawCommentWrite` (YouTube comment changes that wait for the channel owner)
+
+**Approvals** — `useApprovalItems` · `useCreateApprovalLink` · `useAskChannelOwner`
+(open the approval link in a popup and get the owner's decision)
 
 Lists paginate with the `*Infinite` hooks — a clean append-style surface
 (`{ items, loadMore, hasMore, isLoading, isLoadingMore, total }`). The
@@ -156,6 +160,51 @@ Set `prepareOnMount={false}` and call `prepare()` on the button's intent
   }
 </Connect>
 ```
+
+## Ask the YouTube channel owner
+
+YouTube asks the channel owner to approve each video upload and each comment
+change before it happens. A waiting video has `status` `approval_required`. A
+comment create, edit or delete on a YouTube video returns a comment write
+(`object` `comment_write`, `status` `approval_required`) instead of the comment,
+so `useCreateComment`, `useUpdateComment` and `useDeleteComment` leave the
+comment list as it is until the owner approves and YouTube makes the change.
+
+`useAskChannelOwner` creates an approval link for the items and opens it in a
+popup, where the owner signs in with Google and approves or rejects them:
+
+```tsx
+import { useApprovalItems, useAskChannelOwner } from '@postrun/react';
+
+function AskOwner({ connectionId }: { connectionId: string }) {
+  const items = useApprovalItems({ connection_id: connectionId });
+  const owner = useAskChannelOwner();
+  const ids = items.data?.data.map(({ id }) => id) ?? [];
+
+  return (
+    <>
+      {/* `ask` MUST be called directly in the click: it opens the popup at once. */}
+      <button
+        onClick={() => owner.ask({ item_ids: ids })}
+        disabled={ids.length === 0 || owner.isPending}
+      >
+        Ask the channel owner
+      </button>
+      {owner.data?.status === 'decided' && <p>The owner answered.</p>}
+      {owner.error && <p>{owner.error.message}</p>}
+    </>
+  );
+}
+```
+
+All items of one link must be on the same YouTube connection, 50 at most.
+`data` is `{ status: 'decided', message }` with the owner's first decision (an
+`ApprovalLinkMessage`: `decision` and each item's `outcome` and `status`), or
+`{ status: 'cancelled' }` when the popup closed, or the browser blocked it,
+before a decision. Either way, posts, comments, comment writes and approval
+items refetch. Items the owner did not answer keep waiting in
+`useApprovalItems`. To send the link some other way, create it with
+`useCreateApprovalLink` and give the owner its `url`.
 
 ## Post previews
 

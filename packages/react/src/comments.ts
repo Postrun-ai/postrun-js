@@ -11,13 +11,24 @@ import {
   postsDeleteComment,
   postsListComments,
   postsUpdateComment,
+  postsWithdrawCommentWrite,
 } from '@postrun/js';
-import type { PostComment, PostCommentList } from '@postrun/js';
+import type {
+  PostComment,
+  PostCommentList,
+  PostsListCommentWritesData,
+} from '@postrun/js';
+import {
+  postsGetCommentWriteOptions,
+  postsListCommentWritesOptions,
+} from '@postrun/js/query';
 
+import { refreshApprovals } from './approvals';
 import { usePostrun } from './context';
 import { loadNextPage } from './infinite-list';
 import { commentKeys } from './keys';
 import type { CommentsTarget } from './keys';
+import { usePostrunQuery } from './query';
 import { useRequestKey } from './request-key';
 
 type CommentPages = InfiniteData<PostCommentList, string | null>;
@@ -165,6 +176,12 @@ export function useComments(
  * Comment on a published post variant, or reply to a comment with `parentId`.
  * The new comment goes first in its cached list. Call `mutate` again with the
  * same input to retry safely, as in {@link useEditPostVariant}.
+ *
+ * On a YouTube video, `data` is a comment write (`object` `comment_write`) that
+ * waits for the channel owner, not a comment: nothing is added to the list
+ * until the owner approves it and YouTube makes the change. Ask the owner with
+ * `useAskChannelOwner`, and show the waiting writes with {@link useCommentWrites}.
+ * The same holds for {@link useUpdateComment} and {@link useDeleteComment}.
  */
 export function useCreateComment(target: CommentsTarget) {
   const { client, queryClient } = usePostrun();
@@ -181,8 +198,11 @@ export function useCreateComment(target: CommentsTarget) {
           });
           return data;
         }),
-      onSuccess: ({ dry_run: _dryRun, ...comment }) =>
-        addCached(queryClient, target, comment),
+      onSuccess: (result) => {
+        if (result.object === 'comment_write') return refreshApprovals(queryClient);
+        const { dry_run: _dryRun, ...comment } = result;
+        return addCached(queryClient, target, comment);
+      },
       ...rereadOnError(queryClient, target),
     },
     queryClient,
@@ -216,12 +236,15 @@ export function useUpdateComment(target: CommentsTarget) {
         });
         return data;
       },
-      onSuccess: ({ dry_run: _dryRun, ...updated }) =>
-        changeCached(queryClient, target, (comments) =>
+      onSuccess: (result) => {
+        if (result.object === 'comment_write') return refreshApprovals(queryClient);
+        const { dry_run: _dryRun, ...updated } = result;
+        return changeCached(queryClient, target, (comments) =>
           comments.map((comment) =>
             comment.id === updated.id ? updated : comment,
           ),
-        ),
+        );
+      },
       ...rereadOnError(queryClient, target),
     },
     queryClient,
@@ -251,7 +274,9 @@ export function useDeleteComment(target: CommentsTarget) {
           });
           return data;
         }),
-      onSuccess: ({ id }) => {
+      onSuccess: (result) => {
+        if (result.object === 'comment_write') return refreshApprovals(queryClient);
+        const { id } = result;
         const deleted = findCached(queryClient, target, id);
         const uncount = countReply(deleted?.parent_id ?? null, -1);
         return changeCached(queryClient, target, (comments) =>
@@ -259,6 +284,67 @@ export function useDeleteComment(target: CommentsTarget) {
         );
       },
       ...rereadOnError(queryClient, target),
+    },
+    queryClient,
+  );
+}
+
+/**
+ * List the comment creates, edits and deletes on a YouTube variant, newest
+ * first, with their `status`. Pass `status` to narrow it, such as
+ * `approval_required` for the writes that wait for the channel owner.
+ */
+export function useCommentWrites(
+  target: CommentsTarget,
+  query?: PostsListCommentWritesData['query'],
+) {
+  return usePostrunQuery((client) =>
+    postsListCommentWritesOptions({
+      client,
+      path: { id: target.postId, variant_id: target.variantId },
+      query,
+    }),
+  );
+}
+
+/** Retrieve one comment write by id. Disabled until an id is provided. */
+export function useCommentWrite(target: CommentsTarget, writeId: string) {
+  return usePostrunQuery((client) => ({
+    ...postsGetCommentWriteOptions({
+      client,
+      path: {
+        id: target.postId,
+        variant_id: target.variantId,
+        write_id: writeId,
+      },
+    }),
+    enabled: Boolean(writeId),
+  }));
+}
+
+/**
+ * Withdraw a comment write that still waits for the channel owner, by id, so
+ * it never happens. Retries work as in {@link useCreateComment}.
+ */
+export function useWithdrawCommentWrite(target: CommentsTarget) {
+  const { client, queryClient } = usePostrun();
+  const send = useRequestKey();
+  return useMutation(
+    {
+      mutationFn: (writeId: string) =>
+        send([target, 'withdraw', writeId], async (key) => {
+          const { data } = await postsWithdrawCommentWrite({
+            client,
+            path: {
+              id: target.postId,
+              variant_id: target.variantId,
+              write_id: writeId,
+            },
+            headers: { 'Idempotency-Key': key },
+          });
+          return data;
+        }),
+      onSuccess: () => refreshApprovals(queryClient),
     },
     queryClient,
   );

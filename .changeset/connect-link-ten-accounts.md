@@ -1,6 +1,6 @@
 ---
-"@postrun/js": major
-"@postrun/react": major
+"@postrun/js": minor
+"@postrun/react": minor
 ---
 
 A connect link connects up to 10 new accounts on each platform, and the approval popup is gone.

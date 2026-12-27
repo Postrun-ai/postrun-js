@@ -40,7 +40,7 @@ jobs:
       # A pull request opened with GITHUB_TOKEN starts no workflow, but workflow_dispatch does:
       # https://docs.github.com/en/actions/concepts/security/github_token#when-github_token-triggers-workflow-runs
       - name: Run CI on the version pull request
-        if: steps.changesets.outputs.hasChangesets == 'true'
+        if: steps.changesets.outputs.pullRequestNumber != ''
         run: gh workflow run ci.yml --ref changeset-release/main
         env:
           GH_TOKEN: ${{ github.token }}

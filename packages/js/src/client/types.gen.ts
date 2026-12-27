@@ -2153,13 +2153,9 @@ export type ApprovalLink = {
      */
     connection_id: string;
     /**
-     * The URL of Postrun's hosted approval page. Give it to the channel owner, as a link or in a popup. The page shows the items only after the owner signs in with Google as the channel. It does not expire.
+     * The URL of Postrun's hosted approval page. Give it to the channel owner. The page shows the items only after the owner signs in with Google as the channel. It does not expire.
      */
     url: string;
-    /**
-     * The origin that receives a message from the page after each decision. null when you did not send one.
-     */
-    opener_origin: string | null;
     /**
      * The items of the link, in the order you sent them, as the channel owner finds them.
      */
@@ -2215,41 +2211,6 @@ export type ApprovalItem = {
 };
 
 /**
- * The message that the hosted approval page posts to the window that opened it, once for each decision of the channel owner. The page posts it only to the link’s `opener_origin`, and only while that window is open. Check `event.origin` and `source` before you use it.
- */
-export type ApprovalLinkMessage = {
-    /**
-     * Always `postrun:approval`.
-     */
-    source: 'postrun:approval';
-    /**
-     * The ID of the approval link.
-     */
-    approval_link_id: string;
-    /**
-     * What the channel owner chose. `approve`: approve the items. `reject`: reject the items.
-     */
-    decision: 'approve' | 'reject';
-    /**
-     * The items the owner chose in this decision, each with its result. Items the owner did not choose keep waiting and are in a later message, when the owner answers them.
-     */
-    items: Array<{
-        /**
-         * The ID of the item, from `item_ids` of the approval link.
-         */
-        id: string;
-        /**
-         * What the decision did to the item. `approved`: the owner approved it. `rejected`: the owner rejected it. `not_awaiting`: the item no longer waited for the owner, so nothing changed. `too_late`: the post’s `schedule_at` had passed, so nothing changed. `not_in_link`: the item is no longer on the link’s YouTube connection, so nothing changed.
-         */
-        outcome: 'approved' | 'rejected' | 'not_awaiting' | 'too_late' | 'not_in_link';
-        /**
-         * The `status` of the variant or comment write after the decision. null when the item no longer exists.
-         */
-        status: PostVariantStatus | CommentWriteStatus | null;
-    }>;
-};
-
-/**
  * The items for the channel owner to approve, and how the hosted approval page looks.
  */
 export type CreateApprovalLinkBody = {
@@ -2257,10 +2218,6 @@ export type CreateApprovalLinkBody = {
      * The IDs of the items for the channel owner to answer, from 1 to 50. Each is a YouTube variant that is not approved yet, with `status` `draft`, `approval_required` or `approval_rejected`, or a comment write with `status` `approval_required`. Send each item once. All items must be on the same YouTube connection, because one owner signs in for one channel. A scheduled video must be before its `schedule_at`. A rejected video in a new link becomes `approval_required` again, and a rejected `draft` loses its `error`.
      */
     item_ids: Array<string>;
-    /**
-     * The origin of your page that opens the approval link in a popup, such as `https://app.example.com`. After each decision of the channel owner, the hosted page posts one `ApprovalLinkMessage` to the window that opened it: `{ source: "postrun:approval", approval_link_id, decision, items: [{ id, outcome, status }] }`. It posts only to this origin, and only while that window is open. Omit it and the page posts no message.
-     */
-    opener_origin?: string;
     /**
      * The language of the hosted page: `auto`, or a BCP 47 language tag such as `fr-CA`. `auto` follows your user's browser. The page shows English when it does not support the language.
      */

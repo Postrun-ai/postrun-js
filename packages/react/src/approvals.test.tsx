@@ -1,13 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
-import { afterEach, beforeEach, expect, test, vi } from 'vitest';
+import { afterEach, expect, test, vi } from 'vitest';
 
-import type { ApprovalLink, ApprovalLinkMessage } from '@postrun/js';
+import type { ApprovalLink } from '@postrun/js';
 
-import {
-  useApprovalItems,
-  useAskChannelOwner,
-  useCreateApprovalLink,
-} from './approvals';
+import { useApprovalItems, useCreateApprovalLink } from './approvals';
 import { testWrapper } from './test-utils';
 
 const LINK: ApprovalLink = {
@@ -15,24 +11,12 @@ const LINK: ApprovalLink = {
   id: 'apl_1',
   connection_id: 'conn_1',
   url: 'https://postrun.ai/approve/apl_1',
-  opener_origin: 'http://localhost:3000',
   items: [],
   created_at: '2026-12-27T09:00:00.000Z',
   dry_run: false,
 };
 
-const MESSAGE: ApprovalLinkMessage = {
-  source: 'postrun:approval',
-  approval_link_id: 'apl_1',
-  decision: 'approve',
-  items: [{ id: 'pv_1', outcome: 'approved', status: 'scheduled' }],
-};
-
 const ITEMS = { object: 'list', data: [], total: 0, has_more: false };
-
-type FakePopup = { closed: boolean; location: { href: string }; close: () => void };
-let popup: FakePopup;
-let open: ReturnType<typeof vi.fn>;
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -40,107 +24,21 @@ const json = (body: unknown, status = 200) =>
     headers: { 'content-type': 'application/json' },
   });
 
-function serve(createLink: () => Response = () => json(LINK, 201)) {
+function serve() {
   const reads: URL[] = [];
-  const writes: Request[] = [];
   vi.stubGlobal(
     'fetch',
     vi.fn(async (request: Request) => {
-      if (request.method === 'GET') {
-        reads.push(new URL(request.url));
-        return json(ITEMS);
-      }
-      writes.push(request.clone());
-      return createLink();
+      if (request.method !== 'GET') return json(LINK, 201);
+      reads.push(new URL(request.url));
+      return json(ITEMS);
     }),
   );
-  return { reads, writes };
+  return { reads };
 }
-
-function decide(data: unknown, origin = 'https://postrun.ai') {
-  const event = new MessageEvent('message', { data, origin });
-  Object.defineProperty(event, 'source', { value: popup });
-  window.dispatchEvent(event);
-}
-
-beforeEach(() => {
-  popup = {
-    closed: false,
-    location: { href: '' },
-    close: vi.fn(() => {
-      popup.closed = true;
-    }),
-  };
-  open = vi.fn(() => popup);
-  vi.spyOn(window, 'open').mockImplementation(open);
-});
 
 afterEach(() => {
-  vi.restoreAllMocks();
   vi.unstubAllGlobals();
-});
-
-function renderAsk() {
-  return renderHook(
-    () => ({ owner: useAskChannelOwner(), items: useApprovalItems() }),
-    { wrapper: testWrapper() },
-  );
-}
-
-test('ask opens the popup in the click, then loads a link made for this page', async () => {
-  const { reads, writes } = serve();
-  const { result } = renderAsk();
-  await waitFor(() => expect(result.current.items.isSuccess).toBe(true));
-
-  act(() => result.current.owner.ask({ item_ids: ['pv_1'] }));
-
-  expect(open).toHaveBeenCalledTimes(1);
-  await waitFor(() => expect(popup.location.href).toBe(LINK.url));
-  expect(new URL(writes[0]!.url).pathname).toMatch(/\/approval-links$/);
-  expect(writes[0]!.headers.get('Idempotency-Key')).toBeTruthy();
-  expect(await writes[0]!.json()).toEqual({
-    item_ids: ['pv_1'],
-    opener_origin: window.location.origin,
-  });
-
-  act(() => decide(MESSAGE));
-
-  await waitFor(() =>
-    expect(result.current.owner.data).toEqual({
-      status: 'decided',
-      message: MESSAGE,
-    }),
-  );
-  await waitFor(() => expect(reads).toHaveLength(2));
-});
-
-test('a message from another origin does not count, and closing is cancelled', async () => {
-  const { reads } = serve();
-  const { result } = renderAsk();
-  await waitFor(() => expect(result.current.items.isSuccess).toBe(true));
-
-  act(() => result.current.owner.ask({ item_ids: ['pv_1'] }));
-  await waitFor(() => expect(popup.location.href).toBe(LINK.url));
-  act(() => decide(MESSAGE, 'https://evil.example'));
-  popup.closed = true;
-
-  await waitFor(() =>
-    expect(result.current.owner.data).toEqual({ status: 'cancelled' }),
-  );
-  await waitFor(() => expect(reads).toHaveLength(2));
-});
-
-test('a link the API refuses closes the popup and sets error', async () => {
-  serve(() =>
-    json({ status: 422, code: 'validation_failed', title: 'Invalid' }, 422),
-  );
-  const { result } = renderAsk();
-
-  act(() => result.current.owner.ask({ item_ids: ['pv_1'] }));
-
-  await waitFor(() => expect(result.current.owner.error).toBeTruthy());
-  expect(popup.close).toHaveBeenCalled();
-  expect(result.current.owner.data).toBeUndefined();
 });
 
 test('useApprovalItems forwards its filters', async () => {

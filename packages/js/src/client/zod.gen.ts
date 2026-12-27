@@ -889,7 +889,6 @@ export const zApprovalLink = z.object({
     id: z.string(),
     connection_id: z.string(),
     url: z.url(),
-    opener_origin: z.string().nullable(),
     items: z.array(zApprovalItem),
     created_at: z.iso.datetime({ offset: true }),
     dry_run: z.boolean()
@@ -1763,29 +1762,6 @@ export const zPostVariantStatus = z.enum([
 ]);
 
 /**
- * The message that the hosted approval page posts to the window that opened it, once for each decision of the channel owner. The page posts it only to the link’s `opener_origin`, and only while that window is open. Check `event.origin` and `source` before you use it.
- */
-export const zApprovalLinkMessage = z.object({
-    source: z.literal('postrun:approval'),
-    approval_link_id: z.string(),
-    decision: z.enum(['approve', 'reject']),
-    items: z.array(z.object({
-        id: z.string(),
-        outcome: z.enum([
-            'approved',
-            'rejected',
-            'not_awaiting',
-            'too_late',
-            'not_in_link'
-        ]),
-        status: z.union([
-            zPostVariantStatus,
-            zCommentWriteStatus
-        ]).nullable()
-    }))
-});
-
-/**
  * An action on the published post of a variant. `edit`: change the post with `PATCH /v1/posts/{id}/variants/{variant_id}`. `unpublish`: delete the post from its platform with `POST /v1/posts/{id}/variants/{variant_id}/unpublish`. `comment`: list the comments on the post, or write one, with `/v1/posts/{id}/variants/{variant_id}/comments`.
  */
 export const zPostVariantAction = z.enum([
@@ -2478,7 +2454,6 @@ export const zLinkBranding = z.object({
  */
 export const zCreateApprovalLinkBody = z.object({
     item_ids: z.array(z.string()).min(1).max(50),
-    opener_origin: z.url().max(2048).optional(),
     locale: z.string().max(35).optional().default('auto'),
     branding: zLinkBranding.optional(),
     dry_run: z.boolean().optional().default(false)

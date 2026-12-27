@@ -389,11 +389,11 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
  *
  * Starts reconnecting a connection, so your user can authorize its platform account again. Returns a connect link for the platform of the connection, as `POST /v1/profiles/{id}/connect` does: open its `url`, or call `POST /v1/links/{id}/connect/sessions` to run the sign-in in your own page.
  *
- * Use it when the `status` of a connection is `needs_reauth`. It works on a connection in any `status`. The connection keeps its ID, its scheduled variants and its results.
+ * Use it when the `status` of a connection is `needs_reauth`. It also works on an `active` connection. The connection keeps its ID, its scheduled variants and its results.
  *
  * Your user must authorize the same platform account. Then the `status` leaves `needs_reauth`, and Postrun sends `connection.restored`. If your user authorizes a different platform account, the connection does not change, and the `results` entry from the hosted connect page has `status` `error` with `reason` `account_not_available`.
  *
- * A `pending` connection takes the new authorization and stays `pending`. The hosted connect page then asks your user to choose its platform account.
+ * A `pending` connection has no platform account to keep, so it returns `conflict`. Choose its platform account with `PATCH /v1/connections/{id}`, or connect the platform again with `POST /v1/profiles/{id}/connect`.
  */
 export const connectionsReconnectMutation = (options?: Partial<Options<ConnectionsReconnectData>>): UseMutationOptions<ConnectionsReconnectResponse, ConnectionsReconnectError, Options<ConnectionsReconnectData>> => {
     const mutationOptions: UseMutationOptions<ConnectionsReconnectResponse, ConnectionsReconnectError, Options<ConnectionsReconnectData>> = {
@@ -524,7 +524,7 @@ export const linksGetConnectStatusQueryKey = (options: Options<LinksGetConnectSt
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:read`.
  *
- * Returns what a connect link has done on each of its platforms, and the connections that the profile has there. Call it after a sign-in ends to learn which connection it created or reconnected.
+ * Returns what a connect link has done on each of its platforms, and the connections that the profile has there. A `pending` connection is listed only when a sign-in from this link created it. Call it after a sign-in ends to learn which connection it created or reconnected.
  */
 export const linksGetConnectStatusOptions = (options: Options<LinksGetConnectStatusData>) => queryOptions<LinksGetConnectStatusResponse, LinksGetConnectStatusError, LinksGetConnectStatusResponse, ReturnType<typeof linksGetConnectStatusQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -544,7 +544,9 @@ export const linksGetConnectStatusOptions = (options: Options<LinksGetConnectSta
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:delete`.
  *
- * Deletes a connection of the profile on one of the platforms of a connect link, as `DELETE /v1/connections/{id}` does, and returns the status of the link. The link must have been created with `allow_disconnect` set to `true`. On a link from `POST /v1/connections/{id}/reconnect`, only the connection that the link reconnects can be deleted.
+ * Deletes a connection of the profile on one of the platforms of a connect link, as `DELETE /v1/connections/{id}` does, and returns the status of the link. The link must have been created with `allow_disconnect` set to `true`.
+ *
+ * On a link from `POST /v1/connections/{id}/reconnect`, only the connection that the link reconnects can be deleted. A `pending` connection can be deleted only when a sign-in from this link created it.
  */
 export const linksDisconnectMutation = (options?: Partial<Options<LinksDisconnectData>>): UseMutationOptions<LinksDisconnectResponse, LinksDisconnectError, Options<LinksDisconnectData>> => {
     const mutationOptions: UseMutationOptions<LinksDisconnectResponse, LinksDisconnectError, Options<LinksDisconnectData>> = {

@@ -28,7 +28,6 @@ type AwsS3Options = {
     file: unknown,
     opts: { parts: AwsS3Part[] },
   ) => Promise<unknown>;
-  abortMultipartUpload: (file: unknown, opts: unknown) => Promise<void>;
 };
 
 let captured: AwsS3Options | undefined;
@@ -118,7 +117,6 @@ function stubFetch(): void {
           ],
         });
       }
-      // complete + abort both return the media resource.
       return json({ id: 'med_1', object: 'media', status: 'processing' });
     }),
   );
@@ -208,15 +206,6 @@ test('completeMultipartUpload maps S3 parts → snake_case body to /multipart/co
       { part_number: 2, etag: '"bbb"' },
     ],
   });
-});
-
-test('abortMultipartUpload POSTs /multipart/abort for the bound media id', async () => {
-  const opts = await driveSigners();
-  await opts.abortMultipartUpload({}, {});
-
-  const req = requests.find((r) => r.url.endsWith('/multipart/abort'))!;
-  expect(req.method).toBe('POST');
-  expect(new URL(req.url).pathname).toBe('/v1/media/med_1/multipart/abort');
 });
 
 test('uploadFile rejects immediately if the signal is already aborted', async () => {

@@ -4,7 +4,6 @@ import * as z from 'zod';
 
 import type { PostrunClient } from '../client';
 import {
-  mediaAbort,
   mediaComplete,
   mediaListParts,
   mediaSignPart,
@@ -30,7 +29,10 @@ export interface UploadFileOptions {
   client: PostrunClient;
   /** Fraction uploaded, 0..1, as bytes flow; called once with 1 on success. */
   onProgress?: (fraction: number) => void;
-  /** Abort the in-flight upload (cancels Uppy and aborts the R2 session). */
+  /**
+   * Stop sending bytes. The server upload stays open, so a later call can still
+   * finish it; call `mediaAbort` to discard it.
+   */
   signal?: AbortSignal;
 }
 
@@ -45,6 +47,8 @@ export interface UploadFileOptions {
  * through the same probe/transform pipeline a `source_url` import does). Throws
  * {@link PostrunNetworkError} when a request got no response, {@link UploadError}
  * on any other hard failure, or a `DOMException('AbortError')` when `signal` fires.
+ * It never aborts the upload on the server: after a failure or an abort the media
+ * asset keeps its upload until you call `mediaAbort` or it expires.
  */
 export async function uploadFile(
   file: Blob,
@@ -102,10 +106,10 @@ export async function uploadFile(
       return {};
     },
 
-    // Cancel: POST /media/{id}/multipart/abort (idempotent server-side).
-    abortMultipartUpload: async () => {
-      await mediaAbort({ client, path: { id: mediaId } });
-    },
+    // Uppy calls this on every hard failure (without handling its rejection,
+    // @uppy/aws-s3 HTTPCommunicationQueue#uploadFile) and on cancelAll/destroy.
+    // Ending the server upload is the caller's call, through `mediaAbort`.
+    abortMultipartUpload: async () => {},
   });
 
   // Uppy's `progress` event is the overall 0–100 across all parts of the queue

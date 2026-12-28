@@ -1,5 +1,14 @@
 # @postrun/js
 
+## 6.10.1
+
+### Patch Changes
+
+- cf5c76d: Doc comments only, synced from the API spec: reconnecting a connection that has no account chosen yet answers `409 conflict`, and a connect link's status and disconnect reach an unfinished connection only when that link's own sign-in created it.
+- 63168e8: `uploadFile` no longer aborts the upload on the server. Before, a failed part, a failed `complete` or an aborted `signal` sent `POST /v1/media/{id}/multipart/abort`, which made the media asset `failed`, and a refused abort escaped as an unhandled rejection. Now `signal` only stops sending bytes, a failure only rejects the returned promise, and the media asset keeps its upload until you call `mediaAbort` or the upload expires.
+
+  `useMediaUpload` keeps its behaviour for `remove` and `reset`: an item still sending bytes is aborted on the server, through `mediaAbort`. An item whose bytes fail to send is no longer aborted on the server; its media asset stays `uploading` until the upload expires.
+
 ## 6.10.0
 
 ### Minor Changes

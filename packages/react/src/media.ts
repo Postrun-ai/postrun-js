@@ -3,6 +3,7 @@ import pLimit from 'p-limit';
 import { useCallback, useRef, useState } from 'react';
 
 import {
+  mediaAbort,
   mediaCreate,
   mediaDelete,
   mediaUpdate,
@@ -89,16 +90,20 @@ async function runUpload(
   options.onCreated?.(created);
 
   if (created.upload) {
-    // Resilient multipart upload: the SDK util drives `@uppy/aws-s3` headless —
-    // it owns chunking, parallel parts, per-part retry, resume, progress, and
-    // cancellation against our signing endpoints. One home, no duplication here.
-    await uploadFile(file, {
-      mediaId: created.id,
-      session: created.upload,
-      client,
-      onProgress: callbacks.onProgress,
-      signal,
-    });
+    try {
+      await uploadFile(file, {
+        mediaId: created.id,
+        session: created.upload,
+        client,
+        onProgress: callbacks.onProgress,
+        signal,
+      });
+    } catch (error) {
+      if (signal.aborted) {
+        await mediaAbort({ client, path: { id: created.id } });
+      }
+      throw error;
+    }
   }
 
   callbacks.onProcessing();
@@ -137,9 +142,12 @@ export interface UseMediaUploadResult {
     files: File | FileList | readonly File[],
     options: MediaUploadOptions,
   ) => Promise<MediaResource[]>;
-  /** Drop an item by local id — aborts it if still in flight. */
+  /**
+   * Drop an item by local id. An item still sending bytes stops, and its server
+   * upload is aborted, so its media asset becomes `failed`.
+   */
   remove: (id: string) => void;
-  /** Abort everything and clear the list. */
+  /** `remove` every item and clear the list. */
   reset: () => void;
 }
 

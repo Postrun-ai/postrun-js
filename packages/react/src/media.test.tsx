@@ -372,6 +372,80 @@ test('useMediaUpload remove drops an item and aborts it in flight', async () => 
   });
 });
 
+function uploadUntilAborted(
+  _file: Blob,
+  { signal }: { signal?: AbortSignal },
+): Promise<void> {
+  return new Promise((_resolve, reject) => {
+    signal?.addEventListener(
+      'abort',
+      () => reject(new DOMException('Upload aborted', 'AbortError')),
+      { once: true },
+    );
+  });
+}
+
+const isAbortRequest = (request: Request) =>
+  request.method === 'POST' &&
+  new URL(request.url).pathname.endsWith('/media/med_1/multipart/abort');
+
+test('useMediaUpload remove discards the server upload of an item still sending bytes', async () => {
+  const calls = mockMedia(['ready']);
+  mockedUpload.mockImplementation(uploadUntilAborted);
+  const { result } = renderHook(() => useMediaUpload(), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    result.current.add([videoFile()], { profileId: 'prof_1' });
+  });
+  await waitFor(() => expect(mockedUpload).toHaveBeenCalled());
+
+  await act(async () => {
+    result.current.remove(result.current.items[0]!.id);
+  });
+
+  await waitFor(() => expect(calls.filter(isAbortRequest)).toHaveLength(1));
+});
+
+test('useMediaUpload reset discards the server upload of an item still sending bytes', async () => {
+  const calls = mockMedia(['ready']);
+  mockedUpload.mockImplementation(uploadUntilAborted);
+  const { result } = renderHook(() => useMediaUpload(), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    result.current.add([videoFile()], { profileId: 'prof_1' });
+  });
+  await waitFor(() => expect(mockedUpload).toHaveBeenCalled());
+
+  await act(async () => {
+    result.current.reset();
+  });
+
+  await waitFor(() => expect(calls.filter(isAbortRequest)).toHaveLength(1));
+});
+
+test('useMediaUpload leaves the server upload open when sending the bytes fails', async () => {
+  const calls = mockMedia(['ready']);
+  const failure = new Error('Multipart upload failed.');
+  mockedUpload.mockRejectedValueOnce(failure);
+  const { result } = renderHook(() => useMediaUpload(), {
+    wrapper: testWrapper(),
+  });
+
+  await act(async () => {
+    await result.current.add([videoFile()], { profileId: 'prof_1' });
+  });
+
+  expect(result.current.items[0]).toMatchObject({
+    status: 'failed',
+    error: failure,
+  });
+  expect(calls.filter(isAbortRequest)).toHaveLength(0);
+});
+
 test('useMediaUpload reset clears every item', async () => {
   mockMedia(['ready']);
   const { result } = renderHook(() => useMediaUpload(), {

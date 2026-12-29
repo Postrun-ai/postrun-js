@@ -1,4 +1,4 @@
-import type { LinkedInPostVariant } from '@postrun/js';
+import type { LinkedInPostSettings } from '@postrun/js';
 import { linkedinPollDurationLabel } from '@postrun/js';
 import type { CSSProperties } from 'react';
 
@@ -12,9 +12,7 @@ import { LI_VAR, varRef } from './theme';
  */
 
 /** The poll settings shape — derived from the contract, never re-declared. */
-type LinkedInPoll = NonNullable<
-  NonNullable<LinkedInPostVariant['settings']>['poll']
->;
+type LinkedInPoll = NonNullable<LinkedInPostSettings['poll']>;
 
 export interface PollProps {
   poll: LinkedInPoll;

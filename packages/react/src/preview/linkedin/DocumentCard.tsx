@@ -1,4 +1,4 @@
-import type { LinkedInPostVariant } from '@postrun/js';
+import type { LinkedInPostSettings } from '@postrun/js';
 import type { CSSProperties } from 'react';
 import { FiFileText } from 'react-icons/fi';
 
@@ -16,9 +16,7 @@ import { LI_VAR, varRef } from './theme';
  */
 
 /** The document settings shape — derived from the contract, never re-declared. */
-type LinkedInDocument = NonNullable<
-  NonNullable<LinkedInPostVariant['settings']>['document']
->;
+type LinkedInDocument = NonNullable<LinkedInPostSettings['document']>;
 
 export interface DocumentCardProps {
   document: LinkedInDocument;

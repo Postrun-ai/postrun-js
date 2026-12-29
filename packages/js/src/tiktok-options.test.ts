@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { TikTokCreatorInfo } from './client/types.gen';
-import type { MediaResource } from './resources';
+import type { Media } from './client/types.gen';
 import {
   TIKTOK_BRANDED_CONTENT_PRIVATE_DISABLED_REASON,
   audiencePrivacyOptions,
@@ -267,7 +267,7 @@ describe('tiktokOptionsFromSettings', () => {
 });
 
 describe('tiktokDurationError', () => {
-  const clip = (duration_ms: number | null): MediaResource => ({
+  const clip = (duration_ms: number | null): Media => ({
     id: 'med_1',
     object: 'media',
     profile_id: 'prof_1',

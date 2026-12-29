@@ -28,11 +28,11 @@
 
 ```
 packages/js/src/
-  resources.ts        <Network>PostVariant = Extract<PostVariantInput,{platform:'x'}>  ← derive, never declare
+  client/types.gen.ts   <Network>PostVariant (read) and <Network>PostVariantInput (write)  ← generated, never declare
   <network>-options.ts  framework-agnostic Required-UX logic + verbatim strings (the SINGLE source)
 packages/react/src/preview/
   types.ts            PreviewConnection / ResolvedMedia / PreviewMediaKind  (shared by ALL networks)
-  media-resolver.ts   resolveVariantMedia: MediaResource → ResolvedMedia per platform  (USE THIS, do not re-roll)
+  media-resolver.ts   resolveVariantMedia: Media → ResolvedMedia per platform  (USE THIS, do not re-roll)
   author.ts           authorName(connection)  (derive the header identity)
   PreviewHost.tsx     the shadow-root host every full preview renders in
   <network>/
@@ -43,8 +43,8 @@ packages/react/src/preview/
 ```
 
 - **Components are PRESENTATIONAL.** Host passes `variant` + `connection` (TikTok:
-  `creatorInfo`) + uploaded `media: MediaResource[]` (a read variant carries its
-  assets inline). Pixels resolve from `MediaResource` only — never a local `File`.
+  `creatorInfo`) + uploaded `media: Media[]` (a read variant carries its
+  assets inline). Pixels resolve from `Media` only — never a local `File`.
   No data fetching inside the preview.
 - **Generic, customer-reusable logic goes in `@postrun/js`** (the dogfood rule),
   consumed by React. Never fork it. Verbatim platform strings live there as named
@@ -131,8 +131,8 @@ counted the way the platform counts (X weighted, YouTube's description in bytes)
 and capped for this post (TikTok's caption cap differs for a video and a photo
 post). Render `used / max` from it and flag `used > max`; the matching issue is
 always in `issues`. A verdict answers only the content it checked: gate on a
-current one (`useValidatePost`'s `validationFor(input)`) and show an older count as
-re-checking. Find a variant's entry by `platform`, not by the host's channel
+current one (the `postsValidateOptions` query, not its `isPlaceholderData`) and show an
+older count as re-checking. Find a variant's entry by `platform`, not by the host's channel
 order. Don't invent a limit the contract doesn't model (TikTok's
 90-char photo *title* isn't in our schema — our body maps to the description).
 
@@ -164,7 +164,7 @@ type, spacing and colors from the live DOM (`getComputedStyle`), not screenshots
 ## 4. Types discipline (CRITICAL — repo principle #3)
 
 - **Every DATA/contract shape derives from `@postrun/js`.** The variant
-  (`Extract<PostVariantInput,{platform:'…'}>`), its `settings`, `post_type`, enums,
+  (`<Network>PostVariantInput`), its `settings`, `post_type`, enums,
   and even key sets (e.g. interaction keys via `keyof CreatorInfo['interaction']`).
   A literal union or interface that duplicates a contract type is a finding.
 - **Acceptable to declare:** component prop interfaces, and pure UI view-models /
@@ -213,7 +213,7 @@ policy for its own Required-UX before building.
 
 - [ ] Matches the real platform UI in Chrome at desktop **and** mobile widths
       (self-critiqued against the reference, honest "yes").
-- [ ] Renders from our real Post object (`<Network>PostVariant`); zero hand-rolled
+- [ ] Renders from our real Post object (`PostVariant`); zero hand-rolled
       data types; no casts.
 - [ ] Icons are official marks or a maintained set — never hand-rolled.
 - [ ] Packages used for mechanics (carousel, etc.), not re-implemented.

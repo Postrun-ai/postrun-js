@@ -1,4 +1,5 @@
-import type { LinkedInPostVariant, MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
+import type { LinkedInPreviewVariant } from '@postrun/react';
 import type { PreviewConnection } from '@preview/types';
 
 import {
@@ -10,7 +11,7 @@ import {
 } from './samples-media';
 
 /** LinkedIn preview fixtures, shaped exactly like our Post object
- * (LinkedInPostVariant). The content shape is server-derived from the media + the
+ * (LinkedInPreviewVariant). The content shape is server-derived from the media + the
  * article/poll/document sub-object, so the fixtures only attach those + media. */
 
 export const connection: PreviewConnection = conn({
@@ -19,12 +20,9 @@ export const connection: PreviewConnection = conn({
 });
 export const HEADLINE = 'Design & engineering for ambitious teams';
 
-const CONN = 'conn_li000000000000000000';
-
-function v(overrides: Partial<LinkedInPostVariant>): LinkedInPostVariant {
+function v(overrides: Partial<LinkedInPreviewVariant>): LinkedInPreviewVariant {
   return {
     platform: 'linkedin',
-    connection_id: CONN,
     body: '',
     media: [],
     settings: { visibility: 'PUBLIC' },
@@ -35,8 +33,8 @@ function v(overrides: Partial<LinkedInPostVariant>): LinkedInPostVariant {
 export interface LiSample {
   id: string;
   label: string;
-  variant: LinkedInPostVariant;
-  media: MediaResource[];
+  variant: LinkedInPreviewVariant;
+  media: Media[];
 }
 
 /** Landscape, so LinkedIn puts the first photo on top of the others. */

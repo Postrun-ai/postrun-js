@@ -6,8 +6,8 @@
 
 ## The data we render from (single source of truth)
 
-**Variant** — `TikTokPostVariant = Extract<PostVariantInput, { platform: 'tiktok' }>`
-(needs adding to `@postrun/js`; X/LinkedIn already have theirs):
+**Variant** — `TikTokPreviewVariant`, what the card reads of a draft or a fetched
+TikTok variant:
 
 | Field | Type | Notes |
 | --- | --- | --- |
@@ -30,9 +30,9 @@
 `creator{nickname, username, avatar_url|null}` · `privacy_options[]` (typed subset) ·
 `interaction{comment,duet,stitch}` (positive = ALLOWED) · `max_video_duration_sec`.
 
-**Media pixels** — resolved from the SDK `MediaResource`, never a local `File`:
+**Media pixels** — resolved from the SDK `Media`, never a local `File`:
 a read variant carries each asset inline (`media[].media`); a compose draft passes
-uploaded assets via `media: MediaResource[]`, matched by `media_id`.
+uploaded assets via `media: Media[]`, matched by `media_id`.
 `resolveVariantMedia(refs, 'tiktok', media)` picks `per_platform.tiktok.url` and
 returns `ResolvedMedia` with an honest `state: 'ready' | 'processing'`.
 
@@ -104,7 +104,7 @@ returns `ResolvedMedia` with an honest `state: 'ready' | 'processing'`.
 ## H. Explicit-consent gate — MUST #9
 
 37. Post **click IS the consent** — `onPost` fires only on explicit user click. No auto-post, no publish on mount/effect, nothing sent before the click.
-38. **Post disabled until valid** = AND of: a CURRENT validate verdict (it checked the content as it is now, `useValidatePost`'s `validationFor`) has a TikTok entry and reports NO issue for it (the server decides: media count/shape, caps, settings) · privacy chosen · disclosure complete · (branded ⇒ not private) · creator-info loaded. No verdict yet, or one older than the last edit → disabled, and the caption counter reads `… · checking…`. The panel finds its entry by `platform`, never by position. (SHOULD: disabled-until-valid.)
+38. **Post disabled until valid** = AND of: a CURRENT validate verdict (the `postsValidateOptions` query keyed on the content as it is now, not its placeholder data) has a TikTok entry and reports NO issue for it (the server decides: media count/shape, caps, settings) · privacy chosen · disclosure complete · (branded ⇒ not private) · creator-info loaded. No verdict yet, or one older than the last edit → disabled, and the caption counter reads `… · checking…`. The panel finds its entry by `platform`, never by position. (SHOULD: disabled-until-valid.)
 
 ## I. Processing notice — MUST #10
 

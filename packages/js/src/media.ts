@@ -2,7 +2,7 @@ import pWaitFor from 'p-wait-for';
 
 import type { PostrunClient } from './client';
 import { mediaGet } from './client/sdk.gen';
-import type { MediaResource } from './resources';
+import type { Media } from './client/types.gen';
 
 /** Default delay between status polls. */
 const DEFAULT_POLL_INTERVAL_MS = 1_500;
@@ -25,7 +25,7 @@ export interface WaitForMediaOptions {
   /** Abort the wait early. */
   signal?: AbortSignal;
   /** Each polled snapshot — surface `progress.percent` while it processes. */
-  onPoll?: (media: MediaResource) => void;
+  onPoll?: (media: Media) => void;
 }
 
 /**
@@ -37,7 +37,7 @@ export interface WaitForMediaOptions {
 export async function waitForMedia(
   mediaId: string,
   options: WaitForMediaOptions = {},
-): Promise<MediaResource> {
+): Promise<Media> {
   const {
     client,
     pollInterval = DEFAULT_POLL_INTERVAL_MS,
@@ -46,7 +46,7 @@ export async function waitForMedia(
     onPoll,
   } = options;
 
-  let latest: MediaResource | undefined;
+  let latest: Media | undefined;
   await pWaitFor(
     async () => {
       if (signal?.aborted) {

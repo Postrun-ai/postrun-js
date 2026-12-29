@@ -10,7 +10,7 @@ import type { ReactNode } from 'react';
 
 import { QueryClient } from '@tanstack/react-query';
 
-import { createPostrunClient } from '@postrun/js';
+import { createPostrunClient, PostrunError } from '@postrun/js';
 import type { PostrunClient } from '@postrun/js';
 
 /**
@@ -25,11 +25,29 @@ export interface PostrunContextValue {
   queryClient: QueryClient;
 }
 
-/** Sensible defaults: treat data as fresh briefly to avoid refetch storms. */
+/** The API refused the request, so sending it again changes nothing. */
+export function isRefused(error: unknown): error is PostrunError {
+  return (
+    error instanceof PostrunError && error.status >= 400 && error.status < 500
+  );
+}
+
+/** Asking again on a timer changes nothing either, unlike after a rate limit. */
+export function isRefusedForGood(error: unknown): boolean {
+  return isRefused(error) && error.status !== 429;
+}
+
+/**
+ * Sensible defaults: treat data as fresh briefly to avoid refetch storms, and
+ * show a refused request at once.
+ */
 function createDefaultQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
-      queries: { staleTime: 30_000 },
+      queries: {
+        staleTime: 30_000,
+        retry: (failures, error) => failures < 3 && !isRefused(error),
+      },
     },
   });
 }
@@ -49,7 +67,8 @@ export interface PostrunProviderProps {
   baseUrl?: string;
   /**
    * Bring your own TanStack `QueryClient` (advanced: shared DevTools, custom
-   * defaults, tests). Omit it and a private, isolated one is created for you.
+   * defaults, tests). Omit it and a private, isolated one is created for you,
+   * which never repeats a read that the API refused with a 4xx.
    */
   queryClient?: QueryClient;
   children: ReactNode;
@@ -79,6 +98,11 @@ export function PostrunProvider({
     () => queryClient ?? createDefaultQueryClient(),
     [queryClient],
   );
+
+  useEffect(() => {
+    resolvedQueryClient.mount();
+    return () => resolvedQueryClient.unmount();
+  }, [resolvedQueryClient]);
 
   const value = useMemo<PostrunContextValue>(
     () => ({ client, queryClient: resolvedQueryClient }),

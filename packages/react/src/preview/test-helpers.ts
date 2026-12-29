@@ -1,4 +1,4 @@
-import type { MediaResource, MediaTarget } from '@postrun/js';
+import type { Media, PostPlatform } from '@postrun/js';
 import { within } from '@testing-library/react';
 import { vi } from 'vitest';
 
@@ -26,7 +26,7 @@ export function fakeTextLayout(charsPerLine: number) {
 }
 
 /**
- * Shared preview-test fixtures. Builds real SDK shapes (`MediaResource`,
+ * Shared preview-test fixtures. Builds real SDK shapes (`Media`,
  * `PreviewConnection`) so the component tests exercise the actual resolver path
  * — never hand-rolled preview media.
  */
@@ -47,9 +47,9 @@ export function connection(
 /** A ready image asset with a rendition produced for `target` (default `x`). */
 export function readyMedia(
   id: string,
-  target: MediaTarget = 'x',
-  over: Partial<MediaResource> = {},
-): MediaResource {
+  target: PostPlatform = 'x',
+  over: Partial<Media> = {},
+): Media {
   return mediaAsset(id, {
     per_platform: {
       [target]: {
@@ -69,8 +69,8 @@ export function readyMedia(
 /** A ready VIDEO asset with a rendition for `target`. */
 export function readyVideo(
   id: string,
-  target: MediaTarget = 'x',
-): MediaResource {
+  target: PostPlatform = 'x',
+): Media {
   return mediaAsset(id, {
     kind: 'video',
     content_type: 'video/mp4',
@@ -96,7 +96,7 @@ export function readyVideo(
 }
 
 /** A still-processing asset (no rendition url yet). */
-export function processingMedia(id: string): MediaResource {
+export function processingMedia(id: string): Media {
   return mediaAsset(id, {
     status: 'processing',
     progress: { stage: 'transcoding', percent: 40 },
@@ -104,11 +104,11 @@ export function processingMedia(id: string): MediaResource {
   });
 }
 
-/** The base asset shell (all required `MediaResource` fields). */
+/** The base asset shell (all required `Media` fields). */
 export function mediaAsset(
   id: string,
-  over: Partial<MediaResource> = {},
-): MediaResource {
+  over: Partial<Media> = {},
+): Media {
   return {
     id,
     object: 'media',
@@ -139,9 +139,9 @@ export function mediaAsset(
 /** A ready image asset whose `target` rendition is `width` × `height`. */
 export function photoSized(
   id: string,
-  target: MediaTarget,
+  target: PostPlatform,
   { width, height }: { width: number; height: number },
-): MediaResource {
+): Media {
   return mediaAsset(id, {
     per_platform: {
       [target]: {
@@ -160,9 +160,9 @@ export function photoSized(
 /** A ready video asset whose `target` rendition is `width` × `height`. */
 export function videoSized(
   id: string,
-  target: MediaTarget,
+  target: PostPlatform,
   { width, height }: { width: number; height: number },
-): MediaResource {
+): Media {
   return mediaAsset(id, {
     kind: 'video',
     content_type: 'video/mp4',

@@ -1,4 +1,5 @@
-import type { MediaResource, PostType, YouTubePostVariant } from '@postrun/js';
+import type { Media, PostType } from '@postrun/js';
+import type { YouTubePreviewVariant } from '@postrun/react';
 import type { PreviewConnection } from '@preview/types';
 
 const VIDEO = 'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4';
@@ -10,7 +11,7 @@ function asset(
   kind: 'video' | 'image',
   url: string | null,
   size: { width: number; height: number },
-): MediaResource {
+): Media {
   return {
     id,
     object: 'media',
@@ -48,7 +49,7 @@ export const channel: PreviewConnection = {
   external_account_name: 'Acme Studio',
 };
 
-export const MEDIA: readonly MediaResource[] = [
+export const MEDIA: readonly Media[] = [
   asset('med_video', 'video', VIDEO, { width: 1280, height: 720 }),
   asset('med_thumb', 'image', THUMBNAIL, { width: 1280, height: 720 }),
   asset('med_processing', 'video', null, { width: 1920, height: 1080 }),
@@ -66,7 +67,7 @@ Docs: https://acme.studio/docs #launch #buildinpublic`;
 export interface YouTubeSample {
   id: string;
   label: string;
-  variant: YouTubePostVariant;
+  variant: YouTubePreviewVariant;
   postType: PostType;
 }
 
@@ -74,8 +75,8 @@ function sample(
   id: string,
   label: string,
   postType: PostType,
-  settings: YouTubePostVariant['settings'],
-  over: Partial<YouTubePostVariant> = {},
+  settings: YouTubePreviewVariant['settings'],
+  over: Partial<YouTubePreviewVariant> = {},
 ): YouTubeSample {
   return {
     id,
@@ -83,7 +84,6 @@ function sample(
     postType,
     variant: {
       platform: 'youtube',
-      connection_id: 'conn_demo',
       body: LONG_DESCRIPTION,
       media: [{ media_id: 'med_video' }],
       settings,

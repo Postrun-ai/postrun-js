@@ -1,34 +1,26 @@
-import { useMutation } from '@tanstack/react-query';
 import pLimit from 'p-limit';
 import { useCallback, useRef, useState } from 'react';
 
 import {
   mediaAbort,
   mediaCreate,
-  mediaDelete,
-  mediaUpdate,
   uploadFile,
   waitForMedia,
 } from '@postrun/js';
 import type {
-  CreateMediaResult,
-  ListMediaQuery,
-  MediaResource,
+  CreatedMedia,
+  Media,
+  MediaCreateData,
   MediaStatus,
-  MediaTarget,
-  Metadata,
   PostrunClient,
-  UpdateMediaInput,
 } from '@postrun/js';
 import {
   mediaGetOptions,
   mediaGetQueryKey,
-  mediaListInfiniteOptions,
   mediaListQueryKey,
 } from '@postrun/js/query';
 
-import { usePostrun } from './context';
-import { useInfiniteList } from './infinite-list';
+import { isRefusedForGood, usePostrun } from './context';
 import { usePostrunQuery } from './query';
 
 export type MediaUploadStatus = 'idle' | MediaStatus;
@@ -36,19 +28,19 @@ export type MediaUploadStatus = 'idle' | MediaStatus;
 export interface MediaUploadOptions {
   /** Profile that owns the asset. */
   profileId: string;
-  /** Platforms to validate + render for (omit to add later via useUpdateMedia). */
-  targets?: MediaTarget[];
+  /** Platforms to validate + render for (omit to add later with `mediaUpdateMutation`). */
+  targets?: MediaCreateData['body']['targets'];
   /** Store as-is with zero processing. */
   raw?: boolean;
   altText?: string;
   externalId?: string;
-  metadata?: Metadata;
+  metadata?: MediaCreateData['body']['metadata'];
   /**
    * Called once per file as soon as its media record exists, before its bytes
    * finish uploading, so you can attach `media.id` to a draft right away. Not
    * called when creating the record fails.
    */
-  onCreated?: (media: CreateMediaResult) => void;
+  onCreated?: (media: CreatedMedia) => void;
 }
 
 /**
@@ -56,7 +48,7 @@ export interface MediaUploadOptions {
  * (single or batched) so the create → multipart-upload → poll-until-settled
  * sequence lives in exactly one place. Pure orchestration — no React state; the
  * caller passes an `AbortSignal` and callbacks so it can drive its own UI. Throws
- * on a hard failure / abort; returns the settled `MediaResource` (which may itself
+ * on a hard failure / abort; returns the settled `Media` (which may itself
  * be `failed`).
  */
 async function runUpload(
@@ -67,9 +59,9 @@ async function runUpload(
   callbacks: {
     onProgress: (fraction: number) => void;
     onProcessing: () => void;
-    onPoll?: (resource: MediaResource) => void;
+    onPoll?: (resource: Media) => void;
   },
-): Promise<MediaResource> {
+): Promise<Media> {
   // The API auto-detects `kind` + `content_type` from the uploaded bytes
   // (magic-number sniff) — neither is a request field, so the client never sends
   // (nor fabricates) them.
@@ -120,7 +112,7 @@ export interface MediaUploadItem {
   /** 0–1 client-side BYTE-upload bar. `media.progress.{stage,percent}` is the
    *  live SERVER pipeline bar. */
   progress: number;
-  media: MediaResource | null;
+  media: Media | null;
   error: unknown;
 }
 
@@ -128,7 +120,7 @@ export interface UseMediaUploadResult {
   /** Every file added, in add-order, with its live state. */
   items: readonly MediaUploadItem[];
   /** The settled-ready assets, in item order — what you attach to a post. */
-  ready: readonly MediaResource[];
+  ready: readonly Media[];
   /** True while any item is still uploading or processing. */
   isUploading: boolean;
   /**
@@ -141,7 +133,7 @@ export interface UseMediaUploadResult {
   add: (
     files: File | FileList | readonly File[],
     options: MediaUploadOptions,
-  ) => Promise<MediaResource[]>;
+  ) => Promise<Media[]>;
   /**
    * Drop an item by local id. An item still sending bytes stops, and its server
    * upload is aborted, so its media asset becomes `failed`.
@@ -208,7 +200,7 @@ export function useMediaUpload(
     (
       files: File | FileList | readonly File[],
       uploadOptions: MediaUploadOptions,
-    ): Promise<MediaResource[]> => {
+    ): Promise<Media[]> => {
       const queued: MediaUploadItem[] = toFileArray(files).map((file) => ({
         id: crypto.randomUUID(),
         file,
@@ -244,7 +236,7 @@ export function useMediaUpload(
             onPoll: (media) => patch(item.id, { media }),
           });
         })
-          .then((settled): MediaResource => {
+          .then((settled): Media => {
             patch(item.id, {
               status: settled.status === 'failed' ? 'failed' : 'ready',
               media: settled,
@@ -259,7 +251,7 @@ export function useMediaUpload(
             });
             return settled;
           })
-          .catch((error: unknown): MediaResource | null => {
+          .catch((error: unknown): Media | null => {
             // An aborted item was removed — its slot is already gone; resolve to
             // null so the batch promise drops it instead of hanging or rejecting.
             if (controller.signal.aborted) {
@@ -274,7 +266,7 @@ export function useMediaUpload(
       });
 
       return Promise.all(settlements).then((results) =>
-        results.filter((result): result is MediaResource => result !== null),
+        results.filter((result): result is Media => result !== null),
       );
     },
     [client, queryClient, patch],
@@ -307,62 +299,13 @@ export function useMedia(id: string) {
   return usePostrunQuery((client) => ({
     ...mediaGetOptions({ client, path: { id } }),
     enabled: Boolean(id),
-    refetchInterval: ({ state }: { state: { data?: MediaResource } }) =>
-      state.data?.status === 'uploading' || state.data?.status === 'processing'
-        ? 2000
-        : false,
+    refetchInterval: ({
+      state: { data, error },
+    }: {
+      state: { data?: Media; error: unknown };
+    }) =>
+      !isRefusedForGood(error) &&
+      (data?.status === 'uploading' || data?.status === 'processing') &&
+      2000,
   }));
-}
-
-/**
- * Load-more / infinite-scroll view over the media list — same filters as
- * `mediaListOptions` minus pagination, which the helper drives. Returns
- * `{ items, total, loadMore, hasMore, … }`. `pageSize` defaults to 20.
- */
-export function useMediaInfinite(
-  filters?: Omit<ListMediaQuery, 'limit' | 'offset'>,
-  options?: { pageSize?: number },
-) {
-  const { client } = usePostrun();
-  return useInfiniteList(mediaListInfiniteOptions({ client, query: filters }), {
-    pageSize: options?.pageSize,
-  });
-}
-
-/** Update a media asset: alt text / metadata / external_id, or extend targets. */
-export function useUpdateMedia() {
-  const { client, queryClient } = usePostrun();
-  return useMutation(
-    {
-      mutationFn: async ({ id, ...body }: { id: string } & UpdateMediaInput) =>
-        (await mediaUpdate({ client, path: { id }, body })).data,
-      onSuccess: (result, { id }) => {
-        queryClient.setQueryData(mediaGetQueryKey({ client, path: { id } }), result);
-        void queryClient.invalidateQueries({
-          queryKey: mediaListQueryKey({ client }),
-        });
-      },
-    },
-    queryClient,
-  );
-}
-
-/** Delete a media asset and its stored renditions. */
-export function useDeleteMedia() {
-  const { client, queryClient } = usePostrun();
-  return useMutation(
-    {
-      mutationFn: async (id: string) =>
-        (await mediaDelete({ client, path: { id } })).data,
-      onSuccess: (_result, id) => {
-        queryClient.removeQueries({
-          queryKey: mediaGetQueryKey({ client, path: { id } }),
-        });
-        void queryClient.invalidateQueries({
-          queryKey: mediaListQueryKey({ client }),
-        });
-      },
-    },
-    queryClient,
-  );
 }

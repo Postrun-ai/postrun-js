@@ -112,7 +112,7 @@ test.each([
   },
 );
 
-test('serializes an array query param (status) as repeated params, not JSON', async () => {
+test('serializes an array query param (variant_status) as repeated params, not JSON', async () => {
   const calls = recordFetch(200, {
     object: 'list',
     data: [],
@@ -124,13 +124,13 @@ test('serializes an array query param (status) as repeated params, not JSON', as
 
   await postsList({
     client: client(),
-    query: { status: ['scheduled', 'failed'] },
+    query: { variant_status: ['scheduled', 'failed'] },
   });
 
   const url = new URL(calls[0]!.url);
-  // The API parses `status` as repeated query params (`.in(...)`); a single
-  // JSON-encoded value (`status=["scheduled","failed"]`) would fail validation.
-  expect(url.searchParams.getAll('status')).toEqual(['scheduled', 'failed']);
+  // The API parses `variant_status` as repeated query params (`.in(...)`); a single
+  // JSON-encoded value (`variant_status=["scheduled","failed"]`) would fail validation.
+  expect(url.searchParams.getAll('variant_status')).toEqual(['scheduled', 'failed']);
   expect(url.search).not.toContain('%5B'); // no `[` — not JSON-encoded
 });
 

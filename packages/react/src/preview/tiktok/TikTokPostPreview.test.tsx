@@ -1,8 +1,5 @@
-import type {
-  PostVariant,
-  TikTokCreatorInfo,
-  TikTokPostVariant,
-} from '@postrun/js';
+import type { TikTokCreatorInfo, TikTokPostVariant } from '@postrun/js';
+import type { TikTokPreviewVariant } from '../types';
 import { fireEvent, render } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -71,11 +68,10 @@ const creatorInfo: TikTokCreatorInfo = {
 };
 
 function ttVariant(
-  overrides: Partial<TikTokPostVariant> = {},
-): TikTokPostVariant {
+  overrides: Partial<TikTokPreviewVariant> = {},
+): TikTokPreviewVariant {
   return {
     platform: 'tiktok',
-    connection_id: 'conn_1',
     body: 'spring shoot',
     media: [{ media_id: 'med_1' }],
     settings: {},
@@ -182,7 +178,7 @@ describe('<TikTokPostPreview>', () => {
   });
 
   it('accepts a FETCHED (read-shape) variant straight from the API', () => {
-    const fetched: Extract<PostVariant, { platform: 'tiktok' }> = {
+    const fetched: TikTokPostVariant = {
       platform: 'tiktok',
       post_type: 'video',
       id: 'pv_tt1',

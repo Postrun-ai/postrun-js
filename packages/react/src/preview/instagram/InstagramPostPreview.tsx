@@ -3,7 +3,7 @@
 import { memo, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
-import type { MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
 
 import { PreviewHost } from '../PreviewHost';
 import { createPreviewContext } from '../context';
@@ -51,7 +51,7 @@ export interface InstagramPreviewRootProps {
   connection: PreviewConnection;
   /** Uploaded assets to resolve a compose variant's media ids against (e.g.
    * `useMediaUpload().ready`); a read variant carries its own inline. */
-  media?: readonly MediaResource[];
+  media?: readonly Media[];
   /** Show the verified seal — our API doesn't store it, so you supply it. */
   verified?: boolean;
   /** Color scheme for the feed card. `auto` (default) follows the OS; `inherit`

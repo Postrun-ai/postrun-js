@@ -1,10 +1,10 @@
-import type { MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
 import { describe, expect, it } from 'vitest';
 
 import { resolveVariantMedia } from './media-resolver';
 
 /** A ready image asset whose `x` rendition is produced. */
-function asset(over: Partial<MediaResource> = {}): MediaResource {
+function asset(over: Partial<Media> = {}): Media {
   return {
     id: 'med_1',
     object: 'media',

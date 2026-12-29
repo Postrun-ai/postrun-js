@@ -1,9 +1,10 @@
 import type {
-  Post,
+  Media,
   TikTokCreatorInfo,
+  TikTokPostSettings,
+  TikTokPostVariant,
   TikTokPrivacyLevel,
 } from './client/types.gen';
-import type { MediaResource, SettingsFor } from './resources';
 import { tiktokPrivacyLabel } from './tiktok';
 
 /**
@@ -15,7 +16,7 @@ import { tiktokPrivacyLabel } from './tiktok';
  * Postrun's own UX choices, not API requirements.
  *
  * The creator-info shape, the privacy union, and the privacy label come from the
- * contract (`./resources`, `./tiktok`) — never re-declared. This module owns the
+ * contract (`./client/types.gen`, `./tiktok`) — never re-declared. This module owns the
  * controlled FORM value, the selection rules, and the mapping into the SDK's
  * per-platform `tiktok` settings.
  */
@@ -306,7 +307,7 @@ export function toggleInteraction(
 export function tiktokSettings(
   value: TikTokOptionsValue,
   isVideo: boolean,
-): NonNullable<SettingsFor<'tiktok'>> {
+): TikTokPostSettings {
   const base = {
     disable_comment: !value.allow_comment,
     is_brand_organic: discloses(value, 'your_brand'),
@@ -323,13 +324,6 @@ export function tiktokSettings(
     : { ...base, privacy_level: value.privacy_level };
 }
 
-/** A fetched post's TikTok variant settings (the read shape) — derived from the
- * contract, never re-declared. */
-type TikTokVariantSettings = Extract<
-  Post['variants'][number],
-  { platform: 'tiktok' }
->['settings'];
-
 /**
  * The inverse of {@link tiktokSettings}: rebuild the composer's controlled
  * options from a fetched post's TikTok settings — the open-a-draft / scheduled
@@ -337,7 +331,7 @@ type TikTokVariantSettings = Extract<
  * either brand flag is.
  */
 export function tiktokOptionsFromSettings(
-  settings: TikTokVariantSettings,
+  settings: TikTokPostVariant['settings'],
 ): TikTokOptionsValue {
   const yourBrand = settings.is_brand_organic ?? false;
   const brandedContent = settings.is_branded_content ?? false;
@@ -364,7 +358,7 @@ export function tiktokOptionsFromSettings(
  * on a KNOWN over-limit duration.
  */
 export function tiktokDurationError(
-  media: readonly MediaResource[],
+  media: readonly Media[],
   info: TikTokCreatorInfo | null,
   isVideo: boolean,
 ): string | null {

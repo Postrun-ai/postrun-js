@@ -2,17 +2,30 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { PostrunError } from '@postrun/js';
+import type { Connection, MediaListData } from '@postrun/js';
+import {
+  connectionsListByProfileInfiniteOptions,
+  mediaListInfiniteOptions,
+  youtubeListCategoriesInfiniteOptions,
+} from '@postrun/js/query';
 
-import { useMediaInfinite } from './media';
+import { usePostrun } from './context';
+import { useInfiniteList } from './infinite-list';
 import { usePostsInfinite } from './posts';
-import { useProfilesInfinite } from './profiles';
 import { testWrapper } from './test-utils';
 
 afterEach(() => vi.unstubAllGlobals());
 
+function useMediaLibrary(query: MediaListData['query'], pageSize: number) {
+  const { client } = usePostrun();
+  return useInfiniteList(mediaListInfiniteOptions({ client, query }), {
+    pageSize,
+  });
+}
+
 /** A list-envelope page, shaped like every Postrun list endpoint returns. */
 function page(offset: number, limit: number, ids: readonly string[], total: number) {
-  const data = ids.slice(offset, offset + limit).map((id) => ({ id }));
+  const data = ids.slice(offset, offset + limit).map((id) => ({ id, variants: [] }));
   return {
     object: 'list',
     data,
@@ -109,7 +122,7 @@ describe('usePostsInfinite', () => {
     renderHook(
       () =>
         usePostsInfinite(
-          { profile_id: 'prof_1', status: ['scheduled'] },
+          { profile_id: 'prof_1', variant_status: ['scheduled'] },
           { pageSize: 5, live: false },
         ),
       { wrapper: testWrapper() },
@@ -120,7 +133,7 @@ describe('usePostsInfinite', () => {
     expect(url.searchParams.get('profile_id')).toBe('prof_1');
     expect(url.searchParams.get('limit')).toBe('5');
     expect(url.searchParams.get('offset')).toBe('0');
-    expect(url.searchParams.get('status')).toBe('scheduled');
+    expect(url.searchParams.get('variant_status')).toBe('scheduled');
   });
 
   it('surfaces a typed PostrunError on a failed page', async () => {
@@ -149,38 +162,11 @@ describe('usePostsInfinite', () => {
   });
 });
 
-describe('useProfilesInfinite', () => {
-  it('loads the first page of profiles', async () => {
-    pagedFetch(['prof_1', 'prof_2']);
-    const { result } = renderHook(
-      () => useProfilesInfinite(undefined, { pageSize: 1 }),
-      { wrapper: testWrapper() },
-    );
-
-    await waitFor(() => expect(result.current.items).toHaveLength(1));
-    expect(result.current.items.map((p) => p.id)).toEqual(['prof_1']);
-    expect(result.current.hasMore).toBe(true);
-  });
-});
-
-describe('useMediaInfinite', () => {
-  it('loads the first page and reports total + hasMore', async () => {
-    pagedFetch(['med_1', 'med_2', 'med_3']);
-    const { result } = renderHook(
-      () => useMediaInfinite(undefined, { pageSize: 1 }),
-      { wrapper: testWrapper() },
-    );
-
-    await waitFor(() => expect(result.current.isLoading).toBe(false));
-    expect(result.current.items.map((m) => m.id)).toEqual(['med_1']);
-    expect(result.current.total).toBe(3);
-    expect(result.current.hasMore).toBe(true);
-  });
-
+describe('useInfiniteList', () => {
   it('appends pages on loadMore until exhausted', async () => {
     pagedFetch(['med_1', 'med_2']);
     const { result } = renderHook(
-      () => useMediaInfinite(undefined, { pageSize: 1 }),
+      () => useMediaLibrary(undefined, 1),
       { wrapper: testWrapper() },
     );
 
@@ -192,13 +178,73 @@ describe('useMediaInfinite', () => {
     expect(result.current.hasMore).toBe(false);
   });
 
+  it('keeps the same items array across renders, before and after loading', async () => {
+    pagedFetch(['med_1']);
+    const { result, rerender } = renderHook(
+      () => useMediaLibrary(undefined, 1),
+      { wrapper: testWrapper() },
+    );
+    const itemsOfTwoRenders = () => {
+      const { items } = result.current;
+      rerender();
+      return [items, result.current.items];
+    };
+
+    const [none, stillNone] = itemsOfTwoRenders();
+    expect(none).toEqual([]);
+    expect(stillNone).toBe(none);
+
+    await waitFor(() => expect(result.current.items).toHaveLength(1));
+    const [loaded, stillLoaded] = itemsOfTwoRenders();
+    expect(stillLoaded).toBe(loaded);
+  });
+
+  it('takes an endpoint with a path, and one with a required filter', async () => {
+    const calls = pagedFetch(['a', 'b']);
+    const path = { id: 'x_1' };
+    const { result } = renderHook(
+      () => {
+        const { client } = usePostrun();
+        const connections = useInfiniteList(
+          connectionsListByProfileInfiniteOptions({ client, path }),
+          { pageSize: 1 },
+        );
+        const categories = useInfiniteList(
+          youtubeListCategoriesInfiniteOptions({
+            client,
+            path,
+            query: { region: 'DE' },
+          }),
+          { pageSize: 5 },
+        );
+        const connection: Connection | undefined = connections.items[0];
+        return { connections, categories, connection };
+      },
+      { wrapper: testWrapper() },
+    );
+    await waitFor(() => expect(result.current.connection?.id).toBe('a'));
+    await waitFor(() => expect(result.current.categories.total).toBe(2));
+
+    act(() => result.current.connections.loadMore());
+    await waitFor(() =>
+      expect(result.current.connections.items).toHaveLength(2),
+    );
+
+    const sent = calls.map(({ url }) => url.replace(/^.*\/v1/, ''));
+    expect(sent.sort()).toEqual([
+      '/connections/x_1/youtube/categories?region=DE&limit=5&offset=0',
+      '/profiles/x_1/connections?limit=1&offset=0',
+      '/profiles/x_1/connections?limit=1&offset=1',
+    ]);
+  });
+
   it('forwards filters (incl. metadata) and page size to the request', async () => {
     const calls = pagedFetch(['med_1']);
     renderHook(
       () =>
-        useMediaInfinite(
+        useMediaLibrary(
           { profile_id: 'prof_1', kind: 'image', metadata: { plan: 'pro' } },
-          { pageSize: 5 },
+          5,
         ),
       { wrapper: testWrapper() },
     );

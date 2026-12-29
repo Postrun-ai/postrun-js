@@ -1,43 +1,37 @@
-import { QueryClient } from '@tanstack/react-query';
+import { onlineManager, QueryClient } from '@tanstack/react-query';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import type {
-  PostComment,
-  PostsListCommentWritesData,
-  StoredCommentWrite,
-} from '@postrun/js';
-import { postsListCommentWritesOptions } from '@postrun/js/query';
+import { PostrunNetworkError } from '@postrun/js';
+import type { PostComment, StoredCommentWrite } from '@postrun/js';
+import {
+  variantsCreateCommentMutation,
+  variantsListCommentWritesOptions,
+} from '@postrun/js/query';
 
 import {
-  type CommentsTarget,
   isOwnComment,
   useComments,
   useCreateComment,
   useDeleteComment,
   useUpdateComment,
-  useWithdrawCommentWrite,
 } from './comments';
 import { PostrunProvider } from './context';
-import { usePostrunQuery } from './query';
+import { usePostrunMutation, usePostrunQuery } from './query';
 import { testWrapper } from './test-utils';
 
-const useCommentWrites = (
-  { postId, variantId }: CommentsTarget,
-  query?: PostsListCommentWritesData['query'],
-) =>
+const useCommentWrites = (variantId: string) =>
   usePostrunQuery((client) =>
-    postsListCommentWritesOptions({
-      client,
-      path: { id: postId, variant_id: variantId },
-      query,
-    }),
+    variantsListCommentWritesOptions({ client, path: { id: variantId } }),
   );
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  onlineManager.setOnline(true);
+  vi.unstubAllGlobals();
+});
 
-const TARGET = { postId: 'post_1', variantId: 'pv_1' };
+const VARIANT_ID = 'pv_1';
 
 function comment(id: string, fields: Partial<PostComment> = {}): PostComment {
   return {
@@ -125,10 +119,10 @@ function serve(
 function renderComments(pageSize?: number, wrapper = testWrapper()) {
   return renderHook(
     () => ({
-      comments: useComments(TARGET, { pageSize }),
-      create: useCreateComment(TARGET),
-      update: useUpdateComment(TARGET),
-      remove: useDeleteComment(TARGET),
+      comments: useComments(VARIANT_ID, { pageSize }),
+      create: useCreateComment(VARIANT_ID),
+      update: useUpdateComment(VARIANT_ID),
+      remove: useDeleteComment(VARIANT_ID),
     }),
     { wrapper },
   );
@@ -136,7 +130,7 @@ function renderComments(pageSize?: number, wrapper = testWrapper()) {
 
 /** Opens the replies to comment `a`. */
 const renderReplies = (wrapper: ReturnType<typeof testWrapper>) =>
-  renderHook(() => useComments(TARGET, { parentId: 'a' }), { wrapper });
+  renderHook(() => useComments(VARIANT_ID, { parentId: 'a' }), { wrapper });
 
 const ids = (list: { items: PostComment[] }) => list.items.map(({ id }) => id);
 
@@ -154,13 +148,29 @@ test('loadMore appends pages by cursor until the last one', async () => {
     expect(ids(result.current.comments)).toEqual(['a', 'b', 'c']),
   );
   expect(result.current.comments.hasMore).toBe(false);
-  expect(reads[0]?.pathname).toMatch(
-    /\/posts\/post_1\/variants\/pv_1\/comments$/,
-  );
+  expect(reads[0]?.pathname).toMatch(/\/variants\/pv_1\/comments$/);
   expect(reads.map((url) => url.searchParams.get('cursor'))).toEqual([
     null,
     '2',
   ]);
+});
+
+test('items stays the same array across renders, before and after loading', async () => {
+  serve({ post: [comment('a')] });
+  const { result, rerender } = renderComments();
+  const itemsOfTwoRenders = () => {
+    const { items } = result.current.comments;
+    rerender();
+    return [items, result.current.comments.items];
+  };
+
+  const [none, stillNone] = itemsOfTwoRenders();
+  expect(none).toEqual([]);
+  expect(stillNone).toBe(none);
+
+  await waitFor(() => expect(ids(result.current.comments)).toEqual(['a']));
+  const [loaded, stillLoaded] = itemsOfTwoRenders();
+  expect(stillLoaded).toBe(loaded);
 });
 
 test('a new comment goes first, with no list refetch', async () => {
@@ -446,6 +456,51 @@ test('retrying a comment whose response was lost posts and shows it once', async
   expect(result.current.comments.items[0]?.reply_count).toBe(1);
 });
 
+test('a double click comments once, and deletes once', async () => {
+  const { writes } = serve(
+    { post: [comment('a', { reply_count: 1 })], a: [comment('r', { parent_id: 'a' })] },
+    () => ({ ...comment('new', { parent_id: 'a' }), dry_run: false }),
+    () => ({ object: 'comment', id: 'r', deleted: true, dry_run: false }),
+  );
+  const wrapper = testWrapper();
+  const { result } = renderComments(undefined, wrapper);
+  const { result: replies } = renderReplies(wrapper);
+  await waitFor(() => expect(result.current.comments.items).toHaveLength(1));
+  await waitFor(() => expect(ids(replies.current)).toEqual(['r']));
+  const twice = (write: () => Promise<unknown>) =>
+    act(async () => {
+      await Promise.all([write(), write()]);
+      await settle();
+    });
+
+  await twice(() =>
+    result.current.create.mutateAsync({ text: 'new', parentId: 'a' }),
+  );
+  expect(writes).toHaveLength(1);
+  expect(ids(replies.current)).toEqual(['new', 'r']);
+  expect(result.current.comments.items[0]?.reply_count).toBe(2);
+
+  await twice(() => result.current.remove.mutateAsync('r'));
+  expect(writes).toHaveLength(2);
+  expect(ids(replies.current)).toEqual(['new']);
+  expect(result.current.comments.items[0]?.reply_count).toBe(1);
+});
+
+test('retrying a YouTube edit whose response was lost keeps its Idempotency-Key', async () => {
+  const { writes } = serve({}, lost, () => commentWrite('edit', 'a'));
+  const { result } = renderComments();
+  const edit = { commentId: 'a', text: 'new' };
+
+  await act(async () => {
+    await result.current.update.mutateAsync(edit).catch(() => undefined);
+    await result.current.update.mutateAsync(edit);
+  });
+
+  const keys = writes.map((call) => call.headers.get('Idempotency-Key'));
+  expect(keys[0]).toBeTruthy();
+  expect(keys[1]).toBe(keys[0]);
+});
+
 test.each([
   ['comment_failed', 2],
   ['internal_error', 1],
@@ -473,6 +528,64 @@ test.each([
   expect(new Set(keys.slice(2)).size).toBe(used);
 });
 
+test('a comment that may be live is not sent again by a queryClient that retries mutations', async () => {
+  const { writes } = serve(
+    {},
+    () => failed('comment_failed'),
+    () => failed('comment_failed'),
+  );
+  const queryClient = new QueryClient({
+    defaultOptions: { mutations: { retry: 2, retryDelay: 0 } },
+  });
+  const { result } = renderHook(
+    () => ({
+      hook: useCreateComment(VARIANT_ID),
+      generated: usePostrunMutation((client) =>
+        variantsCreateCommentMutation({ client }),
+      ),
+    }),
+    {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <PostrunProvider getToken={() => 'tok'} queryClient={queryClient}>
+          {children}
+        </PostrunProvider>
+      ),
+    },
+  );
+  const { hook, generated } = result.current;
+
+  const path = { id: VARIANT_ID };
+
+  await act(async () => {
+    await hook.mutateAsync({ text: 'a' }).catch(() => undefined);
+    await generated
+      .mutateAsync({ path, body: { text: 'b' } })
+      .catch(() => undefined);
+  });
+
+  expect(writes).toHaveLength(2);
+});
+
+test('the same text on another variant is not a retry of a lost comment', async () => {
+  const { writes } = serve({}, lost, () => ({
+    ...comment('new'),
+    dry_run: false,
+  }));
+  const { result, rerender } = renderHook(
+    (variantId: string) => useCreateComment(variantId),
+    { wrapper: testWrapper(), initialProps: 'pv_1' },
+  );
+
+  await act(async () => {
+    await result.current.mutateAsync({ text: 'new' }).catch(() => undefined);
+  });
+  rerender('pv_2');
+  await act(() => result.current.mutateAsync({ text: 'new' }));
+
+  const keys = writes.map((call) => call.headers.get('Idempotency-Key'));
+  expect(new Set(keys).size).toBe(2);
+});
+
 test('hiding again after a lost hide and an unhide is a new request', async () => {
   const shown = { ...comment('a'), dry_run: false };
   const { writes } = serve(
@@ -494,10 +607,8 @@ test('hiding again after a lost hide and an unhide is a new request', async () =
   });
 
   expect(writes).toHaveLength(3);
-  const keys = writes.flatMap(
-    (call) => call.headers.get('Idempotency-Key') ?? [],
-  );
-  expect(new Set(keys).size).toBe(keys.length);
+  const keys = writes.map((call) => call.headers.get('Idempotency-Key'));
+  expect(new Set(keys).size).toBe(3);
 });
 
 function commentWrite(
@@ -507,8 +618,8 @@ function commentWrite(
   return {
     object: 'comment_write',
     id: `cw_${action}`,
-    post_id: TARGET.postId,
-    variant_id: TARGET.variantId,
+    post_id: 'post_1',
+    variant_id: VARIANT_ID,
     action,
     comment_id: commentId,
     parent_id: null,
@@ -522,7 +633,7 @@ function commentWrite(
   };
 }
 
-test('YouTube: a comment write changes no listed comment and refetches the waiting writes', async () => {
+test('YouTube: a comment write rereads the waiting writes, and no comment', async () => {
   const { reads } = serve(
     { post: [comment('a')] },
     () => commentWrite('create'),
@@ -531,11 +642,11 @@ test('YouTube: a comment write changes no listed comment and refetches the waiti
   );
   const wrapper = testWrapper();
   const { result } = renderComments(undefined, wrapper);
-  renderHook(() => useCommentWrites(TARGET), { wrapper });
-  const writeReads = () =>
-    reads.filter(({ pathname }) => pathname.endsWith('/comment-writes')).length;
+  renderHook(() => useCommentWrites(VARIANT_ID), { wrapper });
+  const readsOf = (path: string) =>
+    reads.filter(({ pathname }) => pathname.endsWith(path)).length;
   await waitFor(() => expect(ids(result.current.comments)).toEqual(['a']));
-  await waitFor(() => expect(writeReads()).toBe(1));
+  await waitFor(() => expect(readsOf('/comment-writes')).toBe(1));
 
   const writes: (() => Promise<{ object: string }>)[] = [
     () => result.current.create.mutateAsync({ text: 'new' }),
@@ -547,57 +658,84 @@ test('YouTube: a comment write changes no listed comment and refetches the waiti
     expect(written.object).toBe('comment_write');
     await act(settle);
     expect(result.current.comments.items).toEqual([comment('a')]);
-    expect(writeReads()).toBe(index + 2);
+    expect(readsOf('/comment-writes')).toBe(index + 2);
+    expect(readsOf('/comments')).toBe(1);
   }
 });
 
-test('withdrawing a comment write refetches the waiting writes', async () => {
-  const reads: URL[] = [];
-  const writes: Request[] = [];
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async (request: Request) => {
-      if (request.method === 'GET') {
-        reads.push(new URL(request.url));
-        return json({ object: 'list', data: [], total: 0, has_more: false });
-      }
-      writes.push(request);
-      return json({
-        object: 'comment_write',
-        id: 'cw_1',
-        deleted: true,
-        dry_run: false,
-      });
-    }),
-  );
-  const { result } = renderHook(
-    () => ({
-      writes: useCommentWrites(TARGET, { status: 'approval_required' }),
-      withdraw: useWithdrawCommentWrite(TARGET),
-    }),
-    { wrapper: testWrapper() },
-  );
-  await waitFor(() => expect(result.current.writes.isSuccess).toBe(true));
+type Writes = ReturnType<typeof renderComments>['result']['current'];
 
-  await act(() => result.current.withdraw.mutateAsync('cw_1'));
+const WRITES: [string, (writes: Writes) => Promise<unknown>][] = [
+  ['create', ({ create }) => create.mutateAsync({ text: 'new' })],
+  ['edit', ({ update }) => update.mutateAsync({ commentId: 'a', text: 'new' })],
+  ['delete', ({ remove }) => remove.mutateAsync('a')],
+];
 
-  expect(reads[0]?.pathname).toMatch(
-    /\/posts\/post_1\/variants\/pv_1\/comment-writes$/,
-  );
-  expect(reads[0]?.searchParams.get('status')).toBe('approval_required');
-  expect(writes[0]?.method).toBe('DELETE');
-  expect(new URL(writes[0]!.url).pathname).toMatch(/\/comment-writes\/cw_1$/);
-  expect(writes[0]?.headers.get('Idempotency-Key')).toBeTruthy();
-  await waitFor(() => expect(reads).toHaveLength(2));
-});
+test.each(WRITES)(
+  'YouTube: a second %s click while the waiting writes are reread asks the owner once',
+  async (_, write) => {
+    const answer = () => commentWrite('edit', 'a');
+    const { reads, writes, hold } = serve({}, answer, answer);
+    const wrapper = testWrapper();
+    const { result } = renderComments(undefined, wrapper);
+    const { result: waiting } = renderHook(() => useCommentWrites(VARIANT_ID), {
+      wrapper,
+    });
+    await waitFor(() => expect(waiting.current.isSuccess).toBe(true));
+    const release = hold('post');
+    reads.length = 0;
 
-test('isOwnComment reads ownership from the supported actions', () => {
-  const own = comment('a', { supported_actions: ['reply', 'edit', 'delete'] });
-  const hideable = comment('b', { supported_actions: ['reply', 'hide', 'delete'] });
-  const unhideable = comment('c', { supported_actions: ['reply', 'delete'] });
+    await act(async () => {
+      const first = write(result.current);
+      await vi.waitFor(() => expect(reads).toHaveLength(1));
+      const second = write(result.current);
+      await settle();
+      release();
+      await Promise.all([first, second]);
+    });
 
-  expect(isOwnComment('facebook_page', own)).toBe(true);
-  expect(isOwnComment('facebook_page', unhideable)).toBe(false);
-  expect(isOwnComment('instagram', unhideable)).toBe(true);
-  expect(isOwnComment('instagram', hideable)).toBe(false);
-});
+    expect(writes).toHaveLength(1);
+  },
+);
+
+test.each(WRITES)(
+  'an offline %s fails at once, and keeps its Idempotency-Key when its dialog closes and opens',
+  async (_, write) => {
+    const { writes } = serve({}, lost, () => commentWrite('edit', 'a'));
+    const wrapper = testWrapper();
+    const closed = renderComments(undefined, wrapper);
+    await waitFor(() =>
+      expect(closed.result.current.comments.isLoading).toBe(false),
+    );
+    onlineManager.setOnline(false);
+    await act(() =>
+      expect(write(closed.result.current)).rejects.toBeInstanceOf(
+        PostrunNetworkError,
+      ),
+    );
+    closed.unmount();
+    act(() => onlineManager.setOnline(true));
+
+    const { result } = renderComments(undefined, wrapper);
+    await act(() => write(result.current));
+
+    const keys = writes.map((call) => call.headers.get('Idempotency-Key'));
+    expect(keys).toHaveLength(2);
+    expect(keys[1]).toBe(keys[0]);
+  },
+);
+
+test.each([
+  ['facebook_page', 'edit', true],
+  ['facebook_page', 'delete', false],
+  ['youtube', 'edit', true],
+  ['youtube', 'hide', false],
+  ['instagram', 'delete', true],
+  ['instagram', 'hide', false],
+] as const)(
+  'on %s, a comment that offers %s is own: %s',
+  (platform, action, own) => {
+    const listed = comment('a', { supported_actions: ['reply', action] });
+    expect(isOwnComment(platform, listed)).toBe(own);
+  },
+);

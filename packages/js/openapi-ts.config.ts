@@ -6,7 +6,7 @@ import { defineConfig } from '@hey-api/openapi-ts';
  * and Zod validators are all generated from it, so the SDK can never drift.
  *
  * `pnpm generate` refreshes `src/client/**` from the spec. Everything else in
- * this package (client wiring, typed errors, compose helpers) is hand-written on
+ * this package (client wiring, typed errors, uploads, form rules) is hand-written on
  * top of the generated layer.
  */
 export default defineConfig({
@@ -16,6 +16,12 @@ export default defineConfig({
   },
   postProcess: ['prettier'],
   parser: {
+    hooks: {
+      operations: {
+        getKind: ({ operationId }) =>
+          operationId === 'posts.validate' ? ['query'] : undefined,
+      },
+    },
     patch: {
       // The API declares JSON-encoded query params (`metadata`) as
       // `content: application/json`. Hey API ignores `content` on params and
@@ -23,7 +29,10 @@ export default defineConfig({
       // that overrides `serializeQuery` in `src/client.ts` and sends
       // `client=acme&n=3`, which the API drops (hey-api/hey-api#3526). Marking
       // them deepObject stops that emission, so `serializeQuery` writes the JSON.
-      operations: (_method, _path, operation) => {
+      operations: (_method, path, operation) => {
+        if (path.includes('/comment-writes')) {
+          operation.tags = ['Comment writes'];
+        }
         for (const parameter of operation.parameters ?? []) {
           if ('content' in parameter && parameter.content?.['application/json']) {
             parameter.style = 'deepObject';
@@ -61,19 +70,17 @@ export default defineConfig({
         offset: true,
       },
     },
-    // TanStack Query options/mutations for EVERY operation (queryKey + queryFn,
-    // mutationOptions). The paved FE path: a customer composes them with their own
-    // `useQuery`/`useMutation` however they like — no hand-written per-endpoint
-    // wrapper. They generate next to the SDK fns they call, so they share the one
-    // configured client (the `auth: () => getToken()` Bearer). `@postrun/react`
-    // re-exports them + adds the `usePostrunQuery` sugar that injects the client.
-    // `tags` puts the operation's spec tag in every query key, so one
-    // `invalidateQueries({ queryKey: [{ tags: ['Posts'] }] })` refreshes every
-    // cached post read (lists, load-more lists, details) with no hand-kept keys.
     {
       name: '@tanstack/react-query',
       queryKeys: { tags: true },
       infiniteQueryKeys: { tags: true },
+      mutationOptions: {
+        meta: ({ method, operationId, tags }) => ({
+          method,
+          operation: operationId,
+          tag: tags?.[0],
+        }),
+      },
     },
   ],
 });

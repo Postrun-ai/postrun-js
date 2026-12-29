@@ -1,46 +1,69 @@
-import { useRef } from 'react';
+import { hashKey, type QueryClient } from '@tanstack/react-query';
 
 import { PostrunError } from '@postrun/js';
 
+import { isRefused } from './context';
+
 /** Statuses the API can answer before it looks at the `Idempotency-Key`, so an
  * earlier try with the same key may still have gone through. */
-const ANSWERED_BEFORE_THE_KEY = [401, 403, 404, 429];
+const ANSWERED_BEFORE_THE_KEY = [401, 403, 429];
 
 function isFinalRefusal(error: unknown): boolean {
-  if (!(error instanceof PostrunError)) return false;
   // The API replays this 502 for its key: only a new key tries again.
-  if (error.code === 'comment_failed') return true;
+  if (error instanceof PostrunError && error.code === 'comment_failed') {
+    return true;
+  }
   return (
-    error.status >= 400 &&
-    error.status < 500 &&
+    isRefused(error) &&
     !ANSWERED_BEFORE_THE_KEY.includes(error.status) &&
     error.code !== 'idempotency_request_in_progress'
   );
 }
 
+interface Attempt {
+  sent: string;
+  key: string;
+  running?: Promise<any>;
+}
+
+const unansweredPerClient = new WeakMap<QueryClient, Map<string, Attempt>>();
+
 /**
  * Sends a write with an `Idempotency-Key` that stays the same while the same
  * request is retried without a final answer, so a retry after a lost response
- * never runs the write twice.
+ * never runs the write twice. The same request sent while it is still running,
+ * such as a double click, joins the running one. Both hold for every component
+ * on the `queryClient`, so `request` starts with the operation it calls.
  */
-export function useRequestKey() {
-  const unanswered = useRef(new Map<string, string>());
+export function sendWithKey<T>(
+  queryClient: QueryClient,
+  request: [operation: string, ...input: unknown[]],
+  write: (key: string) => Promise<T>,
+  latestPer: typeof request = request,
+): Promise<T> {
+  const unanswered = unansweredPerClient.get(queryClient) ?? new Map();
+  unansweredPerClient.set(queryClient, unanswered);
 
-  return async function send<T>(
-    request: unknown,
-    write: (key: string) => Promise<T>,
-  ): Promise<T> {
-    const id = JSON.stringify(request);
-    const key = unanswered.current.get(id) ?? crypto.randomUUID();
-    unanswered.current.set(id, key);
+  const id = hashKey(latestPer);
+  const sent = hashKey(request);
+  const last = unanswered.get(id);
+  const attempt: Attempt =
+    last?.sent === sent ? last : { sent, key: crypto.randomUUID() };
+  unanswered.set(id, attempt);
 
-    try {
-      const result = await write(key);
-      unanswered.current.delete(id);
-      return result;
-    } catch (error) {
-      if (isFinalRefusal(error)) unanswered.current.delete(id);
-      throw error;
-    }
+  const forget = () => {
+    if (unanswered.get(id) === attempt) unanswered.delete(id);
   };
+  attempt.running ??= write(attempt.key).then(
+    (result) => {
+      forget();
+      return result;
+    },
+    (error: unknown) => {
+      attempt.running = undefined;
+      if (isFinalRefusal(error)) forget();
+      throw error;
+    },
+  );
+  return attempt.running;
 }

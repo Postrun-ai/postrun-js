@@ -1,5 +1,8 @@
-import type { PostVariant, YouTubePrivacyStatus } from './client/types.gen';
-import type { EditPostVariantInput } from './resources';
+import type {
+  VariantsEditData,
+  YouTubePostVariant,
+  YouTubePrivacyStatus,
+} from './client/types.gen';
 
 /** The most characters YouTube allows in a video title. */
 export const YOUTUBE_TITLE_MAX_LENGTH = 100;
@@ -20,7 +23,7 @@ export type YouTubeVideoField = keyof YouTubeVideoDetails;
 /** What to tell the user under each field YouTube would refuse. */
 export type YouTubeVideoProblems = Partial<Record<YouTubeVideoField, string>>;
 
-type YouTubeReadVariant = Extract<PostVariant, { platform: 'youtube' }>;
+type VariantEdit = NonNullable<VariantsEditData['body']>;
 
 /** YouTube counts an emoji as one character, where `String.length` counts two or
  * more. */
@@ -30,7 +33,7 @@ function characters(text: string): number {
 
 /** The details of a saved YouTube variant, to start an edit form from. */
 export function youtubeVideoDetails(
-  variant: Pick<YouTubeReadVariant, 'body' | 'settings'>,
+  variant: Pick<YouTubePostVariant, 'body' | 'settings'>,
 ): YouTubeVideoDetails {
   return {
     title: variant.settings.title ?? '',
@@ -40,21 +43,21 @@ export function youtubeVideoDetails(
 }
 
 /**
- * The body for `PATCH /v1/posts/{id}/variants/{variant_id}` that changes only
+ * The body for `PATCH /v1/variants/{id}` that changes only
  * what differs between `saved` and `draft`. `null` when nothing changed, so
  * there is nothing to send.
  */
 export function youtubeVideoEdit(
   saved: YouTubeVideoDetails,
   draft: YouTubeVideoDetails,
-): EditPostVariantInput | null {
-  const settings: NonNullable<EditPostVariantInput['settings']> = {};
+): VariantEdit | null {
+  const settings: NonNullable<VariantEdit['settings']> = {};
   if (draft.title !== saved.title) settings.title = draft.title;
   if (draft.privacy !== null && draft.privacy !== saved.privacy) {
     settings.privacy_status = draft.privacy;
   }
 
-  const body: EditPostVariantInput = {};
+  const body: VariantEdit = {};
   if (draft.description !== saved.description) body.body = draft.description;
   if (Object.keys(settings).length > 0) body.settings = settings;
 

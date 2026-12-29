@@ -1,4 +1,5 @@
-import type { PostVariant, XPostVariant } from '@postrun/js';
+import type { XPostVariant } from '@postrun/js';
+import type { XPreviewVariant } from '../types';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { TweetBody } from 'react-tweet';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -26,10 +27,9 @@ const conn = connection({
 });
 const image = [readyMedia('m1', 'x', { alt_text: 'a cat' })];
 
-function xVariant(overrides: Partial<XPostVariant> = {}): XPostVariant {
+function xVariant(overrides: Partial<XPreviewVariant> = {}): XPreviewVariant {
   return {
     platform: 'x',
-    connection_id: 'conn_1',
     body: '',
     media: [],
     settings: {},
@@ -60,7 +60,7 @@ function renderPhotos(count: number, onMediaClick = vi.fn()) {
 }
 
 /** A single-image variant referencing `m1`. */
-function withImage(over: Partial<XPostVariant> = {}): XPostVariant {
+function withImage(over: Partial<XPreviewVariant> = {}): XPreviewVariant {
   return xVariant({ media: [{ media_id: 'm1' }], ...over });
 }
 
@@ -181,7 +181,7 @@ describe('<XPostPreview>', () => {
   });
 
   it('accepts a FETCHED (read-shape) variant with enriched media inline', () => {
-    const fetched: Extract<PostVariant, { platform: 'x' }> = {
+    const fetched: XPostVariant = {
       platform: 'x',
       post_type: 'single_image',
       id: 'pv_x1',

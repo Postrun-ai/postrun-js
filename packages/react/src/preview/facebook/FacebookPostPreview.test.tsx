@@ -1,4 +1,4 @@
-import type { MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
 import { fireEvent, render, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -33,11 +33,11 @@ function fbVariant(over: Partial<FacebookPreviewVariant> = {}): FacebookPreviewV
   return { platform: 'facebook_page', ...over };
 }
 
-function photos(count: number): MediaResource[] {
+function photos(count: number): Media[] {
   return Array.from({ length: count }, (_, i) => readyMedia(`med_${i + 1}`, 'facebook_page'));
 }
 
-function landscapeVideo(id: string): MediaResource {
+function landscapeVideo(id: string): Media {
   return mediaAsset(id, {
     kind: 'video',
     per_platform: {
@@ -55,7 +55,7 @@ function landscapeVideo(id: string): MediaResource {
 }
 
 function renderPost(
-  media: MediaResource[],
+  media: Media[],
   props: Partial<FacebookPostPreviewProps> = {},
   settings?: FacebookPreviewVariant['settings'],
 ) {
@@ -84,7 +84,7 @@ function tileShapes() {
   return mediaFrames().map((tile) => `${tile.style.gridColumn} ${tile.style.aspectRatio}`);
 }
 
-function photoSized(width: number, height: number): MediaResource {
+function photoSized(width: number, height: number): Media {
   return mediaAsset('med_1', {
     per_platform: {
       facebook_page: {

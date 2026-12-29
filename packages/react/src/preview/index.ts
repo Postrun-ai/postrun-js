@@ -2,7 +2,7 @@
  * Post-preview components — faithful, schema-driven previews of how a post will
  * look once published. Each card takes the post `variant` + the posting
  * `Connection` (the author derives from it) and resolves its pixels from the SDK
- * `MediaResource` — a read variant carries its assets inline; a compose draft
+ * `Media` — a read variant carries its assets inline; a compose draft
  * passes the uploaded assets via `media` and is matched by id.
  */
 export { resolveVariantMedia } from './media-resolver';
@@ -110,7 +110,6 @@ export type {
   ResolvedMedia,
   ReadyMedia,
   PreviewMediaKind,
-  ReadPostVariant,
   XPreviewVariant,
   LinkedInPreviewVariant,
   TikTokPreviewVariant,

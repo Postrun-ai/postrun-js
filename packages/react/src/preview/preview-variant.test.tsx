@@ -1,4 +1,4 @@
-import type { TikTokCreatorInfo } from '@postrun/js';
+import type { LinkedInPostVariant, TikTokCreatorInfo } from '@postrun/js';
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
@@ -7,7 +7,6 @@ import {
   LinkedInPostPreview,
   TikTokPostPreview,
   XPostPreview,
-  type ReadPostVariant,
 } from '../index';
 import {
   connection,
@@ -54,7 +53,7 @@ describe('a preview variant needs only what the preview reads', () => {
   });
 
   it('renders a fetched variant with new draft media spread in', () => {
-    const fetched: ReadPostVariant<'linkedin'> = {
+    const fetched: LinkedInPostVariant = {
       platform: 'linkedin',
       post_type: 'text',
       id: 'pv_li1',

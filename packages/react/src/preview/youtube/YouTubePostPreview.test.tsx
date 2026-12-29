@@ -1,4 +1,4 @@
-import type { YouTubePostVariant } from '@postrun/js';
+import type { YouTubePreviewVariant } from '../types';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -44,12 +44,11 @@ const channel = connection({
 });
 
 function variant(
-  settings: YouTubePostVariant['settings'] = {},
-  over: Partial<YouTubePostVariant> = {},
-): YouTubePostVariant {
+  settings: YouTubePreviewVariant['settings'] = {},
+  over: Partial<YouTubePreviewVariant> = {},
+): YouTubePreviewVariant {
   return {
     platform: 'youtube',
-    connection_id: 'conn_1',
     body: 'Everything we shipped this week.',
     media: [{ media_id: 'med_video' }],
     settings: { title: 'Launch day', ...settings },
@@ -61,13 +60,13 @@ const video = readyVideo('med_video', 'youtube');
 const thumbnail = readyMedia('med_thumb', 'youtube');
 const processingVideo = { ...processingMedia('med_wip'), kind: 'video' as const };
 
-function watchPage(settings: YouTubePostVariant['settings'] = {}, over: Partial<YouTubePostVariant> = {}, media = [video]) {
+function watchPage(settings: YouTubePreviewVariant['settings'] = {}, over: Partial<YouTubePreviewVariant> = {}, media = [video]) {
   return render(
     <YouTubePostPreview variant={variant(settings, over)} connection={channel} media={media} postType="video" />,
   );
 }
 
-function short(settings: YouTubePostVariant['settings'] = {}, over: Partial<YouTubePostVariant> = {}, media = [video]) {
+function short(settings: YouTubePreviewVariant['settings'] = {}, over: Partial<YouTubePreviewVariant> = {}, media = [video]) {
   return render(
     <YouTubePostPreview variant={variant(settings, over)} connection={channel} media={media} postType="short" />,
   );

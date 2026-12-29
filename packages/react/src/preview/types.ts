@@ -1,51 +1,42 @@
 import type {
   Connection,
+  FacebookPagePostVariantInput,
+  InstagramPostVariantInput,
+  LinkedInPostVariantInput,
   MediaKind,
-  PostPlatform,
   PostVariant,
-  SettingsFor,
+  PostVariantInput,
+  TikTokPostVariantInput,
+  XPostVariantInput,
+  YouTubePostVariantInput,
 } from '@postrun/js';
 
 import type { VariantMediaRef } from './media-resolver';
 
 /**
- * A platform's FETCHED (read) variant — one member of a stored `Post`'s
- * `variants`, as returned by `usePost`/`usePosts`/the calendar. A typed
- * discriminated union carrying the typed `settings`/`body`, the read-only
- * `id`/`status`/`result`/`error`, the server-DERIVED post shape (`post_type`),
- * AND the enriched
- * `media[].media` (the full `MediaResource` inline) — so a fetched post previews
- * with no extra fetch.
- */
-export type ReadPostVariant<P extends PostVariant['platform']> = Extract<
-  PostVariant,
-  { platform: P }
->;
-
-/**
  * What a preview's `variant` prop accepts: only what the cards read. A draft
- * (`XPostVariant`, …), a fetched variant, a half-built draft, or a fetched
+ * (`PostVariantInput`), a fetched variant, a half-built draft, or a fetched
  * variant with new draft media all fit. Publish-only fields such as
  * `connection_id` and LinkedIn's `visibility` (the card defaults it to `PUBLIC`)
  * are not required. `platform` stays so one network's variant can't be handed to
  * another network's preview. Fetched media carries its asset inline; draft media
  * is resolved by id against the `media` prop.
  */
-type PreviewVariant<P extends PostPlatform> = {
-  platform: P;
+type PreviewVariant<V extends PostVariantInput> = {
+  platform: V['platform'];
   body?: PostVariant['body'];
   media?: readonly VariantMediaRef[];
-  settings?: Partial<NonNullable<SettingsFor<P>>>;
+  settings?: V['settings'];
 };
 
-export type XPreviewVariant = PreviewVariant<'x'>;
-export type LinkedInPreviewVariant = PreviewVariant<'linkedin'>;
-export type TikTokPreviewVariant = PreviewVariant<'tiktok'>;
-export type InstagramPreviewVariant = PreviewVariant<'instagram'>;
-export type FacebookPreviewVariant = PreviewVariant<'facebook_page'>;
+export type XPreviewVariant = PreviewVariant<XPostVariantInput>;
+export type LinkedInPreviewVariant = PreviewVariant<LinkedInPostVariantInput>;
+export type TikTokPreviewVariant = PreviewVariant<TikTokPostVariantInput>;
+export type InstagramPreviewVariant = PreviewVariant<InstagramPostVariantInput>;
+export type FacebookPreviewVariant = PreviewVariant<FacebookPagePostVariantInput>;
 /** A fetched YouTube variant also carries its server-derived `post_type`, which
  * picks the Short or the long-form layout. */
-export type YouTubePreviewVariant = PreviewVariant<'youtube'> & {
+export type YouTubePreviewVariant = PreviewVariant<YouTubePostVariantInput> & {
   post_type?: PostVariant['post_type'];
 };
 
@@ -72,7 +63,7 @@ export type PreviewMediaKind = Extract<MediaKind, 'image' | 'video' | 'gif'>;
 /**
  * One media item resolved for rendering — the shared shape every platform card's
  * renderer consumes. Produced by `resolveVariantMedia` straight from the SDK
- * `MediaResource`; pixels come from the per-platform rendition `url`, never a
+ * `Media`; pixels come from the per-platform rendition `url`, never a
  * local `File`.
  *
  * `state` is honest: a `ready` item has its `src` (the rendition URL); a

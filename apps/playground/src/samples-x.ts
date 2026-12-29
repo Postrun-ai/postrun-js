@@ -1,18 +1,16 @@
-import type { MediaResource, XPostVariant } from '@postrun/js';
+import type { Media } from '@postrun/js';
+import type { XPreviewVariant } from '@postrun/react';
 import type { PreviewConnection } from '@preview/types';
 
 import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
 
-/** X preview fixtures — shaped exactly like our Post object (XPostVariant). */
+/** X preview fixtures — shaped exactly like our Post object (XPreviewVariant). */
 
 export const connection: PreviewConnection = conn({ platform: 'x' });
 
-const CONN = 'conn_x0000000000000000000';
-
-function v(overrides: Partial<XPostVariant>): XPostVariant {
+function v(overrides: Partial<XPreviewVariant>): XPreviewVariant {
   return {
     platform: 'x',
-    connection_id: CONN,
     body: '',
     media: [],
     settings: {},
@@ -23,9 +21,9 @@ function v(overrides: Partial<XPostVariant>): XPostVariant {
 export interface XSample {
   id: string;
   label: string;
-  variant: XPostVariant;
+  variant: XPreviewVariant;
   /** Uploaded assets the compose variant resolves its ids against. */
-  media: MediaResource[];
+  media: Media[];
   replyToHandle?: string;
 }
 

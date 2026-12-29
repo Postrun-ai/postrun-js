@@ -1,10 +1,5 @@
-import type {
-  InstagramPostVariant,
-  LinkedInPostVariant,
-  TikTokCreatorInfo,
-  TikTokPostVariant,
-  XPostVariant,
-} from '@postrun/js';
+import type { TikTokCreatorInfo } from '@postrun/js';
+import type { InstagramPreviewVariant, LinkedInPreviewVariant, TikTokPreviewVariant, XPreviewVariant } from './types';
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -34,28 +29,26 @@ import { connection, hostOf, inPreview } from './test-helpers';
 
 const BODY = 'big news today';
 
-function xVariant(): XPostVariant {
-  return { platform: 'x', connection_id: 'c1', body: BODY, media: [], settings: {} };
+function xVariant(): XPreviewVariant {
+  return { platform: 'x', body: BODY, media: [], settings: {} };
 }
 
-function liVariant(): LinkedInPostVariant {
+function liVariant(): LinkedInPreviewVariant {
   return {
     platform: 'linkedin',
-    connection_id: 'c1',
     body: BODY,
     media: [],
     settings: { visibility: 'CONNECTIONS' },
   };
 }
 
-function igVariant(): InstagramPostVariant {
-  return { platform: 'instagram', connection_id: 'c1', body: BODY, media: [], settings: {} };
+function igVariant(): InstagramPreviewVariant {
+  return { platform: 'instagram', body: BODY, media: [], settings: {} };
 }
 
-function ttVariant(): TikTokPostVariant {
+function ttVariant(): TikTokPreviewVariant {
   return {
     platform: 'tiktok',
-    connection_id: 'c1',
     body: BODY,
     media: [],
     settings: {},

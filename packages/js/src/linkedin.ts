@@ -1,12 +1,10 @@
-import type { LinkedInPostVariant } from './resources';
+import type { LinkedInPostSettings } from './client/types.gen';
 
 /**
  * One LinkedIn poll duration — DERIVED from the contract (the poll `duration`
  * field), never hand-listed, so it can't drift from the API shape.
  */
-export type LinkedInPollDuration = NonNullable<
-  NonNullable<LinkedInPostVariant['settings']>['poll']
->['duration'];
+export type LinkedInPollDuration = NonNullable<LinkedInPostSettings['poll']>['duration'];
 
 /**
  * Map a poll duration to the short "time left" label LinkedIn shows on the poll

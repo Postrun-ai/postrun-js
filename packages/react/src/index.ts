@@ -1,17 +1,14 @@
 /**
  * @postrun/react — React provider + hooks for the Postrun API.
  *
- * Wrap once with <PostrunProvider> (+ usePostrun()). Read and write any endpoint
- * with the generated `*Options` / `*InfiniteOptions` / `*Mutation` / `*QueryKey`
- * builders through `usePostrunQuery` / `usePostrunMutation` / `useInfiniteList`.
+ * Wrap once with <PostrunProvider>. Read and write any endpoint with the
+ * generated `*Options` / `*InfiniteOptions` / `*Mutation` / `*QueryKey` builders
+ * through `usePostrunQuery` / `usePostrunMutation` / `useInfiniteList`.
  * The hooks below add what a generator cannot:
- *   profiles     useProfilesInfinite · useCreate/Update/DeleteProfile
- *   connections  useConnect · useReconnect · useSelectAccount · useDisconnect
- *   media        useMediaUpload · useMedia · useMediaInfinite · useUpdateMedia · useDeleteMedia
- *   posts        usePostsInfinite · useCalendar · usePost · useCreate/Validate/Update/DeletePost ·
- *                useEditPostVariant · useUnpublishPostVariant
- *   comments     useComments · useCreate/Update/DeleteComment · useWithdrawCommentWrite
- *   approvals    useCreateApprovalLink
+ *   connections  useConnect · useReconnect
+ *   media        useMediaUpload · useMedia
+ *   posts        usePostsInfinite · useCalendar · usePost
+ *   comments     useComments · useCreate/Update/DeleteComment
  *
  * Composite UI (composer, calendar grid) is yours to build.
  */
@@ -21,18 +18,7 @@ export type {
   PostrunContextValue,
 } from './context';
 
-export {
-  useProfilesInfinite,
-  useCreateProfile,
-  useUpdateProfile,
-  useDeleteProfile,
-} from './profiles';
-export {
-  useConnect,
-  useReconnect,
-  useSelectAccount,
-  useDisconnect,
-} from './connections';
+export { useConnect, useReconnect } from './connections';
 export type {
   UseConnectParams,
   UseConnectResult,
@@ -42,13 +28,7 @@ export type {
 export type { ConnectErrorReason, ConnectOutcome } from './connect-machine';
 export { Connect } from './Connect';
 export type { ConnectProps, ConnectRenderApi } from './Connect';
-export {
-  useMediaUpload,
-  useMedia,
-  useMediaInfinite,
-  useUpdateMedia,
-  useDeleteMedia,
-} from './media';
+export { useMediaUpload, useMedia } from './media';
 export type {
   MediaUploadStatus,
   MediaUploadOptions,
@@ -57,47 +37,22 @@ export type {
   UseMediaUploadOptions,
 } from './media';
 export { UploadError } from '@postrun/js';
-export {
-  usePostsInfinite,
-  useCalendar,
-  usePost,
-  useCreatePost,
-  useValidatePost,
-  useUpdatePost,
-  useEditPostVariant,
-  useUnpublishPostVariant,
-  useDeletePost,
-} from './posts';
-export type { CalendarFilters, CheckedValidation, LiveOptions } from './posts';
+export { usePostsInfinite, useCalendar, usePost } from './posts';
+export type { LiveOptions } from './posts';
 export {
   useComments,
   useCreateComment,
   useUpdateComment,
   useDeleteComment,
-  useWithdrawCommentWrite,
   isOwnComment,
 } from './comments';
-export type { CommentsTarget } from './comments';
-export { useCreateApprovalLink } from './approvals';
-export type {
-  DiscoverableAccount,
-  MediaResource,
-  PostValidation,
-  PostValidationVariant,
-  UsageCounter,
-  TikTokPostUsage,
-  ValidationIssue,
-  PostVariant,
-  PostVariantError,
-  TikTokCreatorInfo,
-} from '@postrun/js';
 export { useInfiniteList } from './infinite-list';
 export type { InfiniteList } from './infinite-list';
 
 // The generated TanStack Query layer (`*Options`/`*Mutation`/`*QueryKey` for every
 // operation) + the `usePostrunQuery`/`usePostrunMutation`
 // sugar that injects the provider's client (Bearer via getToken) + QueryClient.
-export * from './query';
+export { usePostrunQuery, usePostrunMutation } from './query';
 // The generated options + query keys, re-exported so a customer imports them and
 // the hooks from one place. It must stay in this entry file: esbuild keeps an
 // entry's `export * from '<external>'` as real ESM, but turns one inside a bundled
@@ -198,7 +153,6 @@ export type {
   ResolvedMedia,
   ReadyMedia,
   PreviewMediaKind,
-  ReadPostVariant,
   XPreviewVariant,
   LinkedInPreviewVariant,
   TikTokPreviewVariant,

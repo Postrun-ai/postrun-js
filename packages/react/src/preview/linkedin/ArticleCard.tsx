@@ -1,4 +1,4 @@
-import type { LinkedInPostVariant } from '@postrun/js';
+import type { LinkedInPostSettings } from '@postrun/js';
 import type { CSSProperties } from 'react';
 
 import { MediaFrame } from '../MediaFrame';
@@ -16,9 +16,7 @@ import { LI_VAR, varRef } from './theme';
  */
 
 /** The article settings shape — derived from the contract, never re-declared. */
-type LinkedInArticle = NonNullable<
-  NonNullable<LinkedInPostVariant['settings']>['article']
->;
+type LinkedInArticle = NonNullable<LinkedInPostSettings['article']>;
 
 export interface ArticleCardProps {
   article: LinkedInArticle;

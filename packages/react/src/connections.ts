@@ -1,10 +1,8 @@
 import Nango from '@nangohq/frontend';
-import { useMutation } from '@tanstack/react-query';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   connectionsConnect,
-  connectionsDelete,
   connectionsReconnect,
   connectionsListAccounts,
   connectionsListByProfile,
@@ -17,12 +15,7 @@ import type {
   Connection,
   DiscoverableAccount,
   Link,
-  SelectAccountInput,
 } from '@postrun/js';
-import {
-  connectionsGetQueryKey,
-  connectionsListAccountsQueryKey,
-} from '@postrun/js/query';
 
 import {
   type ConnectErrorReason,
@@ -31,10 +24,7 @@ import {
   runEmbeddedConnect,
 } from './connect-machine';
 import { usePostrun } from './context';
-
-/** Matches every profile's lists. The generated key helper needs a profile id,
- * and a write by connection id has none. */
-const EVERY_CONNECTION_LIST = [{ _id: 'connectionsListByProfile' }];
+import { refetchAfterWrite } from './query';
 
 /** Poll cadence for reading back the connection a grant created (the row is
  * written out-of-band by the Nango auth webhook). Mirrors the hosted runner. */
@@ -415,7 +405,7 @@ function useConnectFlow({
           setState({ phase: 'active', connection: outcome.connection });
           // The new connection exists — refetch any connections list so the host
           // sees it without wiring its own refetch.
-          void queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
+          void refetchAfterWrite(queryClient, 'Connections');
           onConnectedRef.current?.(outcome.connection);
           onSuccessRef.current?.();
           return;
@@ -424,7 +414,7 @@ function useConnectFlow({
           // The grant landed; the row is written by the webhook (maybe not yet).
           // Refetch the list ONCE so it shows as soon as it's there; the host can
           // refetch again from its own layer if it's still pending.
-          void queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
+          void refetchAfterWrite(queryClient, 'Connections');
           onSuccessRef.current?.();
           return;
         case 'cancelled':
@@ -455,43 +445,4 @@ function useConnectFlow({
   }, []);
 
   return { state, start, prepare, select, reset };
-}
-
-/** Select an account on a pending connection, activating it. */
-export function useSelectAccount() {
-  const { client, queryClient } = usePostrun();
-  return useMutation(
-    {
-      mutationFn: async ({ id, ...body }: { id: string } & SelectAccountInput) =>
-        (await connectionsSelect({ client, path: { id }, body })).data,
-      onSuccess: (_result, { id }) => {
-        queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
-        queryClient.invalidateQueries({
-          queryKey: connectionsGetQueryKey({ client, path: { id } }),
-        });
-        queryClient.invalidateQueries({
-          queryKey: connectionsListAccountsQueryKey({ client, path: { id } }),
-        });
-      },
-    },
-    queryClient,
-  );
-}
-
-/** Disconnect (delete) a connection by id. */
-export function useDisconnect() {
-  const { client, queryClient } = usePostrun();
-  return useMutation(
-    {
-      mutationFn: async (id: string) =>
-        (await connectionsDelete({ client, path: { id } })).data,
-      onSuccess: (_result, id) => {
-        queryClient.invalidateQueries({ queryKey: EVERY_CONNECTION_LIST });
-        queryClient.removeQueries({
-          queryKey: connectionsGetQueryKey({ client, path: { id } }),
-        });
-      },
-    },
-    queryClient,
-  );
 }

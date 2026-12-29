@@ -1,4 +1,4 @@
-import type { LinkedInPostVariant } from '@postrun/js';
+import type { LinkedInPostSettings } from '@postrun/js';
 import { FiGlobe, FiUsers } from 'react-icons/fi';
 import { LuBadgeCheck } from 'react-icons/lu';
 
@@ -22,9 +22,7 @@ export interface LinkedInAuthor {
  */
 
 /** Audience for a member post — DERIVED from the contract, never hand-listed. */
-export type LinkedInVisibility = NonNullable<
-  LinkedInPostVariant['settings']
->['visibility'];
+export type LinkedInVisibility = LinkedInPostSettings['visibility'];
 
 const PLACEHOLDER_AVATAR =
   'data:image/svg+xml;utf8,' +

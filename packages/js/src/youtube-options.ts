@@ -1,7 +1,7 @@
 import type {
-  Post,
   YouTubeLicense,
   YouTubePostSettings,
+  YouTubePostVariant,
   YouTubePrivacyStatus,
 } from './client/types.gen';
 
@@ -157,14 +157,9 @@ export function youtubeSettings(
   return tags && tags.length > 0 ? { ...rest, tags } : rest;
 }
 
-type YouTubeReadSettings = Extract<
-  Post['variants'][number],
-  { platform: 'youtube' }
->['settings'];
-
 /** The options for editing a saved post: its YouTube settings, every one kept. */
 export function youtubeOptionsFromSettings(
-  settings: YouTubeReadSettings,
+  settings: YouTubePostVariant['settings'],
 ): YouTubeOptionsValue {
   return { ...settings };
 }

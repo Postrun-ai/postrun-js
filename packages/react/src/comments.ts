@@ -7,42 +7,39 @@ import {
 } from '@tanstack/react-query';
 
 import {
-  postsCreateComment,
-  postsDeleteComment,
-  postsListComments,
-  postsUpdateComment,
-  postsWithdrawCommentWrite,
+  variantsCreateComment,
+  variantsDeleteComment,
+  variantsUpdateComment,
 } from '@postrun/js';
-import type { PostComment, PostCommentList, PostrunClient } from '@postrun/js';
-import { postsListCommentsInfiniteQueryKey } from '@postrun/js/query';
+import type {
+  PostComment,
+  PostCommentList,
+  PostrunClient,
+  VariantsUpdateCommentData,
+} from '@postrun/js';
+import {
+  variantsListCommentsInfiniteOptions,
+  variantsListCommentsInfiniteQueryKey,
+} from '@postrun/js/query';
 
-import { refreshApprovals } from './approvals';
 import { usePostrun } from './context';
-import { loadNextPage } from './infinite-list';
-import { useRequestKey } from './request-key';
+import { loadedItems, loadNextPage, NO_ITEMS } from './infinite-list';
+import { NEVER_BY_ITSELF, refetchAfterWrite } from './query';
+import { sendWithKey } from './request-key';
 
-/** The published post variant whose comments a hook reads or writes. */
-export interface CommentsTarget {
-  postId: string;
-  variantId: string;
-}
-
-type CommentPages = InfiniteData<PostCommentList, string | null>;
+type CommentPages = InfiniteData<PostCommentList, unknown>;
 
 const NO_COMMENTS: CommentPages = {
   pages: [{ object: 'list', data: [], has_more: false, next_cursor: null }],
-  pageParams: [null],
+  pageParams: [undefined],
 };
 
-function commentLists(
-  client: PostrunClient,
-  { postId, variantId }: CommentsTarget,
-) {
-  const path = { id: postId, variant_id: variantId };
+function commentLists(client: PostrunClient, variantId: string) {
+  const path = { id: variantId };
   return {
-    all: postsListCommentsInfiniteQueryKey({ client, path }),
+    all: variantsListCommentsInfiniteQueryKey({ client, path }),
     replies: (parentId: string | null | undefined) =>
-      postsListCommentsInfiniteQueryKey({
+      variantsListCommentsInfiniteQueryKey({
         client,
         path,
         query: { parent_id: parentId ?? undefined },
@@ -128,8 +125,9 @@ function countReply(parentId: string | null, change: 1 | -1) {
     );
 }
 
-function rereadOnError(queryClient: QueryClient, lists: CommentLists) {
+function writeOptions(queryClient: QueryClient, lists: CommentLists) {
   return {
+    ...NEVER_BY_ITSELF,
     onError: () => {
       void queryClient.invalidateQueries({ queryKey: lists.all });
     },
@@ -143,35 +141,35 @@ function rereadOnError(queryClient: QueryClient, lists: CommentLists) {
  * `comment` first.
  */
 export function useComments(
-  target: CommentsTarget,
+  variantId: string,
   options?: { parentId?: string; pageSize?: number },
 ) {
   const { client, queryClient } = usePostrun();
-  const queryKey = commentLists(client, target).replies(options?.parentId);
+  const path = { id: variantId };
+  const { queryKey, queryFn } = variantsListCommentsInfiniteOptions({
+    client,
+    path,
+    query: { parent_id: options?.parentId },
+  });
+  const page = (cursor?: string) => ({
+    path,
+    query: { limit: options?.pageSize ?? 20, cursor },
+  });
   const query = useInfiniteQuery(
     {
       queryKey,
-      queryFn: async ({ pageParam }: { pageParam: string | null }) =>
-        (
-          await postsListComments({
-            client,
-            path: { id: target.postId, variant_id: target.variantId },
-            query: {
-              limit: options?.pageSize ?? 20,
-              cursor: pageParam ?? undefined,
-              parent_id: options?.parentId,
-            },
-          })
-        ).data,
-      initialPageParam: null,
-      getNextPageParam: (last) => last.next_cursor,
+      queryFn,
+      select: loadedItems<PostCommentList>,
+      initialPageParam: page(),
+      getNextPageParam: ({ next_cursor }) =>
+        next_cursor === null ? undefined : page(next_cursor),
       retry: false,
     },
     queryClient,
   );
 
   return {
-    items: query.data?.pages.flatMap((page) => page.data) ?? [],
+    items: query.data?.items ?? NO_ITEMS,
     loadMore: () => loadNextPage(queryClient, queryKey, query),
     hasMore: query.hasNextPage,
     isLoading: query.isLoading,
@@ -187,37 +185,37 @@ export function useComments(
 /**
  * Comment on a published post variant, or reply to a comment with `parentId`.
  * The new comment goes first in its cached list. Call `mutate` again with the
- * same input to retry safely, as in {@link useEditPostVariant}.
+ * same input to retry safely, as in `usePostrunMutation`.
  *
  * On a YouTube video, `data` is a comment write (`object` `comment_write`) that
  * waits for the channel owner, not a comment: nothing is added to the list
  * until the owner approves it and YouTube makes the change. Ask the owner with
- * `useCreateApprovalLink`, and show the waiting writes with
- * `postsListCommentWritesOptions`.
+ * `approvalLinksCreateMutation`, and show the waiting writes with
+ * `variantsListCommentWritesOptions`.
  * The same holds for {@link useUpdateComment} and {@link useDeleteComment}.
  */
-export function useCreateComment(target: CommentsTarget) {
+export function useCreateComment(variantId: string) {
   const { client, queryClient } = usePostrun();
-  const lists = commentLists(client, target);
-  const send = useRequestKey();
+  const lists = commentLists(client, variantId);
   return useMutation(
     {
       mutationFn: (input: { text: string; parentId?: string }) =>
-        send([target, input], async (key) => {
-          const { data } = await postsCreateComment({
+        sendWithKey(queryClient, ['create', variantId, input], async (key) => {
+          const { data } = await variantsCreateComment({
             client,
-            path: { id: target.postId, variant_id: target.variantId },
+            path: { id: variantId },
             headers: { 'Idempotency-Key': key },
             body: { text: input.text, parent_id: input.parentId },
           });
+          if (data.object === 'comment_write') {
+            await refetchAfterWrite(queryClient, 'Comment writes');
+          } else {
+            const { dry_run: _dryRun, ...comment } = data;
+            await addCached(queryClient, lists, comment);
+          }
           return data;
         }),
-      onSuccess: (result) => {
-        if (result.object === 'comment_write') return refreshApprovals(queryClient);
-        const { dry_run: _dryRun, ...comment } = result;
-        return addCached(queryClient, lists, comment);
-      },
-      ...rereadOnError(queryClient, lists),
+      ...writeOptions(queryClient, lists),
     },
     queryClient,
   );
@@ -225,42 +223,45 @@ export function useCreateComment(target: CommentsTarget) {
 
 /**
  * Change a comment's `text`, or hide it and show it again with `hidden`. Check
- * the comment's `supported_actions` first.
+ * the comment's `supported_actions` first. Retries work as in
+ * {@link useCreateComment}.
  */
-export function useUpdateComment(target: CommentsTarget) {
+export function useUpdateComment(variantId: string) {
   const { client, queryClient } = usePostrun();
-  const lists = commentLists(client, target);
+  const lists = commentLists(client, variantId);
   return useMutation(
     {
-      mutationFn: async ({
+      mutationFn: ({
         commentId,
         ...body
-      }: {
-        commentId: string;
-        text?: string;
-        hidden?: boolean;
-      }) => {
-        const { data } = await postsUpdateComment({
-          client,
-          path: {
-            id: target.postId,
-            variant_id: target.variantId,
-            comment_id: commentId,
+      }: { commentId: string } & VariantsUpdateCommentData['body']) => {
+        const path = { id: variantId, comment_id: commentId };
+        return sendWithKey(
+          queryClient,
+          ['update', path, body],
+          async (key) => {
+            const { data } = await variantsUpdateComment({
+              client,
+              path,
+              headers: { 'Idempotency-Key': key },
+              body,
+            });
+            if (data.object === 'comment_write') {
+              await refetchAfterWrite(queryClient, 'Comment writes');
+            } else {
+              const { dry_run: _dryRun, ...updated } = data;
+              await changeCached(queryClient, lists, (comments) =>
+                comments.map((comment) =>
+                  comment.id === updated.id ? updated : comment,
+                ),
+              );
+            }
+            return data;
           },
-          body,
-        });
-        return data;
-      },
-      onSuccess: (result) => {
-        if (result.object === 'comment_write') return refreshApprovals(queryClient);
-        const { dry_run: _dryRun, ...updated } = result;
-        return changeCached(queryClient, lists, (comments) =>
-          comments.map((comment) =>
-            comment.id === updated.id ? updated : comment,
-          ),
+          ['update', path],
         );
       },
-      ...rereadOnError(queryClient, lists),
+      ...writeOptions(queryClient, lists),
     },
     queryClient,
   );
@@ -271,63 +272,30 @@ export function useUpdateComment(target: CommentsTarget) {
  * `supported_actions` includes `delete` first. Retries work as in
  * {@link useCreateComment}.
  */
-export function useDeleteComment(target: CommentsTarget) {
+export function useDeleteComment(variantId: string) {
   const { client, queryClient } = usePostrun();
-  const lists = commentLists(client, target);
-  const send = useRequestKey();
+  const lists = commentLists(client, variantId);
   return useMutation(
     {
       mutationFn: (commentId: string) =>
-        send([target, commentId], async (key) => {
-          const { data } = await postsDeleteComment({
+        sendWithKey(queryClient, ['delete', variantId, commentId], async (key) => {
+          const { data } = await variantsDeleteComment({
             client,
-            path: {
-              id: target.postId,
-              variant_id: target.variantId,
-              comment_id: commentId,
-            },
+            path: { id: variantId, comment_id: commentId },
             headers: { 'Idempotency-Key': key },
           });
+          if (data.object === 'comment_write') {
+            await refetchAfterWrite(queryClient, 'Comment writes');
+          } else {
+            const deleted = findCached(queryClient, lists, data.id);
+            const uncount = countReply(deleted?.parent_id ?? null, -1);
+            await changeCached(queryClient, lists, (comments) =>
+              uncount(comments.filter(({ id }) => id !== data.id)),
+            );
+          }
           return data;
         }),
-      onSuccess: (result) => {
-        if (result.object === 'comment_write') return refreshApprovals(queryClient);
-        const { id } = result;
-        const deleted = findCached(queryClient, lists, id);
-        const uncount = countReply(deleted?.parent_id ?? null, -1);
-        return changeCached(queryClient, lists, (comments) =>
-          uncount(comments.filter((comment) => comment.id !== id)),
-        );
-      },
-      ...rereadOnError(queryClient, lists),
-    },
-    queryClient,
-  );
-}
-
-/**
- * Withdraw a comment write that still waits for the channel owner, by id, so
- * it never happens. Retries work as in {@link useCreateComment}.
- */
-export function useWithdrawCommentWrite(target: CommentsTarget) {
-  const { client, queryClient } = usePostrun();
-  const send = useRequestKey();
-  return useMutation(
-    {
-      mutationFn: (writeId: string) =>
-        send([target, 'withdraw', writeId], async (key) => {
-          const { data } = await postsWithdrawCommentWrite({
-            client,
-            path: {
-              id: target.postId,
-              variant_id: target.variantId,
-              write_id: writeId,
-            },
-            headers: { 'Idempotency-Key': key },
-          });
-          return data;
-        }),
-      onSuccess: () => refreshApprovals(queryClient),
+      ...writeOptions(queryClient, lists),
     },
     queryClient,
   );
@@ -335,13 +303,15 @@ export function useWithdrawCommentWrite(target: CommentsTarget) {
 
 /** Whether the connected account wrote the comment. */
 export function isOwnComment(
-  platform: 'facebook_page' | 'instagram',
+  platform: 'facebook_page' | 'instagram' | 'youtube',
   comment: PostComment,
 ): boolean {
-  // A Page can edit only its own comments. Instagram always displays the
-  // account's own comments, so they can't be hidden:
+  // A Page or a channel can edit only its own comments:
+  // https://developers.google.com/youtube/v3/docs/comments/update
+  // Instagram always displays the account's own comments, so they can't be
+  // hidden:
   // https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-comment/
-  return platform === 'facebook_page'
-    ? comment.supported_actions.includes('edit')
-    : !comment.supported_actions.includes('hide');
+  return platform === 'instagram'
+    ? !comment.supported_actions.includes('hide')
+    : comment.supported_actions.includes('edit');
 }

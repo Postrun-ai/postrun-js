@@ -1,4 +1,4 @@
-import type { XPostVariant } from '@postrun/js';
+import type { XPreviewVariant } from '../types';
 import { describe, expect, it } from 'vitest';
 
 import type { ReadyMedia } from '../types';
@@ -13,10 +13,9 @@ const author: XAuthor = {
 };
 
 /** Build a minimal valid X variant with typed settings, overridable per test. */
-function xVariant(overrides: Partial<XPostVariant> = {}): XPostVariant {
+function xVariant(overrides: Partial<XPreviewVariant> = {}): XPreviewVariant {
   return {
     platform: 'x',
-    connection_id: 'conn_1',
     body: '',
     media: [],
     settings: {},

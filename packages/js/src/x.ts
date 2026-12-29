@@ -1,9 +1,7 @@
-import type { XPostVariant } from './resources';
+import type { XPostSettings } from './client/types.gen';
 
 /** An X poll's settings shape — DERIVED from the contract, never re-declared. */
-export type XPoll = NonNullable<
-  NonNullable<XPostVariant['settings']>['poll']
->;
+export type XPoll = NonNullable<XPostSettings['poll']>;
 
 /** `n unit left`, pluralizing the unit. */
 function plural(n: number, unit: string): string {

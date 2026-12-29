@@ -22,55 +22,10 @@ export * from './client/sdk.gen';
 export type * from './client/types.gen';
 
 export { PostrunError, PostrunNetworkError } from './errors';
-export type {
-  PostrunProblem,
-  PostrunErrorCode,
-  PostrunFieldError,
-} from './errors';
-
-export type {
-  ProfileList,
-  ListProfilesQuery,
-  CreateProfileInput,
-  UpdateProfileInput,
-  ConnectionList,
-  ListConnectionsQuery,
-  DiscoverableAccountList,
-  SelectAccountInput,
-  XPostVariant,
-  LinkedInPostVariant,
-  TikTokPostVariant,
-  InstagramPostVariant,
-  YouTubePostVariant,
-  PostList,
-  ListPostsQuery,
-  CreatePostInput,
-  UpdatePostInput,
-  EditPostVariantInput,
-  ValidatePostInput,
-  PostValidation,
-  ValidationIssue,
-  SettingsFor,
-  PublishMode,
-  PostMetadata,
-  MediaResource,
-  MediaTarget,
-  CreateMediaResult,
-  CreateMediaInput,
-  UpdateMediaInput,
-  MediaList,
-  ListMediaQuery,
-  Metadata,
-  MetadataFilter,
-} from './resources';
-
-export { isPublished, failedVariants } from './resources';
+export type { PostrunProblem } from './errors';
 
 export { parseFieldPath } from './field-path';
 export type { FieldPath } from './field-path';
-
-export { variantPhase } from './variant-phase';
-export type { PostVariantPhase } from './variant-phase';
 
 export { UploadError, uploadFile } from './upload';
 export type { UploadFileOptions, MultipartSession } from './upload';
@@ -179,20 +134,3 @@ export type {
   YouTubeVideoField,
   YouTubeVideoProblems,
 } from './youtube-edit';
-
-export {
-  buildCreatePost,
-  buildUpdatePost,
-  ComposeError,
-  POST_PLATFORMS,
-  isPostPlatform,
-} from './compose';
-export type {
-  ComposePostInput,
-  ComposeUpdateInput,
-  PostContent,
-  ChannelConfig,
-  Channels,
-  MediaInput,
-  ConnectionRef,
-} from './compose';

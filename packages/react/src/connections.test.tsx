@@ -2,36 +2,15 @@ import { AuthError } from '@nangohq/frontend';
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, test, vi } from 'vitest';
 
-import type { ConnectionStatus } from '@postrun/js';
-import {
-  connectionsGetOptions,
-  connectionsListAccountsOptions,
-  connectionsListByProfileOptions,
-} from '@postrun/js/query';
+import { connectionsListByProfileOptions } from '@postrun/js/query';
 
-import {
-  useConnect,
-  useDisconnect,
-  useReconnect,
-  useSelectAccount,
-} from './connections';
+import { useConnect, useReconnect } from './connections';
 import { usePostrunQuery } from './query';
 import { recordFetch, testWrapper } from './test-utils';
 
-const useConnections = (
-  profileId: string,
-  query?: { status?: ConnectionStatus },
-) =>
+const useConnections = (profileId: string) =>
   usePostrunQuery((client) =>
-    connectionsListByProfileOptions({ client, path: { id: profileId }, query }),
-  );
-
-const useConnection = (id: string) =>
-  usePostrunQuery((client) => connectionsGetOptions({ client, path: { id } }));
-
-const useDiscoverableAccounts = (id: string) =>
-  usePostrunQuery((client) =>
-    connectionsListAccountsOptions({ client, path: { id } }),
+    connectionsListByProfileOptions({ client, path: { id: profileId } }),
   );
 
 // Mock the Nango frontend popup, but keep the REAL `AuthError` so the machine's
@@ -153,26 +132,6 @@ afterEach(() => {
   authMock.mockReset();
   clearMock.mockClear();
   nangoCtor.mockClear();
-});
-
-test('useSelectAccount activates the connection by id', async () => {
-  const calls = recordFetch(ACTIVE);
-  const { result } = renderHook(() => useSelectAccount(), {
-    wrapper: testWrapper(),
-  });
-
-  let activated: unknown;
-  await act(async () => {
-    activated = await result.current.mutateAsync({
-      id: 'conn_1',
-      external_account_id: 'acc_1',
-    });
-  });
-
-  expect(calls[0]!.method).toBe('PATCH');
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/connections\/conn_1$/);
-  expect(await calls[0]!.json()).toEqual({ external_account_id: 'acc_1' });
-  expect(activated).toEqual(ACTIVE);
 });
 
 test('useConnect creates a link and starts its sign-in session on mount (gesture-safe), then becomes idle', async () => {
@@ -1003,101 +962,4 @@ test('useConnect: onSuccess ALSO fires on connected_pending (grant landed, binds
   );
   expect(onSuccess).toHaveBeenCalledTimes(1);
   expect(onConnected).not.toHaveBeenCalled(); // no bound connection on pending
-});
-
-test('useDisconnect deletes a connection by id', async () => {
-  const calls = recordFetch({
-    id: 'conn_1',
-    object: 'connection',
-    deleted: true,
-  });
-  const { result } = renderHook(() => useDisconnect(), {
-    wrapper: testWrapper(),
-  });
-
-  await act(async () => {
-    await result.current.mutateAsync('conn_1');
-  });
-
-  expect(calls[0]!.method).toBe('DELETE');
-  expect(new URL(calls[0]!.url).pathname).toMatch(/\/connections\/conn_1$/);
-});
-
-/** The distinct reads in `calls`, as `path?query`. */
-const readsOf = (calls: readonly Request[]) =>
-  [
-    ...new Set(
-      calls
-        .filter(({ method }) => method === 'GET')
-        .map(({ url }) => url.replace(/^.*\/v1/, '')),
-    ),
-  ].sort();
-
-test('selecting an account refreshes every connection list, the connection and its accounts', async () => {
-  const calls = recordFetch(CONN_LIST);
-  const { result } = renderHook(
-    () => ({
-      reads: [
-        useConnections('prof_1'),
-        useConnections('prof_1', { status: 'active' }),
-        useConnections('prof_2'),
-        useConnection('conn_1'),
-        useDiscoverableAccounts('conn_1'),
-        useConnection('conn_2'),
-      ],
-      select: useSelectAccount(),
-    }),
-    { wrapper: testWrapper() },
-  );
-  await waitFor(() =>
-    expect(result.current.reads.every(({ isSuccess }) => isSuccess)).toBe(true),
-  );
-  calls.length = 0;
-
-  await act(() =>
-    result.current.select.mutateAsync({
-      id: 'conn_1',
-      external_account_id: 'acc_1',
-    }),
-  );
-
-  await waitFor(() =>
-    expect(readsOf(calls)).toEqual([
-      '/connections/conn_1',
-      '/connections/conn_1/accounts',
-      '/profiles/prof_1/connections',
-      '/profiles/prof_1/connections?status=active',
-      '/profiles/prof_2/connections',
-    ]),
-  );
-});
-
-test('disconnecting refreshes every connection list and forgets the connection', async () => {
-  const calls = recordFetch(CONN_LIST);
-  const wrapper = testWrapper();
-  const { result } = renderHook(
-    () => ({
-      reads: [
-        useConnections('prof_1', { status: 'active' }),
-        useConnections('prof_2'),
-      ],
-      disconnect: useDisconnect(),
-    }),
-    { wrapper },
-  );
-  const opened = renderHook(() => useConnection('conn_1'), { wrapper });
-  await waitFor(() => expect(opened.result.current.isSuccess).toBe(true));
-  opened.unmount();
-  calls.length = 0;
-
-  await act(() => result.current.disconnect.mutateAsync('conn_1'));
-
-  await waitFor(() =>
-    expect(readsOf(calls)).toEqual([
-      '/profiles/prof_1/connections?status=active',
-      '/profiles/prof_2/connections',
-    ]),
-  );
-  const reopened = renderHook(() => useConnection('conn_1'), { wrapper });
-  expect(reopened.result.current.data).toBeUndefined();
 });

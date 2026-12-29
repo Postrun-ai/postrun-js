@@ -1,4 +1,4 @@
-import type { MediaResource, TikTokCreatorInfo } from '@postrun/js';
+import type { Media, TikTokCreatorInfo } from '@postrun/js';
 import type { CSSProperties, ReactNode } from 'react';
 
 import type { MediaClick, MediaOverlay } from '../media-overlay';
@@ -22,7 +22,7 @@ export interface TikTokPostPreviewProps {
   creatorInfo: TikTokCreatorInfo;
   /** Uploaded assets to resolve a compose variant's media ids against (e.g.
    * `useMediaUpload().ready`); a read variant carries its own inline. */
-  media?: readonly MediaResource[];
+  media?: readonly Media[];
   /** Drawn over the video or each photo, placed over the whole photo (pins,
    * badges). */
   mediaOverlay?: MediaOverlay;

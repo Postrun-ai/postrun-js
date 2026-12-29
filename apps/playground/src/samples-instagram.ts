@@ -1,4 +1,5 @@
-import type { InstagramPostVariant, MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
+import type { InstagramPreviewVariant } from '@postrun/react';
 import type { PreviewConnection } from '@preview/types';
 
 import { conn, processingAsset, readyImage, readyImageSized, readyVideoAsset } from './samples-media';
@@ -9,12 +10,9 @@ import { conn, processingAsset, readyImage, readyImageSized, readyVideoAsset } f
 
 export const connection: PreviewConnection = conn({ platform: 'instagram' });
 
-const CONN = 'conn_ig000000000000000000';
-
-function v(overrides: Partial<InstagramPostVariant>): InstagramPostVariant {
+function v(overrides: Partial<InstagramPreviewVariant>): InstagramPreviewVariant {
   return {
     platform: 'instagram',
-    connection_id: CONN,
     body: '',
     media: [],
     settings: {},
@@ -25,8 +23,8 @@ function v(overrides: Partial<InstagramPostVariant>): InstagramPostVariant {
 export interface IgSample {
   id: string;
   label: string;
-  variant: InstagramPostVariant;
-  media: MediaResource[];
+  variant: InstagramPreviewVariant;
+  media: Media[];
 }
 
 export const IG_SAMPLES: IgSample[] = [

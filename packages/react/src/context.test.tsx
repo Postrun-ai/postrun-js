@@ -1,10 +1,20 @@
+import {
+  focusManager,
+  onlineManager,
+  QueryClient,
+  QueryClientProvider,
+} from '@tanstack/react-query';
 import { act, render, renderHook } from '@testing-library/react';
-import { useState } from 'react';
+import { type ReactNode, StrictMode, useState } from 'react';
 import { expect, test, vi } from 'vitest';
 
 import { profilesList } from '@postrun/js';
+import { postsValidateOptions } from '@postrun/js/query';
 
 import { PostrunProvider, usePostrun } from './context';
+import { usePost, usePostsInfinite } from './posts';
+import { usePostrunQuery } from './query';
+import { recordFetch } from './test-utils';
 
 /**
  * The headline guarantee: the client is constructed ONCE and stays referentially
@@ -43,6 +53,105 @@ test('throws a clear, actionable error when used outside a provider', () => {
     /within a <PostrunProvider>/,
   );
 });
+
+test.each([
+  [422, 'validation_failed', 'error', 1],
+  [500, 'internal_error', 'pending', 2],
+])(
+  'a read answered with %i %s is %s after 2 seconds and %i request(s)',
+  async (status, code, shown, requests) => {
+    vi.useFakeTimers();
+    const calls = recordFetch({ status, code }, status);
+    const { result } = renderHook(
+      () =>
+        usePostrunQuery((client) =>
+          postsValidateOptions({
+            client,
+            body: { profile_id: 'prof_1', variants: [] },
+          }),
+        ),
+      {
+        wrapper: ({ children }) => (
+          <PostrunProvider getToken={() => 'tok'}>{children}</PostrunProvider>
+        ),
+      },
+    );
+
+    await act(() => vi.advanceTimersByTimeAsync(2000));
+
+    expect(result.current.status).toBe(shown);
+    expect(calls).toHaveLength(requests);
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  },
+);
+
+const PROVIDERS = {
+  'the private client': ({ children }: { children: ReactNode }) => (
+    <PostrunProvider getToken={() => 'tok'}>{children}</PostrunProvider>
+  ),
+  'the private client in Strict Mode': ({
+    children,
+  }: {
+    children: ReactNode;
+  }) => (
+    <StrictMode>
+      <PostrunProvider getToken={() => 'tok'}>{children}</PostrunProvider>
+    </StrictMode>
+  ),
+  'an own client that is already mounted': ({
+    children,
+  }: {
+    children: ReactNode;
+  }) => {
+    const [own] = useState(() => new QueryClient());
+    return (
+      <QueryClientProvider client={own}>
+        <PostrunProvider getToken={() => 'tok'} queryClient={own}>
+          {children}
+        </PostrunProvider>
+      </QueryClientProvider>
+    );
+  },
+};
+
+const RETURNS = {
+  'to the tab': (here: boolean) => focusManager.setFocused(here),
+  'back online': (here: boolean) => onlineManager.setOnline(here),
+};
+
+test.each(
+  Object.entries(PROVIDERS).flatMap(([name, wrapper]) =>
+    Object.entries(RETURNS).map(
+      ([where, set]) => [name, where, wrapper, set] as const,
+    ),
+  ),
+)(
+  'with %s, coming %s refetches a stale post and list once each',
+  async (_name, _where, wrapper, set) => {
+    vi.useFakeTimers();
+    const calls = recordFetch({ data: [], variants: [] });
+    const { unmount } = renderHook(
+      () => [usePost('post_1'), usePostsInfinite({}, { live: false })],
+      { wrapper },
+    );
+    await act(() => vi.advanceTimersByTimeAsync(31_000));
+    calls.length = 0;
+
+    await act(async () => {
+      set(false);
+      set(true);
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+
+    const paths = calls.map(({ url }) => new URL(url).pathname);
+    expect(paths.sort()).toEqual(['/v1/posts', '/v1/posts/post_1']);
+    unmount();
+    focusManager.setFocused(undefined);
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  },
+);
 
 test('caches the token across requests and re-fetches the freshest closure on a 401', async () => {
   const sent: string[] = [];

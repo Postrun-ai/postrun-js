@@ -1,11 +1,11 @@
-import type { MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
 import type { FacebookLinkPreview, FacebookPreviewVariant } from '@preview/facebook';
 import type { PreviewConnection, ReadyMedia } from '@preview/types';
 
 import { conn, processingAsset, readyImage, readyVideoAsset } from './samples-media';
 
 /** Facebook Page fixtures matching the Paper row "2 · Facebook": real SDK
- * variants and `MediaResource`s, so the playground runs the real resolver. */
+ * variants and `Media`s, so the playground runs the real resolver. */
 
 const photoUrl = (id: string, width: number, height: number) =>
   `https://images.unsplash.com/${id}?w=${width}&h=${height}&fit=crop`;
@@ -19,7 +19,7 @@ export const connection: PreviewConnection = conn({
 });
 
 /** `base` with its Facebook rendition at `url`, `width` × `height`. */
-function forFacebook(base: MediaResource, url: string, width: number, height: number): MediaResource {
+function forFacebook(base: Media, url: string, width: number, height: number): Media {
   return {
     ...base,
     per_platform: {
@@ -39,7 +39,7 @@ const PHOTO_IDS = [
   'photo-1453614512568-c4024d13c247',
 ];
 
-function photos(count: number): MediaResource[] {
+function photos(count: number): Media[] {
   return PHOTO_IDS.slice(0, count).map((id, index) => readyImage(`med_fb_${index + 1}`, id));
 }
 
@@ -71,14 +71,14 @@ export interface FbSample {
   id: string;
   label: string;
   variant: FacebookPreviewVariant;
-  media: MediaResource[];
+  media: Media[];
 }
 
 function sample(
   id: string,
   label: string,
   body: string,
-  media: MediaResource[],
+  media: Media[],
   settings?: FacebookPreviewVariant['settings'],
 ): FbSample {
   return {

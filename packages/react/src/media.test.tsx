@@ -3,16 +3,9 @@ import { afterEach, expect, test, vi } from 'vitest';
 
 import { PostrunError, uploadFile } from '@postrun/js';
 
-import { mediaListInfiniteQueryKey, mediaListOptions } from '@postrun/js/query';
+import { mediaListOptions } from '@postrun/js/query';
 
-import { usePostrun } from './context';
-import {
-  useDeleteMedia,
-  useMedia,
-  useMediaInfinite,
-  useMediaUpload,
-  useUpdateMedia,
-} from './media';
+import { useMedia, useMediaUpload } from './media';
 import { usePostrunQuery } from './query';
 import { pollingWrapper, recordFetch, testWrapper } from './test-utils';
 
@@ -163,31 +156,6 @@ test('useMediaUpload keeps polling while the asset is still processing', async (
   });
 
   expect(result.current.items[0]?.status).toBe('ready');
-});
-
-test('useUpdateMedia extends targets via PATCH', async () => {
-  const calls = mockMedia();
-  const { result } = renderHook(() => useUpdateMedia(), { wrapper: testWrapper() });
-
-  await act(async () => {
-    await result.current.mutateAsync({ id: 'med_1', targets: ['x', 'linkedin'] });
-  });
-
-  const patch = calls.find((c) => c.method === 'PATCH')!;
-  expect(new URL(patch.url).pathname).toMatch(/\/media\/med_1$/);
-  expect(await patch.json()).toEqual({ targets: ['x', 'linkedin'] });
-});
-
-test('useDeleteMedia deletes by id', async () => {
-  const calls = mockMedia();
-  const { result } = renderHook(() => useDeleteMedia(), { wrapper: testWrapper() });
-
-  await act(async () => {
-    await result.current.mutateAsync('med_1');
-  });
-
-  const del = calls.find((c) => c.method === 'DELETE')!;
-  expect(new URL(del.url).pathname).toMatch(/\/media\/med_1$/);
 });
 
 test('useMedia retrieves an asset by id', async () => {
@@ -464,28 +432,6 @@ test('useMediaUpload reset clears every item', async () => {
   expect(result.current.isUploading).toBe(false);
 });
 
-test('a delete invalidates the cached list so it refetches', async () => {
-  const calls = mockMedia();
-  const listGets = () =>
-    calls.filter(
-      (c) => c.method === 'GET' && /\/media$/.test(new URL(c.url).pathname),
-    ).length;
-
-  const { result } = renderHook(
-    () => ({ list: useMediaList(), remove: useDeleteMedia() }),
-    { wrapper: testWrapper() },
-  );
-
-  await waitFor(() => expect(result.current.list.isSuccess).toBe(true));
-  const before = listGets();
-
-  await act(async () => {
-    await result.current.remove.mutateAsync('med_1');
-  });
-
-  await waitFor(() => expect(listGets()).toBeGreaterThan(before));
-});
-
 test('useMediaUpload onCreated fires once per file with the media id while the bytes are still uploading', async () => {
   mockMedia(['ready']);
   const releases: Array<() => void> = [];
@@ -544,7 +490,7 @@ interface ServedAsset {
   alt_text: string | null;
 }
 
-/** A server holding assets: reads list or return them, writes change them. A
+/** A server holding assets: reads list or return them, and a create adds one. A
  * created asset is `med_2`, and reads of it answer the next of `statuses`. */
 function serveAssets(statuses: string[] = ['ready']) {
   let assets: ServedAsset[] = [{ ...MEDIA, alt_text: 'old' }];
@@ -566,15 +512,6 @@ function serveAssets(statuses: string[] = ['ready']) {
         assets = [{ ...MEDIA, id: 'med_2', alt_text: 'new' }, ...assets];
         return json({ ...MEDIA, id: 'med_2', status: 'uploading', upload: UPLOAD_SESSION }, 201);
       }
-      if (request.method === 'PATCH') {
-        const body: Record<string, unknown> = await request.json();
-        assets = assets.map((asset) => (asset.id === id ? { ...asset, ...body } : asset));
-        return json(assets.find((asset) => asset.id === id));
-      }
-      if (request.method === 'DELETE') {
-        assets = assets.filter((asset) => asset.id !== id);
-        return json({ id, object: 'media', deleted: true });
-      }
       if (path.endsWith('/media')) {
         return json({ ...MEDIA_LIST, data: assets, total: assets.length });
       }
@@ -593,55 +530,20 @@ const assetReads = (calls: Request[], id: string) =>
     (call) => call.method === 'GET' && new URL(call.url).pathname.endsWith(`/media/${id}`),
   ).length;
 
-test('an update shows in the asset with no new read, and in the mounted list', async () => {
-  const calls = serveAssets();
-  const { result } = renderHook(
-    () => ({
-      asset: useMedia('med_1'),
-      library: useMediaInfinite(),
-      update: useUpdateMedia(),
-    }),
-    { wrapper: testWrapper() },
-  );
-  await waitFor(() => expect(result.current.asset.isSuccess).toBe(true));
-  await waitFor(() => expect(result.current.library.items).toHaveLength(1));
-  const reads = assetReads(calls, 'med_1');
-
-  await act(() => result.current.update.mutateAsync({ id: 'med_1', alt_text: 'edited' }));
-
-  await waitFor(() => expect(result.current.asset.data?.alt_text).toBe('edited'));
-  await waitFor(() => expect(altsOf(result.current.library.items)).toEqual(['edited']));
-  expect(assetReads(calls, 'med_1')).toBe(reads);
-});
-
 test('an uploaded asset is cached and shows in the mounted list', async () => {
   serveAssets();
   const wrapper = testWrapper();
   const { result } = renderHook(
-    () => ({ library: useMediaInfinite(), upload: useMediaUpload() }),
+    () => ({ library: useMediaList(), upload: useMediaUpload() }),
     { wrapper },
   );
-  await waitFor(() => expect(result.current.library.items).toHaveLength(1));
+  await waitFor(() => expect(result.current.library.data?.data).toHaveLength(1));
 
   await act(() => result.current.upload.add(videoFile(), { profileId: 'prof_1' }));
 
-  await waitFor(() => expect(altsOf(result.current.library.items)).toEqual(['new', 'old']));
+  await waitFor(() => expect(altsOf(result.current.library.data?.data)).toEqual(['new', 'old']));
   const opened = renderHook(() => useMedia('med_2'), { wrapper });
   expect(opened.result.current.data?.status).toBe('ready');
-});
-
-test('a deleted asset is forgotten', async () => {
-  serveAssets();
-  const wrapper = testWrapper();
-  const opened = renderHook(() => useMedia('med_1'), { wrapper });
-  await waitFor(() => expect(opened.result.current.isSuccess).toBe(true));
-  opened.unmount();
-  const { result } = renderHook(() => useDeleteMedia(), { wrapper });
-
-  await act(() => result.current.mutateAsync('med_1'));
-
-  const reopened = renderHook(() => useMedia('med_1'), { wrapper });
-  expect(reopened.result.current.data).toBeUndefined();
 });
 
 test('useMedia polls while the asset is processing, then stops once ready', async () => {
@@ -669,6 +571,25 @@ test('useMedia polls while the asset is processing, then stops once ready', asyn
   }
 });
 
+test('useMedia stops polling once the asset is deleted', async () => {
+  vi.useFakeTimers();
+  try {
+    serveAssets(['processing']);
+    renderHook(() => useMedia('med_1'), { wrapper: pollingWrapper() });
+    await act(() => vi.advanceTimersByTimeAsync(0));
+    const deleted = vi.fn(async () =>
+      Response.json({ status: 404, code: 'not_found' }, { status: 404 }),
+    );
+    vi.stubGlobal('fetch', deleted);
+
+    await act(() => vi.advanceTimersByTimeAsync(10_000));
+
+    expect(deleted).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 test('an asset with no id yet sends no request', async () => {
   const calls = serveAssets();
   renderHook(() => useMedia(''), { wrapper: testWrapper() });
@@ -676,22 +597,4 @@ test('an asset with no id yet sends no request', async () => {
   await act(() => new Promise((resolve) => setTimeout(resolve, 50)));
 
   expect(calls).toEqual([]);
-});
-
-test('the load-more list is cached under the generated key for its filters, whatever the page size', async () => {
-  const calls = serveAssets();
-  const filters = { profile_id: 'prof_1' };
-  const { result } = renderHook(
-    () => ({ library: useMediaInfinite(filters, { pageSize: 5 }), sdk: usePostrun() }),
-    { wrapper: testWrapper() },
-  );
-  await waitFor(() => expect(result.current.library.items).toHaveLength(1));
-  const { client, queryClient } = result.current.sdk;
-
-  const cached = queryClient.getQueryData<{ pages: { data: unknown[] }[] }>(
-    mediaListInfiniteQueryKey({ client, query: filters }),
-  );
-
-  expect(cached?.pages[0]?.data).toHaveLength(1);
-  expect(new URL(calls[0]!.url).searchParams.get('limit')).toBe('5');
 });

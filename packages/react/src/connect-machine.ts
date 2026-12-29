@@ -7,7 +7,7 @@ import type {
   Connection,
   DiscoverableAccount,
   Link,
-  PostrunErrorCode,
+  ErrorCode,
 } from '@postrun/js';
 
 /**
@@ -125,7 +125,7 @@ export type ConnectSessionOutcome =
   | { ok: true; linkId: string; session: ConnectSession }
   | { ok: false; reason: ConnectErrorReason };
 
-const SESSION_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
+const SESSION_FAILURES: Partial<Record<ErrorCode, ConnectErrorReason>> = {
   link_full: 'link_full',
   link_used: 'link_used',
   link_revoked: 'link_revoked',
@@ -208,7 +208,7 @@ async function awaitGrantedConnection(
   }
 }
 
-const SELECT_FAILURES: Partial<Record<PostrunErrorCode, ConnectErrorReason>> = {
+const SELECT_FAILURES: Partial<Record<ErrorCode, ConnectErrorReason>> = {
   connection_reauth_required: 'reauth_required',
   link_full: 'link_full',
 };

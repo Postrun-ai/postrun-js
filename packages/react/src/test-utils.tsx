@@ -4,10 +4,10 @@ import { vi } from 'vitest';
 
 import { PostrunProvider } from './context';
 
-/** A provider wrapper with a retry-free client so error paths fail fast. */
-export function testWrapper() {
+/** A provider wrapper whose client fails fast: no retry, or `retry` at once. */
+export function testWrapper(retry: number | false = false) {
   const queryClient = new QueryClient({
-    defaultOptions: { queries: { retry: false } },
+    defaultOptions: { queries: { retry, retryDelay: 0 } },
   });
   return ({ children }: { children: ReactNode }) => (
     <PostrunProvider getToken={() => 'tok'} queryClient={queryClient}>

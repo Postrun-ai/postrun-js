@@ -19,7 +19,11 @@ export default defineConfig([
   {
     entry: ['src/query.ts'],
     format: ['esm', 'cjs'],
-    dts: true,
+    // TypeScript writes these two names into the declarations without an import.
+    dts: {
+      banner:
+        "import type { dataTagErrorSymbol, dataTagSymbol } from '@tanstack/react-query';",
+    },
     clean: false,
     sourcemap: true,
     treeshake: true,

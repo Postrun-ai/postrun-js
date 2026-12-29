@@ -1,4 +1,4 @@
-import type { MediaResource, MediaTarget, TikTokCreatorInfo } from '@postrun/js';
+import type { Media, PostPlatform, TikTokCreatorInfo } from '@postrun/js';
 import { render } from '@testing-library/react';
 import type { ReactElement } from 'react';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -51,11 +51,11 @@ beforeAll(() => {
 });
 afterAll(() => unstubEmbla());
 
-function tallPhotos(target: MediaTarget, count: number): MediaResource[] {
+function tallPhotos(target: PostPlatform, count: number): Media[] {
   return Array.from({ length: count }, (_, i) => photoSized(`med_${i + 1}`, target, TALL));
 }
 
-function refs(media: MediaResource[]) {
+function refs(media: Media[]) {
   return media.map((m) => ({ media_id: m.id }));
 }
 

@@ -1,4 +1,5 @@
-import type { InstagramPostVariant, PostVariant } from '@postrun/js';
+import type { InstagramPostVariant } from '@postrun/js';
+import type { InstagramPreviewVariant } from '../types';
 import { fireEvent, render } from '@testing-library/react';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 
@@ -65,11 +66,10 @@ const conn = connection({ platform: 'instagram' });
 const image = [readyMedia('m1', 'instagram', { alt_text: 'a cat' })];
 
 function igVariant(
-  overrides: Partial<InstagramPostVariant> = {},
-): InstagramPostVariant {
+  overrides: Partial<InstagramPreviewVariant> = {},
+): InstagramPreviewVariant {
   return {
     platform: 'instagram',
-    connection_id: 'conn_1',
     body: '',
     media: [{ media_id: 'm1' }],
     settings: {},
@@ -159,7 +159,7 @@ describe('<InstagramPostPreview>', () => {
   });
 
   it('accepts a FETCHED (read-shape) variant with enriched media inline', () => {
-    const fetched: Extract<PostVariant, { platform: 'instagram' }> = {
+    const fetched: InstagramPostVariant = {
       platform: 'instagram',
       post_type: 'single_image',
       id: 'pv_ig1',

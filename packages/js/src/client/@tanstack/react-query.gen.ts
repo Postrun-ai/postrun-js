@@ -3,8 +3,8 @@
 import { type InfiniteData, infiniteQueryOptions, queryOptions, type UseMutationOptions } from '@tanstack/react-query';
 
 import { client } from '../client.gen';
-import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, approvalLinksCreate, approvalLinksListItems, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsSelect, linksCreateConnectSession, linksDiscardPending, linksDisconnect, linksGet, linksGetConnectStatus, linksRevoke, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaCreateUploadLink, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsCreate, postsCreateComment, postsDelete, postsDeleteComment, postsDeleteVariant, postsEditVariant, postsGet, postsGetAnalytics, postsGetCommentWrite, postsList, postsListComments, postsListCommentWrites, postsRetry, postsUnpublish, postsUpdate, postsUpdateComment, postsValidate, postsWithdrawCommentWrite, profilesCreate, profilesDelete, profilesGet, profilesList, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ApprovalLinksCreateData, ApprovalLinksCreateError, ApprovalLinksCreateResponse, ApprovalLinksListItemsData, ApprovalLinksListItemsError, ApprovalLinksListItemsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LinksCreateConnectSessionData, LinksCreateConnectSessionError, LinksCreateConnectSessionResponse, LinksDiscardPendingData, LinksDiscardPendingError, LinksDiscardPendingResponse, LinksDisconnectData, LinksDisconnectError, LinksDisconnectResponse, LinksGetConnectStatusData, LinksGetConnectStatusError, LinksGetConnectStatusResponse, LinksGetData, LinksGetError, LinksGetResponse, LinksRevokeData, LinksRevokeError, LinksRevokeResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaCreateUploadLinkData, MediaCreateUploadLinkError, MediaCreateUploadLinkResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsCreateCommentData, PostsCreateCommentError, PostsCreateCommentResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteCommentData, PostsDeleteCommentError, PostsDeleteCommentResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsDeleteVariantData, PostsDeleteVariantError, PostsDeleteVariantResponse, PostsEditVariantData, PostsEditVariantError, PostsEditVariantResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetCommentWriteData, PostsGetCommentWriteError, PostsGetCommentWriteResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListCommentsData, PostsListCommentsError, PostsListCommentsResponse, PostsListCommentWritesData, PostsListCommentWritesError, PostsListCommentWritesResponse, PostsListData, PostsListError, PostsListResponse, PostsRetryData, PostsRetryError, PostsRetryResponse, PostsUnpublishData, PostsUnpublishError, PostsUnpublishResponse, PostsUpdateCommentData, PostsUpdateCommentError, PostsUpdateCommentResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, PostsWithdrawCommentWriteData, PostsWithdrawCommentWriteError, PostsWithdrawCommentWriteResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
+import { analyticsGetDaily, analyticsListConnectionHistory, analyticsListPostHistory, analyticsListPosts, approvalLinksCreate, approvalLinksListItems, connectionsConnect, connectionsDelete, connectionsGet, connectionsGetAnalytics, connectionsListAccounts, connectionsListByProfile, connectionsReconnect, connectionsSelect, linksAddUploadFile, linksCreateConnectSession, linksDiscardPending, linksDisconnect, linksGet, linksGetConnectStatus, linksListUploadFiles, linksRevoke, logsGet, logsList, mediaAbort, mediaComplete, mediaCreate, mediaCreateUploadLink, mediaDelete, mediaGet, mediaList, mediaListParts, mediaSignPart, mediaUpdate, operationsGet, operationsList, type Options, postsCreate, postsDelete, postsGet, postsGetAnalytics, postsList, postsUpdate, postsValidate, profilesCreate, profilesDelete, profilesGet, profilesList, profilesUpdate, tiktokCreatorInfo, tokensGet, tokensList, tokensMint, tokensRevoke, variantsCreateComment, variantsDelete, variantsDeleteComment, variantsEdit, variantsGetCommentWrite, variantsListComments, variantsListCommentWrites, variantsUnpublish, variantsUpdateComment, variantsUpdateCommentWrite, variantsWithdrawCommentWrite, webhooksCreateEndpoint, webhooksCreatePortal, webhooksDeleteEndpoint, webhooksGetEndpoint, webhooksListEndpoints, webhooksListEventTypes, webhooksPing, webhooksUpdateEndpoint, youtubeCreatePlaylist, youtubeListCategories, youtubeListPlaylists } from '../sdk.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyError, AnalyticsGetDailyResponse, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryError, AnalyticsListConnectionHistoryResponse, AnalyticsListPostHistoryData, AnalyticsListPostHistoryError, AnalyticsListPostHistoryResponse, AnalyticsListPostsData, AnalyticsListPostsError, AnalyticsListPostsResponse, ApprovalLinksCreateData, ApprovalLinksCreateError, ApprovalLinksCreateResponse, ApprovalLinksListItemsData, ApprovalLinksListItemsError, ApprovalLinksListItemsResponse, ConnectionsConnectData, ConnectionsConnectError, ConnectionsConnectResponse, ConnectionsDeleteData, ConnectionsDeleteError, ConnectionsDeleteResponse, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsError, ConnectionsGetAnalyticsResponse, ConnectionsGetData, ConnectionsGetError, ConnectionsGetResponse, ConnectionsListAccountsData, ConnectionsListAccountsError, ConnectionsListAccountsResponse, ConnectionsListByProfileData, ConnectionsListByProfileError, ConnectionsListByProfileResponse, ConnectionsReconnectData, ConnectionsReconnectError, ConnectionsReconnectResponse, ConnectionsSelectData, ConnectionsSelectError, ConnectionsSelectResponse, LinksAddUploadFileData, LinksAddUploadFileError, LinksAddUploadFileResponse, LinksCreateConnectSessionData, LinksCreateConnectSessionError, LinksCreateConnectSessionResponse, LinksDiscardPendingData, LinksDiscardPendingError, LinksDiscardPendingResponse, LinksDisconnectData, LinksDisconnectError, LinksDisconnectResponse, LinksGetConnectStatusData, LinksGetConnectStatusError, LinksGetConnectStatusResponse, LinksGetData, LinksGetError, LinksGetResponse, LinksListUploadFilesData, LinksListUploadFilesError, LinksListUploadFilesResponse, LinksRevokeData, LinksRevokeError, LinksRevokeResponse, LogsGetData, LogsGetError, LogsGetResponse, LogsListData, LogsListError, LogsListResponse, MediaAbortData, MediaAbortError, MediaAbortResponse, MediaCompleteData, MediaCompleteError, MediaCompleteResponse, MediaCreateData, MediaCreateError, MediaCreateResponse, MediaCreateUploadLinkData, MediaCreateUploadLinkError, MediaCreateUploadLinkResponse, MediaDeleteData, MediaDeleteError, MediaDeleteResponse, MediaGetData, MediaGetError, MediaGetResponse, MediaListData, MediaListError, MediaListPartsData, MediaListPartsError, MediaListPartsResponse, MediaListResponse, MediaSignPartData, MediaSignPartError, MediaSignPartResponse, MediaUpdateData, MediaUpdateError, MediaUpdateResponse, OperationsGetData, OperationsGetError, OperationsGetResponse, OperationsListData, OperationsListError, OperationsListResponse, PostsCreateData, PostsCreateError, PostsCreateResponse, PostsDeleteData, PostsDeleteError, PostsDeleteResponse, PostsGetAnalyticsData, PostsGetAnalyticsError, PostsGetAnalyticsResponse, PostsGetData, PostsGetError, PostsGetResponse, PostsListData, PostsListError, PostsListResponse, PostsUpdateData, PostsUpdateError, PostsUpdateResponse, PostsValidateData, PostsValidateError, PostsValidateResponse, ProfilesCreateData, ProfilesCreateError, ProfilesCreateResponse, ProfilesDeleteData, ProfilesDeleteError, ProfilesDeleteResponse, ProfilesGetData, ProfilesGetError, ProfilesGetResponse, ProfilesListData, ProfilesListError, ProfilesListResponse, ProfilesUpdateData, ProfilesUpdateError, ProfilesUpdateResponse, TiktokCreatorInfoData, TiktokCreatorInfoError, TiktokCreatorInfoResponse, TokensGetData, TokensGetError, TokensGetResponse, TokensListData, TokensListError, TokensListResponse, TokensMintData, TokensMintError, TokensMintResponse, TokensRevokeData, TokensRevokeError, TokensRevokeResponse, VariantsCreateCommentData, VariantsCreateCommentError, VariantsCreateCommentResponse, VariantsDeleteCommentData, VariantsDeleteCommentError, VariantsDeleteCommentResponse, VariantsDeleteData, VariantsDeleteError, VariantsDeleteResponse, VariantsEditData, VariantsEditError, VariantsEditResponse, VariantsGetCommentWriteData, VariantsGetCommentWriteError, VariantsGetCommentWriteResponse, VariantsListCommentsData, VariantsListCommentsError, VariantsListCommentsResponse, VariantsListCommentWritesData, VariantsListCommentWritesError, VariantsListCommentWritesResponse, VariantsUnpublishData, VariantsUnpublishError, VariantsUnpublishResponse, VariantsUpdateCommentData, VariantsUpdateCommentError, VariantsUpdateCommentResponse, VariantsUpdateCommentWriteData, VariantsUpdateCommentWriteError, VariantsUpdateCommentWriteResponse, VariantsWithdrawCommentWriteData, VariantsWithdrawCommentWriteError, VariantsWithdrawCommentWriteResponse, WebhooksCreateEndpointData, WebhooksCreateEndpointError, WebhooksCreateEndpointResponse, WebhooksCreatePortalData, WebhooksCreatePortalError, WebhooksCreatePortalResponse, WebhooksDeleteEndpointData, WebhooksDeleteEndpointError, WebhooksDeleteEndpointResponse, WebhooksGetEndpointData, WebhooksGetEndpointError, WebhooksGetEndpointResponse, WebhooksListEndpointsData, WebhooksListEndpointsError, WebhooksListEndpointsResponse, WebhooksListEventTypesData, WebhooksListEventTypesError, WebhooksListEventTypesResponse, WebhooksPingData, WebhooksPingError, WebhooksPingResponse, WebhooksUpdateEndpointData, WebhooksUpdateEndpointError, WebhooksUpdateEndpointResponse, YoutubeCreatePlaylistData, YoutubeCreatePlaylistError, YoutubeCreatePlaylistResponse, YoutubeListCategoriesData, YoutubeListCategoriesError, YoutubeListCategoriesResponse, YoutubeListPlaylistsData, YoutubeListPlaylistsError, YoutubeListPlaylistsResponse } from '../types.gen';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseUrl' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -137,6 +137,11 @@ export const profilesCreateMutation = (options?: Partial<Options<ProfilesCreateD
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'profiles.create',
+            tag: 'Profiles'
         }
     };
     return mutationOptions;
@@ -160,6 +165,11 @@ export const profilesDeleteMutation = (options?: Partial<Options<ProfilesDeleteD
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'profiles.delete',
+            tag: 'Profiles'
         }
     };
     return mutationOptions;
@@ -203,6 +213,11 @@ export const profilesUpdateMutation = (options?: Partial<Options<ProfilesUpdateD
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'profiles.update',
+            tag: 'Profiles'
         }
     };
     return mutationOptions;
@@ -268,7 +283,9 @@ export const connectionsListByProfileInfiniteOptions = (options: Options<Connect
  *
  * Deletes a connection, even when variants are scheduled to publish through it. To fix a connection whose `status` is `needs_reauth`, reconnect it with `POST /v1/connections/{id}/reconnect`, which keeps the connection and its scheduled variants.
  *
- * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
+ * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`, a YouTube video waiting for its channel owner included. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
+ *
+ * A YouTube comment write that waited for the channel owner becomes `failed` with `connection_required`, and Postrun sends `comment_write.completed`. The connection’s approval links stop working.
  *
  * Postrun sends `connection.deleted` with the connection as it was before the delete.
  *
@@ -283,6 +300,11 @@ export const connectionsDeleteMutation = (options?: Partial<Options<ConnectionsD
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'connections.delete',
+            tag: 'Connections'
         }
     };
     return mutationOptions;
@@ -328,6 +350,11 @@ export const connectionsSelectMutation = (options?: Partial<Options<ConnectionsS
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'connections.select',
+            tag: 'Connections'
         }
     };
     return mutationOptions;
@@ -377,6 +404,11 @@ export const connectionsConnectMutation = (options?: Partial<Options<Connections
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'connections.connect',
+            tag: 'Connections'
         }
     };
     return mutationOptions;
@@ -404,6 +436,11 @@ export const connectionsReconnectMutation = (options?: Partial<Options<Connectio
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'connections.reconnect',
+            tag: 'Connections'
         }
     };
     return mutationOptions;
@@ -453,6 +490,11 @@ export const linksRevokeMutation = (options?: Partial<Options<LinksRevokeData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'links.revoke',
+            tag: 'Links'
         }
     };
     return mutationOptions;
@@ -479,6 +521,58 @@ export const linksGetOptions = (options: Options<LinksGetData>) => queryOptions<
     },
     queryKey: linksGetQueryKey(options)
 });
+
+export const linksListUploadFilesQueryKey = (options: Options<LinksListUploadFilesData>) => createQueryKey('linksListUploadFiles', options, false, ['Links']);
+
+/**
+ * List the files of an upload link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `media:read`.
+ *
+ * Returns the files a person added with an upload link, where each one is, and whether the link takes more. The hosted upload page calls it to show what was sent. To read the media assets themselves, call `GET /v1/media?link_id=<id>`.
+ */
+export const linksListUploadFilesOptions = (options: Options<LinksListUploadFilesData>) => queryOptions<LinksListUploadFilesResponse, LinksListUploadFilesError, LinksListUploadFilesResponse, ReturnType<typeof linksListUploadFilesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await linksListUploadFiles({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: linksListUploadFilesQueryKey(options)
+});
+
+/**
+ * Start a file upload on an upload link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `media:write`.
+ *
+ * Creates a media asset for one more file of an upload link, with an `upload` session, as `POST /v1/media` does without `source_url`. The hosted upload page calls it for each file the person chooses.
+ *
+ * An upload link takes the `max_files` it was created with, at most 5. A file counts while it uploads, while Postrun prepares it and once it is ready. A file whose upload was aborted or not completed within 24 hours, a file Postrun could not use, and a deleted media asset do not count.
+ *
+ * The media asset gets the `targets`, `raw` and `metadata` of the upload link. Upload the file with the `upload` session, then complete it.
+ */
+export const linksAddUploadFileMutation = (options?: Partial<Options<LinksAddUploadFileData>>): UseMutationOptions<LinksAddUploadFileResponse, LinksAddUploadFileError, Options<LinksAddUploadFileData>> => {
+    const mutationOptions: UseMutationOptions<LinksAddUploadFileResponse, LinksAddUploadFileError, Options<LinksAddUploadFileData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await linksAddUploadFile({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'links.addUploadFile',
+            tag: 'Links'
+        }
+    };
+    return mutationOptions;
+};
 
 /**
  * Start a sign-in from a link
@@ -512,6 +606,11 @@ export const linksCreateConnectSessionMutation = (options?: Partial<Options<Link
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'links.createConnectSession',
+            tag: 'Links'
         }
     };
     return mutationOptions;
@@ -557,6 +656,11 @@ export const linksDisconnectMutation = (options?: Partial<Options<LinksDisconnec
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'links.disconnect',
+            tag: 'Links'
         }
     };
     return mutationOptions;
@@ -580,6 +684,11 @@ export const linksDiscardPendingMutation = (options?: Partial<Options<LinksDisca
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'links.discardPending',
+            tag: 'Links'
         }
     };
     return mutationOptions;
@@ -651,7 +760,7 @@ export const mediaListInfiniteOptions = (options?: Options<MediaListData>) => in
  *
  * To import the file, send `source_url`. The media asset starts as `processing`, and `upload` is null.
  *
- * If a person has the file and you cannot send its bytes, create the media asset with `POST /v1/media/upload-link` instead, and give the person its link.
+ * If a person has the file and you cannot send its bytes, create an upload link with `POST /v1/media/upload-link` instead, and give the person the link.
  *
  * A video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.
  *
@@ -666,6 +775,11 @@ export const mediaCreateMutation = (options?: Partial<Options<MediaCreateData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'media.create',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -676,15 +790,17 @@ export const mediaCreateMutation = (options?: Partial<Options<MediaCreateData>>)
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.
  *
- * Creates a media asset in a profile and returns an upload link for its file. Use it when a person has the file and you cannot send its bytes, for example an agent in a chat. Give `upload_link.url` to the person. They open it in a browser and upload one file, without signing in.
+ * Creates an upload link for a profile. Use it when a person has the files and you cannot send their bytes, for example an agent in a chat. Give `url` to the person. They open it in a browser and upload files without signing in.
  *
- * The link can be opened until `upload_link.expires_at`, which `ttl_seconds` sets. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
+ * `max_files` sets how many files the link takes, from 1 to 5, and cannot be changed later.
  *
- * The media asset starts as `uploading`. Retrieve it with `GET /v1/media/{id}` until its `status` is `ready` or `failed`. If it is still `uploading` an hour after `upload_link.expires_at`, the person did not finish: create a new upload link.
+ * A file counts while it uploads, while Postrun prepares it and once it is ready. A file whose upload was aborted or not completed within 24 hours, a file Postrun could not use, and a deleted media asset do not count, so the person can send another file in its place.
  *
- * An upload link with the `external_id` of an existing media asset returns a conflict. Delete that media asset first.
+ * The link can be opened until `expires_at`, which `ttl_seconds` sets. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
  *
- * Once the media asset is `ready`, add it to a post variant as `{"media_id": "<id>"}` in the variant's `media`.
+ * Each file the person adds becomes a media asset in the profile, with the `targets`, `raw` and `metadata` of the link. List them with `GET /v1/media?link_id=<id>` and retrieve each one until its `status` is `ready` or `failed`.
+ *
+ * Once a media asset is `ready`, add it to a post variant as `{"media_id": "<id>"}` in the variant's `media`.
  *
  * A video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.
  */
@@ -697,6 +813,11 @@ export const mediaCreateUploadLinkMutation = (options?: Partial<Options<MediaCre
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'media.createUploadLink',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -707,7 +828,7 @@ export const mediaCreateUploadLinkMutation = (options?: Partial<Options<MediaCre
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:delete`.
  *
- * Deletes a media asset. A media asset that a post uses cannot be deleted, whatever the status of the post. The error lists those posts in `post_ids`.
+ * Deletes a media asset. A media asset that a post uses cannot be deleted, whatever the status of the post’s variants. The error lists those posts in `post_ids`.
  */
 export const mediaDeleteMutation = (options?: Partial<Options<MediaDeleteData>>): UseMutationOptions<MediaDeleteResponse, MediaDeleteError, Options<MediaDeleteData>> => {
     const mutationOptions: UseMutationOptions<MediaDeleteResponse, MediaDeleteError, Options<MediaDeleteData>> = {
@@ -718,6 +839,11 @@ export const mediaDeleteMutation = (options?: Partial<Options<MediaDeleteData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'media.delete',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -765,6 +891,11 @@ export const mediaUpdateMutation = (options?: Partial<Options<MediaUpdateData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'media.update',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -790,6 +921,11 @@ export const mediaSignPartMutation = (options?: Partial<Options<MediaSignPartDat
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'media.signPart',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -839,6 +975,11 @@ export const mediaCompleteMutation = (options?: Partial<Options<MediaCompleteDat
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'media.complete',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -862,6 +1003,11 @@ export const mediaAbortMutation = (options?: Partial<Options<MediaAbortData>>): 
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'media.abort',
+            tag: 'Media'
         }
     };
     return mutationOptions;
@@ -929,9 +1075,13 @@ export const postsListInfiniteOptions = (options?: Options<PostsListData>) => in
  *
  * Each variant’s connection and media assets must belong to the post’s profile, drafts included. When `publish` is `now` or `schedule`, Postrun also checks that the post is ready to publish. The `not_publishable` error lists each problem in `errors`. A draft is saved even when it is not ready.
  *
- * A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
+ * A media asset that is still processing is not a problem. At the time to publish, its variant waits as `waiting_for_media` until the media asset is `ready`.
  *
- * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ * A `schedule_at` less than 1 minute or more than 2 years away is one of those problems. When it is the only one, the error is `schedule_in_past` or `schedule_too_far`.
+ *
+ * When the request publishes the post, the response waits for the result of each variant except a YouTube variant. If a variant is still `publishing` in the response, follow the `post.*` events or retrieve the post for its result.
+ *
+ * To retry a `failed` or `unconfirmed` variant, update its post with `PATCH /v1/posts/{id}`. A new post can publish the same content twice.
  *
  * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
@@ -944,6 +1094,11 @@ export const postsCreateMutation = (options?: Partial<Options<PostsCreateData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'posts.create',
+            tag: 'Posts'
         }
     };
     return mutationOptions;
@@ -954,7 +1109,7 @@ export const postsCreateMutation = (options?: Partial<Options<PostsCreateData>>)
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
  *
- * Deletes a post and its variants. Deleting a scheduled post cancels its schedule. A variant that is already published stays on its platform. To delete it from its platform, unpublish the variant first with `POST /v1/posts/{id}/variants/{variant_id}/unpublish`.
+ * Deletes a post and its variants. Deleting a scheduled post cancels its schedule. A post with a variant that is `publishing` cannot be deleted, because it may go live at any moment. A variant that is already published stays on its platform. To delete it from its platform, unpublish the variant first with `POST /v1/variants/{id}/unpublish`.
  */
 export const postsDeleteMutation = (options?: Partial<Options<PostsDeleteData>>): UseMutationOptions<PostsDeleteResponse, PostsDeleteError, Options<PostsDeleteData>> => {
     const mutationOptions: UseMutationOptions<PostsDeleteResponse, PostsDeleteError, Options<PostsDeleteData>> = {
@@ -965,6 +1120,11 @@ export const postsDeleteMutation = (options?: Partial<Options<PostsDeleteData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'posts.delete',
+            tag: 'Posts'
         }
     };
     return mutationOptions;
@@ -977,7 +1137,7 @@ export const postsGetQueryKey = (options: Options<PostsGetData>) => createQueryK
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
- * Retrieves a post with its variants and the media assets they use. A failed variant has an `error` that says why it failed.
+ * Retrieves a post with its variants and the media assets they use. A `failed` or `unconfirmed` variant has an `error` that says why. To retry it, update the post with `PATCH /v1/posts/{id}`.
  */
 export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<PostsGetResponse, PostsGetError, PostsGetResponse, ReturnType<typeof postsGetQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -995,21 +1155,23 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, in every profile. Sending `publish` as `draft` with the change moves the post back to a draft, which `posts:write` alone allows. A dry run needs only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft, and a dry run, need only `posts:write`.
  *
  * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
  *
- * A post can be updated while every variant is `draft`, `scheduled` or `failed`. A post with a `publishing` or `published` variant cannot be updated. A scheduled post cannot be updated in the last minute before its `schedule_at`.
+ * `variants` lists only the variants to change or to add. A variant you leave out stays as it is. A variant that is `publishing` or `published` cannot change here. To change a published post on its platform, use `PATCH /v1/variants/{id}`.
  *
- * `publish` moves the post to a new state. The move applies to every variant except a failed variant whose `error.retryable` is `false`, which stays `failed`. To publish that variant, send corrected `variants`.
+ * `publish` moves every variant that has not been published. Once a variant is `publishing`, `published` or `unconfirmed`, the post takes no new variant and no new `schedule_at`, and it cannot go back to a draft.
  *
- * Postrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
+ * To retry a `failed` variant, send `publish` in its entry, with or without changes. An `unconfirmed` variant also needs `confirm_not_live`, because its post may already be live.
+ *
+ * Postrun checks that the post is ready when the update publishes or schedules it, and checks each variant you change in a post that is not a draft. The `not_publishable` error lists each problem in `errors`. A media asset that is still processing is not a problem: its variant waits as `waiting_for_media`.
+ *
+ * The owner of a YouTube channel is asked to approve a video again only when you change its `connection_id`, `media`, `body`, or its `title`, `privacy_status` or `first_comment` setting.
  *
  * The update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.
  *
- * To move a YouTube variant that waits for its channel owner to another channel and keep its `id`, use `PATCH /v1/posts/{id}/variants/{variant_id}`.
- *
- * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ * When the request publishes the post, the response waits for the result of each variant except a YouTube variant. If a variant is still `publishing` in the response, follow the `post.*` events or retrieve the post for its result.
  *
  * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
@@ -1022,120 +1184,17 @@ export const postsUpdateMutation = (options?: Partial<Options<PostsUpdateData>>)
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'posts.update',
+            tag: 'Posts'
         }
     };
     return mutationOptions;
 };
 
-/**
- * Retry a post
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Publishes the post’s failed variants again, now. Postrun retries each failed variant whose `error.retryable` is `true` and that still has a connection. Every other variant keeps its status.
- *
- * A post cannot be retried while it is publishing or scheduled to publish.
- *
- * To publish a variant that cannot be retried, update the post with corrected `variants`.
- *
- * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
- */
-export const postsRetryMutation = (options?: Partial<Options<PostsRetryData>>): UseMutationOptions<PostsRetryResponse, PostsRetryError, Options<PostsRetryData>> => {
-    const mutationOptions: UseMutationOptions<PostsRetryResponse, PostsRetryError, Options<PostsRetryData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsRetry({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Unpublish a variant
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
- *
- * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A story, and a variant on another platform, return `not_implemented`.
- *
- * Unpublishing is safe to send again. When the variant is already unpublished, or its `platform_status.state` is `removed`, the response is the post unchanged.
- */
-export const postsUnpublishMutation = (options?: Partial<Options<PostsUnpublishData>>): UseMutationOptions<PostsUnpublishResponse, PostsUnpublishError, Options<PostsUnpublishData>> => {
-    const mutationOptions: UseMutationOptions<PostsUnpublishResponse, PostsUnpublishError, Options<PostsUnpublishData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsUnpublish({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Delete a waiting variant
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Deletes a YouTube variant whose `status` is `approval_required` or `approval_rejected`, even when another variant of the post is published. The rest of the post stays as it is.
- *
- * A variant with another `status`, and the post’s only variant, return `conflict`. To remove the whole post, use `DELETE /v1/posts/{id}`.
- *
- * When the post has finished publishing and no other variant waits for a channel owner, Postrun sends `post.completed`.
- */
-export const postsDeleteVariantMutation = (options?: Partial<Options<PostsDeleteVariantData>>): UseMutationOptions<PostsDeleteVariantResponse, PostsDeleteVariantError, Options<PostsDeleteVariantData>> => {
-    const mutationOptions: UseMutationOptions<PostsDeleteVariantResponse, PostsDeleteVariantError, Options<PostsDeleteVariantData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsDeleteVariant({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
-
-/**
- * Edit a published or waiting variant
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Changes the published post of a variant on its platform, or a YouTube video that waits for the channel owner. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
- *
- * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. A published variant’s post must still be on the platform.
- *
- * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The `media` and `connection_id` of a published variant cannot change on either platform.
- *
- * A YouTube variant whose `status` is `approval_required` or `approval_rejected` is edited in Postrun only, even when another variant of the post is published. `body`, `settings`, `media` and `connection_id` can change, and its `status` stays the same. A new `connection_id` needs the approval of the new channel’s owner.
- *
- * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
- *
- * The variant’s `body` and `settings` take the values you send. If YouTube does not set a new thumbnail, the rest of the edit still applies, and the variant’s `warnings` has an entry with the code `youtube_thumbnail_failed`.
- *
- * A variant runs one edit at a time. An edit sent while another edit of the variant runs returns `conflict`. An edit sends no event.
- */
-export const postsEditVariantMutation = (options?: Partial<Options<PostsEditVariantData>>): UseMutationOptions<PostsEditVariantResponse, PostsEditVariantError, Options<PostsEditVariantData>> => {
-    const mutationOptions: UseMutationOptions<PostsEditVariantResponse, PostsEditVariantError, Options<PostsEditVariantData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsEditVariant({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
+export const postsValidateQueryKey = (options: Options<PostsValidateData>) => createQueryKey('postsValidate', options, false, ['Posts']);
 
 /**
  * Validate a post
@@ -1144,25 +1203,24 @@ export const postsEditVariantMutation = (options?: Partial<Options<PostsEditVari
  *
  * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish` and `schedule_at`, in the same order. Nothing is saved.
  *
- * You can send the body of a `POST /v1/posts` request unchanged. `external_id`, `metadata`, `tags`, `notes` and `dry_run` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
+ * You can send the body of a `POST /v1/posts` request unchanged. `publish_strategy`, `metadata`, `tags`, `notes` and `dry_run` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
  *
- * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. `variants` reports how much of each platform limit every variant uses, for a composer to show.
+ * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. An `external_id` that another post in the profile has is listed too, as `external_id_taken`. `variants` reports how much of each platform limit every variant uses, for a composer to show.
  *
  * The request fails, instead of returning `issues`, when a variant’s connection or media asset is not in the profile, when its connection is on another platform, or when two variants use the same connection.
  */
-export const postsValidateMutation = (options?: Partial<Options<PostsValidateData>>): UseMutationOptions<PostsValidateResponse, PostsValidateError, Options<PostsValidateData>> => {
-    const mutationOptions: UseMutationOptions<PostsValidateResponse, PostsValidateError, Options<PostsValidateData>> = {
-        mutationFn: async (fnOptions) => {
-            const { data } = await postsValidate({
-                ...options,
-                ...fnOptions,
-                throwOnError: true
-            });
-            return data;
-        }
-    };
-    return mutationOptions;
-};
+export const postsValidateOptions = (options: Options<PostsValidateData>) => queryOptions<PostsValidateResponse, PostsValidateError, PostsValidateResponse, ReturnType<typeof postsValidateQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await postsValidate({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: postsValidateQueryKey(options)
+});
 
 export const postsGetAnalyticsQueryKey = (options: Options<PostsGetAnalyticsData>) => createQueryKey('postsGetAnalytics', options, false, ['Analytics']);
 
@@ -1194,12 +1252,108 @@ export const postsGetAnalyticsOptions = (options: Options<PostsGetAnalyticsData>
     queryKey: postsGetAnalyticsQueryKey(options)
 });
 
-export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData>) => createQueryKey('postsListComments', options, false, ['Comments']);
+/**
+ * Unpublish a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
+ *
+ * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
+ *
+ * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A story, and a variant on another platform, return `not_implemented`.
+ *
+ * Unpublishing is safe to send again. When the variant is already unpublished, or its `platform_status.state` is `removed`, the response is the post unchanged.
+ */
+export const variantsUnpublishMutation = (options?: Partial<Options<VariantsUnpublishData>>): UseMutationOptions<VariantsUnpublishResponse, VariantsUnpublishError, Options<VariantsUnpublishData>> => {
+    const mutationOptions: UseMutationOptions<VariantsUnpublishResponse, VariantsUnpublishError, Options<VariantsUnpublishData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await variantsUnpublish({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'variants.unpublish',
+            tag: 'Posts'
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Delete a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft, and a dry run, need only `posts:write`.
+ *
+ * Deletes one variant of a post. The rest of the post stays as it is. A variant that is `publishing`, `published` or `unconfirmed` cannot be deleted, because its post is or may be live. To delete a published post from its platform, use `POST /v1/variants/{id}/unpublish`.
+ *
+ * A draft can lose its last variant, and stays as an empty draft. The last variant of any other post cannot be deleted. Delete the post with `DELETE /v1/posts/{id}`, or first move it back to a draft.
+ *
+ * A variant that was `held` for a YouTube video you delete goes out at the post’s `schedule_at`, or at once when that time has passed or is null. When every variant left has finished publishing, Postrun sends `post.completed`.
+ */
+export const variantsDeleteMutation = (options?: Partial<Options<VariantsDeleteData>>): UseMutationOptions<VariantsDeleteResponse, VariantsDeleteError, Options<VariantsDeleteData>> => {
+    const mutationOptions: UseMutationOptions<VariantsDeleteResponse, VariantsDeleteError, Options<VariantsDeleteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await variantsDelete({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'variants.delete',
+            tag: 'Posts'
+        }
+    };
+    return mutationOptions;
+};
+
+/**
+ * Edit a published variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
+ *
+ * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
+ *
+ * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. The post must still be on the platform. To change a variant that is not published, use `PATCH /v1/posts/{id}`.
+ *
+ * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The media and the connection cannot change on either platform.
+ *
+ * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
+ *
+ * The variant’s `body` and `settings` take the values you send. If YouTube does not set a new thumbnail, the rest of the edit still applies, and the variant’s `warnings` has an entry with the code `youtube_thumbnail_failed`.
+ *
+ * A variant runs one edit at a time. An edit sent while another edit of the variant runs returns `conflict`. An edit sends no event.
+ */
+export const variantsEditMutation = (options?: Partial<Options<VariantsEditData>>): UseMutationOptions<VariantsEditResponse, VariantsEditError, Options<VariantsEditData>> => {
+    const mutationOptions: UseMutationOptions<VariantsEditResponse, VariantsEditError, Options<VariantsEditData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await variantsEdit({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'variants.edit',
+            tag: 'Posts'
+        }
+    };
+    return mutationOptions;
+};
+
+export const variantsListCommentsQueryKey = (options: Options<VariantsListCommentsData>) => createQueryKey('variantsListComments', options, false, ['Comments']);
 
 /**
  * List the comments on a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
  *
@@ -1209,9 +1363,9 @@ export const postsListCommentsQueryKey = (options: Options<PostsListCommentsData
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
-export const postsListCommentsOptions = (options: Options<PostsListCommentsData>) => queryOptions<PostsListCommentsResponse, PostsListCommentsError, PostsListCommentsResponse, ReturnType<typeof postsListCommentsQueryKey>>({
+export const variantsListCommentsOptions = (options: Options<VariantsListCommentsData>) => queryOptions<VariantsListCommentsResponse, VariantsListCommentsError, VariantsListCommentsResponse, ReturnType<typeof variantsListCommentsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await postsListComments({
+        const { data } = await variantsListComments({
             ...options,
             ...queryKey[0],
             signal,
@@ -1219,15 +1373,15 @@ export const postsListCommentsOptions = (options: Options<PostsListCommentsData>
         });
         return data;
     },
-    queryKey: postsListCommentsQueryKey(options)
+    queryKey: variantsListCommentsQueryKey(options)
 });
 
-export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListCommentsData>): QueryKey<Options<PostsListCommentsData>> => createQueryKey('postsListComments', options, true, ['Comments']);
+export const variantsListCommentsInfiniteQueryKey = (options: Options<VariantsListCommentsData>): QueryKey<Options<VariantsListCommentsData>> => createQueryKey('variantsListComments', options, true, ['Comments']);
 
 /**
  * List the comments on a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
  *
@@ -1237,18 +1391,18 @@ export const postsListCommentsInfiniteQueryKey = (options: Options<PostsListComm
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
-export const postsListCommentsInfiniteOptions = (options: Options<PostsListCommentsData>) => infiniteQueryOptions<PostsListCommentsResponse, PostsListCommentsError, InfiniteData<PostsListCommentsResponse>, QueryKey<Options<PostsListCommentsData>>, string | Pick<QueryKey<Options<PostsListCommentsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+export const variantsListCommentsInfiniteOptions = (options: Options<VariantsListCommentsData>) => infiniteQueryOptions<VariantsListCommentsResponse, VariantsListCommentsError, InfiniteData<VariantsListCommentsResponse>, QueryKey<Options<VariantsListCommentsData>>, string | Pick<QueryKey<Options<VariantsListCommentsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
 {
     queryFn: async ({ pageParam, queryKey, signal }) => {
         // @ts-ignore
-        const page: Pick<QueryKey<Options<PostsListCommentsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+        const page: Pick<QueryKey<Options<VariantsListCommentsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
             query: {
                 cursor: pageParam
             }
         };
         const params = createInfiniteParams(queryKey, page);
-        const { data } = await postsListComments({
+        const { data } = await variantsListComments({
             ...options,
             ...params,
             signal,
@@ -1256,13 +1410,13 @@ export const postsListCommentsInfiniteOptions = (options: Options<PostsListComme
         });
         return data;
     },
-    queryKey: postsListCommentsInfiniteQueryKey(options)
+    queryKey: variantsListCommentsInfiniteQueryKey(options)
 });
 
 /**
  * Comment on a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
@@ -1274,15 +1428,20 @@ export const postsListCommentsInfiniteOptions = (options: Options<PostsListComme
  *
  * Comments do not count as publishes. If the platform does not confirm the comment, the error is `comment_failed`. List the comments before you send the request again, because the comment may exist.
  */
-export const postsCreateCommentMutation = (options?: Partial<Options<PostsCreateCommentData>>): UseMutationOptions<PostsCreateCommentResponse, PostsCreateCommentError, Options<PostsCreateCommentData>> => {
-    const mutationOptions: UseMutationOptions<PostsCreateCommentResponse, PostsCreateCommentError, Options<PostsCreateCommentData>> = {
+export const variantsCreateCommentMutation = (options?: Partial<Options<VariantsCreateCommentData>>): UseMutationOptions<VariantsCreateCommentResponse, VariantsCreateCommentError, Options<VariantsCreateCommentData>> => {
+    const mutationOptions: UseMutationOptions<VariantsCreateCommentResponse, VariantsCreateCommentError, Options<VariantsCreateCommentData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await postsCreateComment({
+            const { data } = await variantsCreateComment({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'variants.createComment',
+            tag: 'Comments'
         }
     };
     return mutationOptions;
@@ -1291,7 +1450,7 @@ export const postsCreateCommentMutation = (options?: Partial<Options<PostsCreate
 /**
  * Delete a comment
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
  * Deletes a comment from the published post of a variant. Postrun cannot restore a deleted comment. Only a comment whose `supported_actions` has `delete` can be deleted.
  *
@@ -1303,15 +1462,20 @@ export const postsCreateCommentMutation = (options?: Partial<Options<PostsCreate
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
-export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDeleteCommentData>>): UseMutationOptions<PostsDeleteCommentResponse, PostsDeleteCommentError, Options<PostsDeleteCommentData>> => {
-    const mutationOptions: UseMutationOptions<PostsDeleteCommentResponse, PostsDeleteCommentError, Options<PostsDeleteCommentData>> = {
+export const variantsDeleteCommentMutation = (options?: Partial<Options<VariantsDeleteCommentData>>): UseMutationOptions<VariantsDeleteCommentResponse, VariantsDeleteCommentError, Options<VariantsDeleteCommentData>> => {
+    const mutationOptions: UseMutationOptions<VariantsDeleteCommentResponse, VariantsDeleteCommentError, Options<VariantsDeleteCommentData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await postsDeleteComment({
+            const { data } = await variantsDeleteComment({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'variants.deleteComment',
+            tag: 'Comments'
         }
     };
     return mutationOptions;
@@ -1320,7 +1484,7 @@ export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDelete
 /**
  * Update a comment
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
  * Changes the text of a comment, hides it from the public, or shows it again. Send `text`, `hidden` or both.
  *
@@ -1332,32 +1496,37 @@ export const postsDeleteCommentMutation = (options?: Partial<Options<PostsDelete
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
-export const postsUpdateCommentMutation = (options?: Partial<Options<PostsUpdateCommentData>>): UseMutationOptions<PostsUpdateCommentResponse, PostsUpdateCommentError, Options<PostsUpdateCommentData>> => {
-    const mutationOptions: UseMutationOptions<PostsUpdateCommentResponse, PostsUpdateCommentError, Options<PostsUpdateCommentData>> = {
+export const variantsUpdateCommentMutation = (options?: Partial<Options<VariantsUpdateCommentData>>): UseMutationOptions<VariantsUpdateCommentResponse, VariantsUpdateCommentError, Options<VariantsUpdateCommentData>> => {
+    const mutationOptions: UseMutationOptions<VariantsUpdateCommentResponse, VariantsUpdateCommentError, Options<VariantsUpdateCommentData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await postsUpdateComment({
+            const { data } = await variantsUpdateComment({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'variants.updateComment',
+            tag: 'Comments'
         }
     };
     return mutationOptions;
 };
 
-export const postsListCommentWritesQueryKey = (options: Options<PostsListCommentWritesData>) => createQueryKey('postsListCommentWrites', options, false, ['Comments']);
+export const variantsListCommentWritesQueryKey = (options: Options<VariantsListCommentWritesData>) => createQueryKey('variantsListCommentWrites', options, false, ['Comment writes']);
 
 /**
  * List the comment writes of a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns the comment creates, edits and deletes on a YouTube variant, newest first, with their `status`. A variant on another platform has no comment writes, so its list is empty.
  */
-export const postsListCommentWritesOptions = (options: Options<PostsListCommentWritesData>) => queryOptions<PostsListCommentWritesResponse, PostsListCommentWritesError, PostsListCommentWritesResponse, ReturnType<typeof postsListCommentWritesQueryKey>>({
+export const variantsListCommentWritesOptions = (options: Options<VariantsListCommentWritesData>) => queryOptions<VariantsListCommentWritesResponse, VariantsListCommentWritesError, VariantsListCommentWritesResponse, ReturnType<typeof variantsListCommentWritesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await postsListCommentWrites({
+        const { data } = await variantsListCommentWrites({
             ...options,
             ...queryKey[0],
             signal,
@@ -1365,30 +1534,30 @@ export const postsListCommentWritesOptions = (options: Options<PostsListCommentW
         });
         return data;
     },
-    queryKey: postsListCommentWritesQueryKey(options)
+    queryKey: variantsListCommentWritesQueryKey(options)
 });
 
-export const postsListCommentWritesInfiniteQueryKey = (options: Options<PostsListCommentWritesData>): QueryKey<Options<PostsListCommentWritesData>> => createQueryKey('postsListCommentWrites', options, true, ['Comments']);
+export const variantsListCommentWritesInfiniteQueryKey = (options: Options<VariantsListCommentWritesData>): QueryKey<Options<VariantsListCommentWritesData>> => createQueryKey('variantsListCommentWrites', options, true, ['Comment writes']);
 
 /**
  * List the comment writes of a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns the comment creates, edits and deletes on a YouTube variant, newest first, with their `status`. A variant on another platform has no comment writes, so its list is empty.
  */
-export const postsListCommentWritesInfiniteOptions = (options: Options<PostsListCommentWritesData>) => infiniteQueryOptions<PostsListCommentWritesResponse, PostsListCommentWritesError, InfiniteData<PostsListCommentWritesResponse>, QueryKey<Options<PostsListCommentWritesData>>, number | Pick<QueryKey<Options<PostsListCommentWritesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+export const variantsListCommentWritesInfiniteOptions = (options: Options<VariantsListCommentWritesData>) => infiniteQueryOptions<VariantsListCommentWritesResponse, VariantsListCommentWritesError, InfiniteData<VariantsListCommentWritesResponse>, QueryKey<Options<VariantsListCommentWritesData>>, number | Pick<QueryKey<Options<VariantsListCommentWritesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
 {
     queryFn: async ({ pageParam, queryKey, signal }) => {
         // @ts-ignore
-        const page: Pick<QueryKey<Options<PostsListCommentWritesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+        const page: Pick<QueryKey<Options<VariantsListCommentWritesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
             query: {
                 offset: pageParam
             }
         };
         const params = createInfiniteParams(queryKey, page);
-        const { data } = await postsListCommentWrites({
+        const { data } = await variantsListCommentWrites({
             ...options,
             ...params,
             signal,
@@ -1396,44 +1565,49 @@ export const postsListCommentWritesInfiniteOptions = (options: Options<PostsList
         });
         return data;
     },
-    queryKey: postsListCommentWritesInfiniteQueryKey(options)
+    queryKey: variantsListCommentWritesInfiniteQueryKey(options)
 });
 
 /**
  * Withdraw a comment write
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
- * Withdraws a comment write whose `status` is `approval_required`. Postrun deletes it, and approval links no longer show it to the channel owner.
+ * Withdraws a comment write whose `status` is `approval_required`, `approval_rejected` or `failed`. Postrun deletes the comment write, and approval links no longer show it to the channel owner. Nothing changes on YouTube.
  *
- * A comment write with another `status` returns `conflict`, because the channel owner has already answered it.
+ * A comment write whose `status` is `sending` or `succeeded` returns `conflict`.
  */
-export const postsWithdrawCommentWriteMutation = (options?: Partial<Options<PostsWithdrawCommentWriteData>>): UseMutationOptions<PostsWithdrawCommentWriteResponse, PostsWithdrawCommentWriteError, Options<PostsWithdrawCommentWriteData>> => {
-    const mutationOptions: UseMutationOptions<PostsWithdrawCommentWriteResponse, PostsWithdrawCommentWriteError, Options<PostsWithdrawCommentWriteData>> = {
+export const variantsWithdrawCommentWriteMutation = (options?: Partial<Options<VariantsWithdrawCommentWriteData>>): UseMutationOptions<VariantsWithdrawCommentWriteResponse, VariantsWithdrawCommentWriteError, Options<VariantsWithdrawCommentWriteData>> => {
+    const mutationOptions: UseMutationOptions<VariantsWithdrawCommentWriteResponse, VariantsWithdrawCommentWriteError, Options<VariantsWithdrawCommentWriteData>> = {
         mutationFn: async (fnOptions) => {
-            const { data } = await postsWithdrawCommentWrite({
+            const { data } = await variantsWithdrawCommentWrite({
                 ...options,
                 ...fnOptions,
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'variants.withdrawCommentWrite',
+            tag: 'Comment writes'
         }
     };
     return mutationOptions;
 };
 
-export const postsGetCommentWriteQueryKey = (options: Options<PostsGetCommentWriteData>) => createQueryKey('postsGetCommentWrite', options, false, ['Comments']);
+export const variantsGetCommentWriteQueryKey = (options: Options<VariantsGetCommentWriteData>) => createQueryKey('variantsGetCommentWrite', options, false, ['Comment writes']);
 
 /**
  * Retrieve a comment write
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns a comment create, edit or delete on a YouTube variant, with its `status`. When the channel owner has approved it and YouTube made the change, `status` is `succeeded` and `comment` holds the comment.
  */
-export const postsGetCommentWriteOptions = (options: Options<PostsGetCommentWriteData>) => queryOptions<PostsGetCommentWriteResponse, PostsGetCommentWriteError, PostsGetCommentWriteResponse, ReturnType<typeof postsGetCommentWriteQueryKey>>({
+export const variantsGetCommentWriteOptions = (options: Options<VariantsGetCommentWriteData>) => queryOptions<VariantsGetCommentWriteResponse, VariantsGetCommentWriteError, VariantsGetCommentWriteResponse, ReturnType<typeof variantsGetCommentWriteQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await postsGetCommentWrite({
+        const { data } = await variantsGetCommentWrite({
             ...options,
             ...queryKey[0],
             signal,
@@ -1441,8 +1615,38 @@ export const postsGetCommentWriteOptions = (options: Options<PostsGetCommentWrit
         });
         return data;
     },
-    queryKey: postsGetCommentWriteQueryKey(options)
+    queryKey: variantsGetCommentWriteQueryKey(options)
 });
+
+/**
+ * Change a rejected comment write
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
+ *
+ * Changes the `text` of a comment write that the channel owner rejected, and asks the owner again. Its `status` becomes `approval_required`, and `error` becomes null. To ask again without a change, send the same `text`. Nothing changes on YouTube until the owner approves.
+ *
+ * The owner answers on the same page as before: every approval link that has the comment write shows the new text.
+ *
+ * A comment write whose `status` is not `approval_rejected`, or whose `action` is `delete`, returns `conflict`.
+ */
+export const variantsUpdateCommentWriteMutation = (options?: Partial<Options<VariantsUpdateCommentWriteData>>): UseMutationOptions<VariantsUpdateCommentWriteResponse, VariantsUpdateCommentWriteError, Options<VariantsUpdateCommentWriteData>> => {
+    const mutationOptions: UseMutationOptions<VariantsUpdateCommentWriteResponse, VariantsUpdateCommentWriteError, Options<VariantsUpdateCommentWriteData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await variantsUpdateCommentWrite({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'variants.updateCommentWrite',
+            tag: 'Comment writes'
+        }
+    };
+    return mutationOptions;
+};
 
 /**
  * Create an approval link
@@ -1451,9 +1655,9 @@ export const postsGetCommentWriteOptions = (options: Options<PostsGetCommentWrit
  *
  * Creates a link to a hosted page where a YouTube channel owner approves or rejects video uploads and comment writes. YouTube requires the owner’s approval before each one happens. Give `url` to the owner. They sign in with Google as the channel, then approve or reject the items.
  *
- * An approved video goes out only if you asked to publish it: a waiting video publishes, or goes `scheduled` when its post has a `schedule_at`, and an approved `draft` stays a draft until you publish it. An approved comment write is sent to YouTube.
+ * The owner answers only what is about to go out. An approved video publishes, or goes `scheduled` until the `schedule_at` of its post. An approved comment write is sent to YouTube. A `draft` cannot be in a link: publish or schedule its post first.
  *
- * To ask again about a rejected video, change it if needed and put it in a new link. It becomes `approval_required` again, and the owner can answer it once more. A rejected comment write stays rejected. Send a new comment request instead.
+ * To ask again about a rejected video, change it if needed and put it in a new link. It becomes `approval_required` again, and the owner can answer it once more. To ask again about a rejected comment write, change its `text` with `PATCH /v1/variants/{id}/comment-writes/{write_id}`. It needs no new link.
  *
  * Find the items with `GET /v1/approval-items`. One link holds the items of one YouTube connection. An item can be in several links, and the first answer counts. The link does not expire.
  */
@@ -1466,6 +1670,11 @@ export const approvalLinksCreateMutation = (options?: Partial<Options<ApprovalLi
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'approvalLinks.create',
+            tag: 'Approval links'
         }
     };
     return mutationOptions;
@@ -1478,7 +1687,7 @@ export const approvalLinksListItemsQueryKey = (options?: Options<ApprovalLinksLi
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
- * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`. A video waiting beside a published variant is listed here, though its post’s `status` is `partially_published`.
+ * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`.
  */
 export const approvalLinksListItemsOptions = (options?: Options<ApprovalLinksListItemsData>) => queryOptions<ApprovalLinksListItemsResponse, ApprovalLinksListItemsError, ApprovalLinksListItemsResponse, ReturnType<typeof approvalLinksListItemsQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -1500,7 +1709,7 @@ export const approvalLinksListItemsInfiniteQueryKey = (options?: Options<Approva
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
- * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`. A video waiting beside a published variant is listed here, though its post’s `status` is `partially_published`.
+ * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`.
  */
 export const approvalLinksListItemsInfiniteOptions = (options?: Options<ApprovalLinksListItemsData>) => infiniteQueryOptions<ApprovalLinksListItemsResponse, ApprovalLinksListItemsError, InfiniteData<ApprovalLinksListItemsResponse>, QueryKey<Options<ApprovalLinksListItemsData>>, number | Pick<QueryKey<Options<ApprovalLinksListItemsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
 // @ts-ignore
@@ -1619,6 +1828,11 @@ export const youtubeCreatePlaylistMutation = (options?: Partial<Options<YoutubeC
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'youtube.createPlaylist',
+            tag: 'YouTube'
         }
     };
     return mutationOptions;
@@ -1829,6 +2043,11 @@ export const webhooksCreateEndpointMutation = (options?: Partial<Options<Webhook
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'webhooks.createEndpoint',
+            tag: 'Webhooks'
         }
     };
     return mutationOptions;
@@ -1850,6 +2069,11 @@ export const webhooksDeleteEndpointMutation = (options?: Partial<Options<Webhook
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'delete',
+            operation: 'webhooks.deleteEndpoint',
+            tag: 'Webhooks'
         }
     };
     return mutationOptions;
@@ -1893,6 +2117,11 @@ export const webhooksUpdateEndpointMutation = (options?: Partial<Options<Webhook
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'patch',
+            operation: 'webhooks.updateEndpoint',
+            tag: 'Webhooks'
         }
     };
     return mutationOptions;
@@ -1916,6 +2145,11 @@ export const webhooksCreatePortalMutation = (options?: Partial<Options<WebhooksC
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'webhooks.createPortal',
+            tag: 'Webhooks'
         }
     };
     return mutationOptions;
@@ -1959,6 +2193,11 @@ export const webhooksPingMutation = (options?: Partial<Options<WebhooksPingData>
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'webhooks.ping',
+            tag: 'Webhooks'
         }
     };
     return mutationOptions;
@@ -2039,6 +2278,11 @@ export const tokensMintMutation = (options?: Partial<Options<TokensMintData>>): 
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'tokens.mint',
+            tag: 'Tokens'
         }
     };
     return mutationOptions;
@@ -2082,6 +2326,11 @@ export const tokensRevokeMutation = (options?: Partial<Options<TokensRevokeData>
                 throwOnError: true
             });
             return data;
+        },
+        meta: {
+            method: 'post',
+            operation: 'tokens.revoke',
+            tag: 'Tokens'
         }
     };
     return mutationOptions;

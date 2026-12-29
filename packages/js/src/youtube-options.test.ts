@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { Post } from './client/types.gen';
+import type { YouTubePostVariant } from './client/types.gen';
 import {
   addYouTubeTags,
   defaultYouTubeOptions,
@@ -9,11 +9,6 @@ import {
   youtubeOptionsReady,
   youtubeSettings,
 } from './youtube-options';
-
-type YouTubeReadSettings = Extract<
-  Post['variants'][number],
-  { platform: 'youtube' }
->['settings'];
 
 const complete = {
   title: 'Launch day',
@@ -67,7 +62,7 @@ describe('youtubeSettings', () => {
 
 describe('youtubeOptionsFromSettings', () => {
   it('round-trips a saved post, keeping settings the composer does not show', () => {
-    const saved: YouTubeReadSettings = {
+    const saved: YouTubePostVariant['settings'] = {
       ...complete,
       contains_synthetic_media: true,
       tags: ['launch', 'behind the scenes'],

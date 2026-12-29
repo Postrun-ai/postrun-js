@@ -1,25 +1,47 @@
-import { useEffect } from 'react';
-
-import { focusManager, hashKey, useQuery } from '@tanstack/react-query';
-import type { InfiniteData, QueryClient, QueryKey } from '@tanstack/react-query';
+import { hashKey, useQuery } from '@tanstack/react-query';
+import type {
+  InfiniteData,
+  QueryClient,
+  QueryFilters,
+} from '@tanstack/react-query';
 
 import { postsList } from '@postrun/js';
-import type { ListPostsQuery, Post, PostList, PostStatus } from '@postrun/js';
+import type {
+  Post,
+  PostList,
+  PostsListData,
+  PostVariantStatus,
+} from '@postrun/js';
 import {
   postsListInfiniteQueryKey,
   postsListQueryKey,
 } from '@postrun/js/query';
 
-import { usePostrun } from './context';
+import { isRefusedForGood, usePostrun } from './context';
 
 const POLL_MS = 5000;
+const WAITING_POLL_MS = 60_000;
 /** A scheduled post this late is not going out by itself (its approval is pending, or came too late). */
 const OVERDUE_MS = 10 * 60_000;
 /** Browsers fire a longer timer at once: https://developer.mozilla.org/en-US/docs/Web/API/Window/setTimeout#maximum_delay_value */
 const LONGEST_TIMER_MS = 2 ** 31 - 1;
-const IN_FLIGHT: PostStatus[] = ['scheduled', 'publishing'];
+const IN_FLIGHT: PostVariantStatus[] = [
+  'scheduled',
+  'held',
+  'waiting_for_media',
+  'approval_required',
+  'approval_rejected',
+  'publishing',
+  'unconfirmed',
+];
 
-type PostFilters = Omit<ListPostsQuery, 'limit' | 'offset'>;
+export type PostFilters = Omit<
+  NonNullable<PostsListData['query']>,
+  'limit' | 'offset'
+>;
+
+const isInFlight = ({ variants }: Post): boolean =>
+  variants.some(({ status }) => IN_FLIGHT.includes(status));
 
 /**
  * Keeps the infinite post lists current. It watches the in-flight posts
@@ -29,58 +51,60 @@ type PostFilters = Omit<ListPostsQuery, 'limit' | 'offset'>;
  */
 export function useLivePosts(filters: PostFilters | undefined, live: boolean) {
   const { client, queryClient } = usePostrun();
-  const { status: _status, ...scope } = filters ?? {};
-  const lists = postsListInfiniteQueryKey({
-    client,
-    query: filters && scope,
-  });
-  const query = { ...scope, status: IN_FLIGHT, limit: 100 };
+  const {
+    variant_status: _status,
+    platform: _platform,
+    connection_id: _connection,
+    ...scope
+  } = filters ?? {};
+  const isScoped = Object.values(scope).some((value) => value !== undefined);
+  const lists: QueryFilters = {
+    queryKey: postsListInfiniteQueryKey({
+      client,
+      query: isScoped ? scope : undefined,
+    }),
+    predicate: ({ state }) => !isRefusedForGood(state.error),
+  };
+  const query = { ...scope, variant_status: IN_FLIGHT, limit: 100 };
   const queryKey = postsListQueryKey({ client, query });
 
-  useQuery(
+  return useQuery(
     {
       queryKey,
-      queryFn: async () => {
+      queryFn: async ({ signal }) => {
         const before = queryClient.getQueryData<PostList>(queryKey);
-        const now = (await postsList({ client, query })).data;
+        const now = (await postsList({ client, query, signal })).data;
         const moved = before && progress(before) !== progress(now);
 
         if (moved || hasSettled(shownPosts(queryClient, lists), now)) {
           // Rejecting keeps `before` in the cache, so the next poll tries again.
-          await queryClient.invalidateQueries(
-            { queryKey: lists },
-            { throwOnError: true },
-          );
+          await queryClient
+            .invalidateQueries(lists, { throwOnError: true })
+            .catch((error: unknown) => {
+              if (!isRefusedForGood(error)) throw error;
+            });
         }
         return now;
       },
       enabled: live,
       refetchInterval: ({ state }) =>
-        nextCheck([
-          ...(state.data?.data ?? []),
-          ...shownPosts(queryClient, lists),
-        ]),
+        nextCheck(
+          [
+            ...(state.data?.data ?? []),
+            ...shownPosts(queryClient, lists),
+          ],
+          state.error,
+        ),
     },
     queryClient,
   );
-
-  // Not `refetchOnWindowFocus`: it needs a mounted QueryClient, and the
-  // provider's private one is not mounted.
-  useEffect(() => {
-    if (!live) return;
-    return focusManager.subscribe((focused) => {
-      if (!focused) return;
-      void queryClient.invalidateQueries(
-        { queryKey: postsListQueryKey({ client }) },
-        { cancelRefetch: false },
-      );
-    });
-  }, [client, queryClient, live]);
 }
 
-function shownPosts(queryClient: QueryClient, lists: QueryKey): Post[] {
+function shownPosts(queryClient: QueryClient, lists: QueryFilters): Post[] {
   return queryClient
-    .getQueriesData<InfiniteData<PostList>>({ queryKey: lists, type: 'active' })
+    .getQueriesData<
+      InfiniteData<PostList>
+    >({ ...lists, type: 'active' })
     .flatMap(([, list]) => list?.pages.flatMap(({ data }) => data) ?? []);
 }
 
@@ -89,7 +113,7 @@ function hasSettled(shown: Post[], inFlight: PostList): boolean {
   const ids = new Set(inFlight.data.map(({ id }) => id));
   return (
     !inFlight.has_more &&
-    shown.some(({ id, status }) => IN_FLIGHT.includes(status) && !ids.has(id))
+    shown.some((post) => isInFlight(post) && !ids.has(post.id))
   );
 }
 
@@ -105,13 +129,33 @@ function progress({ total, data }: PostList): string {
   ]);
 }
 
-/** Poll while a post is publishing; sleep until the next scheduled one is due. */
-function nextCheck(posts: Post[]): number | false {
-  const waits = posts.flatMap(({ status, schedule_at }) => {
-    if (status === 'publishing') return [POLL_MS];
-    if (status !== 'scheduled' || schedule_at === null) return [];
-    const wait = Date.parse(schedule_at) - Date.now();
-    return wait > -OVERDUE_MS ? [Math.max(wait, POLL_MS)] : [];
+/** How long until posts on screen are read again, or `false` for never. */
+export function nextCheck(posts: Post[], error: unknown): number | false {
+  if (isRefusedForGood(error)) return false;
+  const waits = posts.flatMap(({ variants, schedule_at }) => {
+    const wait =
+      schedule_at === null ? Infinity : Date.parse(schedule_at) - Date.now();
+    const untilDue = wait > -OVERDUE_MS ? Math.max(wait, POLL_MS) : Infinity;
+    return variants.map(({ status }) => untilNextCheck(status, untilDue));
   });
-  return waits.length > 0 ? Math.min(...waits, LONGEST_TIMER_MS) : false;
+  const next = Math.min(...waits);
+  return next === Infinity ? false : Math.min(next, LONGEST_TIMER_MS);
+}
+
+function untilNextCheck(status: PostVariantStatus, untilDue: number): number {
+  switch (status) {
+    case 'publishing':
+    case 'waiting_for_media':
+      return POLL_MS;
+    case 'scheduled':
+      return untilDue;
+    case 'held':
+    case 'approval_required':
+      return Math.min(untilDue, WAITING_POLL_MS);
+    case 'approval_rejected':
+    case 'unconfirmed':
+      return WAITING_POLL_MS;
+    default:
+      return Infinity;
+  }
 }

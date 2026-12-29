@@ -18,7 +18,7 @@ import { memo, useMemo, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
 import type {
-  MediaResource,
+  Media,
   PostType,
   YouTubePrivacyStatus,
 } from '@postrun/js';
@@ -72,7 +72,7 @@ export interface YouTubePreviewRootProps {
   connection: PreviewConnection;
   /** Uploaded assets to resolve the draft's video and `thumbnail_media_id`
    * against (e.g. `useMediaUpload().ready`). */
-  media?: readonly MediaResource[];
+  media?: readonly Media[];
   /** The post shape the server derived (`POST /v1/posts/validate`'s
    * `variants[].post_type`); `short` shows the Shorts player. Defaults to the
    * fetched variant's own `post_type`. */
@@ -167,7 +167,7 @@ function usePreviewData({
 
 function sourceDuration(
   variant: YouTubePreviewVariant,
-  media: readonly MediaResource[] | undefined,
+  media: readonly Media[] | undefined,
   id: string,
 ): number | null {
   const ref = variant.media?.find((item) => item.media_id === id);

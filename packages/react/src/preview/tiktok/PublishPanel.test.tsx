@@ -1,9 +1,9 @@
 import type {
+  FieldError,
   PostValidation,
   TikTokCreatorInfo,
   TikTokOptionsValue,
   TikTokPostUsage,
-  ValidationIssue,
 } from '@postrun/js';
 import { defaultTikTokOptions } from '@postrun/js';
 import { fireEvent, render, screen } from '@testing-library/react';
@@ -26,7 +26,7 @@ const usage: TikTokPostUsage = {
 
 /** The `POST /v1/posts/validate` answer for a one-variant TikTok post. */
 function verdict(
-  issues: ValidationIssue[] = [],
+  issues: FieldError[] = [],
   variantUsage: TikTokPostUsage = usage,
 ): PostValidation {
   return {
@@ -40,9 +40,9 @@ function verdict(
 }
 
 function issue(
-  code: ValidationIssue['code'],
+  code: FieldError['code'],
   variantIndex = 0,
-): ValidationIssue {
+): FieldError {
   return {
     field: `variants.${variantIndex}.media`,
     code,
@@ -59,7 +59,7 @@ function renderPanel(
   render(
     <TikTokPublishPanel
       postType="video"
-      validation={{ verdict: verdict(), current: true }}
+      validation={{ data: verdict(), isPlaceholderData: false }}
       creatorInfo={creatorInfo}
       caption="hello"
       onCaptionChange={() => {}}
@@ -116,7 +116,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
     ['a caption over its cap', issue('body_too_long')],
   ])('disables Post when validate refuses the variant for %s', (_label, refusal) => {
     renderPanel(ready, vi.fn(), {
-      validation: { verdict: verdict([refusal]), current: true },
+      validation: { data: verdict([refusal]), isPlaceholderData: false },
     });
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
@@ -124,7 +124,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
   });
 
   it('enables Post when only another variant has an issue', () => {
-    const validation = { verdict: verdict([issue('content_missing', 1)]), current: true };
+    const validation = { data: verdict([issue('content_missing', 1)]), isPlaceholderData: false };
     renderPanel(ready, vi.fn(), { validation });
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
@@ -132,7 +132,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
   });
 
   it('shows no counter and disables Post before the first verdict', () => {
-    renderPanel(ready, vi.fn(), { validation: null });
+    renderPanel(ready, vi.fn(), { validation: { data: undefined, isPlaceholderData: false } });
     expect(screen.queryByText(/ \/ /)).toBeNull();
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
@@ -142,7 +142,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
   it('disables Post and marks the counter as re-checking once the content changed after a clean verdict', () => {
     renderPanel(ready, vi.fn(), {
       caption: 'a'.repeat(2201),
-      validation: { verdict: verdict(), current: false },
+      validation: { data: verdict(), isPlaceholderData: true },
     });
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
@@ -154,11 +154,11 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
   it('does not mark the caption over its cap from an out-of-date verdict', () => {
     renderPanel(ready, vi.fn(), {
       validation: {
-        verdict: verdict([issue('body_too_long')], {
+        data: verdict([issue('body_too_long')], {
           ...usage,
           body: { used: 2201, max: 2200 },
         }),
-        current: false,
+        isPlaceholderData: true,
       },
     });
     expect(
@@ -182,7 +182,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
       ],
     };
     renderPanel(ready, vi.fn(), {
-      validation: { verdict: tiktokSecond, current: true },
+      validation: { data: tiktokSecond, isPlaceholderData: false },
     });
     expect(screen.getByText('5 / 2,200')).toBeDefined();
     expect(
@@ -198,7 +198,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
       variants: [{ index: 1, platform: 'tiktok', post_type: 'video', usage }],
     };
     renderPanel(ready, vi.fn(), {
-      validation: { verdict: tiktokSecond, current: true },
+      validation: { data: tiktokSecond, isPlaceholderData: false },
     });
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),
@@ -218,7 +218,7 @@ describe('<TikTokPublishPanel> — consent gate (#9) + readiness', () => {
       ],
     };
     renderPanel(ready, vi.fn(), {
-      validation: { verdict: xOnly, current: true },
+      validation: { data: xOnly, isPlaceholderData: false },
     });
     expect(
       screen.getByRole('button', { name: 'Post' }).hasAttribute('disabled'),

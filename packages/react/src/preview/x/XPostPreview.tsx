@@ -9,7 +9,7 @@ import {
   type TwitterComponents,
 } from 'react-tweet';
 
-import type { MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
 
 import { CaptionTokens } from '../CaptionTokens';
 import { MediaPlaceholder } from '../MediaPlaceholder';
@@ -56,7 +56,7 @@ export interface XPreviewRootProps {
   /** Uploaded assets to resolve a compose variant's media ids against (e.g.
    * `useMediaUpload().ready`). A read variant carries its own assets inline, so
    * this is only needed for a compose-time draft. */
-  media?: readonly MediaResource[];
+  media?: readonly Media[];
   /** Show the X verified badge — our API doesn't store it, so you supply it. */
   verified?: boolean;
   /** The replied-to account's handle (our schema only stores the parent id). */

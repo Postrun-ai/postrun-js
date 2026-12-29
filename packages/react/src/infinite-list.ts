@@ -1,5 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query';
 import type {
+  InfiniteData,
   QueryClient,
   QueryFunction,
   QueryKey,
@@ -41,9 +42,15 @@ export interface InfiniteList<TItem> {
   refetch: () => void;
 }
 
-interface OffsetPage {
-  query: { limit: number; offset: number };
+interface ListRequest {
+  path?: unknown;
+  query?: object;
 }
+
+type OffsetPage<TRequest extends ListRequest> = {
+  path: TRequest['path'];
+  query: TRequest['query'] & { limit: number; offset: number };
+};
 
 /**
  * Turn any generated offset-paginated `*InfiniteOptions` into an append-style
@@ -65,32 +72,38 @@ interface OffsetPage {
  */
 export function useInfiniteList<
   TPage extends PageEnvelope<unknown>,
-  TQueryKey extends QueryKey,
+  TQueryKey extends readonly [ListRequest],
 >(
   options: {
     queryKey: TQueryKey;
-    queryFn?: QueryFunction<TPage, TQueryKey, OffsetPage> | SkipToken;
+    queryFn?:
+      | QueryFunction<TPage, TQueryKey, OffsetPage<TQueryKey[0]>>
+      | SkipToken;
   },
   { pageSize = 20 }: { pageSize?: number } = {},
 ): InfiniteList<TPage['data'][number]> {
   const { queryClient } = usePostrun();
+  const [{ path, query: filters }] = options.queryKey;
+  const page = (offset: number): OffsetPage<TQueryKey[0]> => ({
+    path,
+    query: { ...filters, limit: pageSize, offset },
+  });
 
   const query = useInfiniteQuery(
     {
+      select: loadedItems<TPage>,
       queryKey: options.queryKey,
       queryFn: options.queryFn,
-      initialPageParam: { query: { limit: pageSize, offset: 0 } },
+      initialPageParam: page(0),
       getNextPageParam: (last: TPage) =>
-        last.has_more
-          ? { query: { limit: pageSize, offset: last.offset + last.data.length } }
-          : undefined,
+        last.has_more ? page(last.offset + last.data.length) : undefined,
     },
     queryClient,
   );
 
   return {
-    items: query.data?.pages.flatMap((page) => page.data) ?? [],
-    total: query.data?.pages[0]?.total ?? 0,
+    items: query.data?.items ?? NO_ITEMS,
+    total: query.data?.total ?? 0,
     loadMore: () => loadNextPage(queryClient, options.queryKey, query),
     hasMore: query.hasNextPage,
     isLoading: query.isLoading,
@@ -99,6 +112,17 @@ export function useInfiniteList<
     refetch: () => {
       void query.refetch();
     },
+  };
+}
+
+export const NO_ITEMS: never[] = [];
+
+export function loadedItems<TPage extends { data: unknown[]; total?: number }>({
+  pages,
+}: InfiniteData<TPage>) {
+  return {
+    items: pages.flatMap<TPage['data'][number]>((page) => page.data),
+    total: pages[0]?.total,
   };
 }
 

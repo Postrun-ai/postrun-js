@@ -1,6 +1,7 @@
 'use client';
 
 import type {
+  PostValidation,
   PostType,
   TikTokCreatorInfo,
   TikTokOptionsValue,
@@ -11,9 +12,8 @@ import {
   tiktokOptionsReady,
   TIKTOK_PROCESSING_NOTICE,
 } from '@postrun/js';
+import type { UseQueryResult } from '@tanstack/react-query';
 import type { CSSProperties } from 'react';
-
-import type { CheckedValidation } from '../../posts';
 
 import { AudienceSelect } from './AudienceSelect';
 import { TikTokCaptionField } from './CaptionField';
@@ -42,12 +42,16 @@ export interface TikTokPublishPanelProps {
    * building — `video` vs a `single_image` / `carousel` photo post — which drives
    * the audience and interaction controls. */
   postType: PostType;
-  /** The latest `POST /v1/posts/validate` verdict for the post this panel
-   * publishes, tied to the content it checked: `useValidatePost`'s
-   * `validationFor(input)`, or null until the first one. The server decides: Post
-   * is enabled only when a CURRENT verdict reports no issue for this variant. The
-   * caption shows the counter it measured, marked as re-checking while stale. */
-  validation: CheckedValidation | null;
+  /** The query that checks the post this panel publishes:
+   * `usePostrunQuery` with `postsValidateOptions({ client, body })`. Key it on the
+   * body as it is now, with `placeholderData: keepPreviousData`. Post is enabled
+   * only when the verdict is for that body and reports no issue for this variant.
+   * The caption shows the counter of the last verdict, marked as re-checking
+   * while it is for an older body. */
+  validation: Pick<
+    UseQueryResult<PostValidation>,
+    'data' | 'isPlaceholderData'
+  >;
   /** Live creator info (audience options, interaction gates). */
   creatorInfo: TikTokCreatorInfo;
   /** Editable caption (controlled) + its setter. */
@@ -82,10 +86,8 @@ export function TikTokPublishPanel({
 }: TikTokPublishPanelProps) {
   const isVideo = postType === 'video';
 
-  const verdict = validation?.verdict;
-  const current = validation?.current === true;
-  // The SDK builds at most one TikTok variant, and its position follows the
-  // SDK's variant order, not the host's channel order.
+  const verdict = validation.data;
+  const current = verdict !== undefined && !validation.isPlaceholderData;
   const entry = verdict?.variants.find((v) => v.platform === 'tiktok');
   const accepted =
     current &&

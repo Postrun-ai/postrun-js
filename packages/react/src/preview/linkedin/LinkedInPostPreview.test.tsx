@@ -1,4 +1,5 @@
-import type { LinkedInPostVariant, PostVariant } from '@postrun/js';
+import type { LinkedInPostVariant } from '@postrun/js';
+import type { LinkedInPreviewVariant } from '../types';
 import { fireEvent, render } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 
@@ -23,11 +24,10 @@ const HEADLINE = 'Founder & CEO at Acme';
 const image = [readyMedia('m1', 'linkedin', { alt_text: 'a cat' })];
 
 function liVariant(
-  overrides: Partial<LinkedInPostVariant> = {},
-): LinkedInPostVariant {
+  overrides: Partial<LinkedInPreviewVariant> = {},
+): LinkedInPreviewVariant {
   return {
     platform: 'linkedin',
-    connection_id: 'conn_1',
     body: '',
     media: [],
     settings: { visibility: 'PUBLIC' },
@@ -143,7 +143,7 @@ describe('<LinkedInPostPreview>', () => {
   });
 
   it('accepts a FETCHED (read-shape) variant straight from the API', () => {
-    const fetched: Extract<PostVariant, { platform: 'linkedin' }> = {
+    const fetched: LinkedInPostVariant = {
       platform: 'linkedin',
       post_type: 'text',
       id: 'pv_li1',
@@ -270,7 +270,7 @@ describe('<LinkedInPostPreview>', () => {
       expect(overlaid()).toEqual(['m1']);
     });
 
-    function renderUnit(unit: Omit<NonNullable<LinkedInPostVariant['settings']>, 'visibility'>) {
+    function renderUnit(unit: Omit<NonNullable<LinkedInPreviewVariant['settings']>, 'visibility'>) {
       render(
         <LinkedInPostPreview
           variant={liVariant({

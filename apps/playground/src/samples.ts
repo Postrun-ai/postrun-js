@@ -1,19 +1,19 @@
 import type {
-  MediaResource,
-  PostType,
+  FieldError,
+  Media,
   PostValidation,
+  PostType,
   TikTokCreatorInfo,
   TikTokPostUsage,
-  TikTokPostVariant,
-  ValidationIssue,
 } from '@postrun/js';
+import type { TikTokPreviewVariant } from '@postrun/react';
 
 import { processingAsset, readyImage, readyVideoAsset } from './samples-media';
 
 /**
  * Realistic sample data for the playground — shaped EXACTLY like what the host
  * passes the component: a TikTok variant (our Post object), the live creator
- * info, and uploaded `MediaResource` assets. No API calls; this is the review
+ * info, and uploaded `Media` assets. No API calls; this is the review
  * fixture.
  */
 
@@ -29,21 +29,18 @@ export const creatorInfo: TikTokCreatorInfo = {
   max_video_duration_sec: 600,
 };
 
-export const videoMedia: MediaResource[] = [readyVideoAsset('med_video')];
+export const videoMedia: Media[] = [readyVideoAsset('med_video')];
 
-export const carouselMedia: MediaResource[] = [
+export const carouselMedia: Media[] = [
   readyImage('med_photo1', 'photo-1469474968028-56623f02e42e', 'Mountain vista'),
   readyImage('med_photo2', 'photo-1501785888041-af3ef285b470', 'Lake at dusk'),
   readyImage('med_photo3', 'photo-1470071459604-3b5ec3a7fe05', 'Foggy forest'),
 ];
 
-export const singleImageMedia: MediaResource[] = [carouselMedia[0]!];
+export const singleImageMedia: Media[] = [carouselMedia[0]!];
 
-const CONN = 'conn_sample0000000000000000';
-
-export const videoVariant: TikTokPostVariant = {
+export const videoVariant: TikTokPreviewVariant = {
   platform: 'tiktok',
-  connection_id: CONN,
   body: 'Behind the scenes of our spring shoot 🌸 Six looks, one rooftop, zero rain. The crew set up before sunrise. Full lookbook drops Friday. #bts #studio @acmestudio',
   media: [{ media_id: 'med_video' }],
   settings: {
@@ -54,9 +51,8 @@ export const videoVariant: TikTokPostVariant = {
   },
 };
 
-export const carouselVariant: TikTokPostVariant = {
+export const carouselVariant: TikTokPreviewVariant = {
   platform: 'tiktok',
-  connection_id: CONN,
   body: 'Three frames from the trip 📸 swipe → #travel #photography',
   media: [
     { media_id: 'med_photo1' },
@@ -71,9 +67,8 @@ export const carouselVariant: TikTokPostVariant = {
   },
 };
 
-export const singleImageVariant: TikTokPostVariant = {
+export const singleImageVariant: TikTokPreviewVariant = {
   platform: 'tiktok',
-  connection_id: CONN,
   body: 'One shot from golden hour.',
   media: [{ media_id: 'med_photo1' }],
   settings: {
@@ -82,9 +77,8 @@ export const singleImageVariant: TikTokPostVariant = {
   },
 };
 
-export const processingVariant: TikTokPostVariant = {
+export const processingVariant: TikTokPreviewVariant = {
   platform: 'tiktok',
-  connection_id: CONN,
   body: 'New drop incoming — clip still processing.',
   media: [{ media_id: 'med_video' }],
   settings: { privacy_level: 'PUBLIC_TO_EVERYONE', disable_comment: false },
@@ -93,12 +87,12 @@ export const processingVariant: TikTokPostVariant = {
 export interface Sample {
   id: string;
   label: string;
-  variant: TikTokPostVariant;
+  variant: TikTokPreviewVariant;
   /** The shape this post is — server-derived from the media on the live API; the
    * composer passes the shape it's building so the panel sizes captions + the
    * media-count rule correctly. */
   postType: PostType;
-  media: MediaResource[];
+  media: Media[];
   /** What `POST /v1/posts/validate` answers for the sample's original caption.
    * Canned: there is no API behind the playground, so it doesn't follow edits. */
   validation: PostValidation;
@@ -107,7 +101,7 @@ export interface Sample {
 function verdict(
   postType: PostType | null,
   usage: TikTokPostUsage,
-  issues: ValidationIssue[] = [],
+  issues: FieldError[] = [],
 ): PostValidation {
   return {
     object: 'validation',

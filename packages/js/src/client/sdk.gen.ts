@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ApprovalLinksCreateData, ApprovalLinksCreateErrors, ApprovalLinksCreateResponses, ApprovalLinksListItemsData, ApprovalLinksListItemsErrors, ApprovalLinksListItemsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsReconnectData, ConnectionsReconnectErrors, ConnectionsReconnectResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LinksCreateConnectSessionData, LinksCreateConnectSessionErrors, LinksCreateConnectSessionResponses, LinksDiscardPendingData, LinksDiscardPendingErrors, LinksDiscardPendingResponses, LinksDisconnectData, LinksDisconnectErrors, LinksDisconnectResponses, LinksGetConnectStatusData, LinksGetConnectStatusErrors, LinksGetConnectStatusResponses, LinksGetData, LinksGetErrors, LinksGetResponses, LinksRevokeData, LinksRevokeErrors, LinksRevokeResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaCreateUploadLinkData, MediaCreateUploadLinkErrors, MediaCreateUploadLinkResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, OperationsGetData, OperationsGetErrors, OperationsGetResponses, OperationsListData, OperationsListErrors, OperationsListResponses, PostsCreateCommentData, PostsCreateCommentErrors, PostsCreateCommentResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteCommentData, PostsDeleteCommentErrors, PostsDeleteCommentResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsDeleteVariantData, PostsDeleteVariantErrors, PostsDeleteVariantResponses, PostsEditVariantData, PostsEditVariantErrors, PostsEditVariantResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetCommentWriteData, PostsGetCommentWriteErrors, PostsGetCommentWriteResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListCommentsData, PostsListCommentsErrors, PostsListCommentsResponses, PostsListCommentWritesData, PostsListCommentWritesErrors, PostsListCommentWritesResponses, PostsListData, PostsListErrors, PostsListResponses, PostsRetryData, PostsRetryErrors, PostsRetryResponses, PostsUnpublishData, PostsUnpublishErrors, PostsUnpublishResponses, PostsUpdateCommentData, PostsUpdateCommentErrors, PostsUpdateCommentResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, PostsWithdrawCommentWriteData, PostsWithdrawCommentWriteErrors, PostsWithdrawCommentWriteResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensGetData, TokensGetErrors, TokensGetResponses, TokensListData, TokensListErrors, TokensListResponses, TokensMintData, TokensMintErrors, TokensMintResponses, TokensRevokeData, TokensRevokeErrors, TokensRevokeResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
+import type { AnalyticsGetDailyData, AnalyticsGetDailyErrors, AnalyticsGetDailyResponses, AnalyticsListConnectionHistoryData, AnalyticsListConnectionHistoryErrors, AnalyticsListConnectionHistoryResponses, AnalyticsListPostHistoryData, AnalyticsListPostHistoryErrors, AnalyticsListPostHistoryResponses, AnalyticsListPostsData, AnalyticsListPostsErrors, AnalyticsListPostsResponses, ApprovalLinksCreateData, ApprovalLinksCreateErrors, ApprovalLinksCreateResponses, ApprovalLinksListItemsData, ApprovalLinksListItemsErrors, ApprovalLinksListItemsResponses, ConnectionsConnectData, ConnectionsConnectErrors, ConnectionsConnectResponses, ConnectionsDeleteData, ConnectionsDeleteErrors, ConnectionsDeleteResponses, ConnectionsGetAnalyticsData, ConnectionsGetAnalyticsErrors, ConnectionsGetAnalyticsResponses, ConnectionsGetData, ConnectionsGetErrors, ConnectionsGetResponses, ConnectionsListAccountsData, ConnectionsListAccountsErrors, ConnectionsListAccountsResponses, ConnectionsListByProfileData, ConnectionsListByProfileErrors, ConnectionsListByProfileResponses, ConnectionsReconnectData, ConnectionsReconnectErrors, ConnectionsReconnectResponses, ConnectionsSelectData, ConnectionsSelectErrors, ConnectionsSelectResponses, LinksAddUploadFileData, LinksAddUploadFileErrors, LinksAddUploadFileResponses, LinksCreateConnectSessionData, LinksCreateConnectSessionErrors, LinksCreateConnectSessionResponses, LinksDiscardPendingData, LinksDiscardPendingErrors, LinksDiscardPendingResponses, LinksDisconnectData, LinksDisconnectErrors, LinksDisconnectResponses, LinksGetConnectStatusData, LinksGetConnectStatusErrors, LinksGetConnectStatusResponses, LinksGetData, LinksGetErrors, LinksGetResponses, LinksListUploadFilesData, LinksListUploadFilesErrors, LinksListUploadFilesResponses, LinksRevokeData, LinksRevokeErrors, LinksRevokeResponses, LogsGetData, LogsGetErrors, LogsGetResponses, LogsListData, LogsListErrors, LogsListResponses, MediaAbortData, MediaAbortErrors, MediaAbortResponses, MediaCompleteData, MediaCompleteErrors, MediaCompleteResponses, MediaCreateData, MediaCreateErrors, MediaCreateResponses, MediaCreateUploadLinkData, MediaCreateUploadLinkErrors, MediaCreateUploadLinkResponses, MediaDeleteData, MediaDeleteErrors, MediaDeleteResponses, MediaGetData, MediaGetErrors, MediaGetResponses, MediaListData, MediaListErrors, MediaListPartsData, MediaListPartsErrors, MediaListPartsResponses, MediaListResponses, MediaSignPartData, MediaSignPartErrors, MediaSignPartResponses, MediaUpdateData, MediaUpdateErrors, MediaUpdateResponses, OperationsGetData, OperationsGetErrors, OperationsGetResponses, OperationsListData, OperationsListErrors, OperationsListResponses, PostsCreateData, PostsCreateErrors, PostsCreateResponses, PostsDeleteData, PostsDeleteErrors, PostsDeleteResponses, PostsGetAnalyticsData, PostsGetAnalyticsErrors, PostsGetAnalyticsResponses, PostsGetData, PostsGetErrors, PostsGetResponses, PostsListData, PostsListErrors, PostsListResponses, PostsUpdateData, PostsUpdateErrors, PostsUpdateResponses, PostsValidateData, PostsValidateErrors, PostsValidateResponses, ProfilesCreateData, ProfilesCreateErrors, ProfilesCreateResponses, ProfilesDeleteData, ProfilesDeleteErrors, ProfilesDeleteResponses, ProfilesGetData, ProfilesGetErrors, ProfilesGetResponses, ProfilesListData, ProfilesListErrors, ProfilesListResponses, ProfilesUpdateData, ProfilesUpdateErrors, ProfilesUpdateResponses, TiktokCreatorInfoData, TiktokCreatorInfoErrors, TiktokCreatorInfoResponses, TokensGetData, TokensGetErrors, TokensGetResponses, TokensListData, TokensListErrors, TokensListResponses, TokensMintData, TokensMintErrors, TokensMintResponses, TokensRevokeData, TokensRevokeErrors, TokensRevokeResponses, VariantsCreateCommentData, VariantsCreateCommentErrors, VariantsCreateCommentResponses, VariantsDeleteCommentData, VariantsDeleteCommentErrors, VariantsDeleteCommentResponses, VariantsDeleteData, VariantsDeleteErrors, VariantsDeleteResponses, VariantsEditData, VariantsEditErrors, VariantsEditResponses, VariantsGetCommentWriteData, VariantsGetCommentWriteErrors, VariantsGetCommentWriteResponses, VariantsListCommentsData, VariantsListCommentsErrors, VariantsListCommentsResponses, VariantsListCommentWritesData, VariantsListCommentWritesErrors, VariantsListCommentWritesResponses, VariantsUnpublishData, VariantsUnpublishErrors, VariantsUnpublishResponses, VariantsUpdateCommentData, VariantsUpdateCommentErrors, VariantsUpdateCommentResponses, VariantsUpdateCommentWriteData, VariantsUpdateCommentWriteErrors, VariantsUpdateCommentWriteResponses, VariantsWithdrawCommentWriteData, VariantsWithdrawCommentWriteErrors, VariantsWithdrawCommentWriteResponses, WebhooksCreateEndpointData, WebhooksCreateEndpointErrors, WebhooksCreateEndpointResponses, WebhooksCreatePortalData, WebhooksCreatePortalErrors, WebhooksCreatePortalResponses, WebhooksDeleteEndpointData, WebhooksDeleteEndpointErrors, WebhooksDeleteEndpointResponses, WebhooksGetEndpointData, WebhooksGetEndpointErrors, WebhooksGetEndpointResponses, WebhooksListEndpointsData, WebhooksListEndpointsErrors, WebhooksListEndpointsResponses, WebhooksListEventTypesData, WebhooksListEventTypesErrors, WebhooksListEventTypesResponses, WebhooksPingData, WebhooksPingErrors, WebhooksPingResponses, WebhooksUpdateEndpointData, WebhooksUpdateEndpointErrors, WebhooksUpdateEndpointResponses, YoutubeCreatePlaylistData, YoutubeCreatePlaylistErrors, YoutubeCreatePlaylistResponses, YoutubeListCategoriesData, YoutubeListCategoriesErrors, YoutubeListCategoriesResponses, YoutubeListPlaylistsData, YoutubeListPlaylistsErrors, YoutubeListPlaylistsResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -161,7 +161,9 @@ export const connectionsListByProfile = <ThrowOnError extends boolean = true>(op
  *
  * Deletes a connection, even when variants are scheduled to publish through it. To fix a connection whose `status` is `needs_reauth`, reconnect it with `POST /v1/connections/{id}/reconnect`, which keeps the connection and its scheduled variants.
  *
- * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
+ * Each variant that used the connection stays in its post, and its `connection_id` becomes null. A scheduled variant then fails at its `schedule_at` with `connection_required`, a YouTube video waiting for its channel owner included. To publish it, set its `connection_id` with `PATCH /v1/posts/{id}` and schedule it again.
+ *
+ * A YouTube comment write that waited for the channel owner becomes `failed` with `connection_required`, and Postrun sends `comment_write.completed`. The connection’s approval links stop working.
  *
  * Postrun sends `connection.deleted` with the connection as it was before the delete.
  *
@@ -382,6 +384,52 @@ export const linksGet = <ThrowOnError extends boolean = true>(options: Options<L
 });
 
 /**
+ * List the files of an upload link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `media:read`.
+ *
+ * Returns the files a person added with an upload link, where each one is, and whether the link takes more. The hosted upload page calls it to show what was sent. To read the media assets themselves, call `GET /v1/media?link_id=<id>`.
+ */
+export const linksListUploadFiles = <ThrowOnError extends boolean = true>(options: Options<LinksListUploadFilesData, ThrowOnError>): RequestResult<LinksListUploadFilesResponses, LinksListUploadFilesErrors, ThrowOnError> => (options.client ?? client).get<LinksListUploadFilesResponses, LinksListUploadFilesErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/links/{id}/upload/files',
+    ...options
+});
+
+/**
+ * Start a file upload on an upload link
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `media:write`.
+ *
+ * Creates a media asset for one more file of an upload link, with an `upload` session, as `POST /v1/media` does without `source_url`. The hosted upload page calls it for each file the person chooses.
+ *
+ * An upload link takes the `max_files` it was created with, at most 5. A file counts while it uploads, while Postrun prepares it and once it is ready. A file whose upload was aborted or not completed within 24 hours, a file Postrun could not use, and a deleted media asset do not count.
+ *
+ * The media asset gets the `targets`, `raw` and `metadata` of the upload link. Upload the file with the `upload` session, then complete it.
+ */
+export const linksAddUploadFile = <ThrowOnError extends boolean = true>(options: Options<LinksAddUploadFileData, ThrowOnError>): RequestResult<LinksAddUploadFileResponses, LinksAddUploadFileErrors, ThrowOnError> => (options.client ?? client).post<LinksAddUploadFileResponses, LinksAddUploadFileErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/links/{id}/upload/files',
+    ...options
+});
+
+/**
  * Start a sign-in from a link
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the link and grants `connections:write`.
@@ -531,7 +579,7 @@ export const mediaList = <ThrowOnError extends boolean = true>(options?: Options
  *
  * To import the file, send `source_url`. The media asset starts as `processing`, and `upload` is null.
  *
- * If a person has the file and you cannot send its bytes, create the media asset with `POST /v1/media/upload-link` instead, and give the person its link.
+ * If a person has the file and you cannot send its bytes, create an upload link with `POST /v1/media/upload-link` instead, and give the person the link.
  *
  * A video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.
  *
@@ -560,15 +608,17 @@ export const mediaCreate = <ThrowOnError extends boolean = true>(options: Option
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `media:write`.
  *
- * Creates a media asset in a profile and returns an upload link for its file. Use it when a person has the file and you cannot send its bytes, for example an agent in a chat. Give `upload_link.url` to the person. They open it in a browser and upload one file, without signing in.
+ * Creates an upload link for a profile. Use it when a person has the files and you cannot send their bytes, for example an agent in a chat. Give `url` to the person. They open it in a browser and upload files without signing in.
  *
- * The link can be opened until `upload_link.expires_at`, which `ttl_seconds` sets. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
+ * `max_files` sets how many files the link takes, from 1 to 5, and cannot be changed later.
  *
- * The media asset starts as `uploading`. Retrieve it with `GET /v1/media/{id}` until its `status` is `ready` or `failed`. If it is still `uploading` an hour after `upload_link.expires_at`, the person did not finish: create a new upload link.
+ * A file counts while it uploads, while Postrun prepares it and once it is ready. A file whose upload was aborted or not completed within 24 hours, a file Postrun could not use, and a deleted media asset do not count, so the person can send another file in its place.
  *
- * An upload link with the `external_id` of an existing media asset returns a conflict. Delete that media asset first.
+ * The link can be opened until `expires_at`, which `ttl_seconds` sets. To stop the link early, revoke it with `DELETE /v1/links/{id}`.
  *
- * Once the media asset is `ready`, add it to a post variant as `{"media_id": "<id>"}` in the variant's `media`.
+ * Each file the person adds becomes a media asset in the profile, with the `targets`, `raw` and `metadata` of the link. List them with `GET /v1/media?link_id=<id>` and retrieve each one until its `status` is `ready` or `failed`.
+ *
+ * Once a media asset is `ready`, add it to a post variant as `{"media_id": "<id>"}` in the variant's `media`.
  *
  * A video can be at most 4 GB. Any other file can be at most 1 GiB. A larger file makes the media asset `failed`, and `error.code` is `media_too_large`.
  */
@@ -595,7 +645,7 @@ export const mediaCreateUploadLink = <ThrowOnError extends boolean = true>(optio
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the media asset and grants `media:delete`.
  *
- * Deletes a media asset. A media asset that a post uses cannot be deleted, whatever the status of the post. The error lists those posts in `post_ids`.
+ * Deletes a media asset. A media asset that a post uses cannot be deleted, whatever the status of the post’s variants. The error lists those posts in `post_ids`.
  */
 export const mediaDelete = <ThrowOnError extends boolean = true>(options: Options<MediaDeleteData, ThrowOnError>): RequestResult<MediaDeleteResponses, MediaDeleteErrors, ThrowOnError> => (options.client ?? client).delete<MediaDeleteResponses, MediaDeleteErrors, ThrowOnError>({
     security: [{
@@ -795,9 +845,13 @@ export const postsList = <ThrowOnError extends boolean = true>(options?: Options
  *
  * Each variant’s connection and media assets must belong to the post’s profile, drafts included. When `publish` is `now` or `schedule`, Postrun also checks that the post is ready to publish. The `not_publishable` error lists each problem in `errors`. A draft is saved even when it is not ready.
  *
- * A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
+ * A media asset that is still processing is not a problem. At the time to publish, its variant waits as `waiting_for_media` until the media asset is `ready`.
  *
- * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ * A `schedule_at` less than 1 minute or more than 2 years away is one of those problems. When it is the only one, the error is `schedule_in_past` or `schedule_too_far`.
+ *
+ * When the request publishes the post, the response waits for the result of each variant except a YouTube variant. If a variant is still `publishing` in the response, follow the `post.*` events or retrieve the post for its result.
+ *
+ * To retry a `failed` or `unconfirmed` variant, update its post with `PATCH /v1/posts/{id}`. A new post can publish the same content twice.
  *
  * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
@@ -824,7 +878,7 @@ export const postsCreate = <ThrowOnError extends boolean = true>(options: Option
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:delete`.
  *
- * Deletes a post and its variants. Deleting a scheduled post cancels its schedule. A variant that is already published stays on its platform. To delete it from its platform, unpublish the variant first with `POST /v1/posts/{id}/variants/{variant_id}/unpublish`.
+ * Deletes a post and its variants. Deleting a scheduled post cancels its schedule. A post with a variant that is `publishing` cannot be deleted, because it may go live at any moment. A variant that is already published stays on its platform. To delete it from its platform, unpublish the variant first with `POST /v1/variants/{id}/unpublish`.
  */
 export const postsDelete = <ThrowOnError extends boolean = true>(options: Options<PostsDeleteData, ThrowOnError>): RequestResult<PostsDeleteResponses, PostsDeleteErrors, ThrowOnError> => (options.client ?? client).delete<PostsDeleteResponses, PostsDeleteErrors, ThrowOnError>({
     security: [{
@@ -845,7 +899,7 @@ export const postsDelete = <ThrowOnError extends boolean = true>(options: Option
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
  *
- * Retrieves a post with its variants and the media assets they use. A failed variant has an `error` that says why it failed.
+ * Retrieves a post with its variants and the media assets they use. A `failed` or `unconfirmed` variant has an `error` that says why. To retry it, update the post with `PATCH /v1/posts/{id}`.
  */
 export const postsGet = <ThrowOnError extends boolean = true>(options: Options<PostsGetData, ThrowOnError>): RequestResult<PostsGetResponses, PostsGetErrors, ThrowOnError> => (options.client ?? client).get<PostsGetResponses, PostsGetErrors, ThrowOnError>({
     security: [{
@@ -864,21 +918,23 @@ export const postsGet = <ThrowOnError extends boolean = true>(options: Options<P
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. Changing the `variants` of a scheduled post also needs `posts:publish`, in every profile. Sending `publish` as `draft` with the change moves the post back to a draft, which `posts:write` alone allows. A dry run needs only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft, and a dry run, need only `posts:write`.
  *
  * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
  *
- * A post can be updated while every variant is `draft`, `scheduled` or `failed`. A post with a `publishing` or `published` variant cannot be updated. A scheduled post cannot be updated in the last minute before its `schedule_at`.
+ * `variants` lists only the variants to change or to add. A variant you leave out stays as it is. A variant that is `publishing` or `published` cannot change here. To change a published post on its platform, use `PATCH /v1/variants/{id}`.
  *
- * `publish` moves the post to a new state. The move applies to every variant except a failed variant whose `error.retryable` is `false`, which stays `failed`. To publish that variant, send corrected `variants`.
+ * `publish` moves every variant that has not been published. Once a variant is `publishing`, `published` or `unconfirmed`, the post takes no new variant and no new `schedule_at`, and it cannot go back to a draft.
  *
- * Postrun checks that the post is ready to publish when the update schedules or publishes it, and on every update to a scheduled post. The `not_publishable` error lists each problem in `errors`. A `schedule_at` less than 1 minute away is one of those problems. When it is the only one, the error is `schedule_in_past`.
+ * To retry a `failed` variant, send `publish` in its entry, with or without changes. An `unconfirmed` variant also needs `confirm_not_live`, because its post may already be live.
+ *
+ * Postrun checks that the post is ready when the update publishes or schedules it, and checks each variant you change in a post that is not a draft. The `not_publishable` error lists each problem in `errors`. A media asset that is still processing is not a problem: its variant waits as `waiting_for_media`.
+ *
+ * The owner of a YouTube channel is asked to approve a video again only when you change its `connection_id`, `media`, `body`, or its `title`, `privacy_status` or `first_comment` setting.
  *
  * The update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.
  *
- * To move a YouTube variant that waits for its channel owner to another channel and keep its `id`, use `PATCH /v1/posts/{id}/variants/{variant_id}`.
- *
- * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
+ * When the request publishes the post, the response waits for the result of each variant except a YouTube variant. If a variant is still `publishing` in the response, follow the `post.*` events or retrieve the post for its result.
  *
  * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */
@@ -901,137 +957,15 @@ export const postsUpdate = <ThrowOnError extends boolean = true>(options: Option
 });
 
 /**
- * Retry a post
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Publishes the post’s failed variants again, now. Postrun retries each failed variant whose `error.retryable` is `true` and that still has a connection. Every other variant keeps its status.
- *
- * A post cannot be retried while it is publishing or scheduled to publish.
- *
- * To publish a variant that cannot be retried, update the post with corrected `variants`.
- *
- * When the post has a YouTube variant, the response returns before publishing finishes, so its variants can still be `publishing`. Follow the `post.*` events or retrieve the post for the result.
- */
-export const postsRetry = <ThrowOnError extends boolean = true>(options: Options<PostsRetryData, ThrowOnError>): RequestResult<PostsRetryResponses, PostsRetryErrors, ThrowOnError> => (options.client ?? client).post<PostsRetryResponses, PostsRetryErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }, {
-            key: 'frontendToken',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/posts/{id}/retry',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Unpublish a variant
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
- *
- * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A story, and a variant on another platform, return `not_implemented`.
- *
- * Unpublishing is safe to send again. When the variant is already unpublished, or its `platform_status.state` is `removed`, the response is the post unchanged.
- */
-export const postsUnpublish = <ThrowOnError extends boolean = true>(options: Options<PostsUnpublishData, ThrowOnError>): RequestResult<PostsUnpublishResponses, PostsUnpublishErrors, ThrowOnError> => (options.client ?? client).post<PostsUnpublishResponses, PostsUnpublishErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }, {
-            key: 'frontendToken',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/posts/{id}/variants/{variant_id}/unpublish',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
- * Delete a waiting variant
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Deletes a YouTube variant whose `status` is `approval_required` or `approval_rejected`, even when another variant of the post is published. The rest of the post stays as it is.
- *
- * A variant with another `status`, and the post’s only variant, return `conflict`. To remove the whole post, use `DELETE /v1/posts/{id}`.
- *
- * When the post has finished publishing and no other variant waits for a channel owner, Postrun sends `post.completed`.
- */
-export const postsDeleteVariant = <ThrowOnError extends boolean = true>(options: Options<PostsDeleteVariantData, ThrowOnError>): RequestResult<PostsDeleteVariantResponses, PostsDeleteVariantErrors, ThrowOnError> => (options.client ?? client).delete<PostsDeleteVariantResponses, PostsDeleteVariantErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }, {
-            key: 'frontendToken',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/posts/{id}/variants/{variant_id}',
-    ...options
-});
-
-/**
- * Edit a published or waiting variant
- *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
- *
- * Changes the published post of a variant on its platform, or a YouTube video that waits for the channel owner. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
- *
- * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. A published variant’s post must still be on the platform.
- *
- * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The `media` and `connection_id` of a published variant cannot change on either platform.
- *
- * A YouTube variant whose `status` is `approval_required` or `approval_rejected` is edited in Postrun only, even when another variant of the post is published. `body`, `settings`, `media` and `connection_id` can change, and its `status` stays the same. A new `connection_id` needs the approval of the new channel’s owner.
- *
- * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
- *
- * The variant’s `body` and `settings` take the values you send. If YouTube does not set a new thumbnail, the rest of the edit still applies, and the variant’s `warnings` has an entry with the code `youtube_thumbnail_failed`.
- *
- * A variant runs one edit at a time. An edit sent while another edit of the variant runs returns `conflict`. An edit sends no event.
- */
-export const postsEditVariant = <ThrowOnError extends boolean = true>(options: Options<PostsEditVariantData, ThrowOnError>): RequestResult<PostsEditVariantResponses, PostsEditVariantErrors, ThrowOnError> => (options.client ?? client).patch<PostsEditVariantResponses, PostsEditVariantErrors, ThrowOnError>({
-    security: [{
-            key: 'secretKey',
-            scheme: 'bearer',
-            type: 'http'
-        }, {
-            key: 'frontendToken',
-            scheme: 'bearer',
-            type: 'http'
-        }],
-    url: '/posts/{id}/variants/{variant_id}',
-    ...options,
-    headers: {
-        'Content-Type': 'application/json',
-        ...options.headers
-    }
-});
-
-/**
  * Validate a post
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:read`.
  *
  * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish` and `schedule_at`, in the same order. Nothing is saved.
  *
- * You can send the body of a `POST /v1/posts` request unchanged. `external_id`, `metadata`, `tags`, `notes` and `dry_run` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
+ * You can send the body of a `POST /v1/posts` request unchanged. `publish_strategy`, `metadata`, `tags`, `notes` and `dry_run` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
  *
- * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. `variants` reports how much of each platform limit every variant uses, for a composer to show.
+ * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. An `external_id` that another post in the profile has is listed too, as `external_id_taken`. `variants` reports how much of each platform limit every variant uses, for a composer to show.
  *
  * The request fails, instead of returning `issues`, when a variant’s connection or media asset is not in the profile, when its connection is on another platform, or when two variants use the same connection.
  */
@@ -1083,19 +1017,17 @@ export const postsGetAnalytics = <ThrowOnError extends boolean = true>(options: 
 });
 
 /**
- * List the comments on a variant
+ * Unpublish a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
- * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
+ * Deletes the published post of a variant from its platform. Postrun cannot restore a deleted post. The variant stays `published` and keeps its `result`. Its `platform_status.state` becomes `unpublished`, and Postrun sends `post.platform_status_changed`.
  *
- * A page can hold fewer comments than `limit`, or none, while `has_more` is true. Instagram returns at most 50 comments a page.
+ * X, YouTube and Facebook Page variants can be unpublished. On X, Postrun deletes every tweet of a thread. On Facebook, Postrun deletes the Page post, photo, album, reel or video. A story, and a variant on another platform, return `not_implemented`.
  *
- * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
- *
- * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
+ * Unpublishing is safe to send again. When the variant is already unpublished, or its `platform_status.state` is `removed`, the response is the post unchanged.
  */
-export const postsListComments = <ThrowOnError extends boolean = true>(options: Options<PostsListCommentsData, ThrowOnError>): RequestResult<PostsListCommentsResponses, PostsListCommentsErrors, ThrowOnError> => (options.client ?? client).get<PostsListCommentsResponses, PostsListCommentsErrors, ThrowOnError>({
+export const variantsUnpublish = <ThrowOnError extends boolean = true>(options: Options<VariantsUnpublishData, ThrowOnError>): RequestResult<VariantsUnpublishResponses, VariantsUnpublishErrors, ThrowOnError> => (options.client ?? client).post<VariantsUnpublishResponses, VariantsUnpublishErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1105,14 +1037,105 @@ export const postsListComments = <ThrowOnError extends boolean = true>(options: 
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comments',
+    url: '/variants/{id}/unpublish',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * Delete a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft, and a dry run, need only `posts:write`.
+ *
+ * Deletes one variant of a post. The rest of the post stays as it is. A variant that is `publishing`, `published` or `unconfirmed` cannot be deleted, because its post is or may be live. To delete a published post from its platform, use `POST /v1/variants/{id}/unpublish`.
+ *
+ * A draft can lose its last variant, and stays as an empty draft. The last variant of any other post cannot be deleted. Delete the post with `DELETE /v1/posts/{id}`, or first move it back to a draft.
+ *
+ * A variant that was `held` for a YouTube video you delete goes out at the post’s `schedule_at`, or at once when that time has passed or is null. When every variant left has finished publishing, Postrun sends `post.completed`.
+ */
+export const variantsDelete = <ThrowOnError extends boolean = true>(options: Options<VariantsDeleteData, ThrowOnError>): RequestResult<VariantsDeleteResponses, VariantsDeleteErrors, ThrowOnError> => (options.client ?? client).delete<VariantsDeleteResponses, VariantsDeleteErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/variants/{id}',
+    ...options
+});
+
+/**
+ * Edit a published variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
+ *
+ * Changes the published post of a variant on its platform. Send only the fields to change, and at least one. A field you omit keeps its current value on the platform, including a change made outside Postrun. The post keeps its ID on the platform.
+ *
+ * YouTube and Facebook Page variants can be edited. A story, and a variant on another platform, return `not_implemented`. The post must still be on the platform. To change a variant that is not published, use `PATCH /v1/posts/{id}`.
+ *
+ * On YouTube, `body` and most `settings` can change. On Facebook, only `body` can change. The media and the connection cannot change on either platform.
+ *
+ * Each field you send must meet the same rules as in `POST /v1/posts`. The `errors` of a `validation_failed` error list each problem.
+ *
+ * The variant’s `body` and `settings` take the values you send. If YouTube does not set a new thumbnail, the rest of the edit still applies, and the variant’s `warnings` has an entry with the code `youtube_thumbnail_failed`.
+ *
+ * A variant runs one edit at a time. An edit sent while another edit of the variant runs returns `conflict`. An edit sends no event.
+ */
+export const variantsEdit = <ThrowOnError extends boolean = true>(options: Options<VariantsEditData, ThrowOnError>): RequestResult<VariantsEditResponses, VariantsEditErrors, ThrowOnError> => (options.client ?? client).patch<VariantsEditResponses, VariantsEditErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/variants/{id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * List the comments on a variant
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
+ *
+ * Returns the comments on the published post of a variant, read from its platform when you send the request. Send `parent_id` to get the replies to one comment. Comments on the post itself come newest first, but Facebook can rank them instead.
+ *
+ * A page can hold fewer comments than `limit`, or none, while `has_more` is true. Instagram returns at most 50 comments a page.
+ *
+ * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
+ *
+ * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
+ */
+export const variantsListComments = <ThrowOnError extends boolean = true>(options: Options<VariantsListCommentsData, ThrowOnError>): RequestResult<VariantsListCommentsResponses, VariantsListCommentsErrors, ThrowOnError> => (options.client ?? client).get<VariantsListCommentsResponses, VariantsListCommentsErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/variants/{id}/comments',
     ...options
 });
 
 /**
  * Comment on a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
@@ -1124,7 +1147,7 @@ export const postsListComments = <ThrowOnError extends boolean = true>(options: 
  *
  * Comments do not count as publishes. If the platform does not confirm the comment, the error is `comment_failed`. List the comments before you send the request again, because the comment may exist.
  */
-export const postsCreateComment = <ThrowOnError extends boolean = true>(options: Options<PostsCreateCommentData, ThrowOnError>): RequestResult<PostsCreateCommentResponses, PostsCreateCommentErrors, ThrowOnError> => (options.client ?? client).post<PostsCreateCommentResponses, PostsCreateCommentErrors, ThrowOnError>({
+export const variantsCreateComment = <ThrowOnError extends boolean = true>(options: Options<VariantsCreateCommentData, ThrowOnError>): RequestResult<VariantsCreateCommentResponses, VariantsCreateCommentErrors, ThrowOnError> => (options.client ?? client).post<VariantsCreateCommentResponses, VariantsCreateCommentErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1134,7 +1157,7 @@ export const postsCreateComment = <ThrowOnError extends boolean = true>(options:
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comments',
+    url: '/variants/{id}/comments',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1145,7 +1168,7 @@ export const postsCreateComment = <ThrowOnError extends boolean = true>(options:
 /**
  * Delete a comment
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
  * Deletes a comment from the published post of a variant. Postrun cannot restore a deleted comment. Only a comment whose `supported_actions` has `delete` can be deleted.
  *
@@ -1157,7 +1180,7 @@ export const postsCreateComment = <ThrowOnError extends boolean = true>(options:
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
-export const postsDeleteComment = <ThrowOnError extends boolean = true>(options: Options<PostsDeleteCommentData, ThrowOnError>): RequestResult<PostsDeleteCommentResponses, PostsDeleteCommentErrors, ThrowOnError> => (options.client ?? client).delete<PostsDeleteCommentResponses, PostsDeleteCommentErrors, ThrowOnError>({
+export const variantsDeleteComment = <ThrowOnError extends boolean = true>(options: Options<VariantsDeleteCommentData, ThrowOnError>): RequestResult<VariantsDeleteCommentResponses, VariantsDeleteCommentErrors, ThrowOnError> => (options.client ?? client).delete<VariantsDeleteCommentResponses, VariantsDeleteCommentErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1167,14 +1190,14 @@ export const postsDeleteComment = <ThrowOnError extends boolean = true>(options:
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comments/{comment_id}',
+    url: '/variants/{id}/comments/{comment_id}',
     ...options
 });
 
 /**
  * Update a comment
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
  * Changes the text of a comment, hides it from the public, or shows it again. Send `text`, `hidden` or both.
  *
@@ -1186,7 +1209,7 @@ export const postsDeleteComment = <ThrowOnError extends boolean = true>(options:
  *
  * YouTube comments draw on a daily [YouTube allowance](https://developers.google.com/youtube/v3/determine_quota_cost) that all Postrun customers share. Once it is spent, requests return `comments_unavailable` until it resets.
  */
-export const postsUpdateComment = <ThrowOnError extends boolean = true>(options: Options<PostsUpdateCommentData, ThrowOnError>): RequestResult<PostsUpdateCommentResponses, PostsUpdateCommentErrors, ThrowOnError> => (options.client ?? client).patch<PostsUpdateCommentResponses, PostsUpdateCommentErrors, ThrowOnError>({
+export const variantsUpdateComment = <ThrowOnError extends boolean = true>(options: Options<VariantsUpdateCommentData, ThrowOnError>): RequestResult<VariantsUpdateCommentResponses, VariantsUpdateCommentErrors, ThrowOnError> => (options.client ?? client).patch<VariantsUpdateCommentResponses, VariantsUpdateCommentErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1196,7 +1219,7 @@ export const postsUpdateComment = <ThrowOnError extends boolean = true>(options:
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comments/{comment_id}',
+    url: '/variants/{id}/comments/{comment_id}',
     ...options,
     headers: {
         'Content-Type': 'application/json',
@@ -1207,11 +1230,11 @@ export const postsUpdateComment = <ThrowOnError extends boolean = true>(options:
 /**
  * List the comment writes of a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns the comment creates, edits and deletes on a YouTube variant, newest first, with their `status`. A variant on another platform has no comment writes, so its list is empty.
  */
-export const postsListCommentWrites = <ThrowOnError extends boolean = true>(options: Options<PostsListCommentWritesData, ThrowOnError>): RequestResult<PostsListCommentWritesResponses, PostsListCommentWritesErrors, ThrowOnError> => (options.client ?? client).get<PostsListCommentWritesResponses, PostsListCommentWritesErrors, ThrowOnError>({
+export const variantsListCommentWrites = <ThrowOnError extends boolean = true>(options: Options<VariantsListCommentWritesData, ThrowOnError>): RequestResult<VariantsListCommentWritesResponses, VariantsListCommentWritesErrors, ThrowOnError> => (options.client ?? client).get<VariantsListCommentWritesResponses, VariantsListCommentWritesErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1221,20 +1244,20 @@ export const postsListCommentWrites = <ThrowOnError extends boolean = true>(opti
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comment-writes',
+    url: '/variants/{id}/comment-writes',
     ...options
 });
 
 /**
  * Withdraw a comment write
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:publish`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
  *
- * Withdraws a comment write whose `status` is `approval_required`. Postrun deletes it, and approval links no longer show it to the channel owner.
+ * Withdraws a comment write whose `status` is `approval_required`, `approval_rejected` or `failed`. Postrun deletes the comment write, and approval links no longer show it to the channel owner. Nothing changes on YouTube.
  *
- * A comment write with another `status` returns `conflict`, because the channel owner has already answered it.
+ * A comment write whose `status` is `sending` or `succeeded` returns `conflict`.
  */
-export const postsWithdrawCommentWrite = <ThrowOnError extends boolean = true>(options: Options<PostsWithdrawCommentWriteData, ThrowOnError>): RequestResult<PostsWithdrawCommentWriteResponses, PostsWithdrawCommentWriteErrors, ThrowOnError> => (options.client ?? client).delete<PostsWithdrawCommentWriteResponses, PostsWithdrawCommentWriteErrors, ThrowOnError>({
+export const variantsWithdrawCommentWrite = <ThrowOnError extends boolean = true>(options: Options<VariantsWithdrawCommentWriteData, ThrowOnError>): RequestResult<VariantsWithdrawCommentWriteResponses, VariantsWithdrawCommentWriteErrors, ThrowOnError> => (options.client ?? client).delete<VariantsWithdrawCommentWriteResponses, VariantsWithdrawCommentWriteErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1244,18 +1267,18 @@ export const postsWithdrawCommentWrite = <ThrowOnError extends boolean = true>(o
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comment-writes/{write_id}',
+    url: '/variants/{id}/comment-writes/{write_id}',
     ...options
 });
 
 /**
  * Retrieve a comment write
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:read`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
  * Returns a comment create, edit or delete on a YouTube variant, with its `status`. When the channel owner has approved it and YouTube made the change, `status` is `succeeded` and `comment` holds the comment.
  */
-export const postsGetCommentWrite = <ThrowOnError extends boolean = true>(options: Options<PostsGetCommentWriteData, ThrowOnError>): RequestResult<PostsGetCommentWriteResponses, PostsGetCommentWriteErrors, ThrowOnError> => (options.client ?? client).get<PostsGetCommentWriteResponses, PostsGetCommentWriteErrors, ThrowOnError>({
+export const variantsGetCommentWrite = <ThrowOnError extends boolean = true>(options: Options<VariantsGetCommentWriteData, ThrowOnError>): RequestResult<VariantsGetCommentWriteResponses, VariantsGetCommentWriteErrors, ThrowOnError> => (options.client ?? client).get<VariantsGetCommentWriteResponses, VariantsGetCommentWriteErrors, ThrowOnError>({
     security: [{
             key: 'secretKey',
             scheme: 'bearer',
@@ -1265,8 +1288,37 @@ export const postsGetCommentWrite = <ThrowOnError extends boolean = true>(option
             scheme: 'bearer',
             type: 'http'
         }],
-    url: '/posts/{id}/variants/{variant_id}/comment-writes/{write_id}',
+    url: '/variants/{id}/comment-writes/{write_id}',
     ...options
+});
+
+/**
+ * Change a rejected comment write
+ *
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:publish`.
+ *
+ * Changes the `text` of a comment write that the channel owner rejected, and asks the owner again. Its `status` becomes `approval_required`, and `error` becomes null. To ask again without a change, send the same `text`. Nothing changes on YouTube until the owner approves.
+ *
+ * The owner answers on the same page as before: every approval link that has the comment write shows the new text.
+ *
+ * A comment write whose `status` is not `approval_rejected`, or whose `action` is `delete`, returns `conflict`.
+ */
+export const variantsUpdateCommentWrite = <ThrowOnError extends boolean = true>(options: Options<VariantsUpdateCommentWriteData, ThrowOnError>): RequestResult<VariantsUpdateCommentWriteResponses, VariantsUpdateCommentWriteErrors, ThrowOnError> => (options.client ?? client).patch<VariantsUpdateCommentWriteResponses, VariantsUpdateCommentWriteErrors, ThrowOnError>({
+    security: [{
+            key: 'secretKey',
+            scheme: 'bearer',
+            type: 'http'
+        }, {
+            key: 'frontendToken',
+            scheme: 'bearer',
+            type: 'http'
+        }],
+    url: '/variants/{id}/comment-writes/{write_id}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
 });
 
 /**
@@ -1276,9 +1328,9 @@ export const postsGetCommentWrite = <ThrowOnError extends boolean = true>(option
  *
  * Creates a link to a hosted page where a YouTube channel owner approves or rejects video uploads and comment writes. YouTube requires the owner’s approval before each one happens. Give `url` to the owner. They sign in with Google as the channel, then approve or reject the items.
  *
- * An approved video goes out only if you asked to publish it: a waiting video publishes, or goes `scheduled` when its post has a `schedule_at`, and an approved `draft` stays a draft until you publish it. An approved comment write is sent to YouTube.
+ * The owner answers only what is about to go out. An approved video publishes, or goes `scheduled` until the `schedule_at` of its post. An approved comment write is sent to YouTube. A `draft` cannot be in a link: publish or schedule its post first.
  *
- * To ask again about a rejected video, change it if needed and put it in a new link. It becomes `approval_required` again, and the owner can answer it once more. A rejected comment write stays rejected. Send a new comment request instead.
+ * To ask again about a rejected video, change it if needed and put it in a new link. It becomes `approval_required` again, and the owner can answer it once more. To ask again about a rejected comment write, change its `text` with `PATCH /v1/variants/{id}/comment-writes/{write_id}`. It needs no new link.
  *
  * Find the items with `GET /v1/approval-items`. One link holds the items of one YouTube connection. An item can be in several links, and the first answer counts. The link does not expire.
  */
@@ -1305,7 +1357,7 @@ export const approvalLinksCreate = <ThrowOnError extends boolean = true>(options
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that grants `posts:read`. A token gets results only from the profiles it covers.
  *
- * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`. A video waiting beside a published variant is listed here, though its post’s `status` is `partially_published`.
+ * Returns the YouTube videos and comment writes that the channel owner has not approved, newest first. Send their IDs to `POST /v1/approval-links`.
  */
 export const approvalLinksListItems = <ThrowOnError extends boolean = true>(options?: Options<ApprovalLinksListItemsData, ThrowOnError>): RequestResult<ApprovalLinksListItemsResponses, ApprovalLinksListItemsErrors, ThrowOnError> => (options?.client ?? client).get<ApprovalLinksListItemsResponses, ApprovalLinksListItemsErrors, ThrowOnError>({
     security: [{

@@ -1,8 +1,8 @@
-import type { MediaResource, MediaTarget } from '@postrun/js';
+import type { Media, PostPlatform } from '@postrun/js';
 import type { PreviewConnection } from '@preview/types';
 
 /**
- * Shared playground media fixtures — real SDK `MediaResource` shapes, so the
+ * Shared playground media fixtures — real SDK `Media` shapes, so the
  * playground exercises the actual `resolveVariantMedia` path (no hand-rolled
  * preview media). Includes ready + processing assets for the honest-media journey.
  */
@@ -27,9 +27,9 @@ export function conn(over: Partial<PreviewConnection> = {}): PreviewConnection {
 function ready(
   id: string,
   url: string,
-  targets: readonly MediaTarget[],
-  over: Partial<MediaResource> = {},
-): MediaResource {
+  targets: readonly PostPlatform[],
+  over: Partial<Media> = {},
+): Media {
   return {
     id,
     object: 'media',
@@ -75,7 +75,7 @@ export function readyImage(
   id: string,
   photoId: string,
   alt?: string,
-): MediaResource {
+): Media {
   return ready(id, PHOTO(photoId), ALL_TARGETS, { alt_text: alt ?? null });
 }
 
@@ -84,7 +84,7 @@ export function readyImageSized(
   id: string,
   photoId: string,
   { width, height }: { width: number; height: number },
-): MediaResource {
+): Media {
   const asset = ready(id, PHOTO(photoId, width, height), ALL_TARGETS);
   return {
     ...asset,
@@ -98,7 +98,7 @@ export function readyImageSized(
 }
 
 /** A ready VIDEO asset rendered for every social target. */
-export function readyVideoAsset(id: string): MediaResource {
+export function readyVideoAsset(id: string): Media {
   return ready(id, VIDEO, ALL_TARGETS, {
     kind: 'video',
     content_type: 'video/mp4',
@@ -113,7 +113,7 @@ export function readyVideoAsset(id: string): MediaResource {
 }
 
 /** A still-PROCESSING asset (mid-transcode) — no rendition url yet. */
-export function processingAsset(id: string): MediaResource {
+export function processingAsset(id: string): Media {
   return ready(id, '', [], {
     status: 'processing',
     progress: { stage: 'transcoding', percent: 45 },
@@ -121,7 +121,7 @@ export function processingAsset(id: string): MediaResource {
   });
 }
 
-const ALL_TARGETS: readonly MediaTarget[] = [
+const ALL_TARGETS: readonly PostPlatform[] = [
   'x',
   'linkedin',
   'instagram',

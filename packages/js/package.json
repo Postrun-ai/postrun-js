@@ -31,7 +31,6 @@
       "require": "./dist/schemas/index.cjs"
     },
     "./query": {
-      "types": "./dist/query.d.ts",
       "import": "./dist/query.js",
       "require": "./dist/query.cjs"
     }
@@ -56,7 +55,7 @@
     "zod": "^4.0.0"
   },
   "peerDependencies": {
-    "@tanstack/react-query": "^5.0.0"
+    "@tanstack/react-query": "^5.80.0"
   },
   "peerDependenciesMeta": {
     "@tanstack/react-query": {

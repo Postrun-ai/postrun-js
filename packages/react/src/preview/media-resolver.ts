@@ -1,8 +1,8 @@
 import type {
-  MediaResource,
-  MediaTarget,
-  PostVariant,
-  PostVariantInput,
+  Media,
+  PostPlatform,
+  PostVariantMedia,
+  PostVariantMediaInput,
 } from '@postrun/js';
 
 import type { PreviewMediaKind, ResolvedMedia } from './types';
@@ -10,12 +10,12 @@ import type { PreviewMediaKind, ResolvedMedia } from './types';
 /**
  * The single media resolver every platform preview shares. It turns a variant's
  * ordered media references into the `ResolvedMedia[]` a card renders — pulling
- * pixels from the SDK `MediaResource` ONLY (the per-platform rendition `url`),
+ * pixels from the SDK `Media` ONLY (the per-platform rendition `url`),
  * never a local `File`/object URL.
  *
  * A variant references media by id (`media[].media_id`). Two ways the full asset
  * arrives, and we read whichever is present:
- *  - **Read / enriched variant:** `media[].media` carries the full `MediaResource`
+ *  - **Read / enriched variant:** `media[].media` carries the full `Media`
  *    inline (the GET /v1/posts shape) — used directly.
  *  - **Compose / draft variant:** the write variant has only ids, so the host
  *    passes the uploaded assets as `fallback` (e.g. `useMediaUpload().ready`),
@@ -29,15 +29,11 @@ import type { PreviewMediaKind, ResolvedMedia } from './types';
  */
 
 /** One variant's media reference — the WRITE (compose, id-only) OR the READ
- * (enriched, carries the full `MediaResource` inline) shape. Both are derived
- * from the SDK variant unions, never re-declared. The read member's inline asset
- * IS the shared `Media` component (same type as `MediaResource`), so no bridge. */
-export type VariantMediaRef =
-  | NonNullable<PostVariantInput['media']>[number]
-  | NonNullable<PostVariant['media']>[number];
+ * (enriched, carries the full `Media` inline) shape. */
+export type VariantMediaRef = PostVariantMediaInput | PostVariantMedia;
 
 /** The media kinds a social card can render — documents are dropped. */
-function previewKind(kind: MediaResource['kind']): PreviewMediaKind | null {
+function previewKind(kind: Media['kind']): PreviewMediaKind | null {
   return kind === 'image' || kind === 'video' || kind === 'gif' ? kind : null;
 }
 
@@ -45,8 +41,8 @@ function previewKind(kind: MediaResource['kind']): PreviewMediaKind | null {
  * the matching uploaded asset the host supplied for a compose-time draft. */
 function resourceFor(
   ref: VariantMediaRef,
-  fallback: readonly MediaResource[] | undefined,
-): MediaResource | undefined {
+  fallback: readonly Media[] | undefined,
+): Media | undefined {
   if ('media' in ref && ref.media) {
     return ref.media;
   }
@@ -64,8 +60,8 @@ function resourceFor(
  */
 export function resolveVariantMedia(
   refs: readonly VariantMediaRef[] | undefined,
-  target: MediaTarget,
-  fallback?: readonly MediaResource[],
+  target: PostPlatform,
+  fallback?: readonly Media[],
 ): ResolvedMedia[] {
   return (refs ?? []).flatMap((ref): ResolvedMedia[] => {
     const asset = resourceFor(ref, fallback);

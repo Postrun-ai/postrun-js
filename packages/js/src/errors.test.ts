@@ -1,7 +1,7 @@
 import { expectTypeOf, expect, test } from 'vitest';
 
 import { PostrunError } from './errors';
-import type { PostrunErrorCode } from './errors';
+import type { ErrorCode } from './client/types.gen';
 
 /** A representative RFC 9457 body the API's `encodeProblem` emits. */
 const sampleProblem = {
@@ -44,7 +44,7 @@ test('PostrunError.code is the typed closed union (narrows on a literal)', () =>
   });
 
   // The compile-time guarantee: `code` is the closed union, not bare `string`.
-  expectTypeOf(error.code).toEqualTypeOf<PostrunErrorCode | undefined>();
+  expectTypeOf(error.code).toEqualTypeOf<ErrorCode | undefined>();
 
   if (error.code === 'not_found') {
     expect(error.code).toBe('not_found');
@@ -81,6 +81,18 @@ test('PostrunError keeps the field errors it can type when one has an unknown co
 
   expect(error.code).toBe('validation_failed');
   expect(error.fieldErrors).toEqual([sampleProblem.errors[0]]);
+});
+
+test('PostrunError keeps the rest of a body with a source from a newer API', () => {
+  const error = new PostrunError(409, {
+    code: 'media_in_use',
+    detail: 'In use.',
+    post_ids: ['post_1'],
+    source: { platform: 'a_newer_network' },
+  });
+
+  expect(error.message).toBe('In use.');
+  expect(error.problem?.post_ids).toEqual(['post_1']);
 });
 
 test('PostrunError defaults fieldErrors to an empty array when absent', () => {

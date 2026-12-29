@@ -2,6 +2,12 @@
 
 React provider and hooks for the [Postrun API](https://postrun.ai).
 
+```bash
+npm install @postrun/react @tanstack/react-query
+```
+
+It needs `@tanstack/react-query` 5.80 or later, and uses the copy your app already has.
+
 Wrap your app once. Then read and write any endpoint with the query and
 mutation builders generated from the API spec, and reach for a hook only where
 it adds behaviour: the one-click OAuth connect flow, the media upload pipeline,
@@ -47,9 +53,7 @@ the same name, and is typed from the spec. `usePostrunQuery` and
 ```tsx
 import {
   connectionsListByProfileOptions,
-  postsDeleteMutation,
-  postsListQueryKey,
-  usePostrun,
+  postsUpdateMutation,
   usePostrunMutation,
   usePostrunQuery,
 } from '@postrun/react';
@@ -62,21 +66,70 @@ function Accounts({ profileId }: { profileId: string }) {
   return <ul>{connections.data?.data.map((c) => <li key={c.id}>{c.username}</li>)}</ul>;
 }
 
-function DeleteDraft({ postId }: { postId: string }) {
-  const { queryClient } = usePostrun();
-  const remove = usePostrunMutation((client) => ({
-    ...postsDeleteMutation({ client }),
-    onSuccess: () =>
-      queryClient.invalidateQueries({ queryKey: postsListQueryKey({ client }) }),
-  }));
-  return <button onClick={() => remove.mutate({ path: { id: postId } })}>Delete</button>;
+function PublishAgain({ postId, variantId }: { postId: string; variantId: string }) {
+  const update = usePostrunMutation((client) => postsUpdateMutation({ client }));
+  return (
+    <button
+      disabled={update.isPending}
+      onClick={() =>
+        update.mutate({
+          path: { id: postId },
+          body: { variants: [{ id: variantId, publish: 'now' }] },
+        })
+      }
+    >
+      Publish again
+    </button>
+  );
 }
 ```
 
-Every key carries its spec tag, so one call refreshes a whole resource:
-`queryClient.invalidateQueries({ queryKey: [{ tags: ['Posts'] }] })` refetches
-every cached post list and post. The tags are `Profiles`, `Connections`,
-`Posts`, `Comments`, `Media`, `Analytics` and the rest of the spec's tags.
+To add a callback such as `select`, `refetchInterval` or `onSuccess`, give `client`
+its type. TypeScript then knows the callback's parameters:
+
+```tsx
+import type { PostrunClient } from '@postrun/js';
+
+const total = usePostrunQuery((client: PostrunClient) => ({
+  ...postsListOptions({ client }),
+  select: (posts) => posts.total,
+}));
+```
+
+`usePostrunMutation` does three more things for every write:
+
+- **Safe retries.** Calling `mutate` again with the same input after a try that got no
+  final answer sends the same `Idempotency-Key`, so a lost response does not publish a
+  post twice. This also holds after a dialog closed and opened, until the page reloads or
+  `PostrunProvider` unmounts, so keep the provider outside the dialog. A double click
+  sends one request. To post the same thing again on purpose after such a try, pass a
+  key of your own, made once for that post, in the input of `mutate`:
+  `headers: { 'Idempotency-Key': key }`. `headers` given to `postsCreateMutation` are
+  not sent.
+- **No writes by themselves.** Offline, a write fails at once with a `PostrunNetworkError`.
+  It is never sent later or again by itself, also when your own `queryClient` retries
+  mutations.
+- **Fresh reads.** The cached reads that the write can change are refetched: after
+  a post write, every cached post and post list. `isPending` ends once the reads on
+  screen are fresh, so the page never shows the old data again. The generated `meta`
+  says which reads those are, so spread it when you set your own:
+  `meta: { ...postsUpdateMutation({ client }).meta, toast: 'Saved' }`.
+
+Reads older than 30 seconds are also refetched when your user comes back to the tab
+or back online, as TanStack Query does by default.
+
+To share your app's own `QueryClient`, pass it to the provider as `queryClient`:
+
+- Use one `QueryClient` per token. The cache keys do not contain the token, so two
+  tokens on one client would show each other's data.
+- Your client keeps its own `retry`. To show a refused request at once, as ours does,
+  set `retry: (failures, error) => failures < 3 && !(error instanceof PostrunError && error.status >= 400 && error.status < 500)`
+  in its `defaultOptions.queries`, with `PostrunError` from `@postrun/js`.
+
+Every key carries a tag, so one call refreshes a whole resource yourself:
+`queryClient.invalidateQueries({ queryKey: [{ tags: ['Posts'] }] })`. The tags are
+`Profiles`, `Connections`, `Posts`, `Comments`, `Comment writes`, `Media`, `Analytics` and the rest
+of the spec's tags.
 
 For a "Load more" list of any offset-paginated endpoint, pass its
 `*InfiniteOptions` to `useInfiniteList`, which returns
@@ -97,24 +150,37 @@ write is a builder above.
 | Hook | What it adds |
 | --- | --- |
 | `useConnect` · `useReconnect` · `Connect` | The embedded OAuth popup and account picker, as a state machine ([below](#one-click-connect)) |
-| `useSelectAccount` · `useDisconnect` | Refetch every connection list after the write |
 | `useMediaUpload` | Create → resumable upload → poll until ready, many files at once; `onCreated` hands you the id before the bytes finish |
 | `useMedia` | Polls while the asset is uploading or processing |
-| `useUpdateMedia` · `useDeleteMedia` | Update or drop the cached asset and refetch the lists |
-| `usePost` · `useCalendar` | Poll while a post is scheduled or publishing, and stop once it settles |
-| `usePostsInfinite` | Load-more posts that stay live: they refetch when a post moves or a scheduled one is due |
-| `useProfilesInfinite` · `useMediaInfinite` | Load-more profiles or media |
-| `useCreatePost` · `useValidatePost` | Build the variants from `{ content, channels }` and the profile's connections; read the publish outcome or the validation verdict |
-| `useUpdatePost` · `useDeletePost` | Update or drop the cached post and refetch the lists |
-| `useEditPostVariant` · `useUnpublishPostVariant` | Change or delete a published variant on its platform; a retry reuses the `Idempotency-Key` |
+| `usePost` · `useCalendar` | Check every 5 seconds while a variant goes out and from the moment a scheduled post is due, and once a minute while one waits for approval, is `held` or is `unconfirmed`. Stop when the API refuses the read |
+| `usePostsInfinite` | Load-more posts that check as often, and refetch when a variant moves |
 | `useComments` | Load-more comments by cursor on a published Facebook Page, Instagram or YouTube post |
 | `useCreateComment` · `useUpdateComment` · `useDeleteComment` | Put the result into the cached comment lists and reply counts; a retry reuses the `Idempotency-Key` |
-| `useWithdrawCommentWrite` · `useCreateApprovalLink` | Retry-safe writes for YouTube changes that wait for the channel owner |
-| `useCreateProfile` · `useUpdateProfile` · `useDeleteProfile` | Refetch the profile lists after the write |
 
 Composite, opinionated UI (a post composer, a calendar grid) is **deliberately
 not shipped**. That's your product and your taste. Build it from the builders
 and hooks above.
+
+## Check a post while your user writes it
+
+`postsValidateOptions` is a query, so its verdict belongs to exactly the body it
+checked. Key it on the body as it is now, and send it once typing pauses:
+
+```tsx
+import { keepPreviousData } from '@tanstack/react-query';
+
+const check = usePostrunQuery((client) => ({
+  ...postsValidateOptions({ client, body }),
+  enabled: body === settledBody, // your debounced copy of `body`
+  placeholderData: keepPreviousData,
+}));
+
+const canPublish = !check.isPlaceholderData && check.data?.publishable === true;
+```
+
+`check.data.issues` holds the problems to show. `parseFieldPath` from
+`@postrun/js` splits an issue's `field` into its variant and setting. Pass `check`
+to `TikTokPublishPanel` as `validation`.
 
 ## One-click connect
 
@@ -228,14 +294,15 @@ comment create, edit or delete on a YouTube video returns a comment write
 so `useCreateComment`, `useUpdateComment` and `useDeleteComment` leave the
 comment list as it is until the owner approves and YouTube makes the change.
 
-`useCreateApprovalLink` creates an approval link for the items. Give its `url`
+`approvalLinksCreateMutation` creates an approval link for the items. Give its `url`
 to the owner, who signs in with Google as the channel and approves or rejects
 them:
 
 ```tsx
 import {
+  approvalLinksCreateMutation,
   approvalLinksListItemsOptions,
-  useCreateApprovalLink,
+  usePostrunMutation,
   usePostrunQuery,
 } from '@postrun/react';
 
@@ -243,13 +310,13 @@ function AskOwner({ connectionId }: { connectionId: string }) {
   const items = usePostrunQuery((client) =>
     approvalLinksListItemsOptions({ client, query: { connection_id: connectionId } }),
   );
-  const link = useCreateApprovalLink();
+  const link = usePostrunMutation((client) => approvalLinksCreateMutation({ client }));
   const ids = items.data?.data.map(({ id }) => id) ?? [];
 
   return (
     <>
       <button
-        onClick={() => link.mutate({ item_ids: ids })}
+        onClick={() => link.mutate({ body: { item_ids: ids } })}
         disabled={ids.length === 0 || link.isPending}
       >
         Get a link for the channel owner
@@ -268,7 +335,7 @@ link does not expire. Items the owner has not answered keep waiting in
 ## Post previews
 
 Show how a post will look on each network before it publishes, rendered from
-the same variant you send to `useCreatePost`:
+the same variant you send to `postsCreate`:
 
 | Component | Network |
 | --- | --- |
@@ -296,7 +363,7 @@ const { ready } = useMediaUpload();
   is ready. Local files are not previewed.
 - **Theme**: `auto` (the default) follows the **OS** color scheme, not your app.
   If your app has its own light/dark toggle, pass `theme` explicitly.
-- `MediaResource` is exported here for typing the `media` prop.
+- The `media` prop takes the `Media` type of `@postrun/js`.
 
 ### Compose your own
 

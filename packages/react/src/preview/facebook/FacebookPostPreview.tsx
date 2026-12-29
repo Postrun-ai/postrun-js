@@ -3,7 +3,7 @@
 import { memo, useMemo } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
-import type { MediaResource } from '@postrun/js';
+import type { Media } from '@postrun/js';
 
 import { MediaPlaceholder } from '../MediaPlaceholder';
 import { PreviewHost } from '../PreviewHost';
@@ -49,7 +49,7 @@ export interface FacebookPreviewRootProps {
   /** The posting Page. Name and avatar come from it. */
   connection: PreviewConnection;
   /** Uploaded assets to resolve a draft's media ids against. */
-  media?: readonly MediaResource[];
+  media?: readonly Media[];
   /** The linked page's title, description and image for `settings.link`. Our
    * API doesn't unfurl links, so you fetch and pass them. */
   linkPreview?: FacebookLinkPreview;

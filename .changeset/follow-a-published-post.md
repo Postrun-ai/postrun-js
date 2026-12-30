@@ -1,9 +1,9 @@
 ---
-'@postrun/js': major
-'@postrun/react': major
+'@postrun/js': minor
+'@postrun/react': minor
 ---
 
-Every error now has the same fields. The text for developers is `detail`, as it already was on a refused request. It was `message` on the errors of posts, media, analytics, comments and request logs. The API already sends `detail`, so with version 7 `message` is `undefined` there.
+Every error now has the same fields. The text for developers is `detail`, as it already was on a refused request. It was `message` on the errors of posts, media, analytics, comments and request logs. The API already sends `detail`, so with 7.0.0 `message` is `undefined` there.
 
 ```ts
 // Before

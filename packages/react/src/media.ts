@@ -1,3 +1,4 @@
+import type { UseQueryResult } from '@tanstack/react-query';
 import pLimit from 'p-limit';
 import { useCallback, useRef, useState } from 'react';
 
@@ -295,7 +296,7 @@ export function useMediaUpload(
 }
 
 /** Retrieve a media asset; auto-polls while it is still uploading/processing. */
-export function useMedia(id: string) {
+export function useMedia(id: string): UseQueryResult<Media, Error> {
   return usePostrunQuery((client) => ({
     ...mediaGetOptions({ client, path: { id } }),
     enabled: Boolean(id),

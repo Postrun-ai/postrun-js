@@ -57,12 +57,14 @@ const { data } = await postsList({ client: postrun, query: { limit: 20 } });
 ### Publish, and send a failed network again
 
 A post has no status of its own. Each of its variants, one for each network, has a
-`status` and, when it did not publish, a typed `error`:
+`status` and, when it did not publish, a typed `error`. `postsCreate` answers before
+the networks do, with the variants still `publishing`, so read the post again until
+they are done:
 
 ```ts
-import { postsCreate, postsUpdate } from '@postrun/js';
+import { type Post, postsCreate, postsGet, postsUpdate } from '@postrun/js';
 
-const { data: post } = await postsCreate({
+const { data: created } = await postsCreate({
   client: postrun,
   body: {
     profile_id: 'prof_123',
@@ -83,6 +85,16 @@ const { data: post } = await postsCreate({
     ],
   },
 });
+
+let post: Post = created;
+while (
+  post.variants.some(
+    ({ status }) => status === 'publishing' || status === 'waiting_for_media',
+  )
+) {
+  await new Promise((resolve) => setTimeout(resolve, 5000));
+  ({ data: post } = await postsGet({ client: postrun, path: { id: post.id } }));
+}
 
 const failed = post.variants.filter((variant) => variant.status === 'failed');
 

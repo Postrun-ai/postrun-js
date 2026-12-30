@@ -1,4 +1,6 @@
-import type { PostrunClient, PostsListData } from '@postrun/js';
+import type { UseQueryResult } from '@tanstack/react-query';
+
+import type { Post, PostList, PostrunClient, PostsListData } from '@postrun/js';
 import {
   postsGetOptions,
   postsListInfiniteOptions,
@@ -6,7 +8,7 @@ import {
 } from '@postrun/js/query';
 
 import { usePostrun } from './context';
-import { useInfiniteList } from './infinite-list';
+import { type InfiniteList, useInfiniteList } from './infinite-list';
 import { type PostFilters, nextCheck, useLivePosts } from './live-posts';
 import { usePostrunQuery } from './query';
 
@@ -36,7 +38,7 @@ export interface LiveOptions {
 export function usePostsInfinite(
   filters?: PostFilters,
   options?: { pageSize?: number } & LiveOptions,
-) {
+): InfiniteList<Post> {
   const { client } = usePostrun();
   const live = options?.live !== false;
   const checks = useLivePosts(filters, live);
@@ -62,7 +64,7 @@ export function usePostsInfinite(
 export function useCalendar(
   query?: PostsListData['query'],
   options?: LiveOptions,
-) {
+): UseQueryResult<PostList, Error> {
   return usePostrunQuery((client: PostrunClient) => ({
     ...postsListOptions({ client, query }),
     refetchInterval: ({ state }) =>
@@ -74,7 +76,10 @@ export function useCalendar(
  * One post by ID. It is live as in {@link usePostsInfinite}, so the checks also
  * stop when the post is deleted. Pass `{ live: false }` to stop them yourself.
  */
-export function usePost(id: string, options?: LiveOptions) {
+export function usePost(
+  id: string,
+  options?: LiveOptions,
+): UseQueryResult<Post, Error> {
   return usePostrunQuery((client: PostrunClient) => ({
     ...postsGetOptions({ client, path: { id } }),
     enabled: Boolean(id),

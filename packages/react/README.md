@@ -161,6 +161,38 @@ Composite, opinionated UI (a post composer, a calendar grid) is **deliberately
 not shipped**. That's your product and your taste. Build it from the builders
 and hooks above.
 
+## Show whether a post was published
+
+`postsCreateMutation` answers before the networks do, with the variants still
+`publishing`, so `create.data` never shows a failure. Give the new post's ID to
+`usePost`, which reads the post until every variant is done:
+
+```tsx
+import type { CreatePostBody } from '@postrun/js';
+import { postsCreateMutation, usePost, usePostrunMutation } from '@postrun/react';
+
+function PublishNow({ body }: { body: CreatePostBody }) {
+  const create = usePostrunMutation((client) => postsCreateMutation({ client }));
+  const saved = usePost(create.data?.id ?? '');
+  const post = saved.data ?? create.data;
+
+  return (
+    <>
+      <button disabled={create.isPending} onClick={() => create.mutate({ body })}>
+        Publish
+      </button>
+      {post?.variants.map(({ id, platform, status, error }) => (
+        <p key={id}>
+          {platform}: {error?.display_error ?? status}
+        </p>
+      ))}
+    </>
+  );
+}
+```
+
+`create.reset()` stops the reads, and a second `mutate` follows the new post.
+
 ## Check a post while your user writes it
 
 `postsValidateOptions` is a query, so its verdict belongs to exactly the body it

@@ -36,28 +36,20 @@ export type ErrorSource = {
 export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'external_id_taken' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'link_expired' | 'link_used' | 'link_full' | 'link_revoked' | 'human_check_failed' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'publish_required' | 'variant_may_be_live' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'schedule_too_far' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'approval_rejected' | 'approval_not_awaiting' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
 
 /**
- * A field error is one problem with one field of a request. An error response lists field errors in `errors`, and a validation lists them in `issues`.
+ * What is wrong, in the same fields everywhere. A broken rule has the same values when a request is refused, in a validation, and on a variant that fails later.
  */
-export type FieldError = {
-    /**
-     * The path of the field in the request body, with its parts joined by dots, such as `variants.0.body` for the `body` of the first variant. An empty string means the whole request body.
-     */
-    field: string;
+export type ErrorDetails = {
     code: ErrorCode;
     /**
-     * What is wrong with the field, for a developer.
+     * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
      */
     detail: string;
     /**
-     * A short sentence about the field that you can show your user as it is.
+     * A short sentence that you can show your user as it is.
      */
     display_error: string;
     /**
-     * The ID of the variant that has the problem, when the request did not send that variant.
-     */
-    variant_id?: string;
-    /**
-     * What to change so that the request succeeds.
+     * What to change to fix the problem.
      */
     hint?: string;
     /**
@@ -65,9 +57,23 @@ export type FieldError = {
      */
     allowed?: Array<string>;
     /**
-     * What the request sent, with its unit, such as `281 characters`.
+     * What Postrun received, with its unit, such as `281 characters`.
      */
     got?: string;
+};
+
+/**
+ * A field error is one problem with one field of a request. An error response lists field errors in `errors`, and a validation lists them in `issues`.
+ */
+export type FieldError = ErrorDetails & {
+    /**
+     * The path of the field in the request body, with its parts joined by dots, such as `variants.0.body` for the `body` of the first variant. An empty string means the whole request body.
+     */
+    field: string;
+    /**
+     * The ID of the variant that has the problem, when the request did not send that variant.
+     */
+    variant_id?: string;
 };
 
 /**
@@ -92,7 +98,7 @@ export type Problem = {
      */
     display_error: string;
     /**
-     * What went wrong with this request, for a developer. Its text can change, so never parse it.
+     * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
      */
     detail?: string;
     /**
@@ -152,32 +158,7 @@ export type Media = {
     /**
      * Why the media asset failed. No platform can publish a failed media asset. null unless `status` is `failed`.
      */
-    error: {
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    } | null;
+    error: MediaError | null;
     /**
      * Details that Postrun read from the uploaded file. null unless `status` is `ready`.
      */
@@ -288,32 +269,7 @@ export type CreatedMedia = {
     /**
      * Why the media asset failed. No platform can publish a failed media asset. null unless `status` is `failed`.
      */
-    error: {
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    } | null;
+    error: MediaError | null;
     /**
      * Details that Postrun read from the uploaded file. null unless `status` is `ready`.
      */
@@ -404,6 +360,16 @@ export type CreatedMedia = {
 };
 
 /**
+ * A problem Postrun found in a media asset or in one of its renditions.
+ */
+export type MediaError = ErrorDetails & {
+    /**
+     * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
+     */
+    code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
+};
+
+/**
  * The result of preparing a media asset for one platform: whether the platform can publish it, and the rendition it publishes.
  */
 export type MediaPlatformEntry = {
@@ -430,61 +396,11 @@ export type MediaPlatformEntry = {
     /**
      * Findings that do not stop this platform from publishing the media asset, such as a change Postrun made to fit the platform’s rules. When `raw` is true, also each platform rule that the original file breaks.
      */
-    warnings: Array<{
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    }>;
+    warnings: Array<MediaError>;
     /**
      * Why this platform cannot publish the media asset. Empty unless `status` is `failed`.
      */
-    errors: Array<{
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    }>;
+    errors: Array<MediaError>;
 };
 
 /**
@@ -514,61 +430,11 @@ export type MediaFacebookPageEntry = {
     /**
      * Findings that do not stop this platform from publishing the media asset, such as a change Postrun made to fit the platform’s rules. When `raw` is true, also each platform rule that the original file breaks.
      */
-    warnings: Array<{
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    }>;
+    warnings: Array<MediaError>;
     /**
      * Why this platform cannot publish the media asset. Empty unless `status` is `failed`.
      */
-    errors: Array<{
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    }>;
+    errors: Array<MediaError>;
     /**
      * The rendition that a Facebook Reel publishes, and that a Facebook story publishes unless it failed. Present when the video breaks a Reel rule that an ordinary Page video does not have, such as Facebook’s minimum of 24 frames per second for a Reel. Absent when a Reel publishes the same file as a Page video. A story publishes the Page file when this copy is absent or failed.
      */
@@ -602,61 +468,11 @@ export type MediaInstagramEntry = {
     /**
      * Findings that do not stop this platform from publishing the media asset, such as a change Postrun made to fit the platform’s rules. When `raw` is true, also each platform rule that the original file breaks.
      */
-    warnings: Array<{
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    }>;
+    warnings: Array<MediaError>;
     /**
      * Why this platform cannot publish the media asset. Empty unless `status` is `failed`.
      */
-    errors: Array<{
-        /**
-         * Which problem Postrun found. Branch on this value. The error reference has a page for each code.
-         */
-        code: 'media_unprobeable' | 'media_format_indeterminate' | 'media_format_unsupported' | 'media_empty' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_resolution_too_high' | 'instagram_aspect_ratio_unsupported' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'media_upload_abandoned' | 'media_processing_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid';
-        /**
-         * What is wrong with the file, for a developer. Its text can change, so never parse it.
-         */
-        message: string;
-        /**
-         * What to change so that the file is accepted.
-         */
-        hint?: string;
-        /**
-         * What the platform or Postrun accepts, each value with its unit, such as `8 MB`.
-         */
-        allowed?: Array<string>;
-        /**
-         * What the file has, with its unit, such as `12.4 MB`.
-         */
-        got?: string;
-        /**
-         * A short, plain sentence about `code` that you can show your user as it is. For a size or limit code, it names the limit and the value.
-         */
-        display_error: string;
-    }>;
+    errors: Array<MediaError>;
     /**
      * The rendition that an Instagram story publishes. Instagram limits a story video to 100 MB, so `story` is present when Postrun makes a smaller file for the story. Absent when a story publishes the same file as other Instagram posts.
      */
@@ -1334,21 +1150,12 @@ export type YouTubePostVariant = {
 /**
  * An error on a variant: why it failed, or what did not complete on a variant that is published.
  */
-export type PostVariantError = {
-    code: ErrorCode;
-    /**
-     * What went wrong, in English, for a developer. Show your user `display_error` instead.
-     */
-    message: string;
+export type PostVariantError = ErrorDetails & {
     source?: ErrorSource;
     /**
      * When the platform's limit behind this error resets, as an ISO 8601 timestamp. A retry can succeed after this time. Present only when the platform reports its reset time.
      */
     retry_at?: string;
-    /**
-     * A short message about the error that you can show your user as it is.
-     */
-    display_error: string;
     /**
      * Whether publishing the variant again unchanged, with `PATCH /v1/posts/{id}` and `publish: "now"`, can succeed. `true`: the post is fine as it is. Publishing again can succeed once the platform recovers from an outage, a rate limit, a quota or a timeout, or once something outside the post is fixed, such as reconnecting the platform account. `false`: change the post first, because the platform refused its content, media or settings. Or the post may already be on the platform, or the platform flagged the platform account, so publishing again could post twice or harm the platform account.
      */
@@ -2670,24 +2477,12 @@ export type PostVariantAnalytics = {
     /**
      * Why the variant has no metrics. null when `metrics` is set.
      */
-    error: {
+    error: (ErrorDetails & {
         /**
          * Why the variant has no metrics. `analytics_not_supported`: the platform has no metrics for this variant. `analytics_no_data`: the variant is not published, or the platform has no metrics to report for it. `connection_reauth_required`: the variant’s connection must be reconnected. `tiktok_analytics_unavailable`, `instagram_analytics_unavailable`, `facebook_analytics_unavailable` and `youtube_analytics_unavailable`: the platform did not return the metrics, so read them again later.
          */
         code: 'analytics_not_supported' | 'analytics_no_data' | 'connection_reauth_required' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable';
-        /**
-         * What went wrong, in English, for a developer. Show your user `display_error` instead.
-         */
-        message: string;
-        /**
-         * When the platform's limit behind this error resets, as an ISO 8601 timestamp. A retry can succeed after this time. Present only when the platform reports its reset time.
-         */
-        retry_at?: string;
-        /**
-         * A short message about the error that you can show your user as it is.
-         */
-        display_error: string;
-    } | null;
+    }) | null;
 };
 
 /**
@@ -3801,15 +3596,15 @@ export type RequestLog = {
      */
     response_body?: unknown | null;
     /**
-     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint, or when the error body is over 64 KiB. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post with a `failed` or `unconfirmed` variant, `{ code, message }` with `code` `post_publish_failed`. The reason for each variant is in `outcome.variants[].error`.
+     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint, or when the error body is over 64 KiB. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post with a `failed` or `unconfirmed` variant, a summary with the `code` `post_publish_failed`, whose `detail` says how many variants are `failed` or `unconfirmed` and on which platforms. The reason for each variant is in `outcome.variants[].error`.
      */
     error: RequestLogError | null;
     /**
-     * The result of each variant of the post. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. The results of YouTube variants are removed after 6 days. null for every other action, for a dry run and for a request that failed.
+     * The state of each variant of the post after the action. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. When the request publishes the post, each variant that goes out now is `publishing` here. Its result is in the later request log whose `action` is `posts.publish`. The results of YouTube variants are removed after 6 days. null for every other action, for a dry run and for a request that failed.
      */
     outcome: {
         /**
-         * The result of each variant of the post.
+         * The state of each variant of the post after the action.
          */
         variants: Array<{
             /**
@@ -3825,7 +3620,7 @@ export type RequestLog = {
              */
             platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
             /**
-             * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `held`: waiting until the channel owner approves the YouTube video in the same post. `waiting_for_media`: due to publish, and waiting for a media asset to become `ready`. It publishes once all its media assets are `ready`, and becomes `failed` after 1 hour. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. A variant becomes `failed` before `schedule_at` when Postrun finds that one of its media assets cannot be used on its platform. `unconfirmed`: Postrun sent it, and the platform did not confirm it, so it may be on the platform.
+             * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `held`: waiting until the channel owner approves the YouTube video in the same post. `waiting_for_media`: due to publish, and waiting for a media asset to become `ready`. It publishes once all its media assets are `ready`, and becomes `failed` after 1 hour. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. A variant becomes `failed` before `schedule_at` when one of its media assets becomes `ready` and the variant then breaks a rule of its platform, or when a media asset cannot be used on its platform. `unconfirmed`: Postrun sent it, and the platform did not confirm it, so it may be on the platform.
              */
             status: 'draft' | 'scheduled' | 'held' | 'waiting_for_media' | 'approval_required' | 'approval_rejected' | 'publishing' | 'published' | 'failed' | 'unconfirmed';
             /**
@@ -3902,9 +3697,13 @@ export type RequestLog = {
 export type RequestLogError = Problem | {
     code: ErrorCode;
     /**
-     * A summary of the failure: how many variants are `failed` or `unconfirmed` out of how many, and their platforms.
+     * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
      */
-    message: string;
+    detail?: string;
+    /**
+     * A short sentence that you can show your user as it is.
+     */
+    display_error: string;
 };
 
 /**
@@ -3948,15 +3747,15 @@ export type RequestLogSummary = {
      */
     request_path: string | null;
     /**
-     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint, or when the error body is over 64 KiB. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post with a `failed` or `unconfirmed` variant, `{ code, message }` with `code` `post_publish_failed`. The reason for each variant is in `outcome.variants[].error`.
+     * Why the action failed. null when `status` is `success`. For a request that failed, the error body the response returned, without `detail` and `errors` when the request is about comments or to a `/youtube` endpoint, or when the error body is over 64 KiB. After 6 days, an error from YouTube also has no `detail`, `errors` or `source`. For a post with a `failed` or `unconfirmed` variant, a summary with the `code` `post_publish_failed`, whose `detail` says how many variants are `failed` or `unconfirmed` and on which platforms. The reason for each variant is in `outcome.variants[].error`.
      */
     error: RequestLogError | null;
     /**
-     * The result of each variant of the post. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. The results of YouTube variants are removed after 6 days. null for every other action, for a dry run and for a request that failed.
+     * The state of each variant of the post after the action. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. When the request publishes the post, each variant that goes out now is `publishing` here. Its result is in the later request log whose `action` is `posts.publish`. The results of YouTube variants are removed after 6 days. null for every other action, for a dry run and for a request that failed.
      */
     outcome: {
         /**
-         * The result of each variant of the post.
+         * The state of each variant of the post after the action.
          */
         variants: Array<{
             /**
@@ -3972,7 +3771,7 @@ export type RequestLogSummary = {
              */
             platform: 'x' | 'linkedin' | 'facebook_page' | 'instagram' | 'tiktok' | 'youtube';
             /**
-             * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `held`: waiting until the channel owner approves the YouTube video in the same post. `waiting_for_media`: due to publish, and waiting for a media asset to become `ready`. It publishes once all its media assets are `ready`, and becomes `failed` after 1 hour. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. A variant becomes `failed` before `schedule_at` when Postrun finds that one of its media assets cannot be used on its platform. `unconfirmed`: Postrun sent it, and the platform did not confirm it, so it may be on the platform.
+             * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `held`: waiting until the channel owner approves the YouTube video in the same post. `waiting_for_media`: due to publish, and waiting for a media asset to become `ready`. It publishes once all its media assets are `ready`, and becomes `failed` after 1 hour. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. A variant becomes `failed` before `schedule_at` when one of its media assets becomes `ready` and the variant then breaks a rule of its platform, or when a media asset cannot be used on its platform. `unconfirmed`: Postrun sent it, and the platform did not confirm it, so it may be on the platform.
              */
             status: 'draft' | 'scheduled' | 'held' | 'waiting_for_media' | 'approval_required' | 'approval_rejected' | 'publishing' | 'published' | 'failed' | 'unconfirmed';
             /**
@@ -4079,7 +3878,7 @@ export type PostPlacement = 'feed' | 'story';
 export type PublishStrategy = 'independent' | 'wait_for_approvals';
 
 /**
- * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `held`: waiting until the channel owner approves the YouTube video in the same post. `waiting_for_media`: due to publish, and waiting for a media asset to become `ready`. It publishes once all its media assets are `ready`, and becomes `failed` after 1 hour. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. A variant becomes `failed` before `schedule_at` when Postrun finds that one of its media assets cannot be used on its platform. `unconfirmed`: Postrun sent it, and the platform did not confirm it, so it may be on the platform.
+ * The status of the variant. `draft`: saved, not scheduled. `scheduled`: waiting to publish at `schedule_at`. `held`: waiting until the channel owner approves the YouTube video in the same post. `waiting_for_media`: due to publish, and waiting for a media asset to become `ready`. It publishes once all its media assets are `ready`, and becomes `failed` after 1 hour. `approval_required`: a YouTube video waiting for the channel owner to approve it. It publishes once approved. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner. `approval_rejected`: the channel owner rejected the YouTube video. Putting it in a new approval link asks the owner again and makes it `approval_required`. `publishing`: Postrun is publishing it now. `published`: on its platform. `failed`: not published, and `error` says why. A variant becomes `failed` before `schedule_at` when one of its media assets becomes `ready` and the variant then breaks a rule of its platform, or when a media asset cannot be used on its platform. `unconfirmed`: Postrun sent it, and the platform did not confirm it, so it may be on the platform.
  */
 export type PostVariantStatus = 'draft' | 'scheduled' | 'held' | 'waiting_for_media' | 'approval_required' | 'approval_rejected' | 'publishing' | 'published' | 'failed' | 'unconfirmed';
 
@@ -4934,24 +4733,12 @@ export type TrackedPost = {
     /**
      * Why the latest read returned no metrics. null when the latest read returned metrics, or before the first read. `metrics` keeps the metrics of the last read that returned them.
      */
-    last_error: {
+    last_error: (ErrorDetails & {
         /**
          * Why the latest read returned no metrics. `analytics_no_data`: the platform reported no metrics for the post, or reported that the post was deleted or that the connection cannot see it. `tiktok_analytics_unavailable`, `instagram_analytics_unavailable` and `facebook_analytics_unavailable`: the platform did not return the metrics. Postrun reads them again at the next point.
          */
         code: 'analytics_no_data' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable';
-        /**
-         * What went wrong, in English, for a developer. Show your user `display_error` instead.
-         */
-        message: string;
-        /**
-         * When the platform's limit behind this error resets, as an ISO 8601 timestamp. A retry can succeed after this time. Present only when the platform reports its reset time.
-         */
-        retry_at?: string;
-        /**
-         * A short message about the error that you can show your user as it is.
-         */
-        display_error: string;
-    } | null;
+    }) | null;
 };
 
 /**
@@ -5264,7 +5051,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5302,7 +5089,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5340,7 +5127,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5378,7 +5165,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5416,7 +5203,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5454,7 +5241,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5492,7 +5279,7 @@ export type ProfilesListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5605,7 +5392,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5643,7 +5430,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5681,7 +5468,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5719,7 +5506,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5757,7 +5544,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5795,7 +5582,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5833,7 +5620,7 @@ export type ProfilesCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5907,7 +5694,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5945,7 +5732,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -5983,7 +5770,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6021,7 +5808,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6059,7 +5846,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6097,7 +5884,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6135,7 +5922,7 @@ export type ProfilesDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6212,7 +5999,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6250,7 +6037,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6288,7 +6075,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6326,7 +6113,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6364,7 +6151,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6402,7 +6189,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6440,7 +6227,7 @@ export type ProfilesGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6528,7 +6315,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6566,7 +6353,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6604,7 +6391,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6642,7 +6429,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6680,7 +6467,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6718,7 +6505,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6756,7 +6543,7 @@ export type ProfilesUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6837,7 +6624,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6875,7 +6662,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6913,7 +6700,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6951,7 +6738,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -6989,7 +6776,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7027,7 +6814,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7065,7 +6852,7 @@ export type ConnectionsListByProfileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7164,7 +6951,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7202,7 +6989,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7240,7 +7027,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7278,7 +7065,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7316,7 +7103,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7354,7 +7141,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7392,7 +7179,7 @@ export type ConnectionsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7469,7 +7256,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7507,7 +7294,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7545,7 +7332,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7583,7 +7370,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7621,7 +7408,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7659,7 +7446,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7697,7 +7484,7 @@ export type ConnectionsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7776,7 +7563,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7814,7 +7601,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7852,7 +7639,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7890,7 +7677,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7928,7 +7715,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -7966,7 +7753,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8004,7 +7791,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8042,7 +7829,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8080,7 +7867,7 @@ export type ConnectionsSelectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8144,7 +7931,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8182,7 +7969,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8220,7 +8007,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8258,7 +8045,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8296,7 +8083,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8334,7 +8121,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8372,7 +8159,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8410,7 +8197,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8448,7 +8235,7 @@ export type ConnectionsListAccountsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8539,7 +8326,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8577,7 +8364,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8615,7 +8402,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8653,7 +8440,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8691,7 +8478,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8729,7 +8516,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8767,7 +8554,7 @@ export type ConnectionsConnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8845,7 +8632,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8883,7 +8670,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8921,7 +8708,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8959,7 +8746,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -8997,7 +8784,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9035,7 +8822,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9073,7 +8860,7 @@ export type ConnectionsReconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9137,7 +8924,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9175,7 +8962,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9213,7 +9000,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9251,7 +9038,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9289,7 +9076,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9327,7 +9114,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9365,7 +9152,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9403,7 +9190,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9441,7 +9228,7 @@ export type ConnectionsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9515,7 +9302,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9553,7 +9340,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9591,7 +9378,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9629,7 +9416,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9667,7 +9454,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9705,7 +9492,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9743,7 +9530,7 @@ export type LinksRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9807,7 +9594,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9845,7 +9632,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9883,7 +9670,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9921,7 +9708,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9959,7 +9746,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -9997,7 +9784,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10035,7 +9822,7 @@ export type LinksGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10099,7 +9886,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10137,7 +9924,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10175,7 +9962,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10213,7 +10000,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10251,7 +10038,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10289,7 +10076,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10327,7 +10114,7 @@ export type LinksListUploadFilesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10440,7 +10227,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10478,7 +10265,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10516,7 +10303,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10554,7 +10341,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10592,7 +10379,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10630,7 +10417,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10668,7 +10455,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10706,7 +10493,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10744,7 +10531,7 @@ export type LinksAddUploadFileErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10814,7 +10601,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10852,7 +10639,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10890,7 +10677,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10928,7 +10715,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -10966,7 +10753,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11004,7 +10791,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11042,7 +10829,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11080,7 +10867,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11118,7 +10905,7 @@ export type LinksCreateConnectSessionErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11182,7 +10969,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11220,7 +11007,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11258,7 +11045,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11296,7 +11083,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11334,7 +11121,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11372,7 +11159,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11410,7 +11197,7 @@ export type LinksGetConnectStatusErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11489,7 +11276,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11527,7 +11314,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11565,7 +11352,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11603,7 +11390,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11641,7 +11428,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11679,7 +11466,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11717,7 +11504,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11755,7 +11542,7 @@ export type LinksDisconnectErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11834,7 +11621,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11872,7 +11659,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11910,7 +11697,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11948,7 +11735,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -11986,7 +11773,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12024,7 +11811,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12062,7 +11849,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12100,7 +11887,7 @@ export type LinksDiscardPendingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12194,7 +11981,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12232,7 +12019,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12270,7 +12057,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12308,7 +12095,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12346,7 +12133,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12384,7 +12171,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12422,7 +12209,7 @@ export type MediaListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12550,7 +12337,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12588,7 +12375,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12626,7 +12413,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12664,7 +12451,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12702,7 +12489,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12740,7 +12527,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12778,7 +12565,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12816,7 +12603,7 @@ export type MediaCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12910,7 +12697,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12948,7 +12735,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -12986,7 +12773,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13024,7 +12811,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13062,7 +12849,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13100,7 +12887,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13138,7 +12925,7 @@ export type MediaCreateUploadLinkErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13212,7 +12999,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13250,7 +13037,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13288,7 +13075,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13326,7 +13113,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13364,7 +13151,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13406,7 +13193,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13444,7 +13231,7 @@ export type MediaDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13521,7 +13308,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13559,7 +13346,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13597,7 +13384,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13635,7 +13422,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13673,7 +13460,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13711,7 +13498,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13749,7 +13536,7 @@ export type MediaGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13841,7 +13628,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13879,7 +13666,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13917,7 +13704,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13955,7 +13742,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -13993,7 +13780,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14031,7 +13818,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14069,7 +13856,7 @@ export type MediaUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14138,7 +13925,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14176,7 +13963,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14214,7 +14001,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14252,7 +14039,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14290,7 +14077,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14328,7 +14115,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14366,7 +14153,7 @@ export type MediaSignPartErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14435,7 +14222,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14473,7 +14260,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14511,7 +14298,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14549,7 +14336,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14587,7 +14374,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14625,7 +14412,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14663,7 +14450,7 @@ export type MediaListPartsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14769,7 +14556,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14807,7 +14594,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14845,7 +14632,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14883,7 +14670,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14921,7 +14708,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14959,7 +14746,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -14997,7 +14784,7 @@ export type MediaCompleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15071,7 +14858,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15109,7 +14896,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15147,7 +14934,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15185,7 +14972,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15223,7 +15010,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15261,7 +15048,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15299,7 +15086,7 @@ export type MediaAbortErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15417,7 +15204,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15455,7 +15242,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15493,7 +15280,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15531,7 +15318,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15569,7 +15356,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15607,7 +15394,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15645,7 +15432,7 @@ export type PostsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15714,7 +15501,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15752,7 +15539,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15790,7 +15577,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15828,7 +15615,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15866,7 +15653,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15904,7 +15691,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -15942,7 +15729,7 @@ export type PostsCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16016,7 +15803,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16054,7 +15841,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16092,7 +15879,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16130,7 +15917,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16168,7 +15955,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16206,7 +15993,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16244,7 +16031,7 @@ export type PostsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16321,7 +16108,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16359,7 +16146,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16397,7 +16184,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16435,7 +16222,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16473,7 +16260,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16511,7 +16298,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16549,7 +16336,7 @@ export type PostsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16623,7 +16410,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16661,7 +16448,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16699,7 +16486,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16737,7 +16524,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16775,7 +16562,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16813,7 +16600,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16851,7 +16638,7 @@ export type PostsUpdateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16950,7 +16737,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -16988,7 +16775,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17026,7 +16813,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17064,7 +16851,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17102,7 +16889,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17140,7 +16927,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17178,7 +16965,7 @@ export type PostsValidateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17242,7 +17029,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17280,7 +17067,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17318,7 +17105,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17356,7 +17143,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17394,7 +17181,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17432,7 +17219,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17470,7 +17257,7 @@ export type PostsGetAnalyticsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17549,7 +17336,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17587,7 +17374,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17625,7 +17412,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17663,7 +17450,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17701,7 +17488,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17739,7 +17526,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17777,7 +17564,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17815,7 +17602,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17853,7 +17640,7 @@ export type VariantsUnpublishErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17932,7 +17719,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -17970,7 +17757,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18008,7 +17795,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18046,7 +17833,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18084,7 +17871,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18122,7 +17909,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18160,7 +17947,7 @@ export type VariantsDeleteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18333,7 +18120,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18371,7 +18158,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18409,7 +18196,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18447,7 +18234,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18485,7 +18272,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18523,7 +18310,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18561,7 +18348,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18599,7 +18386,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18637,7 +18424,7 @@ export type VariantsEditErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18714,7 +18501,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18752,7 +18539,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18790,7 +18577,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18828,7 +18615,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18866,7 +18653,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18904,7 +18691,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18942,7 +18729,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -18980,7 +18767,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19018,7 +18805,7 @@ export type VariantsListCommentsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19105,7 +18892,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19143,7 +18930,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19181,7 +18968,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19219,7 +19006,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19257,7 +19044,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19295,7 +19082,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19333,7 +19120,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19371,7 +19158,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19409,7 +19196,7 @@ export type VariantsCreateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19492,7 +19279,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19530,7 +19317,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19568,7 +19355,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19606,7 +19393,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19644,7 +19431,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19682,7 +19469,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19720,7 +19507,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19758,7 +19545,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19796,7 +19583,7 @@ export type VariantsDeleteCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19887,7 +19674,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19925,7 +19712,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -19963,7 +19750,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20001,7 +19788,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20039,7 +19826,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20077,7 +19864,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20115,7 +19902,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20153,7 +19940,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20191,7 +19978,7 @@ export type VariantsUpdateCommentErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20268,7 +20055,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20306,7 +20093,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20344,7 +20131,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20382,7 +20169,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20420,7 +20207,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20458,7 +20245,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20496,7 +20283,7 @@ export type VariantsListCommentWritesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20604,7 +20391,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20642,7 +20429,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20680,7 +20467,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20718,7 +20505,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20756,7 +20543,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20794,7 +20581,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20832,7 +20619,7 @@ export type VariantsWithdrawCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20900,7 +20687,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20938,7 +20725,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -20976,7 +20763,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21014,7 +20801,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21052,7 +20839,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21090,7 +20877,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21128,7 +20915,7 @@ export type VariantsGetCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21215,7 +21002,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21253,7 +21040,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21291,7 +21078,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21329,7 +21116,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21367,7 +21154,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21405,7 +21192,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21443,7 +21230,7 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21512,7 +21299,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21550,7 +21337,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21588,7 +21375,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21626,7 +21413,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21664,7 +21451,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21702,7 +21489,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21740,7 +21527,7 @@ export type ApprovalLinksCreateErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21820,7 +21607,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21858,7 +21645,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21896,7 +21683,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21934,7 +21721,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -21972,7 +21759,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22010,7 +21797,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22048,7 +21835,7 @@ export type ApprovalLinksListItemsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22137,7 +21924,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22175,7 +21962,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22213,7 +22000,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22251,7 +22038,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22289,7 +22076,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22327,7 +22114,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22365,7 +22152,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22403,7 +22190,7 @@ export type TiktokCreatorInfoErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22476,7 +22263,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22514,7 +22301,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22552,7 +22339,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22590,7 +22377,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22628,7 +22415,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22666,7 +22453,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22704,7 +22491,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22742,7 +22529,7 @@ export type YoutubeListPlaylistsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22851,7 +22638,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22889,7 +22676,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22927,7 +22714,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -22965,7 +22752,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23003,7 +22790,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23041,7 +22828,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23079,7 +22866,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23117,7 +22904,7 @@ export type YoutubeCreatePlaylistErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23194,7 +22981,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23232,7 +23019,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23270,7 +23057,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23308,7 +23095,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23346,7 +23133,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23384,7 +23171,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23422,7 +23209,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23460,7 +23247,7 @@ export type YoutubeListCategoriesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23589,7 +23376,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23627,7 +23414,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23665,7 +23452,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23703,7 +23490,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23741,7 +23528,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23779,7 +23566,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23817,7 +23604,7 @@ export type LogsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23906,7 +23693,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23944,7 +23731,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -23982,7 +23769,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24020,7 +23807,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24058,7 +23845,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24096,7 +23883,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24134,7 +23921,7 @@ export type LogsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24202,7 +23989,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24240,7 +24027,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24278,7 +24065,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24316,7 +24103,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24354,7 +24141,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24392,7 +24179,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24430,7 +24217,7 @@ export type WebhooksListEndpointsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24570,7 +24357,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24608,7 +24395,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24646,7 +24433,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24684,7 +24471,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24722,7 +24509,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24760,7 +24547,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24798,7 +24585,7 @@ export type WebhooksCreateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24905,7 +24692,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24943,7 +24730,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -24981,7 +24768,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25019,7 +24806,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25057,7 +24844,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25095,7 +24882,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25133,7 +24920,7 @@ export type WebhooksDeleteEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25210,7 +24997,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25248,7 +25035,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25286,7 +25073,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25324,7 +25111,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25362,7 +25149,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25400,7 +25187,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25438,7 +25225,7 @@ export type WebhooksGetEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25562,7 +25349,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25600,7 +25387,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25638,7 +25425,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25676,7 +25463,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25714,7 +25501,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25752,7 +25539,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25790,7 +25577,7 @@ export type WebhooksUpdateEndpointErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25882,7 +25669,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25920,7 +25707,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25958,7 +25745,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -25996,7 +25783,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26034,7 +25821,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26072,7 +25859,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26110,7 +25897,7 @@ export type WebhooksCreatePortalErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26174,7 +25961,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26212,7 +25999,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26250,7 +26037,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26288,7 +26075,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26326,7 +26113,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26364,7 +26151,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26402,7 +26189,7 @@ export type WebhooksListEventTypesErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26476,7 +26263,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26514,7 +26301,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26552,7 +26339,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26590,7 +26377,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26628,7 +26415,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26666,7 +26453,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26704,7 +26491,7 @@ export type WebhooksPingErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26777,7 +26564,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26815,7 +26602,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26853,7 +26640,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26891,7 +26678,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26929,7 +26716,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -26967,7 +26754,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27005,7 +26792,7 @@ export type TokensListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27118,7 +26905,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27156,7 +26943,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27194,7 +26981,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27232,7 +27019,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27270,7 +27057,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27308,7 +27095,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27346,7 +27133,7 @@ export type TokensMintErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27423,7 +27210,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27461,7 +27248,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27499,7 +27286,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27537,7 +27324,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27575,7 +27362,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27613,7 +27400,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27651,7 +27438,7 @@ export type TokensGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27725,7 +27512,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27763,7 +27550,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27801,7 +27588,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27839,7 +27626,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27877,7 +27664,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27915,7 +27702,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -27953,7 +27740,7 @@ export type TokensRevokeErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28059,7 +27846,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28097,7 +27884,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28135,7 +27922,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28173,7 +27960,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28211,7 +27998,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28249,7 +28036,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28287,7 +28074,7 @@ export type AnalyticsListPostsErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28385,7 +28172,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28423,7 +28210,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28461,7 +28248,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28499,7 +28286,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28537,7 +28324,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28575,7 +28362,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28613,7 +28400,7 @@ export type AnalyticsListPostHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28722,7 +28509,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28760,7 +28547,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28798,7 +28585,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28836,7 +28623,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28874,7 +28661,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28912,7 +28699,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -28950,7 +28737,7 @@ export type AnalyticsGetDailyErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29031,7 +28818,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29069,7 +28856,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29107,7 +28894,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29145,7 +28932,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29183,7 +28970,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29221,7 +29008,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29259,7 +29046,7 @@ export type AnalyticsListConnectionHistoryErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29356,7 +29143,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29394,7 +29181,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29432,7 +29219,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29470,7 +29257,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29508,7 +29295,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29546,7 +29333,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29584,7 +29371,7 @@ export type OperationsListErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29678,7 +29465,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29716,7 +29503,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29754,7 +29541,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29792,7 +29579,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29830,7 +29617,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29868,7 +29655,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**
@@ -29906,7 +29693,7 @@ export type OperationsGetErrors = {
          */
         display_error: string;
         /**
-         * What went wrong with this request, for a developer. Its text can change, so never parse it.
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
          */
         detail?: string;
         /**

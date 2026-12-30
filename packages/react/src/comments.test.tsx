@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { afterEach, expect, test, vi } from 'vitest';
 
 import { PostrunNetworkError } from '@postrun/js';
-import type { PostComment, StoredCommentWrite } from '@postrun/js';
+import type { CommentWrite, PostComment } from '@postrun/js';
 import {
   variantsCreateCommentMutation,
   variantsListCommentWritesOptions,
@@ -176,7 +176,6 @@ test('items stays the same array across renders, before and after loading', asyn
 test('a new comment goes first, with no list refetch', async () => {
   const { reads, writes } = serve({ post: [comment('a'), comment('b')] }, () => ({
     ...comment('new'),
-    dry_run: false,
   }));
   const { result } = renderComments(1);
   await waitFor(() => expect(ids(result.current.comments)).toEqual(['a']));
@@ -198,7 +197,7 @@ test('a new comment goes first, with no list refetch', async () => {
 test('a reply shows in a thread that was never loaded, and is counted', async () => {
   const world = serve(
     { post: [comment('a', { reply_count: 1 }), comment('b')] },
-    () => ({ ...comment('new', { parent_id: 'a' }), dry_run: false }),
+    () => comment('new', { parent_id: 'a' }),
   );
   const queryClient = new QueryClient({
     defaultOptions: { queries: { staleTime: 30_000 } },
@@ -239,7 +238,6 @@ test('Instagram: a reply to a reply shows in the thread, uncounted', async () =>
     },
     () => ({
       ...comment('r2', { parent_id: 'a', reply_count: null }),
-      dry_run: false,
     }),
   );
   const wrapper = testWrapper();
@@ -263,7 +261,7 @@ test('a reply sent while its thread loads joins the other replies', async () => 
       post: [comment('a', { reply_count: 1 })],
       a: [comment('old', { parent_id: 'a' })],
     },
-    () => ({ ...comment('new', { parent_id: 'a' }), dry_run: false }),
+    () => comment('new', { parent_id: 'a' }),
   );
   const release = world.hold('a');
   const wrapper = testWrapper();
@@ -289,8 +287,8 @@ test('an edited or hidden comment is replaced where it is listed', async () => {
       post: [comment('a'), comment('b')],
       a: [comment('r', { parent_id: 'a' })],
     },
-    () => ({ ...edited, dry_run: false }),
-    () => ({ ...hidden, dry_run: false }),
+    () => edited,
+    () => hidden,
   );
   const wrapper = testWrapper();
   const { result } = renderComments(undefined, wrapper);
@@ -317,8 +315,8 @@ test('a deleted reply leaves its thread and the count', async () => {
       post: [comment('a', { reply_count: 2 }), comment('b')],
       a: [comment('r1', { parent_id: 'a' }), comment('r2', { parent_id: 'a' })],
     },
-    () => ({ object: 'comment', id: 'r1', deleted: true, dry_run: false }),
-    () => ({ object: 'comment', id: 'b', deleted: true, dry_run: false }),
+    () => ({ object: 'comment', id: 'r1', deleted: true }),
+    () => ({ object: 'comment', id: 'b', deleted: true }),
   );
   const wrapper = testWrapper();
   const { result } = renderComments(undefined, wrapper);
@@ -345,7 +343,6 @@ test('a read that started before a write never replaces its result', async () =>
     object: 'comment',
     id: 'a',
     deleted: true,
-    dry_run: false,
   }));
   const { result } = renderComments();
   await waitFor(() => expect(result.current.comments.items).toHaveLength(2));
@@ -364,7 +361,7 @@ test('a read that started before a write never replaces its result', async () =>
 test('a write keeps the next page that is loading', async () => {
   const world = serve(
     { post: [comment('a'), comment('b'), comment('c')] },
-    () => ({ object: 'comment', id: 'a', deleted: true, dry_run: false }),
+    () => ({ object: 'comment', id: 'a', deleted: true }),
   );
   const { result } = renderComments(2);
   await waitFor(() => expect(result.current.comments.items).toHaveLength(2));
@@ -386,7 +383,7 @@ test('a write keeps the next page that is loading', async () => {
 test('a write keeps the next page that waits for a refetch', async () => {
   const world = serve(
     { post: [comment('a'), comment('b'), comment('c')] },
-    () => ({ object: 'comment', id: 'a', deleted: true, dry_run: false }),
+    () => ({ object: 'comment', id: 'a', deleted: true }),
   );
   const { result } = renderComments(2);
   await waitFor(() => expect(result.current.comments.items).toHaveLength(2));
@@ -409,7 +406,7 @@ test('a write keeps the next page that waits for a refetch', async () => {
 test('a write leaves a thread that is still loading to finish', async () => {
   const world = serve(
     { post: [comment('a'), comment('b')], a: [comment('r', { parent_id: 'a' })] },
-    () => ({ object: 'comment', id: 'b', deleted: true, dry_run: false }),
+    () => ({ object: 'comment', id: 'b', deleted: true }),
   );
   const release = world.hold('a');
   const wrapper = testWrapper();
@@ -432,7 +429,7 @@ test('retrying a comment whose response was lost posts and shows it once', async
       world.threads.a = [sent];
       return lost();
     },
-    () => ({ ...sent, dry_run: false }),
+    () => sent,
   );
   const wrapper = testWrapper();
   const { result } = renderComments(undefined, wrapper);
@@ -459,8 +456,8 @@ test('retrying a comment whose response was lost posts and shows it once', async
 test('a double click comments once, and deletes once', async () => {
   const { writes } = serve(
     { post: [comment('a', { reply_count: 1 })], a: [comment('r', { parent_id: 'a' })] },
-    () => ({ ...comment('new', { parent_id: 'a' }), dry_run: false }),
-    () => ({ object: 'comment', id: 'r', deleted: true, dry_run: false }),
+    () => comment('new', { parent_id: 'a' }),
+    () => ({ object: 'comment', id: 'r', deleted: true }),
   );
   const wrapper = testWrapper();
   const { result } = renderComments(undefined, wrapper);
@@ -508,9 +505,9 @@ test.each([
   const { writes } = serve(
     {},
     () => failed(code),
-    () => ({ ...comment('new'), dry_run: false }),
+    () => comment('new'),
     () => failed(code),
-    () => ({ object: 'comment', id: 'new', deleted: true, dry_run: false }),
+    () => ({ object: 'comment', id: 'new', deleted: true }),
   );
   const { result } = renderComments();
 
@@ -569,7 +566,6 @@ test('a comment that may be live is not sent again by a queryClient that retries
 test('the same text on another variant is not a retry of a lost comment', async () => {
   const { writes } = serve({}, lost, () => ({
     ...comment('new'),
-    dry_run: false,
   }));
   const { result, rerender } = renderHook(
     (variantId: string) => useCreateComment(variantId),
@@ -587,7 +583,7 @@ test('the same text on another variant is not a retry of a lost comment', async 
 });
 
 test('hiding again after a lost hide and an unhide is a new request', async () => {
-  const shown = { ...comment('a'), dry_run: false };
+  const shown = comment('a');
   const { writes } = serve(
     { post: [comment('a')] },
     lost,
@@ -612,9 +608,9 @@ test('hiding again after a lost hide and an unhide is a new request', async () =
 });
 
 function commentWrite(
-  action: StoredCommentWrite['action'],
+  action: CommentWrite['action'],
   commentId: string | null = null,
-): StoredCommentWrite {
+): CommentWrite {
   return {
     object: 'comment_write',
     id: `cw_${action}`,
@@ -629,7 +625,6 @@ function commentWrite(
     comment: null,
     error: null,
     created_at: '2026-12-27T09:00:00.000Z',
-    dry_run: false,
   };
 }
 

@@ -210,8 +210,7 @@ export function useCreateComment(variantId: string) {
           if (data.object === 'comment_write') {
             await refetchAfterWrite(queryClient, 'Comment writes');
           } else {
-            const { dry_run: _dryRun, ...comment } = data;
-            await addCached(queryClient, lists, comment);
+            await addCached(queryClient, lists, data);
           }
           return data;
         }),
@@ -249,10 +248,9 @@ export function useUpdateComment(variantId: string) {
             if (data.object === 'comment_write') {
               await refetchAfterWrite(queryClient, 'Comment writes');
             } else {
-              const { dry_run: _dryRun, ...updated } = data;
               await changeCached(queryClient, lists, (comments) =>
                 comments.map((comment) =>
-                  comment.id === updated.id ? updated : comment,
+                  comment.id === data.id ? data : comment,
                 ),
               );
             }

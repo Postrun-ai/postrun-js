@@ -33,7 +33,7 @@ export type ErrorSource = {
 /**
  * An error code. Branch on this value. Each code has a reference page at `https://docs.postrun.ai/errors/<code>`.
  */
-export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'external_id_taken' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'link_expired' | 'link_used' | 'link_full' | 'link_revoked' | 'human_check_failed' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'publish_required' | 'variant_may_be_live' | 'variant_not_published' | 'unpublish_failed' | 'edit_failed' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'schedule_too_far' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'approval_rejected' | 'approval_not_awaiting' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
+export type ErrorCode = 'unauthorized' | 'forbidden' | 'not_found' | 'conflict' | 'external_id_taken' | 'validation_failed' | 'unknown_field' | 'invalid_value' | 'invalid_field' | 'rate_limited' | 'internal_error' | 'idempotency_key_invalid' | 'idempotency_key_reused' | 'idempotency_request_in_progress' | 'account_not_available' | 'facebook_page_content_access_missing' | 'connection_reauth_required' | 'connection_not_pending' | 'not_implemented' | 'connection_discovery_failed' | 'link_expired' | 'link_used' | 'link_full' | 'link_revoked' | 'human_check_failed' | 'connect_session_unavailable' | 'tiktok_creator_info_unavailable' | 'tiktok_analytics_unavailable' | 'instagram_analytics_unavailable' | 'facebook_analytics_unavailable' | 'youtube_analytics_unavailable' | 'youtube_playlists_unavailable' | 'youtube_categories_unavailable' | 'comments_unavailable' | 'comment_failed' | 'media_processing' | 'media_in_use' | 'media_unrecoverable' | 'media_upload_init_failed' | 'media_upload_incomplete' | 'media_upload_invalid_parts' | 'not_publishable' | 'publish_required' | 'variant_may_be_live' | 'variant_not_published' | 'youtube_video_private' | 'unpublish_failed' | 'edit_failed' | 'invalid_connection' | 'invalid_connection_platform' | 'duplicate_connection' | 'invalid_media' | 'schedule_in_past' | 'schedule_too_far' | 'profile_scope_invalid' | 'media_unprobeable' | 'media_too_large' | 'media_gif_unsupported' | 'media_gif_too_many_frames' | 'media_animation_unsupported' | 'media_upload_abandoned' | 'media_processing_failed' | 'media_resolution_too_high' | 'media_format_recompressed' | 'media_resolution_downscaled' | 'video_container_unsupported' | 'video_codec_unsupported' | 'video_audio_codec_unsupported' | 'video_too_large' | 'video_too_small' | 'video_bitrate_too_high' | 'video_dimensions_unsupported' | 'video_dimensions_too_large' | 'video_fps_unsupported' | 'video_fps_too_low' | 'video_aspect_unsupported' | 'video_duration_too_short' | 'video_duration_exceeds_max' | 'video_transform_failed' | 'media_fetch_failed' | 'document_format_unsupported' | 'document_too_large' | 'document_too_many_pages' | 'media_caption_invalid' | 'media_format_indeterminate' | 'media_empty' | 'media_format_unsupported' | 'media_count_invalid' | 'body_too_long' | 'content_missing' | 'content_conflict' | 'content_incomplete' | 'media_document_unsupported' | 'media_document_not_alone' | 'media_gif_not_alone' | 'media_multiple_videos' | 'media_photos_and_video' | 'tag_limit_exceeded' | 'reel_field_on_non_reel' | 'field_placement_invalid' | 'title_too_long' | 'characters_not_allowed' | 'media_not_ready' | 'media_failed' | 'media_unsupported' | 'media_kind_mismatch' | 'publishing_unavailable' | 'x_duplicate_content' | 'x_not_authorized' | 'x_access_not_permitted' | 'x_rate_limited' | 'x_publish_failed' | 'x_publish_rejected' | 'x_media_upload_failed' | 'x_thread_incomplete' | 'linkedin_duplicate_content' | 'linkedin_auth_expired' | 'linkedin_permission_denied' | 'linkedin_rate_limited' | 'linkedin_media_processing' | 'linkedin_media_failed' | 'linkedin_media_upload_failed' | 'linkedin_publish_failed' | 'instagram_media_processing' | 'instagram_container_expired' | 'instagram_container_failed' | 'instagram_media_fetch_failed' | 'instagram_rate_limited' | 'instagram_activity_restricted' | 'instagram_account_restricted' | 'instagram_daily_limit_reached' | 'instagram_trial_reel_limit_reached' | 'instagram_trial_reels_unavailable' | 'instagram_aspect_ratio_unsupported' | 'instagram_thumb_offset_invalid' | 'instagram_media_unsupported' | 'instagram_not_authorized' | 'instagram_publish_failed' | 'instagram_publish_rejected' | 'instagram_comment_failed' | 'facebook_video_processing' | 'facebook_video_failed' | 'facebook_rate_limited' | 'facebook_duplicate_content' | 'facebook_temporarily_blocked' | 'facebook_account_restricted' | 'facebook_page_role_missing' | 'facebook_not_authorized' | 'facebook_publish_failed' | 'facebook_publish_rejected' | 'facebook_media_fetch_failed' | 'facebook_media_unsupported' | 'facebook_cover_fetch_failed' | 'facebook_cover_unsupported' | 'facebook_comment_failed' | 'facebook_reel_duration_too_short' | 'facebook_reel_duration_exceeds_max' | 'facebook_reel_duration_unsupported' | 'facebook_reel_dimensions_unsupported' | 'facebook_reel_aspect_unsupported' | 'facebook_reel_frame_rate_unsupported' | 'tiktok_privacy_not_allowed' | 'tiktok_interaction_not_allowed' | 'tiktok_thumbnail_offset_invalid' | 'tiktok_duration_exceeds_max' | 'tiktok_media_processing' | 'tiktok_not_authorized' | 'tiktok_rate_limited' | 'tiktok_spam_risk' | 'tiktok_file_format_invalid' | 'tiktok_duration_invalid' | 'tiktok_frame_rate_invalid' | 'tiktok_resolution_invalid' | 'tiktok_media_pull_failed' | 'tiktok_server_error' | 'tiktok_publish_failed' | 'tiktok_publish_rejected' | 'youtube_long_upload_not_allowed' | 'youtube_playlist_not_found' | 'youtube_category_not_found' | 'youtube_not_authorized' | 'youtube_daily_limit_reached' | 'youtube_upload_failed' | 'youtube_invalid_metadata' | 'youtube_upload_unconfirmed' | 'youtube_video_rejected' | 'youtube_processing_failed' | 'youtube_thumbnail_failed' | 'youtube_comment_failed' | 'youtube_playlist_failed' | 'youtube_caption_failed' | 'post_publish_failed' | 'connection_platform_mismatch' | 'connection_required' | 'connection_pending' | 'connection_needs_reauth' | 'publish_interrupted' | 'publish_outcome_unknown' | 'approval_rejected' | 'approval_not_awaiting' | 'plan_limit_reached' | 'billing_required' | 'x_link_requires_paid_plan' | 'analytics_not_supported' | 'analytics_no_data';
 
 /**
  * What is wrong, in the same fields everywhere. A broken rule has the same values when a request is refused, in a validation, and on a variant that fails later.
@@ -688,7 +688,7 @@ export type ProfileScope = {
 };
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `write` includes neither `delete` nor `posts:publish`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. `write` includes neither `delete` nor `posts:publish`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export type TokenScopes = Array<'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'media:read' | 'media:write' | 'media:delete'>;
 
@@ -743,16 +743,6 @@ export type Post = {
      * When the post itself was last updated, as an ISO 8601 timestamp. A change of a variant’s status does not move it.
      */
     updated_at: string;
-};
-
-/**
- * The post as the request left it. On a dry run, the post as the request would leave it.
- */
-export type PostWriteResult = Post & {
-    /**
-     * Whether the request was a dry run. If true, nothing was saved or published, and the post is a preview. In a preview, a post or variant that does not exist yet has a placeholder ID.
-     */
-    dry_run: boolean;
 };
 
 /**
@@ -1820,7 +1810,7 @@ export type OperationDetail = {
      */
     token_scope: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'media:read' | 'media:write' | 'media:delete' | null;
     /**
-     * The scope that a token also needs when the request changes what goes live and `dry_run` is not true. A request that sends `schedule_at`, or `publish` as `now` or `schedule` for the post or for one variant, does. A request that changes the variants or the `publish_strategy` of a post with a variant that is not a `draft` does too, unless it sends `publish` as `draft`. null when every request to the endpoint needs only `token_scope`.
+     * The scope that a token also needs when the request changes what goes live. A request that sends `schedule_at`, or `publish` as `now` or `schedule` for the post or for one variant, does. A request that changes the variants or the `publish_strategy` of a post with a variant that is not a `draft` does too, unless it sends `publish` as `draft`. null when every request to the endpoint needs only `token_scope`.
      */
     token_scope_to_publish: 'profiles:read' | 'profiles:write' | 'profiles:delete' | 'connections:read' | 'connections:write' | 'connections:delete' | 'posts:read' | 'posts:write' | 'posts:delete' | 'posts:publish' | 'media:read' | 'media:write' | 'media:delete' | null;
 };
@@ -1907,69 +1897,6 @@ export type PostCommentList = {
 };
 
 /**
- * The comment as the request left it. On a dry run, the comment as the request would leave it. A new comment then has the placeholder ID `dryrun` and a null `author`.
- */
-export type CommentWriteResult = {
-    /**
-     * The type of the object, always `comment`.
-     */
-    object: 'comment';
-    /**
-     * The ID of the comment on the platform.
-     */
-    id: string;
-    /**
-     * The ID of the comment that this comment replies to. null for a comment on the post itself.
-     */
-    parent_id: string | null;
-    /**
-     * The text of the comment. Empty when the comment is only a photo or a sticker, or when YouTube does not return the text.
-     */
-    text: string;
-    /**
-     * Who wrote the comment. null when the platform does not say who wrote it.
-     */
-    author: {
-        /**
-         * The ID of the person or platform account.
-         */
-        id: string;
-        /**
-         * The name of the person, Facebook Page or YouTube channel. On YouTube this is often the channel's handle, such as `@acme`. null on Instagram, and when YouTube does not return it.
-         */
-        name: string | null;
-        /**
-         * The Instagram username, or the YouTube channel's handle without the `@`. null on Facebook, and on YouTube when YouTube does not return a handle.
-         */
-        username: string | null;
-    } | null;
-    /**
-     * The number of likes on the comment. null when the platform does not report it.
-     */
-    like_count: number | null;
-    /**
-     * The number of replies to the comment. null on Instagram, which does not report it, and on a reply on YouTube.
-     */
-    reply_count: number | null;
-    /**
-     * Whether the comment is hidden from the public. null when the platform does not report it.
-     */
-    hidden: boolean | null;
-    /**
-     * What you can ask Postrun to do with the comment now. An action that is not listed cannot work. The platform can still refuse a listed action, and the request then returns an error. Empty when the comment has no supported action.
-     */
-    supported_actions: Array<CommentAction>;
-    /**
-     * When the comment was written, as an ISO 8601 timestamp.
-     */
-    created_at: string;
-    /**
-     * Whether the request was a dry run. If true, nothing changed on the platform.
-     */
-    dry_run: boolean;
-};
-
-/**
  * The result of a request to delete a comment.
  */
 export type DeletedComment = {
@@ -1982,13 +1909,9 @@ export type DeletedComment = {
      */
     id: string;
     /**
-     * Whether the comment was deleted. False on a dry run.
+     * Always true: the comment was deleted.
      */
-    deleted: boolean;
-    /**
-     * Whether the request was a dry run. If true, nothing changed on the platform.
-     */
-    dry_run: boolean;
+    deleted: true;
 };
 
 /**
@@ -2040,7 +1963,7 @@ export type CommentWrite = {
      */
     approved_at: string | null;
     /**
-     * The comment as YouTube returned it. null unless a `create` or `edit` has `status` `succeeded`.
+     * The comment as YouTube returned it. null unless a `create` or `edit` has `status` `succeeded`. The comment becomes null within 30 days, or when the YouTube connection of the video is deleted.
      */
     comment: PostComment | null;
     /**
@@ -2051,73 +1974,17 @@ export type CommentWrite = {
      * When the comment write was requested, as an ISO 8601 timestamp.
      */
     created_at: string;
-};
-
-/**
- * The comment write that the request created or changed, which waits for the channel owner to approve it. On a dry run, the comment write as the request would leave it.
- */
-export type StoredCommentWrite = {
-    /**
-     * The type of the object, always `comment_write`.
-     */
-    object: 'comment_write';
-    /**
-     * The ID of the comment write.
-     */
-    id: string;
-    /**
-     * The ID of the post.
-     */
-    post_id: string;
-    /**
-     * The ID of the YouTube variant.
-     */
-    variant_id: string;
-    action: CommentWriteAction;
-    /**
-     * The ID of the comment that an `edit` or `delete` changes. null for a `create`.
-     */
-    comment_id: string | null;
-    /**
-     * The ID of the comment that a `create` replies to. null for a comment on the video itself, and for an `edit` or `delete`.
-     */
-    parent_id: string | null;
-    /**
-     * The text that a `create` or `edit` writes. null for a `delete`.
-     */
-    text: string | null;
-    status: CommentWriteStatus;
-    /**
-     * When the channel owner approved the comment write, as an ISO 8601 timestamp. null until then.
-     */
-    approved_at: string | null;
-    /**
-     * The comment as YouTube returned it. null unless a `create` or `edit` has `status` `succeeded`.
-     */
-    comment: PostComment | null;
-    /**
-     * Why the comment write did not happen. null unless `status` is `failed` or `approval_rejected`. `error.retryable` is always `false`, because Postrun does not send a comment write again. After `failed`, send a new comment request. After `approval_rejected`, change the `text` of the comment write to ask the owner again.
-     */
-    error: PostVariantError | null;
-    /**
-     * When the comment write was requested, as an ISO 8601 timestamp.
-     */
-    created_at: string;
-    /**
-     * Whether the request was a dry run. If true, nothing was stored, and a new comment write has the placeholder ID `dryrun`.
-     */
-    dry_run: boolean;
 };
 
 /**
  * A `comment` when the change happened on the platform. A `comment_write` on a YouTube variant, where the change waits for the channel owner to approve it.
  */
-export type CommentChangeResult = CommentWriteResult | StoredCommentWrite;
+export type CommentChangeResult = PostComment | CommentWrite;
 
 /**
  * A deleted `comment` when the platform deleted it. A `comment_write` on a YouTube variant, where the delete waits for the channel owner to approve it.
  */
-export type CommentDeleteResult = DeletedComment | StoredCommentWrite;
+export type CommentDeleteResult = DeletedComment | CommentWrite;
 
 /**
  * The result of a request to withdraw a comment write.
@@ -2132,13 +1999,9 @@ export type WithdrawnCommentWrite = {
      */
     object: 'comment_write';
     /**
-     * Whether the comment write was withdrawn. False on a dry run.
+     * Always true: the comment write was withdrawn.
      */
-    deleted: boolean;
-    /**
-     * Whether this was a dry run. In a dry run nothing is deleted.
-     */
-    dry_run: boolean;
+    deleted: true;
 };
 
 /**
@@ -2179,10 +2042,6 @@ export type ApprovalLink = {
      * When the approval link was created, as an ISO 8601 timestamp.
      */
     created_at: string;
-    /**
-     * Whether this was a dry run. In a dry run nothing is stored.
-     */
-    dry_run: boolean;
 };
 
 /**
@@ -2238,10 +2097,6 @@ export type CreateApprovalLinkBody = {
      */
     locale?: string;
     branding?: LinkBranding;
-    /**
-     * If true, checks the items and returns the approval link it would create. Nothing is stored and the link has the placeholder ID `dryrun`.
-     */
-    dry_run?: boolean;
 };
 
 /**
@@ -3600,7 +3455,7 @@ export type RequestLog = {
      */
     error: RequestLogError | null;
     /**
-     * The state of each variant of the post after the action. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. When the request publishes the post, each variant that goes out now is `publishing` here. Its result is in the later request log whose `action` is `posts.publish`. The results of YouTube variants are removed after 6 days. null for every other action, for a dry run and for a request that failed.
+     * The state of each variant of the post after the action. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. When the request publishes the post, each variant that goes out now is `publishing` here. Its result is in the later request log whose `action` is `posts.publish`. The results of YouTube variants are removed after 6 days. null for every other action and for a request that failed.
      */
     outcome: {
         /**
@@ -3751,7 +3606,7 @@ export type RequestLogSummary = {
      */
     error: RequestLogError | null;
     /**
-     * The state of each variant of the post after the action. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. When the request publishes the post, each variant that goes out now is `publishing` here. Its result is in the later request log whose `action` is `posts.publish`. The results of YouTube variants are removed after 6 days. null for every other action, for a dry run and for a request that failed.
+     * The state of each variant of the post after the action. Set when the action created, updated or retried a post, and on a publish Postrun ran outside a request. When the request publishes the post, each variant that goes out now is `publishing` here. Its result is in the later request log whose `action` is `posts.publish`. The results of YouTube variants are removed after 6 days. null for every other action and for a request that failed.
      */
     outcome: {
         /**
@@ -4120,10 +3975,6 @@ export type CreatePostBody = {
      */
     notes?: string;
     /**
-     * If true, checks the post and returns it as it would be created, without saving or publishing it. Unless `publish` is `draft`, a dry run also checks that the post is ready to publish.
-     */
-    dry_run?: boolean;
-    /**
      * The variants of the post, one for each platform account to publish to.
      */
     variants: Array<PostVariantInput>;
@@ -4155,10 +4006,6 @@ export type UpdatePostBody = {
      * A note for your own use. Postrun never publishes it. Send null to clear it.
      */
     notes?: string | null;
-    /**
-     * If true, checks the update and returns the post as the update would leave it, without saving or publishing it.
-     */
-    dry_run?: boolean;
     /**
      * The variants to change, each with its `id`, and the variants to add, each with its `platform`. A variant you leave out stays as it is.
      */
@@ -15750,7 +15597,7 @@ export type PostsCreateResponses = {
     /**
      * Successful response.
      */
-    201: PostWriteResult;
+    201: Post;
 };
 
 export type PostsCreateResponse = PostsCreateResponses[keyof PostsCreateResponses];
@@ -16659,7 +16506,7 @@ export type PostsUpdateResponses = {
     /**
      * Successful response.
      */
-    200: PostWriteResult;
+    200: Post;
 };
 
 export type PostsUpdateResponse = PostsUpdateResponses[keyof PostsUpdateResponses];
@@ -16697,10 +16544,6 @@ export type PostsValidateData = {
          * Accepted so that a `POST /v1/posts` body can be sent unchanged, checked as `POST /v1/posts` checks it, and then ignored.
          */
         notes?: string;
-        /**
-         * Accepted so that a `POST /v1/posts` body can be sent unchanged, checked as `POST /v1/posts` checks it, and then ignored.
-         */
-        dry_run?: boolean;
         /**
          * The variants to check, one for each platform account to publish to.
          */
@@ -17284,12 +17127,7 @@ export type PostsGetAnalyticsResponses = {
 export type PostsGetAnalyticsResponse = PostsGetAnalyticsResponses[keyof PostsGetAnalyticsResponses];
 
 export type VariantsUnpublishData = {
-    body?: {
-        /**
-         * If true, checks that the variant can be unpublished and returns the post as unpublishing would leave it. Nothing is deleted from the platform, nothing is saved, and no event is sent.
-         */
-        dry_run?: boolean;
-    };
+    body?: never;
     headers?: {
         /**
          * A unique key, such as a UUID, that makes this request safe to retry. Send the same request with the same key, and Postrun replays the stored response instead of running the request again. A replayed response carries the header `Idempotent-Replayed: true`.
@@ -17661,7 +17499,7 @@ export type VariantsUnpublishResponses = {
     /**
      * Successful response.
      */
-    200: PostWriteResult;
+    200: Post;
 };
 
 export type VariantsUnpublishResponse = VariantsUnpublishResponses[keyof VariantsUnpublishResponses];
@@ -17684,12 +17522,7 @@ export type VariantsDeleteData = {
          */
         id: string;
     };
-    query?: {
-        /**
-         * If true, checks that the variant can be deleted. Nothing is deleted and no event is sent.
-         */
-        dry_run?: boolean;
-    };
+    query?: never;
     url: '/variants/{id}';
 };
 
@@ -17978,13 +17811,9 @@ export type VariantsDeleteResponses = {
          */
         object: 'post_variant';
         /**
-         * Whether the variant was deleted. False on a dry run.
+         * Always true: the variant was deleted.
          */
-        deleted: boolean;
-        /**
-         * Whether this was a dry run. In a dry run nothing is deleted.
-         */
-        dry_run: boolean;
+        deleted: true;
     };
 };
 
@@ -18069,10 +17898,6 @@ export type VariantsEditData = {
              */
             captions?: Array<YouTubeCaptionTrack>;
         };
-        /**
-         * If true, checks the edit and returns the post as the edit would leave it. Nothing changes on the platform and nothing is saved.
-         */
-        dry_run?: boolean;
     };
     headers?: {
         /**
@@ -18445,7 +18270,7 @@ export type VariantsEditResponses = {
     /**
      * Successful response.
      */
-    200: PostWriteResult;
+    200: Post;
 };
 
 export type VariantsEditResponse = VariantsEditResponses[keyof VariantsEditResponses];
@@ -18841,10 +18666,6 @@ export type VariantsCreateCommentData = {
          * The ID of the comment to reply to. Omit `parent_id` to comment on the post itself. Instagram and YouTube add a reply to a reply under the first comment of the thread.
          */
         parent_id?: string;
-        /**
-         * If true, checks the request and returns the comment it would create. Nothing is sent to your user’s audience. Without `parent_id`, the dry run does not check that the post is still on the platform.
-         */
-        dry_run?: boolean;
     };
     headers?: {
         /**
@@ -19038,7 +18859,7 @@ export type VariantsCreateCommentErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress' | 'variant_not_published' | 'connection_reauth_required';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'variant_not_published' | 'connection_reauth_required' | 'youtube_video_private';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -19244,12 +19065,7 @@ export type VariantsDeleteCommentData = {
          */
         comment_id: string;
     };
-    query?: {
-        /**
-         * If true, checks that the comment can be deleted, and deletes nothing.
-         */
-        dry_run?: boolean;
-    };
+    query?: never;
     url: '/variants/{id}/comments/{comment_id}';
 };
 
@@ -19619,10 +19435,6 @@ export type VariantsUpdateCommentData = {
          * If true, hides the comment from the public. If false, shows it again. A comment whose `supported_actions` does not have `hide` cannot be hidden, but it can be shown again. YouTube comments cannot be hidden.
          */
         hidden?: boolean;
-        /**
-         * If true, checks the change and returns the comment as the change would leave it. Nothing changes on the platform.
-         */
-        dry_run?: boolean;
     };
     headers?: {
         /**
@@ -20356,12 +20168,7 @@ export type VariantsWithdrawCommentWriteData = {
          */
         write_id: string;
     };
-    query?: {
-        /**
-         * If true, checks that the comment write can be withdrawn. Nothing is deleted.
-         */
-        dry_run?: boolean;
-    };
+    query?: never;
     url: '/variants/{id}/comment-writes/{write_id}';
 };
 
@@ -20947,10 +20754,6 @@ export type VariantsUpdateCommentWriteData = {
          * The new text for the channel owner to approve.
          */
         text: string;
-        /**
-         * If true, checks the change and returns the comment write as the change would leave it. Nothing is stored, and the channel owner is not asked.
-         */
-        dry_run?: boolean;
     };
     headers?: {
         /**
@@ -21148,7 +20951,7 @@ export type VariantsUpdateCommentWriteErrors = {
         /**
          * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
          */
-        code: 'conflict' | 'idempotency_request_in_progress';
+        code: 'conflict' | 'idempotency_request_in_progress' | 'variant_not_published' | 'connection_reauth_required' | 'youtube_video_private';
         /**
          * A short sentence that you can show your user as it is.
          */
@@ -21243,6 +21046,44 @@ export type VariantsUpdateCommentWriteErrors = {
          */
         errors?: Array<FieldError>;
     };
+    /**
+     * An error response in the RFC 9457 problem format.
+     */
+    502: {
+        /**
+         * The URL of the reference page for `code`.
+         */
+        type: string;
+        /**
+         * A short summary of the error. It is the same for every error with this `code`.
+         */
+        title: string;
+        /**
+         * The HTTP status code of the response.
+         */
+        status: number;
+        /**
+         * The error code. Branch on this value. The list holds only the codes that this endpoint returns with this HTTP status.
+         */
+        code: 'comments_unavailable';
+        /**
+         * A short sentence that you can show your user as it is.
+         */
+        display_error: string;
+        /**
+         * What went wrong, for a developer. When a platform refused the request, this is the platform's own message. Its text can change, so never parse it.
+         */
+        detail?: string;
+        /**
+         * The ID of the request, the same value as the `x-request-id` header. Include it when you contact Postrun support.
+         */
+        request_id?: string;
+        source?: ErrorSource;
+        /**
+         * One entry for each field with a problem, at most 20. When the request has more problems, `detail` gives the total and `errors` lists the first 20. Present when the error concerns specific fields, as `validation_failed` and `not_publishable` do.
+         */
+        errors?: Array<FieldError>;
+    };
 };
 
 export type VariantsUpdateCommentWriteError = VariantsUpdateCommentWriteErrors[keyof VariantsUpdateCommentWriteErrors];
@@ -21251,7 +21092,7 @@ export type VariantsUpdateCommentWriteResponses = {
     /**
      * Successful response.
      */
-    200: StoredCommentWrite;
+    200: CommentWrite;
 };
 
 export type VariantsUpdateCommentWriteResponse = VariantsUpdateCommentWriteResponses[keyof VariantsUpdateCommentWriteResponses];

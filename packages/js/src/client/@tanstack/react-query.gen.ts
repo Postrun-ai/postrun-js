@@ -289,7 +289,9 @@ export const connectionsListByProfileInfiniteOptions = (options: Options<Connect
  *
  * Postrun sends `connection.deleted` with the connection as it was before the delete.
  *
- * Deleting a YouTube connection also asks Google to revoke Postrun's access to the channel, unless another connection uses the channel. Postrun deletes what YouTube returned for the connection's variants: each `result` becomes null, and each `error` keeps its `code` without YouTube's details.
+ * Deleting a YouTube connection also asks Google to revoke Postrun's access to the channel, unless another connection uses the channel.
+ *
+ * Postrun deletes what YouTube returned for the connection's variants: each `result` becomes null, and each `error` keeps its `code` without YouTube's details. The same goes for the `comment` and the `error` of their comment writes.
  */
 export const connectionsDeleteMutation = (options?: Partial<Options<ConnectionsDeleteData>>): UseMutationOptions<ConnectionsDeleteResponse, ConnectionsDeleteError, Options<ConnectionsDeleteData>> => {
     const mutationOptions: UseMutationOptions<ConnectionsDeleteResponse, ConnectionsDeleteError, Options<ConnectionsDeleteData>> = {
@@ -1069,7 +1071,7 @@ export const postsListInfiniteOptions = (options?: Options<PostsListData>) => in
 /**
  * Create a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`. A dry run needs only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile and grants `posts:write`. With `posts:write` alone, the token saves the post as a draft. To publish or schedule the post, the token also needs `posts:publish`.
  *
  * Creates a post and its variants. `publish` decides whether the post publishes now, publishes at `schedule_at`, or is saved as a draft.
  *
@@ -1155,9 +1157,9 @@ export const postsGetOptions = (options: Options<PostsGetData>) => queryOptions<
 /**
  * Update a post
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft, and a dry run, need only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the post and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft needs only `posts:write`.
  *
- * Updates a post. Send only the fields to change, and at least one field besides `dry_run`. A field you omit keeps its value.
+ * Updates a post. Send only the fields to change, and at least one. A field you omit keeps its value.
  *
  * `variants` lists only the variants to change or to add. A variant you leave out stays as it is. A variant that is `publishing` or `published` cannot change here. To change a published post on its platform, use `PATCH /v1/variants/{id}`.
  *
@@ -1203,7 +1205,7 @@ export const postsValidateQueryKey = (options: Options<PostsValidateData>) => cr
  *
  * Checks whether a post is ready to publish, without creating it. The checks are the ones `POST /v1/posts` runs with the same `publish` and `schedule_at`, in the same order. Nothing is saved.
  *
- * You can send the body of a `POST /v1/posts` request unchanged. `publish_strategy`, `metadata`, `tags`, `notes` and `dry_run` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
+ * You can send the body of a `POST /v1/posts` request unchanged. `publish_strategy`, `metadata`, `tags` and `notes` are checked as `POST /v1/posts` checks them, then ignored. Any other field the endpoint does not know is refused with `unknown_field`.
  *
  * The response lists each problem in `issues`. An entry has the same fields as an entry in the `errors` of a `not_publishable` error, so one handler reads both. An `external_id` that another post in the profile has is listed too, as `external_id_taken`. `variants` reports how much of each platform limit every variant uses, for a composer to show.
  *
@@ -1285,7 +1287,7 @@ export const variantsUnpublishMutation = (options?: Partial<Options<VariantsUnpu
 /**
  * Delete a variant
  *
- * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft, and a dry run, need only `posts:write`.
+ * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:write`. With `posts:write` alone, the token changes only a post whose variants are all `draft`. Whatever changes what goes live also needs `posts:publish`: publishing or scheduling the post, and changing the variants or `publish_strategy` of a post that is not a draft. Moving a post back to a draft needs only `posts:write`.
  *
  * Deletes one variant of a post. The rest of the post stays as it is. A variant that is `publishing`, `published` or `unconfirmed` cannot be deleted, because its post is or may be live. To delete a published post from its platform, use `POST /v1/variants/{id}/unpublish`.
  *
@@ -1421,6 +1423,8 @@ export const variantsListCommentsInfiniteOptions = (options: Options<VariantsLis
  * Publishes a comment on the published post of a variant, or a reply to a comment when you send `parent_id`. The platform account of the variant writes the comment.
  *
  * On a YouTube variant the change waits for the channel owner. The response is a `comment_write` with `status` `approval_required`, and nothing happens on YouTube until the owner approves it through an approval link from `POST /v1/approval-links`. Postrun then sends it and sends `comment_write.completed`.
+ *
+ * YouTube does not allow comments on a private video. A comment or a reply on one returns `youtube_video_private`. When the video becomes private before the owner approves, the comment write ends `failed` with that code in its `error`.
  *
  * Facebook Page, Instagram and YouTube variants have comments. A variant on another platform returns `not_implemented`. The variant must be `published`, and its post must still be on the platform.
  *
@@ -1603,7 +1607,7 @@ export const variantsGetCommentWriteQueryKey = (options: Options<VariantsGetComm
  *
  * **Authentication.** A secret key, or a token from `POST /v1/tokens` that covers the profile of the variant and grants `posts:read`.
  *
- * Returns a comment create, edit or delete on a YouTube variant, with its `status`. When the channel owner has approved it and YouTube made the change, `status` is `succeeded` and `comment` holds the comment.
+ * Returns a comment create, edit or delete on a YouTube variant, with its `status`. When the channel owner has approved it and YouTube made the change, `status` is `succeeded`.
  */
 export const variantsGetCommentWriteOptions = (options: Options<VariantsGetCommentWriteData>) => queryOptions<VariantsGetCommentWriteResponse, VariantsGetCommentWriteError, VariantsGetCommentWriteResponse, ReturnType<typeof variantsGetCommentWriteQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
@@ -1627,7 +1631,7 @@ export const variantsGetCommentWriteOptions = (options: Options<VariantsGetComme
  *
  * The owner answers on the same page as before: every approval link that has the comment write shows the new text.
  *
- * A comment write whose `status` is not `approval_rejected`, or whose `action` is `delete`, returns `conflict`.
+ * A comment write whose `status` is not `approval_rejected`, or whose `action` is `delete`, returns `conflict`. When the `action` is `create` and the YouTube video is private, the request returns `youtube_video_private`.
  */
 export const variantsUpdateCommentWriteMutation = (options?: Partial<Options<VariantsUpdateCommentWriteData>>): UseMutationOptions<VariantsUpdateCommentWriteResponse, VariantsUpdateCommentWriteError, Options<VariantsUpdateCommentWriteData>> => {
     const mutationOptions: UseMutationOptions<VariantsUpdateCommentWriteResponse, VariantsUpdateCommentWriteError, Options<VariantsUpdateCommentWriteData>> = {

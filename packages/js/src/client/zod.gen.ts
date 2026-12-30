@@ -69,6 +69,7 @@ export const zErrorCode = z.enum([
     'publish_required',
     'variant_may_be_live',
     'variant_not_published',
+    'youtube_video_private',
     'unpublish_failed',
     'edit_failed',
     'invalid_connection',
@@ -427,7 +428,7 @@ export const zProfileScope = z.union([
 ]);
 
 /**
- * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. A dry run needs only `posts:write`. `write` includes neither `delete` nor `posts:publish`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
+ * The scopes the token grants, at least 1. A scope is `resource:action`, for the resources `profiles`, `connections`, `posts` and `media`. `read`: retrieve and list. `write`: create and update, and includes `read` on the same resource. `delete`: delete, and includes `read` on the same resource. `posts:publish`: publish, schedule and retry posts, and change a published variant: unpublish or edit it, or add, update or delete its comments. Includes `posts:read`. A token with `posts:write` and no `posts:publish` saves posts only as drafts. To create or update a post that publishes or is scheduled, the token needs both. Changing the `variants` of a scheduled post needs both too, in every profile, unless the request sends `publish` as `draft` to move the post back to a draft. `write` includes neither `delete` nor `posts:publish`. An endpoint that accepts only a secret key refuses every token. Each endpoint's authentication note names the scope it needs.
  */
 export const zTokenScopes = z.array(z.enum([
     'profiles:read',
@@ -633,8 +634,7 @@ export const zOperationDetail = z.object({
 export const zDeletedComment = z.object({
     object: z.literal('comment'),
     id: z.string(),
-    deleted: z.boolean(),
-    dry_run: z.boolean()
+    deleted: z.literal(true)
 });
 
 /**
@@ -663,8 +663,7 @@ export const zCommentWriteAction = z.enum([
 export const zWithdrawnCommentWrite = z.object({
     id: z.string(),
     object: z.literal('comment_write'),
-    deleted: z.boolean(),
-    dry_run: z.boolean()
+    deleted: z.literal(true)
 });
 
 /**
@@ -706,8 +705,7 @@ export const zApprovalLink = z.object({
     connection_id: z.string(),
     url: z.url(),
     items: z.array(zApprovalItem),
-    created_at: z.iso.datetime({ offset: true }),
-    dry_run: z.boolean()
+    created_at: z.iso.datetime({ offset: true })
 });
 
 /**
@@ -1673,27 +1671,6 @@ export const zPostCommentList = z.object({
 });
 
 /**
- * The comment as the request left it. On a dry run, the comment as the request would leave it. A new comment then has the placeholder ID `dryrun` and a null `author`.
- */
-export const zCommentWriteResult = z.object({
-    object: z.literal('comment'),
-    id: z.string(),
-    parent_id: z.string().nullable(),
-    text: z.string(),
-    author: z.object({
-        id: z.string(),
-        name: z.string().nullable(),
-        username: z.string().nullable()
-    }).nullable(),
-    like_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
-    reply_count: z.int().gte(-9007199254740991).lte(9007199254740991).nullable(),
-    hidden: z.boolean().nullable(),
-    supported_actions: z.array(zCommentAction),
-    created_at: z.iso.datetime({ offset: true }),
-    dry_run: z.boolean()
-});
-
-/**
  * A comment create, edit or delete on a YouTube video. YouTube asks the channel owner to approve each one before it happens, so Postrun stores it until the owner answers through an approval link, then sends it.
  */
 export const zCommentWrite = z.object({
@@ -1713,31 +1690,11 @@ export const zCommentWrite = z.object({
 });
 
 /**
- * The comment write that the request created or changed, which waits for the channel owner to approve it. On a dry run, the comment write as the request would leave it.
- */
-export const zStoredCommentWrite = z.object({
-    object: z.literal('comment_write'),
-    id: z.string(),
-    post_id: z.string(),
-    variant_id: z.string(),
-    action: zCommentWriteAction,
-    comment_id: z.string().nullable(),
-    parent_id: z.string().nullable(),
-    text: z.string().nullable(),
-    status: zCommentWriteStatus,
-    approved_at: z.iso.datetime({ offset: true }).nullable(),
-    comment: zPostComment.nullable(),
-    error: zPostVariantError.nullable(),
-    created_at: z.iso.datetime({ offset: true }),
-    dry_run: z.boolean()
-});
-
-/**
  * A `comment` when the change happened on the platform. A `comment_write` on a YouTube variant, where the change waits for the channel owner to approve it.
  */
 export const zCommentChangeResult = z.union([
-    zCommentWriteResult,
-    zStoredCommentWrite
+    zPostComment,
+    zCommentWrite
 ]);
 
 /**
@@ -1745,7 +1702,7 @@ export const zCommentChangeResult = z.union([
  */
 export const zCommentDeleteResult = z.union([
     zDeletedComment,
-    zStoredCommentWrite
+    zCommentWrite
 ]);
 
 /**
@@ -2134,13 +2091,6 @@ export const zPost = z.object({
 });
 
 /**
- * The post as the request left it. On a dry run, the post as the request would leave it.
- */
-export const zPostWriteResult = zPost.safeExtend(z.object({
-    dry_run: z.boolean()
-}).shape);
-
-/**
  * A page of posts.
  */
 export const zPostList = z.object({
@@ -2250,7 +2200,6 @@ export const zCreatePostBody = z.object({
     ])).optional(),
     tags: z.array(z.string().max(100)).max(20).optional(),
     notes: z.string().optional(),
-    dry_run: z.boolean().optional().default(false),
     variants: z.array(zPostVariantInput).min(1)
 });
 
@@ -2440,7 +2389,6 @@ export const zUpdatePostBody = z.object({
     metadata: zMetadataPatch.optional(),
     tags: z.array(z.string().max(100)).max(20).nullish(),
     notes: z.string().nullish(),
-    dry_run: z.boolean().optional().default(false),
     variants: z.array(z.union([zPostVariantInput, zPostVariantChange])).min(1).optional()
 });
 
@@ -2486,8 +2434,7 @@ export const zLinkBranding = z.object({
 export const zCreateApprovalLinkBody = z.object({
     item_ids: z.array(z.string()).min(1).max(50),
     locale: z.string().max(35).optional().default('auto'),
-    branding: zLinkBranding.optional(),
-    dry_run: z.boolean().optional().default(false)
+    branding: zLinkBranding.optional()
 });
 
 /**
@@ -3199,7 +3146,7 @@ export const zPostsCreateHeaders = z.object({
 /**
  * Successful response.
  */
-export const zPostsCreateResponse = zPostWriteResult;
+export const zPostsCreateResponse = zPost;
 
 export const zPostsDeleteHeaders = z.object({
     'Idempotency-Key': z.string().min(1).max(255).optional()
@@ -3240,7 +3187,7 @@ export const zPostsUpdatePath = z.object({
 /**
  * Successful response.
  */
-export const zPostsUpdateResponse = zPostWriteResult;
+export const zPostsUpdateResponse = zPost;
 
 export const zPostsValidateBody = z.object({
     profile_id: z.string(),
@@ -3255,7 +3202,6 @@ export const zPostsValidateBody = z.object({
     ])).optional(),
     tags: z.array(z.string().max(100)).max(20).optional(),
     notes: z.string().optional(),
-    dry_run: z.boolean().optional().default(false),
     variants: z.array(zPostVariantInput).min(1)
 });
 
@@ -3273,10 +3219,6 @@ export const zPostsGetAnalyticsPath = z.object({
  */
 export const zPostsGetAnalyticsResponse = zPostAnalytics;
 
-export const zVariantsUnpublishBody = z.object({
-    dry_run: z.boolean().optional().default(false)
-});
-
 export const zVariantsUnpublishHeaders = z.object({
     'Idempotency-Key': z.string().min(1).max(255).optional()
 });
@@ -3288,7 +3230,7 @@ export const zVariantsUnpublishPath = z.object({
 /**
  * Successful response.
  */
-export const zVariantsUnpublishResponse = zPostWriteResult;
+export const zVariantsUnpublishResponse = zPost;
 
 export const zVariantsDeleteHeaders = z.object({
     'Idempotency-Key': z.string().min(1).max(255).optional()
@@ -3298,18 +3240,13 @@ export const zVariantsDeletePath = z.object({
     id: z.string()
 });
 
-export const zVariantsDeleteQuery = z.object({
-    dry_run: z.boolean().optional().default(false)
-});
-
 /**
  * Successful response.
  */
 export const zVariantsDeleteResponse = z.object({
     id: z.string(),
     object: z.literal('post_variant'),
-    deleted: z.boolean(),
-    dry_run: z.boolean()
+    deleted: z.literal(true)
 });
 
 export const zVariantsEditBody = z.object({
@@ -3332,8 +3269,7 @@ export const zVariantsEditBody = z.object({
         first_comment: z.string().min(1).optional(),
         playlist_ids: z.array(z.string().min(1)).min(1).max(50).optional(),
         captions: z.array(zYouTubeCaptionTrack).min(1).max(10).optional()
-    }).optional(),
-    dry_run: z.boolean().optional().default(false)
+    }).optional()
 });
 
 export const zVariantsEditHeaders = z.object({
@@ -3347,7 +3283,7 @@ export const zVariantsEditPath = z.object({
 /**
  * Successful response.
  */
-export const zVariantsEditResponse = zPostWriteResult;
+export const zVariantsEditResponse = zPost;
 
 export const zVariantsListCommentsPath = z.object({
     id: z.string()
@@ -3366,8 +3302,7 @@ export const zVariantsListCommentsResponse = zPostCommentList;
 
 export const zVariantsCreateCommentBody = z.object({
     text: z.string().min(1),
-    parent_id: z.string().regex(/^[A-Za-z0-9_.-]+$/).optional(),
-    dry_run: z.boolean().optional().default(false)
+    parent_id: z.string().regex(/^[A-Za-z0-9_.-]+$/).optional()
 });
 
 export const zVariantsCreateCommentHeaders = z.object({
@@ -3392,10 +3327,6 @@ export const zVariantsDeleteCommentPath = z.object({
     comment_id: z.string().regex(/^[A-Za-z0-9_.-]+$/)
 });
 
-export const zVariantsDeleteCommentQuery = z.object({
-    dry_run: z.boolean().optional().default(false)
-});
-
 /**
  * Successful response.
  */
@@ -3403,8 +3334,7 @@ export const zVariantsDeleteCommentResponse = zCommentDeleteResult;
 
 export const zVariantsUpdateCommentBody = z.object({
     text: z.string().min(1).optional(),
-    hidden: z.boolean().optional(),
-    dry_run: z.boolean().optional().default(false)
+    hidden: z.boolean().optional()
 });
 
 export const zVariantsUpdateCommentHeaders = z.object({
@@ -3452,10 +3382,6 @@ export const zVariantsWithdrawCommentWritePath = z.object({
     write_id: z.string()
 });
 
-export const zVariantsWithdrawCommentWriteQuery = z.object({
-    dry_run: z.boolean().optional().default(false)
-});
-
 /**
  * Successful response.
  */
@@ -3472,8 +3398,7 @@ export const zVariantsGetCommentWritePath = z.object({
 export const zVariantsGetCommentWriteResponse = zCommentWrite;
 
 export const zVariantsUpdateCommentWriteBody = z.object({
-    text: z.string().min(1),
-    dry_run: z.boolean().optional().default(false)
+    text: z.string().min(1)
 });
 
 export const zVariantsUpdateCommentWriteHeaders = z.object({
@@ -3488,7 +3413,7 @@ export const zVariantsUpdateCommentWritePath = z.object({
 /**
  * Successful response.
  */
-export const zVariantsUpdateCommentWriteResponse = zStoredCommentWrite;
+export const zVariantsUpdateCommentWriteResponse = zCommentWrite;
 
 export const zApprovalLinksCreateBody = zCreateApprovalLinkBody;
 

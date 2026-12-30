@@ -69,6 +69,19 @@ export default defineConfig({
       dates: {
         offset: true,
       },
+      // Hey API writes `allOf` as `a.and(b)`, whose type keeps both versions of a
+      // field that `b` narrows. With the long `ErrorCode` enum in every media
+      // error, `zPost` passes the length TypeScript can write to a `.d.ts`
+      // (TS7056). `safeExtend` keeps only the narrowed field, and does not compile
+      // when `b` widens it.
+      '~resolvers': {
+        intersection: ({ childResults: [first, ...rest] }) =>
+          rest.reduce(
+            (schema, { chain }) =>
+              schema.attr('safeExtend').call(chain.attr('shape')),
+            first!.chain,
+          ),
+      },
     },
     {
       name: '@tanstack/react-query',

@@ -849,7 +849,7 @@ export const postsList = <ThrowOnError extends boolean = true>(options?: Options
  *
  * A `schedule_at` less than 1 minute or more than 2 years away is one of those problems. When it is the only one, the error is `schedule_in_past` or `schedule_too_far`.
  *
- * When the request publishes the post, the response waits for the result of each variant except a YouTube variant. If a variant is still `publishing` in the response, follow the `post.*` events or retrieve the post for its result.
+ * When the request publishes the post, the response does not wait for the platforms. Each variant that goes out now is `publishing` in the response. For its result, follow the `post.*` events or retrieve the post.
  *
  * To retry a `failed` or `unconfirmed` variant, update its post with `PATCH /v1/posts/{id}`. A new post can publish the same content twice.
  *
@@ -934,7 +934,7 @@ export const postsGet = <ThrowOnError extends boolean = true>(options: Options<P
  *
  * The update is saved in full or not at all. If the post changed after your request read it, nothing is saved. Retrieve the post and send the update again.
  *
- * When the request publishes the post, the response waits for the result of each variant except a YouTube variant. If a variant is still `publishing` in the response, follow the `post.*` events or retrieve the post for its result.
+ * When the request publishes the post, the response does not wait for the platforms. Each variant that goes out now is `publishing` in the response. For its result, follow the `post.*` events or retrieve the post.
  *
  * A YouTube variant waits as `approval_required` until the channel owner approves it. To ask the owner, list the waiting items with `GET /v1/approval-items`, create a link with `POST /v1/approval-links`, and give its `url` to the channel owner.
  */

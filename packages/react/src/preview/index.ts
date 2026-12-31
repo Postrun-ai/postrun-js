@@ -133,6 +133,8 @@ export type {
   FacebookLinkPreview,
   FacebookTheme,
 } from './facebook';
+export { ExpandableText } from './ExpandableText';
+export type { ExpandableTextProps } from './ExpandableText';
 export { XLinkCard } from './x/XLinkCard';
 export type { XLinkCardProps } from './x/XLinkCard';
 export { tokenizeCaption } from './tokenize-caption';

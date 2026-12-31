@@ -1,7 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import { ExpandableText, findFold } from './ExpandableText';
+import { ExpandableText } from '../index';
+import { findFold } from './ExpandableText';
 import { fakeTextLayout } from './test-helpers';
 
 describe('findFold', () => {
@@ -30,9 +31,20 @@ describe('findFold', () => {
     expect(end).toBeLessThanOrEqual(10);
   });
 
-  it('keeps the first word when even that does not fit', () => {
-    const text = 'Supercalifragilistic word';
-    expect(text.slice(0, findFold(text, (end) => end <= 3))).toBe('Supercalifragilistic');
+  const FAMILY = '👨‍👩‍👧';
+
+  it.each([
+    ['one unbroken word', 'a'.repeat(10_000), 'a'.repeat(100)],
+    ['a long word, then more text', `${'a'.repeat(10_000)} the end`, 'a'.repeat(100)],
+    ['only line breaks', '\n'.repeat(10_000), '\n'.repeat(100)],
+    ['only emoji, each kept whole', FAMILY.repeat(1000), FAMILY.repeat(Math.floor(100 / FAMILY.length))],
+  ])('cuts between characters when no word end fits: %s', (_, text, shown) => {
+    expect(text.slice(0, findFold(text, (end) => end <= 100))).toBe(shown);
+  });
+
+  it('shows one whole character when not even that fits', () => {
+    expect(findFold(FAMILY.repeat(3), () => false)).toBe(FAMILY.length);
+    expect(findFold(FAMILY, () => false)).toBe(FAMILY.length);
   });
 
   it('binary-searches, so a long caption costs a few measurements', () => {
@@ -64,9 +76,8 @@ describe('<ExpandableText>', () => {
     const { container } = render(<ExpandableText text={LONG} lines={2} />);
 
     expect(container.textContent).toBe(`${LEAD}… more`);
-    const more = screen.getByRole('button', { name: 'more' });
-    const text = screen.getByText(/the order…/);
-    expect(text.lastChild).toBe(more);
+    const line = screen.getByRole('button', { name: 'more' }).parentElement;
+    expect(line?.textContent).toBe(`${LEAD}… more`);
   });
 
   it('expands to the full text with "less" inline, and folds again', () => {
@@ -87,6 +98,29 @@ describe('<ExpandableText>', () => {
 
     expect(screen.getByRole('button', { name: 'See more' })).toBeDefined();
     expect(container.textContent).toBe(`${'word '.repeat(13)}the… See more`);
+  });
+
+  it('folds, expands and folds again with custom labels and lines', () => {
+    fakeTextLayout(40);
+    const comment = 'word '.repeat(100).trim();
+    // 6 lines of 40 chars fit 240, and "… Read more" takes 11 of them.
+    const folded = `${'word '.repeat(45)}word… Read more`;
+    const { container } = render(
+      <ExpandableText text={comment} lines={6} moreLabel="Read more" lessLabel="Show less" />,
+    );
+    expect(container.textContent).toBe(folded);
+    expect(
+      screen.getByRole('button', { name: 'Read more' }).getAttribute('aria-expanded'),
+    ).toBe('false');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Read more' }));
+    expect(container.textContent).toBe(`${comment} Show less`);
+    expect(
+      screen.getByRole('button', { name: 'Show less' }).getAttribute('aria-expanded'),
+    ).toBe('true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Show less' }));
+    expect(container.textContent).toBe(folded);
   });
 
   it('renders the visible slice through `render`, keeping its markup', () => {
@@ -113,6 +147,58 @@ describe('<ExpandableText>', () => {
 
     rerender(<ExpandableText text={LONG} />);
     expect(screen.getByRole('button', { name: 'more' })).toBeDefined();
+  });
+
+  it('shows the new text, unfolded, when a folded text shrinks to fit', () => {
+    fakeTextLayout(40);
+    const { container, rerender } = render(<ExpandableText text={LONG} />);
+    expect(container.textContent).toBe(`${LEAD}… more`);
+
+    rerender(<ExpandableText text="short caption" />);
+    expect(container.textContent).toBe('short caption');
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('folds an unbroken 10,000-character word within its lines', () => {
+    fakeTextLayout(40);
+    const { container } = render(
+      <ExpandableText text={'a'.repeat(10_000)} lines={6} moreLabel="Read more" />,
+    );
+    expect(container.textContent).toBe(`${'a'.repeat(229)}… Read more`);
+  });
+
+  it('keeps focus on the toggle when it expands and folds', () => {
+    fakeTextLayout(40);
+    render(<ExpandableText text={LONG} />);
+
+    screen.getByRole('button', { name: 'more' }).focus();
+    fireEvent.click(screen.getByRole('button', { name: 'more' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'less' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'less' }));
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'more' }));
+  });
+
+  it('keeps focus when it folds a text that changed while expanded', () => {
+    fakeTextLayout(40);
+    const { container, rerender } = render(<ExpandableText text={LONG} />);
+    fireEvent.click(screen.getByRole('button', { name: 'more' }));
+    screen.getByRole('button', { name: 'less' }).focus();
+
+    rerender(<ExpandableText text={`New ${LONG}`} />);
+    fireEvent.click(screen.getByRole('button', { name: 'less' }));
+
+    expect(container.textContent).toBe(`New ${'word '.repeat(13)}the… more`);
+    expect(document.activeElement).toBe(screen.getByRole('button', { name: 'more' }));
+  });
+
+  it('drops the toggle when an expanded text shrinks to fit', () => {
+    fakeTextLayout(40);
+    const { container, rerender } = render(<ExpandableText text={LONG} />);
+    fireEvent.click(screen.getByRole('button', { name: 'more' }));
+
+    rerender(<ExpandableText text="short caption" />);
+    expect(container.textContent).toBe('short caption');
   });
 
   it('re-measures when the card is resized', () => {

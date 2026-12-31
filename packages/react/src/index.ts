@@ -117,6 +117,7 @@ export {
   YouTubePreviewBody,
   useYouTubePreview,
   YouTubeUploadNotice,
+  ExpandableText,
   XLinkCard,
   tokenizeCaption,
 } from './preview';
@@ -169,6 +170,7 @@ export type {
   YouTubePreviewData,
   YouTubeUploadNoticeProps,
   YouTubeTheme,
+  ExpandableTextProps,
   XLinkCardProps,
   CaptionNetwork,
   CaptionToken,

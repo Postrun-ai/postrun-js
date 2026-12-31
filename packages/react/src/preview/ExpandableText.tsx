@@ -3,16 +3,33 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 
+export interface ExpandableTextProps {
+  text: string;
+  /** Turns the visible slice of `text` into markup (links, hashtags). It must
+   * render exactly the slice's characters: the fit is measured on its output. */
+  render?: (shown: string) => ReactNode;
+  /** How many lines the folded text takes. Defaults to 2. */
+  lines?: number;
+  /** Color of the "more"/"less" toggle. Defaults to inheriting the text color. */
+  toggleColor?: string;
+  /** Font weight of the toggle. Defaults to 600. */
+  toggleWeight?: number;
+  /** Defaults to "more". */
+  moreLabel?: string;
+  /** Defaults to "less". */
+  lessLabel?: string;
+  style?: CSSProperties;
+}
+
 /**
- * The caption fold shared by the Instagram, TikTok, and LinkedIn previews (X keeps
- * react-tweet's own). Collapsed, it shows the whole words that fit in `lines` (the
- * platform's native fold: IG/TikTok 2, LinkedIn 3) and ends the last of them with
- * an inline "… more", as the apps do. "more" expands to the full text with an
- * inline "less".
+ * Folds a long text to `lines` lines, as the social apps do: it shows the whole
+ * words that fit and ends the last of them with an inline "… more", which expands
+ * to the full text with an inline "less". Text that fits has no toggle. It keeps
+ * line breaks and takes its font and color from the element around it.
  *
- * The cut is chosen on the plain `text`; `render` turns the visible slice into
- * markup (username prefix, hashtags, links). It must render exactly the slice's
- * characters, because the fit is measured on a copy of its output.
+ * When not even the first word fits, or there is no word (only emoji), it cuts
+ * between characters instead and never splits an emoji. The toggle is one button
+ * that keeps keyboard focus when it switches.
  */
 export function ExpandableText({
   text,
@@ -23,35 +40,27 @@ export function ExpandableText({
   moreLabel = 'more',
   lessLabel = 'less',
   style,
-}: {
-  text: string;
-  render?: (shown: string) => ReactNode;
-  lines?: number;
-  /** Color of the "more"/"less" toggle. Defaults to inheriting the text color. */
-  toggleColor?: string;
-  toggleWeight?: number;
-  moreLabel?: string;
-  lessLabel?: string;
-  style?: CSSProperties;
-}) {
+}: ExpandableTextProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLSpanElement>(null);
   const markup = useRef<{ text: string; copy: DocumentFragment } | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [fold, setFold] = useState<{ text: string; end: number } | null>(null);
 
   // Until `text` is measured (SSR, first render, an edit) it renders in full under
   // a CSS clamp: the same lines the fold will take, so measuring shifts nothing.
-  const measuring = !expanded && fold?.text !== text;
-  const end = !expanded && fold?.text === text ? fold.end : text.length;
+  const foldEnd = fold?.text === text ? fold.end : undefined;
+  const end = expanded ? text.length : (foldEnd ?? text.length);
+  const hasToggle = foldEnd === undefined ? expanded : foldEnd < text.length;
 
   useLayoutEffect(() => {
     const el = ref.current;
-    if (!el || expanded) {
+    if (!el || !content.current) {
       return;
     }
     if (markup.current?.text !== text) {
-      // A new text is always rendered in full first, so `el` holds all of it.
-      markup.current = { text, copy: copyChildren(el) };
+      // A new text is always rendered in full first, so `content` holds all of it.
+      markup.current = { text, copy: copyChildren(content.current) };
     }
     const { copy } = markup.current;
     const measure = () => {
@@ -67,33 +76,23 @@ export function ExpandableText({
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [text, lines, moreLabel, toggleWeight, expanded]);
-
-  const toggle = (label: string) => (
-    <button
-      type="button"
-      aria-expanded={expanded}
-      onClick={() => setExpanded(!expanded)}
-      style={{ ...toggleStyle, fontWeight: toggleWeight, color: toggleColor ?? 'inherit' }}
-    >
-      {label}
-    </button>
-  );
+  }, [text, lines, moreLabel, toggleWeight]);
 
   return (
     <div style={style}>
-      <div ref={ref} style={measuring ? clampStyle(lines) : TEXT}>
-        {render(text.slice(0, end))}
-        {end < text.length ? (
+      <div ref={ref} style={!expanded && foldEnd === undefined ? clampStyle(lines) : TEXT}>
+        <span ref={content}>{render(text.slice(0, end))}</span>
+        {hasToggle ? (
           <>
-            {ELLIPSIS}
-            {toggle(moreLabel)}
-          </>
-        ) : null}
-        {expanded ? (
-          <>
-            {' '}
-            {toggle(lessLabel)}
+            {expanded ? ' ' : ELLIPSIS}
+            <button
+              type="button"
+              aria-expanded={expanded}
+              onClick={() => setExpanded(!expanded)}
+              style={{ ...toggleStyle, fontWeight: toggleWeight, color: toggleColor ?? 'inherit' }}
+            >
+              {expanded ? lessLabel : moreLabel}
+            </button>
           </>
         ) : null}
       </div>
@@ -104,25 +103,47 @@ export function ExpandableText({
 // Created on first fold, not at import: the SDK ships as one bundle, so a
 // module-level throw (a browser without `Intl.Segmenter`) would break every hook.
 let words: Intl.Segmenter | undefined;
+let characters: Intl.Segmenter | undefined;
 
 /**
  * How many characters of `text` the fold shows: all of them when
  * `fits(text.length)`, else the longest prefix ending on a word that `fits`
  * (with "… more" after it). Ending on a word, never on a space or a ".", is what
- * keeps "order.… more" from happening. If even the first word overflows it is
- * shown anyway, and text with no words at all stays whole.
+ * keeps "order.… more" from happening. If no word end fits, it is the longest
+ * prefix of whole characters (graphemes) that does, and at least one of them.
  */
 export function findFold(text: string, fits: (end: number) => boolean): number {
   if (fits(text.length)) {
     return text.length;
   }
   words ??= new Intl.Segmenter(undefined, { granularity: 'word' });
-  const ends = Array.from(words.segment(text))
-    .filter((segment) => segment.isWordLike)
-    .map((segment) => segment.index + segment.segment.length)
-    .filter((wordEnd) => wordEnd < text.length);
+  const wordEnd = lastFitting(
+    endsBefore(
+      text.length,
+      Array.from(words.segment(text)).filter((segment) => segment.isWordLike),
+    ),
+    fits,
+  );
+  if (wordEnd !== undefined) {
+    return wordEnd;
+  }
+  characters ??= new Intl.Segmenter(undefined, { granularity: 'grapheme' });
+  const ends = endsBefore(text.length, Array.from(characters.segment(text)));
+  return lastFitting(ends, fits) ?? ends[0] ?? text.length;
+}
 
-  let best = ends[0] ?? text.length;
+function endsBefore(length: number, segments: readonly Intl.SegmentData[]): number[] {
+  return segments
+    .map((segment) => segment.index + segment.segment.length)
+    .filter((end) => end < length);
+}
+
+/** The last of the ascending `ends` that `fits`, by binary search. */
+function lastFitting(
+  ends: readonly number[],
+  fits: (end: number) => boolean,
+): number | undefined {
+  let best: number | undefined;
   let low = 0;
   let high = ends.length - 1;
   while (low <= high) {
